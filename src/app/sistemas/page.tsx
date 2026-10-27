@@ -1,0 +1,79 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Suspense, type CSSProperties } from "react";
+import { Icon, type NombreIcono } from "@/components/Icon";
+import { leerSistemas } from "@/lib/datos";
+import { colorSistema } from "@/lib/tipos";
+
+export const metadata: Metadata = { title: "Sistemas" };
+
+const ICONOS: Record<string, NombreIcono> = {
+  "dashboard-ventas": "trofeo",
+  "setter-ai": "enviar",
+  "jarvis-os": "maestro",
+  "web-creator-360": "capas",
+  "ads-dashboard": "megafono",
+  "autoguiones-pro": "video",
+  "crea-tu-agencia": "sistemas",
+  "carrusel-creator-pro": "copiar",
+  "crear-videos": "play",
+  "lead-tracking": "buscar",
+};
+
+async function Listado() {
+  const { intro, sistemas } = await leerSistemas();
+  return (
+    <>
+      <section className="sis-cab glass aparece">
+        <span className="mono">{intro[0]}</span>
+        <h2>{intro[1]}</h2>
+        <p>{intro[2]}</p>
+      </section>
+      <div className="sis-grid">
+        {sistemas.map((s, i) => (
+          <Link
+            key={s.slug}
+            href={`/sistemas/${s.slug}`}
+            className="sis glass aparece"
+            style={{ "--c": colorSistema(i), animationDelay: `${i * 50}ms` } as CSSProperties}
+          >
+            <div className="sis-visual">
+              <div className="arriba">
+                <span className="icono">
+                  <Icon nombre={ICONOS[s.slug] ?? "sistemas"} />
+                </span>
+                <span className="nivel">{s.nivel}</span>
+              </div>
+              <strong>{s.nombre}</strong>
+            </div>
+            <div className="sis-txt">
+              <span className="mono">{s.plataforma}</span>
+              <p>{s.descripcion}</p>
+              <div className="stack">
+                {s.stack.map((t) => (
+                  <span key={t}>{t}</span>
+                ))}
+              </div>
+              <div className="sis-pie">
+                <span className="tiempo">
+                  <Icon nombre="reloj" /> {s.tiempo}
+                </span>
+                <span className="btn">
+                  Ver guía <Icon nombre="derecha" />
+                </span>
+              </div>
+            </div>
+          </Link>
+        ))}
+      </div>
+    </>
+  );
+}
+
+export default function Sistemas() {
+  return (
+    <Suspense fallback={<p className="cargando">Cargando sistemas…</p>}>
+      <Listado />
+    </Suspense>
+  );
+}

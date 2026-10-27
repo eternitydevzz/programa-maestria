@@ -1,0 +1,78 @@
+/* Menú lateral + cabecera, como el menú de la biblioteca (web/menu.css) */
+.menu {
+  position: fixed; z-index: 50; top: 0; bottom: 0; left: 0; width: 264px;
+  display: flex; flex-direction: column; gap: 18px; padding: 22px 14px 18px;
+  background: var(--glass-2); border-right: 1px solid var(--line);
+  backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+}
+.marca { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; padding: 0 8px 16px; border-bottom: 1px solid var(--line); }
+.marca i { width: 34px; height: 34px; border-radius: 10px; background: #fff; padding: 3px; display: grid; place-items: center; box-shadow: 0 0 0 1px rgba(0, 70, 160, .18), 0 0 14px rgba(0, 112, 248, .3); }
+.marca i img { width: 100%; height: 100%; object-fit: contain; }
+.marca small { display: block; font: 600 9.5px var(--mono); letter-spacing: .14em; color: var(--muted); margin-top: 2px; }
+.marca b { color: var(--sky); }
+
+.menu nav { display: flex; flex-direction: column; gap: 2px; flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+.m-etq { font: 600 10px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); padding: 18px 12px 8px; }
+.m-item {
+  position: relative; display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: 12px;
+  color: var(--muted); font-size: 14.5px; font-weight: 600; transition: background .2s, color .2s;
+}
+.m-item svg { width: 20px; height: 20px; flex: none; }
+.m-item em { margin-left: auto; font-style: normal; font-family: var(--mono); font-size: 11px; opacity: .8; }
+.m-item:hover { background: var(--glass); color: var(--ink); }
+.m-item.activo { background: rgba(0, 112, 248, .12); color: var(--sky); }
+.m-item.activo::before { content: ""; position: absolute; left: -14px; top: 8px; bottom: 8px; width: 3px; border-radius: 3px; background: var(--sky); box-shadow: 0 0 10px var(--blue); }
+.m-item .vivo { margin-left: auto; width: 8px; height: 8px; border-radius: 50%; background: #ff3b5c; box-shadow: 0 0 10px #ff3b5c; }
+
+.avance { border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.avance .mono { color: var(--sky); font-size: 10px; }
+.avance strong { font-size: 20px; letter-spacing: -.02em; }
+.avance strong small { font-size: 13px; color: var(--muted); font-weight: 500; }
+.avance p { font-size: 12.5px; color: var(--muted); }
+
+.contenido { padding-left: 264px; min-height: 100vh; }
+.cab {
+  position: sticky; top: 12px; z-index: 30; margin: 12px 24px 0; padding: 10px 12px 10px 20px;
+  display: flex; align-items: center; gap: 12px; border-radius: 999px;
+}
+.cab h1 { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px; min-width: 0; }
+.cab h1 span { color: var(--muted); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cab .der { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.pildora { padding: 8px 13px; border-radius: 999px; border: 1px solid var(--line); background: var(--glass); font: 600 11px var(--mono); letter-spacing: .1em; color: var(--muted); white-space: nowrap; }
+.redondo { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 999px; border: 1px solid var(--line); background: var(--glass); color: var(--ink); cursor: pointer; transition: background .2s; }
+.redondo:hover { background: rgba(0, 112, 248, .14); }
+.redondo svg { width: 17px; height: 17px; }
+.usuario { display: flex; align-items: center; gap: 10px; padding: 4px 14px 4px 4px; border-radius: 999px; border: 1px solid var(--line); background: var(--glass); font-size: 14px; font-weight: 600; }
+.avatar { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 50%; font: 700 12px var(--sans); color: #fff; background: linear-gradient(135deg, #1aa0ff, #0057d8); }
+
+.pagina { max-width: 1240px; margin: 0 auto; padding: 28px 24px 96px; }
+
+/* Botón flotante de Maestro, como el de Tutor del original pero con brillo */
+.flota-maestro {
+  position: fixed; right: 24px; bottom: 24px; z-index: 40; display: flex; align-items: center; gap: 10px;
+  padding: 12px 18px 12px 14px; border-radius: 999px; font-weight: 700; font-size: 14px; color: #fff;
+  background: linear-gradient(135deg, #0a1f5c, #0070f8); box-shadow: 0 12px 30px -8px rgba(0, 112, 248, .7), inset 0 1px 0 rgba(255, 255, 255, .25);
+  transition: transform .2s;
+}
+.flota-maestro:hover { transform: translateY(-2px); }
+.flota-maestro svg { width: 18px; height: 18px; }
+
+.menu-boton { display: none; }
+.menu-velo { display: none; }
+
+@media (max-width: 1023px) {
+  .contenido { padding-left: 0; }
+  .menu { width: min(300px, 84vw); transform: translateX(-100%); transition: transform .25s ease; box-shadow: 20px 0 60px rgba(0, 0, 0, .3); }
+  .menu-abierto .menu { transform: none; }
+  .menu-velo { display: block; position: fixed; inset: 0; z-index: 45; background: rgba(3, 10, 34, .4); opacity: 0; pointer-events: none; transition: opacity .25s; }
+  .menu-abierto .menu-velo { opacity: 1; pointer-events: auto; }
+  .menu-boton { display: grid; }
+  .cab { margin: 0; top: 0; border-radius: 0; border-width: 0 0 1px; padding: 10px 16px; }
+  .pagina { padding: 20px 16px 96px; }
+}
+@media (max-width: 640px) {
+  .pildora, .usuario span { display: none; }
+  .usuario { padding: 3px; }
+  .flota-maestro span { display: none; }
+  .flota-maestro { padding: 14px; }
+}

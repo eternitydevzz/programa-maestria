@@ -1,0 +1,1838 @@
+{
+  "modulos": [
+    {
+      "slug": "m01",
+      "codigo": "M01",
+      "titulo": "Primeros Pasos en MaestrIA",
+      "estado": "disponible",
+      "fase": 0,
+      "semanas": "Semana 1",
+      "totalClases": 8,
+      "portada": "/portadas/m1.webp",
+      "grupos": [
+        {
+          "nombre": "Bienvenida",
+          "clases": [
+            {
+              "num": "01",
+              "titulo": "Bienvenida: por qué MaestrIA y por qué ahora",
+              "tipo": "grabada",
+              "activo": "Compromiso firmado en el workbook"
+            },
+            {
+              "num": "02",
+              "titulo": "Qué encontrarás dentro: mapa del programa de 24 semanas",
+              "tipo": "grabada",
+              "activo": "Ruta personal marcada"
+            },
+            {
+              "num": "03",
+              "titulo": "Presentación del Método MaestrIA 2X (los 8 pasos)",
+              "tipo": "grabada",
+              "activo": "Diagrama del método descargado"
+            }
+          ]
+        },
+        {
+          "nombre": "Operación",
+          "clases": [
+            {
+              "num": "04",
+              "titulo": "Cómo usar la plataforma y la comunidad",
+              "tipo": "grabada",
+              "activo": "Perfil creado y comunidad activada"
+            },
+            {
+              "num": "05",
+              "titulo": "Cómo sacarle el máximo provecho: ritual de estudio semanal",
+              "tipo": "grabada",
+              "activo": "Bloques de estudio agendados"
+            },
+            {
+              "num": "06",
+              "titulo": "COMIENZA POR AQUÍ: tu primer entregable en 48 horas",
+              "tipo": "grabada",
+              "activo": "Primer entregable publicado"
+            },
+            {
+              "num": "07",
+              "titulo": "Workbook MaestrIA: cómo registrar tu avance",
+              "tipo": "recurso",
+              "activo": "Workbook duplicado"
+            }
+          ]
+        },
+        {
+          "nombre": "Soporte",
+          "clases": [
+            {
+              "num": "08",
+              "titulo": "Cómo pedir ayuda y usar el soporte sin trabarte",
+              "tipo": "grabada",
+              "activo": "Primera pregunta publicada"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "m02",
+      "codigo": "M02",
+      "titulo": "Mentalidad del Instalador",
+      "estado": "disponible",
+      "fase": 0,
+      "semanas": "Semana 1",
+      "totalClases": 6,
+      "portada": "/portadas/m2.webp",
+      "grupos": [
+        {
+          "nombre": "Núcleo",
+          "clases": [
+            {
+              "num": "01",
+              "titulo": "El Pacto: reglas del programa y del alumno",
+              "tipo": "grabada",
+              "activo": "Pacto firmado"
+            },
+            {
+              "num": "02",
+              "titulo": "Biología del cambio: por qué abandonas y cómo sostener",
+              "tipo": "grabada",
+              "activo": "Plan de sostenimiento"
+            },
+            {
+              "num": "03",
+              "titulo": "Las 6 creencias que están frenando tu crecimiento",
+              "tipo": "grabada",
+              "activo": "Creencias identificadas y reencuadradas"
+            },
+            {
+              "num": "04",
+              "titulo": "De consumidor de tutoriales a instalador de sistemas",
+              "tipo": "grabada",
+              "activo": "Declaración de identidad profesional"
+            },
+            {
+              "num": "05",
+              "titulo": "Estándares de ejecución: volumen, medición y ritmo",
+              "tipo": "grabada",
+              "activo": "Tablero de métricas personales"
+            }
+          ]
+        },
+        {
+          "nombre": "En vivo",
+          "clases": [
+            {
+              "num": "06",
+              "titulo": "Tu siguiente versión está después de la ejecución",
+              "tipo": "grabada",
+              "activo": "Compromiso público en comunidad"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "m03",
+      "codigo": "M03",
+      "titulo": "Fundamentos de IA y Prompt Engineering",
+      "estado": "disponible",
+      "fase": 1,
+      "semanas": "Semanas 2-3",
+      "totalClases": 13,
+      "portada": "/portadas/m3.webp",
+      "grupos": [
+        {
+          "nombre": "Introducción",
+          "clases": [
+            {
+              "num": "01",
+              "titulo": "Introducción a los fundamentos",
+              "tipo": "grabada",
+              "activo": null
+            },
+            {
+              "num": "02",
+              "titulo": "Tu stack de herramientas: ChatGPT, Claude, Perplexity, Gemini",
+              "tipo": "grabada",
+              "activo": "Cuentas creadas y stack configurado"
+            },
+            {
+              "num": "03",
+              "titulo": "Por qué quieres usar IA: el ángulo comercial, no el técnico",
+              "tipo": "grabada",
+              "activo": "Objetivo comercial escrito"
+            }
+          ]
+        },
+        {
+          "nombre": "Fundamentos",
+          "clases": [
+            {
+              "num": "04",
+              "titulo": "Qué es la IA generativa (sin tecnicismos)",
+              "tipo": "grabada",
+              "activo": null
+            },
+            {
+              "num": "05",
+              "titulo": "Primeros pasos con ChatGPT",
+              "tipo": "grabada",
+              "activo": "Primer flujo de trabajo con IA"
+            }
+          ]
+        },
+        {
+          "nombre": "Prompting",
+          "clases": [
+            {
+              "num": "06",
+              "titulo": "Anatomía de un prompt: la fórmula de 5 partes",
+              "tipo": "grabada",
+              "activo": "Plantilla de prompt propia"
+            },
+            {
+              "num": "07",
+              "titulo": "[Título pendiente]",
+              "tipo": "grabada",
+              "activo": "5 prompts ejecutados"
+            },
+            {
+              "num": "08",
+              "titulo": "Progresión de aprendizaje: de prompt suelto a sistema",
+              "tipo": "grabada",
+              "activo": "Mapa de progresión"
+            }
+          ]
+        },
+        {
+          "nombre": "Aplicación",
+          "clases": [
+            {
+              "num": "09",
+              "titulo": "Cómo ahorrar tiempo con IA en tu operación diaria",
+              "tipo": "grabada",
+              "activo": "3 tareas delegadas a IA"
+            },
+            {
+              "num": "10",
+              "titulo": "Cómo investigar un nicho o un cliente con IA",
+              "tipo": "grabada",
+              "activo": "Investigación de nicho terminada"
+            },
+            {
+              "num": "11",
+              "titulo": "Cómo crear contenido con IA (introducción)",
+              "tipo": "grabada",
+              "activo": "3 piezas de contenido"
+            }
+          ]
+        },
+        {
+          "nombre": "Bonus",
+          "clases": [
+            {
+              "num": "12",
+              "titulo": "[Título pendiente]",
+              "tipo": "grabada",
+              "activo": null
+            }
+          ]
+        },
+        {
+          "nombre": "Soporte",
+          "clases": [
+            {
+              "num": "13",
+              "titulo": "[Título pendiente]",
+              "tipo": "recurso",
+              "activo": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "m04",
+      "codigo": "M04",
+      "titulo": "Diagnóstico MaestrIA: dónde se pierde la venta",
+      "estado": "disponible",
+      "fase": 1,
+      "semanas": "Semana 4",
+      "totalClases": 9,
+      "portada": "/portadas/m4.webp",
+      "grupos": [
+        {
+          "nombre": "Mapear",
+          "clases": [
+            {
+              "num": "01",
+              "titulo": "El mapa del sistema de ventas de un negocio online",
+              "tipo": "grabada",
+              "activo": "Mapa del proceso del cliente"
+            },
+            {
+              "num": "02",
+              "titulo": "Las fugas de ingreso: los 8 puntos donde se pierde una venta",
+              "tipo": "grabada",
+              "activo": "Checklist de fugas"
+            },
+            {
+              "num": "03",
+              "titulo": "[Título pendiente]",
+              "tipo": "grabada",
+              "activo": "Cuestionario de levantamiento"
+            }
+          ]
+        },
+        {
+          "nombre": "Auditar",
+          "clases": [
+            {
+              "num": "04",
+              "titulo": "Métricas mínimas que debes pedir (y cómo pedirlas)",
+              "tipo": "grabada",
+              "activo": "Hoja de métricas del cliente"
+            },
+            {
+              "num": "05",
+              "titulo": "El diagnóstico en 30 minutos: framework paso a paso",
+              "tipo": "grabada",
+              "activo": "Guion de diagnóstico"
+            },
+            {
+              "num": "06",
+              "titulo": "De diagnóstico a plan de acción priorizado",
+              "tipo": "grabada",
+              "activo": "Plan de acción en 3 fases"
+            }
+          ]
+        },
+        {
+          "nombre": "Presentar",
+          "clases": [
+            {
+              "num": "07",
+              "titulo": "Cómo presentar el diagnóstico sin sonar técnico",
+              "tipo": "grabada",
+              "activo": "Presentación de diagnóstico"
+            },
+            {
+              "num": "08",
+              "titulo": "Caso real comentado: diagnóstico completo de punta a punta",
+              "tipo": "grabada",
+              "activo": null
+            }
+          ]
+        },
+        {
+          "nombre": "En vivo",
+          "clases": [
+            {
+              "num": "09",
+              "titulo": "Diagnósticos en vivo con negocios de alumnos",
+              "tipo": "grabada",
+              "activo": "Diagnóstico revisado por Cristian"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "m05",
+      "codigo": "M05",
+      "titulo": "Asistentes GPT para ventas",
+      "estado": "disponible",
+      "fase": 1,
+      "semanas": "Semana 5",
+      "totalClases": 10,
+      "portada": "/portadas/m5.webp",
+      "grupos": [
+        {
+          "nombre": "Fundamentos",
+          "clases": [
+            {
+              "num": "01",
+              "titulo": "Introducción a los GPTs personalizados",
+              "tipo": "grabada",
+              "activo": null
+            },
+            {
+              "num": "02",
+              "titulo": "Fundamentos de prompting para asistentes",
+              "tipo": "grabada",
+              "activo": null
+            },
+            {
+              "num": "03",
+              "titulo": "Técnicas avanzadas: contexto, memoria y formato de salida",
+              "tipo": "grabada",
+              "activo": null
+            }
+          ]
+        },
+        {
+          "nombre": "Construcción",
+          "clases": [
+            {
+              "num": "04",
+              "titulo": "Creación paso a paso de un GPT personalizado",
+              "tipo": "grabada",
+              "activo": "Primer GPT publicado"
+            },
+            {
+              "num": "05",
+              "titulo": "Prompts de contexto aplicados al negocio del cliente",
+              "tipo": "grabada",
+              "activo": "Contexto del cliente cargado"
+            }
+          ]
+        },
+        {
+          "nombre": "Activos",
+          "clases": [
+            {
+              "num": "06",
+              "titulo": "Asistente de Diagnóstico MaestrIA",
+              "tipo": "grabada",
+              "activo": "Asistente de diagnóstico funcionando"
+            },
+            {
+              "num": "07",
+              "titulo": "Asistente de soporte y postventa",
+              "tipo": "grabada",
+              "activo": "Asistente de soporte funcionando"
+            },
+            {
+              "num": "08",
+              "titulo": "Asistente de investigación de nicho y prospección",
+              "tipo": "grabada",
+              "activo": "Asistente de investigación funcionando"
+            }
+          ]
+        },
+        {
+          "nombre": "Recursos",
+          "clases": [
+            {
+              "num": "09",
+              "titulo": "Biblioteca de prompts del módulo",
+              "tipo": "recurso",
+              "activo": null
+            },
+            {
+              "num": "10",
+              "titulo": "Guía de implementación y método rápido",
+              "tipo": "recurso",
+              "activo": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "m06",
+      "codigo": "M06",
+      "titulo": "Infraestructura comercial con GoHighLevel",
+      "estado": "disponible",
+      "fase": 2,
+      "semanas": "Semanas 6-7",
+      "totalClases": 14,
+      "portada": "/portadas/m6.webp",
+      "grupos": [
+        {
+          "nombre": "Introducción",
+          "clases": [
+            {
+              "num": "01",
+              "titulo": "Qué es GoHighLevel y por qué lo usamos",
+              "tipo": "grabada",
+              "activo": null
+            },
+            {
+              "num": "02",
+              "titulo": "Recorrido por la plataforma",
+              "tipo": "grabada",
+              "activo": null
+            },
+            {
+              "num": "03",
+              "titulo": "La oportunidad de negocio con GHL (mensualidad recurrente)",
+              "tipo": "grabada",
+              "activo": "Modelo de recurrencia definido"
+            }
+          ]
+        },
+        {
+          "nombre": "Montaje",
+          "clases": [
+            {
+              "num": "04",
+              "titulo": "Creación de subcuenta y perfil del cliente",
+              "tipo": "grabada",
+              "activo": "Subcuenta creada"
+            },
+            {
+              "num": "05",
+              "titulo": "Landing page de captación",
+              "tipo": "grabada",
+              "activo": "Landing publicada"
+            },
+            {
+              "num": "06",
+              "titulo": "Formularios, calendarios y agendamiento",
+              "tipo": "grabada",
+              "activo": "Calendario conectado"
+            }
+          ]
+        },
+        {
+          "nombre": "Sistema",
+          "clases": [
+            {
+              "num": "07",
+              "titulo": "Pipeline automatizado: etapas y disparadores",
+              "tipo": "grabada",
+              "activo": "Pipeline operativo"
+            },
+            {
+              "num": "08",
+              "titulo": "Lead scoring: calificar sin intervención humana",
+              "tipo": "grabada",
+              "activo": "Reglas de scoring activas"
+            },
+            {
+              "num": "09",
+              "titulo": "Secuencias de follow-up multicanal",
+              "tipo": "grabada",
+              "activo": "Secuencia de 7 toques activa"
+            },
+            {
+              "num": "10",
+              "titulo": "Contratos y firma dentro de GHL",
+              "tipo": "grabada",
+              "activo": "Plantilla de contrato"
+            },
+            {
+              "num": "11",
+              "titulo": "Dashboards y reportes para el cliente",
+              "tipo": "grabada",
+              "activo": "Dashboard del cliente"
+            }
+          ]
+        },
+        {
+          "nombre": "Integración",
+          "clases": [
+            {
+              "num": "12",
+              "titulo": "Conexión GHL + n8n",
+              "tipo": "grabada",
+              "activo": "Webhook operativo"
+            },
+            {
+              "num": "13",
+              "titulo": "Agente de IA dentro de GHL",
+              "tipo": "grabada",
+              "activo": "Agente respondiendo en GHL"
+            }
+          ]
+        },
+        {
+          "nombre": "Entrega",
+          "clases": [
+            {
+              "num": "14",
+              "titulo": "Cómo entregar la infraestructura a un cliente (SOP)",
+              "tipo": "grabada",
+              "activo": "SOP de entrega"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "m07",
+      "codigo": "M07",
+      "titulo": "Embudos que Duplican (2X)",
+      "estado": "disponible",
+      "fase": 2,
+      "semanas": "Semana 8",
+      "totalClases": 9,
+      "portada": "/portadas/m7.webp",
+      "grupos": [
+        {
+          "nombre": "Fundamentos",
+          "clases": [
+            {
+              "num": "01",
+              "titulo": "Anatomía de un embudo para infoproductores",
+              "tipo": "grabada",
+              "activo": "Diagrama del embudo"
+            },
+            {
+              "num": "02",
+              "titulo": "Los 4 embudos que instalamos: captación, VSL, aplicación y webinar",
+              "tipo": "grabada",
+              "activo": "Embudo elegido y justificado"
+            }
+          ]
+        },
+        {
+          "nombre": "Oferta",
+          "clases": [
+            {
+              "num": "03",
+              "titulo": "Oferta y ángulos: qué convierte hoy",
+              "tipo": "grabada",
+              "activo": "Oferta reescrita"
+            },
+            {
+              "num": "04",
+              "titulo": "Copy del embudo asistido con IA",
+              "tipo": "grabada",
+              "activo": "Copy completo del embudo"
+            }
+          ]
+        },
+        {
+          "nombre": "Conversión",
+          "clases": [
+            {
+              "num": "05",
+              "titulo": "Secuencia de nurture: de lead frío a llamada agendada",
+              "tipo": "grabada",
+              "activo": "Secuencia escrita y cargada"
+            },
+            {
+              "num": "06",
+              "titulo": "Reactivación de base muerta: el activo más rápido de vender",
+              "tipo": "grabada",
+              "activo": "Campaña de reactivación lista"
+            }
+          ]
+        },
+        {
+          "nombre": "Medición",
+          "clases": [
+            {
+              "num": "07",
+              "titulo": "Métricas por etapa y dónde optimizar primero",
+              "tipo": "grabada",
+              "activo": "Tablero de métricas del embudo"
+            },
+            {
+              "num": "08",
+              "titulo": "Embudos AI: dónde entra la IA en cada etapa",
+              "tipo": "grabada",
+              "activo": "Mapa de IA por etapa"
+            }
+          ]
+        },
+        {
+          "nombre": "Entrega",
+          "clases": [
+            {
+              "num": "09",
+              "titulo": "Cómo instalar el embudo del cliente en 7 días",
+              "tipo": "grabada",
+              "activo": "Plan de instalación de 7 días"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "m08",
+      "codigo": "M08",
+      "titulo": "Tráfico y Ads para el sistema",
+      "estado": "disponible",
+      "fase": 2,
+      "semanas": "Semana 9",
+      "totalClases": 6,
+      "portada": "/portadas/m8.webp",
+      "grupos": [
+        {
+          "nombre": "Fundamentos",
+          "clases": [
+            {
+              "num": "01",
+              "titulo": "Fundamentos de tráfico pago para negocios digitales",
+              "tipo": "grabada",
+              "activo": null
+            }
+          ]
+        },
+        {
+          "nombre": "Campañas",
+          "clases": [
+            {
+              "num": "02",
+              "titulo": "Estructura de campañas en Meta Ads",
+              "tipo": "grabada",
+              "activo": "Campaña estructurada"
+            }
+          ]
+        },
+        {
+          "nombre": "Creativos",
+          "clases": [
+            {
+              "num": "03",
+              "titulo": "Creativos con IA: ángulos, guiones y variantes",
+              "tipo": "grabada",
+              "activo": "10 creativos producidos"
+            }
+          ]
+        },
+        {
+          "nombre": "Gestión",
+          "clases": [
+            {
+              "num": "04",
+              "titulo": "Presupuesto, pruebas y escalado",
+              "tipo": "grabada",
+              "activo": "Plan de testeo"
+            }
+          ]
+        },
+        {
+          "nombre": "Medición",
+          "clases": [
+            {
+              "num": "05",
+              "titulo": "Medición y atribución conectada al CRM",
+              "tipo": "grabada",
+              "activo": "Atribución funcionando"
+            }
+          ]
+        },
+        {
+          "nombre": "Negocio",
+          "clases": [
+            {
+              "num": "06",
+              "titulo": "Cómo vender la gestión de ads como parte del sistema",
+              "tipo": "grabada",
+              "activo": "Oferta de ads empaquetada"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "m09",
+      "codigo": "M09",
+      "titulo": "Automatizaciones en Make",
+      "estado": "disponible",
+      "fase": 2,
+      "semanas": "Semana 10",
+      "totalClases": 14,
+      "portada": "/portadas/m9.webp",
+      "grupos": [
+        {
+          "nombre": "Antes de empezar",
+          "clases": [
+            {
+              "num": "01",
+              "titulo": "Introducción a las automatizaciones",
+              "tipo": "grabada",
+              "activo": null
+            },
+            {
+              "num": "02",
+              "titulo": "Make vs n8n: cuándo usar cada uno",
+              "tipo": "grabada",
+              "activo": "Criterio de elección"
+            },
+            {
+              "num": "03",
+              "titulo": "Creación de cuenta y recorrido por Make",
+              "tipo": "grabada",
+              "activo": "Cuenta activa"
+            }
+          ]
+        },
+        {
+          "nombre": "Primeros pasos",
+          "clases": [
+            {
+              "num": "04",
+              "titulo": "Tu primera automatización",
+              "tipo": "grabada",
+              "activo": "Escenario funcionando"
+            },
+            {
+              "num": "05",
+              "titulo": "Disparadores / triggers",
+              "tipo": "grabada",
+              "activo": null
+            },
+            {
+              "num": "06",
+              "titulo": "Filtros y condiciones",
+              "tipo": "grabada",
+              "activo": null
+            },
+            {
+              "num": "07",
+              "titulo": "Rutas alternativas / routers",
+              "tipo": "grabada",
+              "activo": null
+            }
+          ]
+        },
+        {
+          "nombre": "Datos",
+          "clases": [
+            {
+              "num": "08",
+              "titulo": "Procesamiento de listas / iteradores",
+              "tipo": "grabada",
+              "activo": null
+            },
+            {
+              "num": "09",
+              "titulo": "Agrupación de datos / aggregators",
+              "tipo": "grabada",
+              "activo": null
+            }
+          ]
+        },
+        {
+          "nombre": "Conexiones",
+          "clases": [
+            {
+              "num": "10",
+              "titulo": "Conectar ChatGPT con Make",
+              "tipo": "grabada",
+              "activo": "Escenario con IA"
+            },
+            {
+              "num": "11",
+              "titulo": "Conectar Google Sheets y Airtable",
+              "tipo": "grabada",
+              "activo": "Base conectada"
+            },
+            {
+              "num": "12",
+              "titulo": "Conectar formularios (Tally) y Gmail",
+              "tipo": "grabada",
+              "activo": "Captación automatizada"
+            },
+            {
+              "num": "13",
+              "titulo": "Conectarte con cualquier app vía HTTP",
+              "tipo": "grabada",
+              "activo": null
+            }
+          ]
+        },
+        {
+          "nombre": "Activos",
+          "clases": [
+            {
+              "num": "14",
+              "titulo": "Automatizaciones de venta listas para instalar",
+              "tipo": "grabada",
+              "activo": "3 escenarios entregables"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "m10",
+      "codigo": "M10",
+      "titulo": "Automatizaciones Avanzadas en n8n",
+      "estado": "disponible",
+      "fase": 2,
+      "semanas": "Semanas 11-12",
+      "totalClases": 23,
+      "portada": "/portadas/m10.webp",
+      "grupos": [
+        {
+          "nombre": "1. Fundamentos",
+          "clases": [
+            {
+              "num": "01",
+              "titulo": "1.1 Instalación rápida y entornos",
+              "tipo": "grabada",
+              "activo": "n8n operativo"
+            },
+            {
+              "num": "02",
+              "titulo": "1.2 Canvas y componentes",
+              "tipo": "grabada",
+              "activo": null
+            },
+            {
+              "num": "03",
+              "titulo": "1.3 Ejecución y debug",
+              "tipo": "grabada",
+              "activo": null
+            },
+            {
+              "num": "04",
+              "titulo": "1.4 Ramificación y bucles",
+              "tipo": "grabada",
+              "activo": null
+            },
+            {
+              "num": "05",
+              "titulo": "1.5 Manejo de errores",
+              "tipo": "grabada",
+              "activo": null
+            },
+            {
+              "num": "06",
+              "titulo": "1.6 Organización de workflows",
+              "tipo": "grabada",
+              "activo": null
+            },
+            {
+              "num": "07",
+              "titulo": "1.7 Expresiones y JavaScript",
+              "tipo": "grabada",
+              "activo": null
+            },
+            {
+              "num": "08",
+              "titulo": "1.8 Nodo Code y logs",
+              "tipo": "grabada",
+              "activo": null
+            },
+            {
+              "num": "09",
+              "titulo": "1.9 Data pinning y binarios",
+              "tipo": "grabada",
+              "activo": null
+            }
+          ]
+        },
+        {
+          "nombre": "2. Conectores y APIs",
+          "clases": [
+            {
+              "num": "10",
+              "titulo": "2.1 Visión general de integraciones",
+              "tipo": "grabada",
+              "activo": null
+            },
+            {
+              "num": "11",
+              "titulo": "2.2 Configuración de HTTP Request",
+              "tipo": "grabada",
+              "activo": null
+            },
+            {
+              "num": "12",
+              "titulo": "2.3 Autenticación OAuth",
+              "tipo": "grabada",
+              "activo": null
+            },
+            {
+              "num": "13",
+              "titulo": "2.4 Webhooks entrantes",
+              "tipo": "grabada",
+              "activo": "Webhook operativo"
+            },
+            {
+              "num": "14",
+              "titulo": "2.5 Trigger nodes populares",
+              "tipo": "grabada",
+              "activo": null
+            },
+            {
+              "num": "15",
+              "titulo": "2.6 Nodos de la comunidad",
+              "tipo": "grabada",
+              "activo": null
+            }
+          ]
+        },
+        {
+          "nombre": "3. Datos y CRM",
+          "clases": [
+            {
+              "num": "16",
+              "titulo": "3.1 Conectar Supabase",
+              "tipo": "grabada",
+              "activo": "Base conectada"
+            },
+            {
+              "num": "17",
+              "titulo": "3.2 Lectura de datos",
+              "tipo": "grabada",
+              "activo": null
+            },
+            {
+              "num": "18",
+              "titulo": "3.3 Escritura y actualización",
+              "tipo": "grabada",
+              "activo": null
+            },
+            {
+              "num": "19",
+              "titulo": "3.4 Sincronización con el CRM del cliente",
+              "tipo": "grabada",
+              "activo": "Sincronización activa"
+            }
+          ]
+        },
+        {
+          "nombre": "Bonus",
+          "clases": [
+            {
+              "num": "20",
+              "titulo": "Bot de Telegram para notificaciones comerciales",
+              "tipo": "grabada",
+              "activo": "Bot funcionando"
+            },
+            {
+              "num": "21",
+              "titulo": "Credenciales OpenAI y variables de entorno",
+              "tipo": "grabada",
+              "activo": null
+            },
+            {
+              "num": "22",
+              "titulo": "Recordatorios automáticos de seguimiento",
+              "tipo": "grabada",
+              "activo": "Recordatorios activos"
+            }
+          ]
+        },
+        {
+          "nombre": "Recursos",
+          "clases": [
+            {
+              "num": "23",
+              "titulo": "Recursos y plantillas del módulo",
+              "tipo": "recurso",
+              "activo": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "m11",
+      "codigo": "M11",
+      "titulo": "Agentes de Venta Conversacionales",
+      "estado": "disponible",
+      "fase": 2,
+      "semanas": "Semana 13",
+      "totalClases": 26,
+      "portada": "/portadas/m11.webp",
+      "grupos": [
+        {
+          "nombre": "Fundamentos",
+          "clases": [
+            {
+              "num": "01",
+              "titulo": "Cómo funciona un agente de venta",
+              "tipo": "grabada",
+              "activo": null
+            },
+            {
+              "num": "02",
+              "titulo": "Guion de calificación: qué debe preguntar el agente",
+              "tipo": "grabada",
+              "activo": "Guion de calificación escrito"
+            }
+          ]
+        },
+        {
+          "nombre": "WhatsApp",
+          "clases": [
+            {
+              "num": "03",
+              "titulo": "Arquitectura del sistema",
+              "tipo": "grabada",
+              "activo": null
+            },
+            {
+              "num": "04",
+              "titulo": "Requisitos previos y cuentas",
+              "tipo": "grabada",
+              "activo": "Cuenta lista"
+            },
+            {
+              "num": "05",
+              "titulo": "WhatsApp Cloud API",
+              "tipo": "grabada",
+              "activo": "API conectada"
+            },
+            {
+              "num": "06",
+              "titulo": "Inbox y webhooks",
+              "tipo": "grabada",
+              "activo": null
+            },
+            {
+              "num": "07",
+              "titulo": "Variables y plantillas de mensaje",
+              "tipo": "grabada",
+              "activo": "Plantillas aprobadas"
+            },
+            {
+              "num": "08",
+              "titulo": "Disparar flujos en n8n desde WhatsApp",
+              "tipo": "grabada",
+              "activo": "Flujo conectado"
+            },
+            {
+              "num": "09",
+              "titulo": "Respuestas automáticas e integración con IA",
+              "tipo": "grabada",
+              "activo": "Agente respondiendo"
+            },
+            {
+              "num": "10",
+              "titulo": "Bonus: renovar token de Meta y procesos de mantenimiento",
+              "tipo": "grabada",
+              "activo": null
+            }
+          ]
+        },
+        {
+          "nombre": "Instagram",
+          "clases": [
+            {
+              "num": "11",
+              "titulo": "Arquitectura del sistema y requisitos",
+              "tipo": "grabada",
+              "activo": null
+            },
+            {
+              "num": "12",
+              "titulo": "Instagram Graph API",
+              "tipo": "grabada",
+              "activo": "API conectada"
+            },
+            {
+              "num": "13",
+              "titulo": "Inbox de ManyChat",
+              "tipo": "grabada",
+              "activo": null
+            },
+            {
+              "num": "14",
+              "titulo": "Automatizar DMs y multimedia",
+              "tipo": "grabada",
+              "activo": "Automatización de DMs activa"
+            },
+            {
+              "num": "15",
+              "titulo": "Casos de uso prácticos de captación por DM",
+              "tipo": "grabada",
+              "activo": null
+            }
+          ]
+        },
+        {
+          "nombre": "ManyChat (bonus)",
+          "clases": [
+            {
+              "num": "16",
+              "titulo": "Básico y fundamentos de ManyChat",
+              "tipo": "grabada",
+              "activo": null
+            },
+            {
+              "num": "17",
+              "titulo": "Recorrido por ManyChat y cuánto vale venderlo",
+              "tipo": "grabada",
+              "activo": null
+            },
+            {
+              "num": "18",
+              "titulo": "Crear una automatización paso a paso",
+              "tipo": "grabada",
+              "activo": "Automatización publicada"
+            },
+            {
+              "num": "19",
+              "titulo": "CTA de historia o mensaje directo",
+              "tipo": "grabada",
+              "activo": "CTA implementado"
+            },
+            {
+              "num": "20",
+              "titulo": "Etiquetas, segmentación y su importancia",
+              "tipo": "grabada",
+              "activo": null
+            }
+          ]
+        },
+        {
+          "nombre": "Llamadas",
+          "clases": [
+            {
+              "num": "21",
+              "titulo": "Introducción a Retell AI",
+              "tipo": "grabada",
+              "activo": null
+            },
+            {
+              "num": "22",
+              "titulo": "Configuración de cuenta y requisitos",
+              "tipo": "grabada",
+              "activo": "Cuenta activa"
+            },
+            {
+              "num": "23",
+              "titulo": "Agente básico de voz",
+              "tipo": "grabada",
+              "activo": "Agente de voz funcionando"
+            },
+            {
+              "num": "24",
+              "titulo": "Llamadas entrantes",
+              "tipo": "grabada",
+              "activo": null
+            },
+            {
+              "num": "25",
+              "titulo": "Llamadas salientes y reactivación de base",
+              "tipo": "grabada",
+              "activo": "Campaña de llamadas lista"
+            },
+            {
+              "num": "26",
+              "titulo": "Handoff a humano y control de calidad",
+              "tipo": "grabada",
+              "activo": "Protocolo de handoff"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "m12",
+      "codigo": "M12",
+      "titulo": "Contenido y Clones con IA",
+      "estado": "disponible",
+      "fase": 3,
+      "semanas": "Semanas 14-15",
+      "totalClases": 13,
+      "portada": "/portadas/m12.webp",
+      "grupos": [
+        {
+          "nombre": "Fundamentos",
+          "clases": [
+            {
+              "num": "01",
+              "titulo": "Introducción a los clones: qué se puede y qué no",
+              "tipo": "grabada",
+              "activo": null
+            },
+            {
+              "num": "02",
+              "titulo": "Requisitos previos: equipo, luz, audio y material base",
+              "tipo": "grabada",
+              "activo": "Checklist de grabación"
+            }
+          ]
+        },
+        {
+          "nombre": "Clonación",
+          "clases": [
+            {
+              "num": "03",
+              "titulo": "Clonación de avatar paso a paso",
+              "tipo": "grabada",
+              "activo": "Avatar clonado"
+            },
+            {
+              "num": "04",
+              "titulo": "Clonación de voz",
+              "tipo": "grabada",
+              "activo": "Voz clonada"
+            },
+            {
+              "num": "05",
+              "titulo": "Conexión entre plataformas",
+              "tipo": "grabada",
+              "activo": "Plataformas conectadas"
+            },
+            {
+              "num": "06",
+              "titulo": "Tu primer video clonado",
+              "tipo": "grabada",
+              "activo": "Primer video publicado"
+            }
+          ]
+        },
+        {
+          "nombre": "Sistema",
+          "clases": [
+            {
+              "num": "07",
+              "titulo": "Guiones con IA: ganchos, estructura y CTA",
+              "tipo": "grabada",
+              "activo": "10 guiones escritos"
+            },
+            {
+              "num": "08",
+              "titulo": "Fábrica de contenido: de 1 idea a 10 piezas",
+              "tipo": "grabada",
+              "activo": "Sistema de repurposing montado"
+            },
+            {
+              "num": "09",
+              "titulo": "Pipeline de Reels y TikTok con IA",
+              "tipo": "grabada",
+              "activo": "Pipeline funcionando"
+            },
+            {
+              "num": "10",
+              "titulo": "Automatizar la producción y publicación",
+              "tipo": "grabada",
+              "activo": "Publicación automatizada"
+            }
+          ]
+        },
+        {
+          "nombre": "Negocio",
+          "clases": [
+            {
+              "num": "11",
+              "titulo": "Contenido para captar clientes B2B (marca del instalador)",
+              "tipo": "grabada",
+              "activo": "Calendario de contenido"
+            },
+            {
+              "num": "12",
+              "titulo": "Cómo entregar el servicio de contenido con clones (SOP y precios)",
+              "tipo": "grabada",
+              "activo": "Oferta de contenido empaquetada"
+            }
+          ]
+        },
+        {
+          "nombre": "Cierre",
+          "clases": [
+            {
+              "num": "13",
+              "titulo": "Clase final: tu primer lote de 30 piezas",
+              "tipo": "grabada",
+              "activo": "30 piezas entregadas"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "m13",
+      "codigo": "M13",
+      "titulo": "Creación de Apps con IA",
+      "estado": "disponible",
+      "fase": 3,
+      "semanas": "Semanas 16-17",
+      "totalClases": 18,
+      "portada": "/portadas/m13.webp",
+      "grupos": [
+        {
+          "nombre": "Introducción",
+          "clases": [
+            {
+              "num": "01",
+              "titulo": "Qué herramienta vamos a usar y por qué",
+              "tipo": "grabada",
+              "activo": "Stack elegido"
+            },
+            {
+              "num": "02",
+              "titulo": "Qué podemos construir: 10 casos de negocio con IA",
+              "tipo": "grabada",
+              "activo": "Caso elegido"
+            },
+            {
+              "num": "03",
+              "titulo": "Las partes de una WebApp",
+              "tipo": "grabada",
+              "activo": null
+            },
+            {
+              "num": "04",
+              "titulo": "Fases de la creación de una WebApp",
+              "tipo": "grabada",
+              "activo": null
+            }
+          ]
+        },
+        {
+          "nombre": "1. Software con IA",
+          "clases": [
+            {
+              "num": "05",
+              "titulo": "Encuentra tu stack y configúralo",
+              "tipo": "grabada",
+              "activo": "Entorno listo"
+            },
+            {
+              "num": "06",
+              "titulo": "Fundamentos del prompting para construir software",
+              "tipo": "grabada",
+              "activo": null
+            },
+            {
+              "num": "07",
+              "titulo": "GPT como cofundador técnico",
+              "tipo": "grabada",
+              "activo": null
+            },
+            {
+              "num": "08",
+              "titulo": "El plano para crear software con IA",
+              "tipo": "grabada",
+              "activo": "Plano del producto"
+            }
+          ]
+        },
+        {
+          "nombre": "2. Idea y marca",
+          "clases": [
+            {
+              "num": "09",
+              "titulo": "Interés × Mercado × Utilidad",
+              "tipo": "grabada",
+              "activo": "Idea validada"
+            },
+            {
+              "num": "10",
+              "titulo": "Itera: encuentra el producto correcto",
+              "tipo": "grabada",
+              "activo": null
+            },
+            {
+              "num": "11",
+              "titulo": "Nombres, dominio y marca",
+              "tipo": "grabada",
+              "activo": "Marca definida"
+            },
+            {
+              "num": "12",
+              "titulo": "Inspiración de UI, plantillas y guía de estilo",
+              "tipo": "grabada",
+              "activo": "Guía de estilo"
+            }
+          ]
+        },
+        {
+          "nombre": "3. MVP",
+          "clases": [
+            {
+              "num": "13",
+              "titulo": "Diseño frontend conectado a tu guía de estilo",
+              "tipo": "grabada",
+              "activo": "Frontend montado"
+            },
+            {
+              "num": "14",
+              "titulo": "Configura tu sistema y tus datos",
+              "tipo": "grabada",
+              "activo": "Backend conectado"
+            },
+            {
+              "num": "15",
+              "titulo": "Características clave e interacciones",
+              "tipo": "grabada",
+              "activo": null
+            },
+            {
+              "num": "16",
+              "titulo": "Pulir diseño y experiencia",
+              "tipo": "grabada",
+              "activo": null
+            },
+            {
+              "num": "17",
+              "titulo": "Prueba final y publicación",
+              "tipo": "grabada",
+              "activo": "MVP publicado"
+            }
+          ]
+        },
+        {
+          "nombre": "Negocio",
+          "clases": [
+            {
+              "num": "18",
+              "titulo": "Cómo vender una app como activo dentro del sistema",
+              "tipo": "grabada",
+              "activo": "Oferta de app empaquetada"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "m14",
+      "codigo": "M14",
+      "titulo": "Claude Code y consultoría técnica",
+      "estado": "disponible",
+      "fase": 3,
+      "semanas": "Semanas 18-19",
+      "totalClases": 9,
+      "portada": "/portadas/m14.webp",
+      "grupos": [
+        {
+          "nombre": "Fundamentos",
+          "clases": [
+            {
+              "num": "01",
+              "titulo": "Intro: dominando Claude Code",
+              "tipo": "grabada",
+              "activo": null
+            },
+            {
+              "num": "02",
+              "titulo": "Instalación y tu primer sistema operativo de trabajo",
+              "tipo": "grabada",
+              "activo": "Entorno configurado"
+            },
+            {
+              "num": "03",
+              "titulo": "Ingeniería de contexto: cómo se le habla a la herramienta",
+              "tipo": "grabada",
+              "activo": null
+            },
+            {
+              "num": "04",
+              "titulo": "MCP: conectar herramientas y datos reales",
+              "tipo": "grabada",
+              "activo": "MCP conectado"
+            }
+          ]
+        },
+        {
+          "nombre": "Casos reales",
+          "clases": [
+            {
+              "num": "05",
+              "titulo": "n8n + Claude Code",
+              "tipo": "grabada",
+              "activo": "Workflow generado"
+            },
+            {
+              "num": "06",
+              "titulo": "GHL + Claude Code",
+              "tipo": "grabada",
+              "activo": "Automatización generada"
+            },
+            {
+              "num": "07",
+              "titulo": "Dashboards y reportes para clientes",
+              "tipo": "grabada",
+              "activo": "Dashboard entregable"
+            }
+          ]
+        },
+        {
+          "nombre": "Negocio",
+          "clases": [
+            {
+              "num": "08",
+              "titulo": "Consultoría técnica de alto valor: qué cobrar y cómo",
+              "tipo": "grabada",
+              "activo": "Oferta de consultoría"
+            }
+          ]
+        },
+        {
+          "nombre": "Extra",
+          "clases": [
+            {
+              "num": "09",
+              "titulo": "Alternativas a Claude y cuándo usarlas",
+              "tipo": "grabada",
+              "activo": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "m15",
+      "codigo": "M15",
+      "titulo": "Agencia MaestrIA",
+      "estado": "disponible",
+      "fase": 4,
+      "semanas": "Semanas 20-21",
+      "totalClases": 11,
+      "portada": "/portadas/m15.webp",
+      "grupos": [
+        {
+          "nombre": "Estructura",
+          "clases": [
+            {
+              "num": "01",
+              "titulo": "Crea tu agencia de IA: estructura mínima viable",
+              "tipo": "grabada",
+              "activo": "Estructura definida"
+            }
+          ]
+        },
+        {
+          "nombre": "Oferta",
+          "clases": [
+            {
+              "num": "02",
+              "titulo": "Crea tu oferta de IA: nicho, promesa y mecanismo",
+              "tipo": "grabada",
+              "activo": "Oferta escrita"
+            },
+            {
+              "num": "03",
+              "titulo": "Pilar de ofertas: escalera de valor y pricing",
+              "tipo": "grabada",
+              "activo": "Escalera de valor"
+            },
+            {
+              "num": "04",
+              "titulo": "Proyectos de US$1,000 a US$5,000: cómo se arman y qué incluyen",
+              "tipo": "grabada",
+              "activo": "Paquetes definidos"
+            }
+          ]
+        },
+        {
+          "nombre": "Adquisición",
+          "clases": [
+            {
+              "num": "05",
+              "titulo": "Adquisición de clientes: canales y orden de prioridad",
+              "tipo": "grabada",
+              "activo": "Plan de adquisición"
+            },
+            {
+              "num": "06",
+              "titulo": "Prospección fría desde cero",
+              "tipo": "grabada",
+              "activo": "100 prospectos contactados"
+            },
+            {
+              "num": "07",
+              "titulo": "Marca personal del instalador",
+              "tipo": "grabada",
+              "activo": "Perfil optimizado + contenido"
+            },
+            {
+              "num": "08",
+              "titulo": "Embudos AI para tu propia agencia",
+              "tipo": "grabada",
+              "activo": "Embudo propio montado"
+            }
+          ]
+        },
+        {
+          "nombre": "Entrega",
+          "clases": [
+            {
+              "num": "09",
+              "titulo": "Onboarding del cliente y manejo de expectativas",
+              "tipo": "grabada",
+              "activo": "SOP de onboarding"
+            },
+            {
+              "num": "10",
+              "titulo": "Entrega, soporte y mensualidad (retainer)",
+              "tipo": "grabada",
+              "activo": "Contrato de retainer"
+            }
+          ]
+        },
+        {
+          "nombre": "Cierre",
+          "clases": [
+            {
+              "num": "11",
+              "titulo": "Roadmap de 0 a 10K",
+              "tipo": "grabada",
+              "activo": "Plan de 90 días"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "m16",
+      "codigo": "M16",
+      "titulo": "Ventas y Cierre MaestrIA",
+      "estado": "disponible",
+      "fase": 4,
+      "semanas": "Semanas 22-23",
+      "totalClases": 12,
+      "portada": "/portadas/m16.webp",
+      "grupos": [
+        {
+          "nombre": "Fundamentos",
+          "clases": [
+            {
+              "num": "01",
+              "titulo": "Clase de ventas: introducción y mentalidad",
+              "tipo": "grabada",
+              "activo": null
+            },
+            {
+              "num": "02",
+              "titulo": "Fundamentos de esta metodología de ventas",
+              "tipo": "grabada",
+              "activo": null
+            },
+            {
+              "num": "03",
+              "titulo": "Bases, estructura y estado emocional del vendedor",
+              "tipo": "grabada",
+              "activo": null
+            }
+          ]
+        },
+        {
+          "nombre": "La llamada",
+          "clases": [
+            {
+              "num": "04",
+              "titulo": "Las 3 etapas clave de la llamada de ventas",
+              "tipo": "grabada",
+              "activo": "Guion base"
+            },
+            {
+              "num": "05",
+              "titulo": "Descubrimiento: preguntas que abren la venta",
+              "tipo": "grabada",
+              "activo": "Batería de preguntas"
+            },
+            {
+              "num": "06",
+              "titulo": "Cómo llevar la llamada: control, ritmo y silencios",
+              "tipo": "grabada",
+              "activo": null
+            },
+            {
+              "num": "07",
+              "titulo": "Presentación de la propuesta y del precio",
+              "tipo": "grabada",
+              "activo": "Plantilla de propuesta"
+            }
+          ]
+        },
+        {
+          "nombre": "Cierre",
+          "clases": [
+            {
+              "num": "08",
+              "titulo": "Manejo de objeciones: técnica, presupuesto y tiempo",
+              "tipo": "grabada",
+              "activo": "Guion de objeciones"
+            },
+            {
+              "num": "09",
+              "titulo": "Cierre y siguientes pasos",
+              "tipo": "grabada",
+              "activo": null
+            },
+            {
+              "num": "10",
+              "titulo": "Seguimiento y reactivación de propuestas",
+              "tipo": "grabada",
+              "activo": "Secuencia de seguimiento"
+            }
+          ]
+        },
+        {
+          "nombre": "Práctica",
+          "clases": [
+            {
+              "num": "11",
+              "titulo": "Llamada real comentada",
+              "tipo": "grabada",
+              "activo": null
+            },
+            {
+              "num": "12",
+              "titulo": "Role-play en vivo y corrección",
+              "tipo": "grabada",
+              "activo": "Role-play evaluado"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "m17",
+      "codigo": "M17",
+      "titulo": "Certificación y Portafolio MaestrIA",
+      "estado": "nuevo",
+      "fase": 4,
+      "semanas": "Semana 24",
+      "totalClases": 5,
+      "portada": "/portadas/m17.webp",
+      "grupos": [
+        {
+          "nombre": "Certificación",
+          "clases": [
+            {
+              "num": "01",
+              "titulo": "Qué debes entregar para certificarte",
+              "tipo": "grabada",
+              "activo": "Checklist de certificación"
+            }
+          ]
+        },
+        {
+          "nombre": "Portafolio",
+          "clases": [
+            {
+              "num": "02",
+              "titulo": "Cómo documentar tu caso de estudio",
+              "tipo": "grabada",
+              "activo": "Caso de estudio escrito"
+            },
+            {
+              "num": "03",
+              "titulo": "Demo de tu sistema instalado",
+              "tipo": "grabada",
+              "activo": "Video demo grabado"
+            },
+            {
+              "num": "04",
+              "titulo": "Portafolio y oferta comercial final",
+              "tipo": "grabada",
+              "activo": "Portafolio publicado"
+            }
+          ]
+        },
+        {
+          "nombre": "Cierre",
+          "clases": [
+            {
+              "num": "05",
+              "titulo": "Presentación final y Certificación MaestrIA",
+              "tipo": "grabada",
+              "activo": "Certificación emitida"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "bonus": [
+    {
+      "slug": "b01",
+      "codigo": "B01",
+      "titulo": "Acompañamiento en vivo (grabaciones)",
+      "estado": "disponible",
+      "fase": null,
+      "semanas": "Semanas 1-24",
+      "totalClases": 6,
+      "portada": "/portadas/b1.webp",
+      "enlace": "/calendario",
+      "grupos": []
+    }
+  ]
+}
