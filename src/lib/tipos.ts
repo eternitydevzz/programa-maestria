@@ -31,6 +31,7 @@ export type Sistema = {
   indice: { id: string; label: string }[];
   html: string;
   repo: string;
+  portada?: string; // imagen 16:9 en public/sistemas; sin ella se pinta el degradado de su color
 };
 
 export const SEMANA_ACTUAL = 24;

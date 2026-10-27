@@ -10,7 +10,7 @@
 .sis:hover { transform: translateY(-4px); border-color: rgba(var(--c), .55); box-shadow: 0 24px 50px -24px rgba(var(--c), .6); }
 
 /* Cabecera visual de cada sistema: degradado de su color + rejilla + icono */
-.sis-visual { position: relative; height: 150px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; color: #fff; isolation: isolate; overflow: hidden;
+.sis-visual { position: relative; aspect-ratio: 16 / 9; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; color: #fff; isolation: isolate; overflow: hidden;
   background: radial-gradient(120% 140% at 100% 0%, rgba(var(--c), .95), rgba(var(--c), .35) 45%, #030a22 85%); }
 .sis-visual::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: .25;
   background-image: linear-gradient(rgba(255, 255, 255, .25) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .25) 1px, transparent 1px); background-size: 22px 22px;
@@ -20,6 +20,13 @@
 .sis-visual .arriba { display: flex; justify-content: space-between; align-items: flex-start; }
 .sis-visual .nivel { font: 600 10px var(--mono); letter-spacing: .1em; text-transform: uppercase; padding: 5px 10px; border-radius: 999px; background: rgba(3, 10, 34, .55); border: 1px solid rgba(255, 255, 255, .25); }
 .sis-visual strong { font-size: 22px; letter-spacing: -.02em; text-shadow: 0 2px 12px rgba(0, 0, 0, .4); }
+/* Con portada: la imagen ocupa toda la cabecera y solo queda encima la etiqueta de nivel */
+.sis-visual.con-portada { padding: 14px; background: #030a22; }
+.sis-visual.con-portada::before { display: none; }
+.sis-visual.con-portada img { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.16, 1, .3, 1); }
+.sis-visual.con-portada .arriba { justify-content: flex-end; }
+.sis:hover .sis-visual.con-portada img { transform: scale(1.04); }
+.solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 .sis-txt { padding: 18px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
 .sis-txt .mono { color: var(--muted); font-size: 10px; }
@@ -38,6 +45,12 @@
   background-image: linear-gradient(rgba(255, 255, 255, .3) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .3) 1px, transparent 1px); background-size: 26px 26px;
   mask-image: linear-gradient(120deg, transparent 30%, #000); }
 .guia-cab .volver { margin-bottom: 18px; }
+/* Cabecera con portada: se ve la ilustración (lado derecho de la imagen) fundida con el fondo */
+.guia-cab.con-portada { background: #030a22; }
+/* La mitad izquierda de la portada es su título: la máscara la oculta y deja solo la ilustración */
+.guia-portada { position: absolute; top: 0; right: 0; z-index: -1; height: 100%; width: auto; max-width: none;
+  mask-image: linear-gradient(to right, transparent 42%, #000 68%); }
+@media (max-width: 760px) { .guia-portada { display: none; } }
 .guia-cab .mono { display: block; color: #c7e0ff; }
 .guia-cab h2 { font-size: clamp(32px, 4.4vw, 52px); letter-spacing: -.03em; line-height: 1.02; margin: 10px 0 12px; }
 .guia-cab p { color: #d5e2f5; font-size: 16px; line-height: 1.6; max-width: 640px; }

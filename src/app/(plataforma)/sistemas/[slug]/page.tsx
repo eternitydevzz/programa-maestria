@@ -20,7 +20,11 @@ async function Guia({ params }: { params: Params }) {
 
   return (
     <div style={{ "--c": colorSistema(i) } as CSSProperties}>
-      <section className="guia-cab aparece">
+      <section className={`guia-cab aparece${s.portada ? " con-portada" : ""}`}>
+        {s.portada && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img className="guia-portada" src={s.portada} alt="" />
+        )}
         <Link href="/sistemas" className="volver">
           <Icon nombre="izquierda" /> Todos los sistemas
         </Link>

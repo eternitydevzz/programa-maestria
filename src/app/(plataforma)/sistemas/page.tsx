@@ -37,14 +37,21 @@ async function Listado() {
             className="sis glass aparece"
             style={{ "--c": colorSistema(i), animationDelay: `${i * 50}ms` } as CSSProperties}
           >
-            <div className="sis-visual">
+            <div className={`sis-visual${s.portada ? " con-portada" : ""}`}>
+              {/* La portada ya lleva el nombre escrito: el texto queda solo para lectores de pantalla */}
+              {s.portada && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={s.portada} alt="" loading={i < 4 ? "eager" : "lazy"} />
+              )}
               <div className="arriba">
-                <span className="icono">
-                  <Icon nombre={ICONOS[s.slug] ?? "sistemas"} />
-                </span>
+                {!s.portada && (
+                  <span className="icono">
+                    <Icon nombre={ICONOS[s.slug] ?? "sistemas"} />
+                  </span>
+                )}
                 <span className="nivel">{s.nivel}</span>
               </div>
-              <strong>{s.nombre}</strong>
+              <strong className={s.portada ? "solo-lector" : undefined}>{s.nombre}</strong>
             </div>
             <div className="sis-txt">
               <span className="mono">{s.plataforma}</span>
