@@ -141,6 +141,11 @@ export function Shell({ children, avance }: { children: ReactNode; avance: React
               <i className="avatar">JG</i>
               <span>Jose Gomez</span>
             </div>
+            <form action="/api/logout" method="post">
+              <button type="submit" className="btn-sec salir">
+                Cerrar sesión
+              </button>
+            </form>
           </div>
         </header>
         <main className="pagina">{children}</main>

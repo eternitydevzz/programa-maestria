@@ -1,6 +1,8 @@
 // Maestro: chat con Claude que conoce el mapa del programa. Devuelve el texto en streaming.
 import Anthropic from "@anthropic-ai/sdk";
+import { cookies } from "next/headers";
 import { leerPrograma, leerSistemas } from "@/lib/datos";
+import { COOKIE_SESION, verificarToken } from "@/lib/sesion";
 import { clasesDe } from "@/lib/tipos";
 
 const MODELO = "claude-opus-5-5";
@@ -57,8 +59,12 @@ Cuando nombres un módulo, escribe su código (por ejemplo M04) porque la plataf
 Básate solo en el mapa del programa de abajo. Si algo no está ahí, dilo y sugiere preguntarlo en la Comunidad o en el directo de los viernes. No inventes clases, fechas ni precios.`;
 
 export async function POST(req: Request): Promise<Response> {
+  // Segunda comprobación además del proxy: cada llamada gasta créditos de Anthropic
+  if (!verificarToken((await cookies()).get(COOKIE_SESION)?.value)) {
+    return new Response("Inicia sesión para hablar con Maestro.", { status: 401 });
+  }
   if (!process.env.ANTHROPIC_API_KEY) {
-    return new Response("Maestro no está configurado: falta ANTHROPIC_API_KEY en el archivo .env.local.", { status: 503 });
+    return new Response("Maestro no está configurado: falta ANTHROPIC_API_KEY en las variables de entorno.", { status: 503 });
   }
   const mensajes = validar(await req.json().catch(() => null));
   if (!mensajes) return new Response("Mensaje no válido.", { status: 400 });

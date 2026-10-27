@@ -1,0 +1,27 @@
+/* Login: tarjeta de cristal centrada sobre el fondo de brillos */
+.login { min-height: 100vh; display: grid; place-items: center; padding: 24px 16px; }
+.login-caja { width: 100%; max-width: 420px; padding: 34px 30px 30px; border-radius: 26px; }
+.login-marca { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 17px; margin-bottom: 28px; }
+.login-marca i { width: 40px; height: 40px; border-radius: 12px; background: #fff; padding: 4px; display: grid; place-items: center;
+  box-shadow: 0 0 0 1px rgba(0, 70, 160, .18), 0 0 18px rgba(0, 112, 248, .35); }
+.login-marca img { width: 100%; height: 100%; object-fit: contain; }
+.login-marca b { color: var(--sky); }
+.login-marca small { display: block; font: 600 9.5px var(--mono); letter-spacing: .14em; color: var(--muted); margin-top: 2px; }
+.login-caja h1 { font-size: 28px; letter-spacing: -.03em; line-height: 1.1; }
+.login-caja > p { color: var(--muted); font-size: 14.5px; line-height: 1.55; margin-top: 8px; }
+
+.login-form { display: flex; flex-direction: column; gap: 16px; margin-top: 26px; }
+.login-form label { display: flex; flex-direction: column; gap: 7px; }
+.login-form label > span { font: 600 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.login-form input { width: 100%; padding: 13px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--glass-2); color: var(--ink);
+  font: inherit; font-size: 15px; outline: none; transition: border-color .2s, box-shadow .2s; }
+.login-form input:focus { border-color: var(--sky); box-shadow: 0 0 0 4px rgba(0, 112, 248, .14); }
+.login-clave { position: relative; }
+.login-clave input { padding-right: 82px; }
+.login-clave button { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); padding: 6px 10px; border-radius: 9px; border: 1px solid var(--line);
+  background: transparent; font: 600 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); cursor: pointer; }
+.login-clave button:hover { color: var(--sky); border-color: var(--sky); }
+.login-error { min-height: 20px; font-size: 13.5px; color: #d93a3a; }
+[data-tema="oscuro"] .login-error { color: #ff8a8a; }
+.login-form .btn { width: 100%; justify-content: center; padding: 14px; font-size: 15.5px; border: 0; cursor: pointer; }
+.login-form .btn:disabled { opacity: .65; cursor: wait; transform: none; }

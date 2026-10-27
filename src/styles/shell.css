@@ -43,6 +43,7 @@
 .redondo:hover { background: rgba(0, 112, 248, .14); }
 .redondo svg { width: 17px; height: 17px; }
 .usuario { display: flex; align-items: center; gap: 10px; padding: 4px 14px 4px 4px; border-radius: 999px; border: 1px solid var(--line); background: var(--glass); font-size: 14px; font-weight: 600; }
+.salir { padding: 9px 14px; border-radius: 999px; font-size: 13px; cursor: pointer; }
 .avatar { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 50%; font: 700 12px var(--sans); color: #fff; background: linear-gradient(135deg, #1aa0ff, #0057d8); }
 
 .pagina { max-width: 1240px; margin: 0 auto; padding: 28px 24px 96px; }
@@ -72,6 +73,7 @@
 }
 @media (max-width: 640px) {
   .pildora, .usuario span { display: none; }
+  .salir { padding: 8px 10px; font-size: 12px; }
   .usuario { padding: 3px; }
   .flota-maestro span { display: none; }
   .flota-maestro { padding: 14px; }
