@@ -13,13 +13,15 @@ const SUGERENCIAS: { icono: NombreIcono; texto: string }[] = [
   { icono: "trofeo", texto: "¿Qué sistema me sirve para vender webs a negocios?" },
 ];
 
-// Negritas (**texto**) y códigos de módulo (M04, B01) convertidos en enlaces
+// Negritas (**texto**), cursivas (*texto*) y códigos de módulo (M04, B01) convertidos en enlaces,
+// también dentro de negritas y cursivas
 function Enlinea({ texto }: { texto: string }) {
-  const partes = texto.split(/(\*\*[^*]+\*\*|\b[MB]\d{2}\b)/g);
+  const partes = texto.split(/(\*\*[^*]+\*\*|\*[^*\s][^*]*\*|\b[MB]\d{2}\b)/g);
   return (
     <>
       {partes.map((p, i) => {
-        if (p.startsWith("**") && p.endsWith("**")) return <strong key={i}>{p.slice(2, -2)}</strong>;
+        if (p.length > 4 && p.startsWith("**") && p.endsWith("**")) return <strong key={i}><Enlinea texto={p.slice(2, -2)} /></strong>;
+        if (p.length > 2 && p.startsWith("*") && p.endsWith("*")) return <em key={i}><Enlinea texto={p.slice(1, -1)} /></em>;
         if (/^[MB]\d{2}$/.test(p)) {
           const href = p.startsWith("B") ? "/calendario" : `/classroom/${p.toLowerCase()}`;
           return (
