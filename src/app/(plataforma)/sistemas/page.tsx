@@ -9,7 +9,6 @@ export const metadata: Metadata = { title: "Sistemas" };
 
 const ICONOS: Record<string, NombreIcono> = {
   "dashboard-ventas": "trofeo",
-  "setter-ai": "enviar",
   "jarvis-os": "maestro",
   "web-creator-360": "capas",
   "autoguiones-pro": "video",

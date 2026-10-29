@@ -33,32 +33,6 @@
       "portada": "/portadas/sistemas/dashboard-ventas.webp"
     },
     {
-      "slug": "setter-ai",
-      "nombre": "Setter AI",
-      "plataforma": "Instagram · Agente IA 24/7",
-      "nivel": "Avanzado",
-      "descripcion": "Un agente que vive dentro de tu Instagram y conoce todo tu negocio. Responde y resuelve objeciones como un vendedor, 24/7: ahorras muchísimo dinero y aumentas la conversión.",
-      "stack": [
-        "Instagram",
-        "Agente IA",
-        "24/7"
-      ],
-      "tiempo": "90–120 min",
-      "indice": [
-        {
-          "id": "que-es",
-          "label": "Qué es"
-        },
-        {
-          "id": "que-hace",
-          "label": "Qué hace"
-        }
-      ],
-      "html": "<div><h2 id=\"que-es\">Qué es</h2><p>Setter AI es un agente que vive dentro de tu Instagram. Conoce toda la información de tu negocio y trabaja como un setter: es como tener un vendedor dentro de tu cuenta las 24 horas, los 7 días de la semana.</p><h2 id=\"que-hace\">Qué hace</h2><ul><li>Conoce toda la información de tu negocio.</li><li>Sabe resolver objeciones, como lo haría un vendedor.</li><li>Atiende tu Instagram 24/7, sin descansos.</li><li>Te ahorra muchísimo dinero en equipo y aumenta la conversión.</li></ul></div>",
-      "repo": "https://github.com/jsegomeez-collab/setter-ai",
-      "portada": "/portadas/sistemas/setter-ai.webp"
-    },
-    {
       "slug": "jarvis-os",
       "nombre": "Jarvis OS",
       "plataforma": "Asistente personal · IA",
