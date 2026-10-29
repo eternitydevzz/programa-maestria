@@ -1,0 +1,150 @@
+{
+  "resumen": "Una plataforma con un mapa de 11 pasos donde Claude te ayuda a montar tu agencia de IA: tus soluciones y precios, tu cliente ideal, tu oferta, tu landing y una secretaria virtual de WhatsApp para enseñar a los negocios. La instalas copiando y pegando prompts en Claude Code: él hace el trabajo y tú solo inicias sesión y confirmas.",
+  "usos": [
+    { "e": "Mapa", "c": "azul", "t": "11 pasos guiados", "d": "De los problemas que resuelves hasta tu agencia lista para vender, paso a paso y con ayuda de Claude." },
+    { "e": "Vender", "c": "morado", "t": "Cliente ideal, oferta y landing", "d": "Claude te los genera con tus respuestas, y avisa si cambias algo y conviene regenerarlos." },
+    { "e": "Agente", "c": "verde", "t": "Secretaria virtual de WhatsApp", "d": "Atiende, cualifica y agenda. Pegas la web de un negocio y sale su propia secretaria para enseñársela." },
+    { "e": "Control", "c": "naranja", "t": "Créditos para controlar el gasto", "d": "Cada cuenta empieza con 30 créditos. Desde la pestaña Alumnos das de alta cuentas y repartes créditos." }
+  ],
+  "necesitas": [
+    { "t": "Claude Code", "d": "Con un plan Pro o superior de Claude. Es donde vas a pegar los prompts." },
+    { "t": "Entre 1 y 2 horas", "d": "Puedes parar cuando quieras: hay un prompt para retomar donde lo dejaste." },
+    { "t": "Una tarjeta para la IA", "d": "La API de Claude se paga por uso: pondrás un límite de gasto mensual. Supabase y la web en Render pueden empezar en sus planes gratuitos." },
+    { "t": "Un email propio", "d": "Para crear las cuentas de los servicios y tu cuenta de administrador." }
+  ],
+  "pasos": [
+    {
+      "id": "descarga",
+      "h": "Descarga el sistema",
+      "porque": "Claude baja el código desde el repo a tu computadora y deja todo preparado para configurarlo.",
+      "prompt": "Quiero instalar el sistema {{NOMBRE}}. Crea una carpeta llamada sistemas-maestria en mi Escritorio (si no existe) y descarga dentro la rama «alumnos» del repositorio {{REPO}}. Después, dentro de la carpeta del sistema, activa pnpm con corepack, instala las dependencias con pnpm install y comprueba que tengo Node.js 20 o más nuevo. Cuando termines, explícame en 3 frases sencillas qué has hecho.",
+      "veras": "En tu Escritorio aparece la carpeta sistemas-maestria/{{CARPETA}} y Claude te resume lo que hizo."
+    },
+    {
+      "id": "cuentas",
+      "h": "Crea tus cuentas",
+      "porque": "Supabase guarda los datos, el login y la IA; Render pone la web en internet; GitHub guarda el código y Anthropic te da la clave de Claude.",
+      "tu": "Crea cada cuenta tú mismo y escribe «listo» en Claude cuando termines. Tus contraseñas y tu tarjeta las pones siempre tú.",
+      "prompt": "Usa el navegador de Playwright para abrirme, una por una, la página para crear cuenta o iniciar sesión en GitHub, Supabase, Render y Anthropic Console (console.anthropic.com). En cada una, espera a que yo cree la cuenta o inicie sesión y te escriba «listo» antes de pasar a la siguiente. Nunca escribas tú mis contraseñas ni mis datos de pago.",
+      "veras": "Tienes la sesión iniciada en los 4 servicios dentro del navegador de Claude."
+    },
+    {
+      "id": "base-de-datos",
+      "h": "Crea la base de datos",
+      "porque": "En Supabase viven las cuentas, los proyectos de cada persona y los créditos. El acceso es solo por invitación.",
+      "tu": "Cuando Claude te pida la contraseña de la base de datos, escríbela tú.",
+      "prompt": "Con el navegador de Playwright, entra en Supabase y crea un proyecto nuevo llamado {{CARPETA}}. Para la contraseña de la base de datos, genera una segura y enséñamela una sola vez para que la guarde. Cuando esté listo, con la CLI de Supabase (npx supabase) y dentro de la carpeta del sistema:\n1. Haz login y enlaza el proyecto (supabase link --project-ref con el código de mi proyecto).\n2. Crea las tablas con supabase db push.\n3. Cierra el registro público con supabase config push --project-ref <mi ref> --workdir deploy/supabase-prod-auth, y comprueba en Authentication que «Allow new users to sign up» está desactivado.\nCuando haga falta la contraseña de la base de datos, pídemela.",
+      "veras": "Claude te confirma que las tablas están creadas y que el registro público está cerrado."
+    },
+    {
+      "id": "ia",
+      "h": "Conecta Claude",
+      "porque": "La IA funciona dentro de Supabase. Tu clave de Claude se guarda allí como secreto y nunca llega al navegador de nadie.",
+      "tu": "Anthropic te pedirá añadir un método de pago: hazlo tú cuando Claude te avise.",
+      "prompt": "Con el navegador de Playwright:\n1. En console.anthropic.com → API Keys, crea una clave nueva y ponle un límite de gasto mensual de [TU LÍMITE DE GASTO AL MES EN DÓLARES] en la configuración de límites de la consola.\n2. En mi proyecto de Supabase → Edge Functions → Secrets, crea el secreto ANTHROPIC_API_KEY con esa clave. Hazlo desde el panel, no desde la terminal, y no me la enseñes en el chat.\nDespués, dentro de la carpeta del sistema, despliega las funciones con supabase functions deploy para generate, agent-chat, admin-students y load-sample.",
+      "veras": "En Supabase → Edge Functions aparecen las 4 funciones desplegadas."
+    },
+    {
+      "id": "github",
+      "h": "Guárdalo en tu GitHub",
+      "porque": "Render, el servicio que publica la web, la coge desde tu GitHub. Por eso necesitas tu propia copia, privada.",
+      "tu": "Si se abre una ventana para iniciar sesión en GitHub, acéptala.",
+      "prompt": "Con el navegador de Playwright, crea en mi GitHub un repositorio nuevo PRIVADO y vacío (sin README) llamado {{CARPETA}}. Después, en la carpeta del sistema, cambia el origen de git a ese repositorio nuevo y sube el código a la rama main. Antes de subir, comprueba que ningún archivo .env.local ni ningún secreto se va a subir: si aparece en git status, para y avísame.",
+      "veras": "En tu GitHub aparece el repositorio {{CARPETA}} (privado) con el código."
+    },
+    {
+      "id": "render",
+      "h": "Publica la web",
+      "porque": "Render pone la plataforma en internet para que entres desde cualquier sitio.",
+      "prompt": "Con el navegador de Playwright, entra en Render → New → Blueprint y conecta mi repositorio {{CARPETA}}. Render lee el archivo render.yaml (es una web estática). Cuando me pida VITE_SUPABASE_URL y VITE_SUPABASE_ANON_KEY, cógelas de mi proyecto de Supabase → Settings → API (la clave anónima es pública: está bien ponerla aquí). Si Render me pide elegir plan o pagar, para y avísame. Cuando termine, dame la dirección pública de mi plataforma.",
+      "veras": "Claude te da la dirección de tu plataforma (acaba en onrender.com) y se ve la pantalla de inicio de sesión."
+    },
+    {
+      "id": "cierra",
+      "h": "Une la web con Supabase",
+      "porque": "Supabase tiene que saber cuál es la dirección de tu web para que funcionen el login, la recuperación de contraseña y la IA.",
+      "prompt": "Ya tengo la dirección de mi plataforma en Render. Con el navegador de Playwright, en mi proyecto de Supabase:\n1. En Authentication → URL configuration, pon esa dirección como Site URL y añade «<mi dirección>/reset-password» a Redirect URLs.\n2. En Edge Functions → Secrets, crea ALLOWED_ORIGIN con mi dirección (empezando por https://).\nSi hace falta volver a desplegar alguna función para que lo use, hazlo.",
+      "veras": "Claude te confirma que la Site URL, las Redirect URLs y ALLOWED_ORIGIN tienen tu dirección."
+    },
+    {
+      "id": "admin",
+      "h": "Crea tu cuenta de administrador",
+      "porque": "Como el registro está cerrado, Claude crea tu cuenta y te hace administrador. Así ves la pestaña Alumnos para dar de alta a otras personas.",
+      "prompt": "Crea mi cuenta en la plataforma con el script scripts/invite.mjs de la carpeta del sistema, usando la orden create con mi email [TU EMAIL], una contraseña larga que generes tú y 30 créditos. Para ejecutarlo usa como variables SUPABASE_URL y SUPABASE_SERVICE_ROLE_KEY de mi proyecto de Supabase (la service_role sácala de Settings → API con el navegador, úsala solo para esta orden y no la guardes en ningún archivo ni me la enseñes). Después, en el SQL Editor de Supabase, ejecuta update profiles set role = 'admin' where email = '[TU EMAIL]'. Por último, enséñame mi contraseña una sola vez.",
+      "veras": "Entras en tu plataforma con tu email y tu contraseña, y ves la pestaña Alumnos."
+    },
+    {
+      "id": "prueba",
+      "h": "Prueba tu plataforma",
+      "porque": "Comprobamos que la IA funciona de verdad haciendo el primer paso del mapa.",
+      "prompt": "Abre mi plataforma con el navegador de Playwright y entra con mi cuenta. Abre el Mapa de Ruta, haz conmigo el paso 1 (Problemas que resuelves) preguntándome lo que haga falta y genera un problema personalizado. Comprueba que se descuenta 1 crédito y explícame en palabras simples cómo seguir con el resto del mapa.",
+      "veras": "Claude genera tu primer problema personalizado y ves que tienes 29 créditos."
+    },
+    {
+      "id": "emails",
+      "h": "Invitaciones por email (opcional)",
+      "porque": "Si quieres invitar a otras personas por email, Supabase necesita un servicio de envío propio. Sin esto también puedes darlas de alta desde la pestaña Alumnos con una contraseña temporal.",
+      "tu": "Necesitas un dominio propio. Si hay que añadir registros DNS, Claude te guía y tú inicias sesión donde compraste el dominio.",
+      "prompt": "Quiero que lleguen los emails de invitación de mi plataforma. Con el navegador de Playwright: crea una cuenta en resend.com (espera a que me registre), añade mi dominio [TU DOMINIO] y guíame para verificar sus registros DNS. Después configura ese SMTP en mi proyecto de Supabase → Authentication → SMTP y envía una invitación de prueba a [TU EMAIL].",
+      "veras": "Te llega el email de invitación de tu plataforma."
+    },
+    {
+      "id": "whatsapp",
+      "h": "WhatsApp real (opcional, beta)",
+      "porque": "El paso 11 del mapa conecta un número de WhatsApp por QR para que la secretaria conteste de verdad. Necesita un servidor siempre encendido (WAHA) en Render, de pago.",
+      "tu": "Usa un número que no sea el tuyo principal: puede bloquearse. Elige tú el plan de Render.",
+      "prompt": "Lee la sección «WhatsApp real (beta): servidor WAHA» del README.md de la carpeta del sistema y guíame paso a paso con el navegador de Playwright para montarlo: el servicio de Render con la imagen devlikeapro/waha:noweb y su disco, los secretos de Supabase (WAHA_URL, WAHA_API_KEY, WA_WEBHOOK_URL y WA_WEBHOOK_SECRET) y el despliegue de wa-connect y wa-webhook. Genera tú las claves largas aleatorias y no me las enseñes. Para antes de cada pago.",
+      "veras": "En el paso 11 del mapa puedes vincular un número por QR y la secretaria contesta los mensajes.",
+      "aviso": "Es una vía no oficial de Meta y puede acabar en el bloqueo del número. Además guarda conversaciones reales: hace falta un aviso de privacidad antes de usarlo con clientes."
+    }
+  ],
+  "siFalla": "Me ha salido este error mientras instalaba {{NOMBRE}}: [PEGA AQUÍ EL ERROR]. Revisa el código del sistema, su README.md, la configuración de mi proyecto de Supabase (funciones, secretos y Authentication) y, si ya está publicado, los logs de Render. Explícame en una frase qué pasa y arréglalo.",
+  "reglas": [
+    "<b>La clave service_role de Supabase y tu clave de Claude son secretas:</b> nunca van en la web, en Render ni en GitHub. Solo en los Secrets de Supabase.",
+    "<b>Pon un límite de gasto mensual en Anthropic</b> antes de dar acceso a otras personas.",
+    "<b>Deja cerrado el registro público.</b> Así solo entra quien tú das de alta.",
+    "<b>Los créditos controlan el gasto:</b> cada cuenta empieza con 30 y el mapa completo cuesta unos 10.",
+    "<b>WhatsApp real es una vía no oficial.</b> Usa un número secundario: puede bloquearse."
+  ],
+  "detalles": [
+    {
+      "id": "creditos",
+      "h": "Lo que cuesta cada generación",
+      "tipo": "contexto",
+      "p": ["Cada generación con IA descuenta créditos. Si algo falla, se devuelven solos. Hablar con la secretaria no cuesta créditos."],
+      "tarjetas": [
+        { "t": "1 crédito", "d": "Un problema personalizado, sugerir nichos, la ficha del agente o una demo para un cliente." },
+        { "t": "2 créditos", "d": "Tu cliente ideal." },
+        { "t": "3 créditos", "d": "Tu oferta o tu landing." },
+        { "t": "Más créditos", "d": "Desde la pestaña Alumnos o con <code>node scripts/invite.mjs grant correo 20 \"bonus\"</code>." }
+      ]
+    },
+    {
+      "id": "variables",
+      "h": "Secretos y variables",
+      "tipo": "variables",
+      "p": ["Dónde va cada cosa. Claude lo configura por ti."],
+      "tarjetas": [
+        { "t": "VITE_SUPABASE_URL", "mono": true, "etq": "Obligatoria", "d": "Dirección de tu proyecto de Supabase. Va en Render.", "extra": "Supabase → Settings → API." },
+        { "t": "VITE_SUPABASE_ANON_KEY", "mono": true, "etq": "Obligatoria", "d": "Clave anónima: es pública por diseño. Va en Render.", "extra": "Supabase → Settings → API." },
+        { "t": "ANTHROPIC_API_KEY", "mono": true, "etq": "Obligatoria", "d": "Tu clave de Claude. Solo en Supabase → Edge Functions → Secrets.", "extra": "console.anthropic.com → API Keys." },
+        { "t": "ALLOWED_ORIGIN", "mono": true, "etq": "Obligatoria", "d": "La dirección de tu web (https://…). En los Secrets de Supabase." },
+        { "t": "SUPABASE_SERVICE_ROLE_KEY", "mono": true, "etq": "Solo para scripts", "d": "Clave secreta con acceso total. Solo se usa al ejecutar <code>scripts/invite.mjs</code>; nunca se guarda.", "extra": "Supabase → Settings → API." },
+        { "t": "WAHA_URL, WAHA_API_KEY, WA_WEBHOOK_URL, WA_WEBHOOK_SECRET", "mono": true, "etq": "Con WhatsApp", "d": "Solo si conectas WhatsApp real (paso 11). En los Secrets de Supabase." }
+      ]
+    },
+    {
+      "id": "errores",
+      "h": "Errores conocidos",
+      "tipo": "errores",
+      "p": ["Lo más fácil es pegar el error en el prompt de «¿Algo salió mal?». Estos son los casos más comunes:"],
+      "faq": [
+        { "q": "La IA tarda mucho y sale un error", "a": "La generación se corta a los 140 segundos. Se devuelven los créditos solos: vuelve a intentarlo." },
+        { "q": "No llegan los emails de invitación", "a": "Supabase necesita un SMTP propio (paso opcional de invitaciones). Mientras tanto, da de alta desde la pestaña Alumnos con contraseña temporal." },
+        { "q": "La recuperación de contraseña lleva a otra web", "a": "Revisa la Site URL y las Redirect URLs de Supabase (paso «Une la web con Supabase»)." },
+        { "q": "No veo la pestaña Alumnos", "a": "Tu cuenta no es admin: ejecuta en el SQL Editor <code>update profiles set role = 'admin' where email = '…'</code>." },
+        { "q": "El servidor de WhatsApp se reinicia", "a": "Le falta memoria: sube el plan del servicio WAHA en Render." }
+      ]
+    }
+  ]
+}
