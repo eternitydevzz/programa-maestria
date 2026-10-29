@@ -12,12 +12,10 @@ const ICONOS: Record<string, NombreIcono> = {
   "setter-ai": "enviar",
   "jarvis-os": "maestro",
   "web-creator-360": "capas",
-  "ads-dashboard": "megafono",
   "autoguiones-pro": "video",
   "crea-tu-agencia": "sistemas",
   "carrusel-creator-pro": "copiar",
   "crear-videos": "play",
-  "lead-tracking": "buscar",
 };
 
 async function Listado() {
