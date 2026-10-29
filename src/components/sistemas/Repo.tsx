@@ -4,7 +4,7 @@ import { useState, type MouseEvent } from "react";
 import { Icon } from "@/components/Icon";
 
 // Portapapeles moderno y, si el navegador lo bloquea, el método clásico con un textarea temporal
-async function copiar(texto: string): Promise<boolean> {
+export async function copiar(texto: string): Promise<boolean> {
   try {
     await navigator.clipboard.writeText(texto);
     return true;
@@ -61,7 +61,7 @@ export function Repo({ url, nombre }: { url: string; nombre: string }) {
 
 // Repos privados (github.com/usuario/repo) escritos como texto: se difuminan para enseñarlos en directo.
 // El lookbehind evita tocar URLs dentro de atributos (href="https://github.com/...").
-const REPO_EN_TEXTO = /(?<!["/])(?:https:\/\/)?github\.com\/(?!ggml-org\/)[\w.-]+\/[\w.-]+/g;
+export const REPO_EN_TEXTO = /(?<!["/])(?:https:\/\/)?github\.com\/(?!ggml-org\/)[\w.-]+\/[\w.-]+/g;
 const censurarRepos = (html: string) => html.replace(REPO_EN_TEXTO, (m) => `<span class="censura">${m}</span>`);
 
 // El HTML viene de las guías del original (data/sistemas.json, sin <script>): contenido propio, no de usuarios.

@@ -2,7 +2,7 @@
 // los cambios del administrador se vean al momento. Solo para el servidor.
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { clasesDe, type Fase, type Modulo, type Sistema } from "@/lib/tipos";
+import { clasesDe, type Fase, type GuiaVisual, type Modulo, type Sistema } from "@/lib/tipos";
 
 const CARPETA = path.join(process.cwd(), "data");
 const ARCHIVO_MODULOS = path.join(CARPETA, "modulos.json");
@@ -30,6 +30,17 @@ export async function buscarModulo(slug: string): Promise<Modulo | undefined> {
 export async function buscarSistema(slug: string): Promise<Sistema | undefined> {
   const { sistemas } = await leerSistemas();
   return sistemas.find((s) => s.slug === slug);
+}
+
+// Guía visual de un sistema (data/guias/<slug>.json). null si ese sistema todavía no tiene guía visual.
+export async function leerGuia(slug: string): Promise<GuiaVisual | null> {
+  if (!/^[a-z0-9-]+$/.test(slug)) return null; // el slug llega de la URL: nada de rutas raras
+  try {
+    return await leerJson<GuiaVisual>(path.join(CARPETA, "guias", `${slug}.json`));
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") return null;
+    throw error;
+  }
 }
 
 export const totalClases = (modulos: Modulo[]): number => modulos.reduce((n, m) => n + clasesDe(m).length, 0);

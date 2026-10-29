@@ -1,0 +1,218 @@
+{
+  "resumen": "Un panel que encuentra negocios sin web en Google Maps, deja que Claude les escriba una, se la envía por email y la cobra con Stripe. Lo instalas en tu cuenta y lo vendes a negocios locales de EE. UU.",
+  "ficha": [
+    ["Qué es", "Un panel web (Node.js + Express + Supabase) para encontrar negocios sin web, crearles una con Claude, enviársela y cobrarla."],
+    ["Para quién", "Quien quiere vender webs a negocios locales de EE. UU. con la prospección y el envío casi automáticos."],
+    ["Necesitas", "Cuentas en GitHub, Supabase, Render, Anthropic, Google Places y Resend. Vercel, Stripe y Telegram son opcionales."],
+    ["Tiempo", "Entre 90 y 120 minutos de instalación."],
+    ["Cuánto cuesta", "El plan <code>starter</code> de Render es de pago y Claude gasta unos $0.25–0.30 por web completa. Revisa el precio de cada servicio que actives."]
+  ],
+  "usos": [
+    { "e": "Prospectar", "c": "azul", "t": "Negocios sin web, en automático", "d": "Busca negocios locales en Google Maps con Google Places." },
+    { "e": "Crear", "c": "morado", "t": "Una web hecha para cada negocio", "d": "Claude lee la información del negocio y le escribe su propia web." },
+    { "e": "Enviar", "c": "verde", "t": "Emails y seguimientos", "d": "Le envía su web por email con Resend y hace los seguimientos." },
+    { "e": "Cobrar", "c": "naranja", "t": "Cobro con Stripe", "d": "El negocio paga su web en un checkout de Stripe ($497 por defecto)." }
+  ],
+  "secciones": [
+    {
+      "id": "que-es",
+      "h": "Qué es y cómo funciona",
+      "tipo": "contexto",
+      "p": ["Web Creator 360 es un panel web para conseguir clientes que necesitan una web. Todo el flujo sale de Google Maps:"],
+      "lista": [
+        "<b>Busca:</b> negocios con Google Places.",
+        "<b>Escribe:</b> Claude lee su información y les crea una web.",
+        "<b>Publica:</b> la web en Vercel o como preview propia del panel.",
+        "<b>Envía y cobra:</b> un email con Resend y el pago con Stripe."
+      ],
+      "aviso": "Viene <b>apagado y en modo prueba</b> a propósito: el panel está bloqueado hasta que pongas usuario y contraseña, y con <code>OUTREACH_DRY_RUN=true</code> no sale ningún email real."
+    },
+    {
+      "id": "que-necesitas",
+      "h": "Lo que necesitas antes de empezar",
+      "tipo": "requisitos",
+      "tarjetas": [
+        { "t": "GitHub", "etq": "Obligatoria", "d": "Render despliega desde tu repo." },
+        { "t": "Supabase", "etq": "Obligatoria", "d": "Base de datos." },
+        { "t": "Render", "etq": "Obligatoria", "d": "Hosting. El <code>render.yaml</code> usa el plan <code>starter</code>, que es de pago." },
+        { "t": "Anthropic", "etq": "Para crear webs", "d": "Claude Haiku lee el perfil del negocio y Claude Sonnet escribe la web. Unos $0.25–0.30 por web completa." },
+        { "t": "Google Places", "etq": "Obligatoria", "d": "Búsqueda de negocios." },
+        { "t": "Resend", "etq": "Obligatoria", "d": "Envío de emails y seguimientos." },
+        { "t": "Vercel", "etq": "Opcional", "d": "Publica las webs. Sin Vercel queda una preview en <code>TU_BASE_URL/preview/&lt;slug&gt;</code>." },
+        { "t": "Stripe", "etq": "Opcional", "d": "Cobro por web (checkout + webhook)." },
+        { "t": "Telegram", "etq": "Opcional", "d": "Avisos al celular cuando un lead pide llamada o responde." }
+      ],
+      "nota": "Para probarlo en tu computadora necesitas <b>Node.js 20 o superior</b>. Si vas a ejecutar los tests (<code>npm test</code>), usa <b>Node.js 24</b>."
+    },
+    {
+      "id": "paso-1-github",
+      "h": "Sube el código a tu GitHub",
+      "tipo": "instalacion",
+      "pasos": [
+        "Descarga el código del sistema y descomprímelo en una carpeta.",
+        "En GitHub, crea un repositorio nuevo <b>privado</b> y vacío (sin README), por ejemplo <code>web-creator-360</code>.",
+        {
+          "t": "Abre una terminal dentro de la carpeta y ejecuta estos comandos. Son iguales en macOS, Linux y Windows (PowerShell):",
+          "codigo": [
+            { "titulo": "Terminal", "c": "git init\ngit add .\ngit commit -m \"Web Creator 360\"\ngit branch -M main\ngit remote add origin https://github.com/TU-USUARIO/web-creator-360.git\ngit push -u origin main" }
+          ]
+        }
+      ],
+      "p": ["¿Prefieres no usar la terminal? <a href=\"https://desktop.github.com\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub Desktop</a> también sirve: <b>File → Add local repository</b>, elige la carpeta y publícala como privada."],
+      "aviso": "Nunca subas el archivo <code>.env</code> ni CSV con leads. El <code>.gitignore</code> ya los excluye: no lo fuerces. Antes del commit, revisa con <code>git status</code> que <code>.env</code> no aparezca."
+    },
+    {
+      "id": "paso-2-supabase",
+      "h": "Crea la base de datos en Supabase",
+      "tipo": "instalacion",
+      "pasos": [
+        "Crea un proyecto en <a href=\"https://supabase.com\" target=\"_blank\" rel=\"noopener noreferrer\">supabase.com</a>.",
+        "Ve a <b>SQL Editor</b>. Vas a ejecutar 3 archivos del repo <b>en este orden</b>: abres el archivo, copias todo, lo pegas y pulsas <b>Run</b>.",
+        "Primero <code>src/db/schema.sql</code> (tablas base).",
+        "Después <code>src/db/schema-saas.sql</code>.",
+        "Por último <code>src/db/schema-new-business-leads.sql</code> (leads y supresiones).",
+        "Ve a <b>Authentication → Users → Add user</b>, crea tu usuario y copia su <b>User UID</b>: es tu <code>NEW_LEADS_OWNER_USER_ID</code>.",
+        "En <b>Project Settings → API</b> copia la <b>Project URL</b> (<code>SUPABASE_URL</code>) y la clave <code>service_role</code> (<code>SUPABASE_SERVICE_KEY</code>)."
+      ],
+      "nota": "Los 3 SQL se pueden ejecutar más de una vez sin romper nada. Si actualizas el repo, vuelve a ejecutar el tercero."
+    },
+    {
+      "id": "paso-3-variables",
+      "h": "Prepara las variables de entorno",
+      "tipo": "variables",
+      "p": ["Son los datos que el panel necesita para conectarse a cada servicio. Ten a mano al menos las <b>obligatorias</b> antes de seguir."],
+      "tarjetas": [
+        { "t": "DASHBOARD_USER", "mono": true, "etq": "Obligatoria", "d": "Usuario del login del panel. Sin él, el panel responde 503.", "extra": "Lo inventas tú." },
+        { "t": "DASHBOARD_PASSWORD", "mono": true, "etq": "Obligatoria", "d": "Contraseña del panel.", "extra": "La inventas tú: larga y única." },
+        { "t": "SUPABASE_URL", "mono": true, "etq": "Obligatoria", "d": "URL del proyecto.", "extra": "Supabase → Project Settings → API → Project URL." },
+        { "t": "SUPABASE_SERVICE_KEY", "mono": true, "etq": "Obligatoria", "d": "Clave de servidor. Secreta.", "extra": "Supabase → Project Settings → API → <code>service_role</code>." },
+        { "t": "NEW_LEADS_OWNER_USER_ID", "mono": true, "etq": "Obligatoria", "d": "UUID de tu usuario; cada lead lo lleva.", "extra": "Supabase → Authentication → Users → User UID." },
+        { "t": "BASE_URL", "mono": true, "etq": "Obligatoria", "d": "URL pública del panel: links de preview, checkout y Stripe.", "extra": "La URL <code>https://...onrender.com</code> de tu servicio, sin <code>/</code> al final." },
+        { "t": "ANTHROPIC_API_KEY", "mono": true, "etq": "Para crear webs", "d": "Claude escribe y analiza.", "extra": "console.anthropic.com → API Keys → Create Key." },
+        { "t": "GOOGLE_PLACES_API_KEY", "mono": true, "etq": "Para Google Maps", "d": "Búsqueda de negocios.", "extra": "Google Cloud Console → habilita Places API → Credentials → Create API key." },
+        { "t": "RESEND_API_KEY", "mono": true, "etq": "Para Google Maps", "d": "Envío de emails.", "extra": "resend.com → API Keys." },
+        { "t": "RESEND_FROM_EMAIL", "mono": true, "etq": "Con Resend", "d": "Remitente. Tiene que ser de un dominio verificado en Resend.", "extra": "Resend → Domains." },
+        { "t": "POSTAL_ADDRESS", "mono": true, "etq": "Antes de enviar", "d": "Dirección postal al pie del email (la exige la ley CAN-SPAM de EE. UU.).", "extra": "Tu dirección física o casilla postal (calle, ciudad, estado, ZIP)." },
+        { "t": "OUTREACH_DRY_RUN", "mono": true, "etq": "Opcional", "d": "<code>true</code> = modo prueba, no sale nada. Viene en <code>true</code>.", "extra": "Lo pasas a <code>false</code> cuando hayas probado todo." },
+        { "t": "SENDER_NAME", "mono": true, "etq": "Opcional", "d": "Tu nombre en la firma. Por defecto <code>Tu Nombre</code>.", "extra": "Lo escribes tú." },
+        { "t": "BRAND_NAME", "mono": true, "etq": "Opcional", "d": "Tu marca (firma y texto de consentimiento de llamada). Por defecto <code>Tu Marca</code>.", "extra": "Lo escribes tú." },
+        { "t": "VERCEL_TOKEN", "mono": true, "etq": "Con Vercel", "d": "Publica webs en Vercel.", "extra": "vercel.com/account/tokens." },
+        { "t": "VERCEL_SCOPE", "mono": true, "etq": "Opcional", "d": "Equipo de Vercel. Vacío = cuenta personal.", "extra": "El slug de tu team en Vercel." },
+        { "t": "STRIPE_SECRET_KEY", "mono": true, "etq": "Opcional", "d": "Cobros.", "extra": "Stripe → Developers → API keys." },
+        { "t": "STRIPE_WEBHOOK_SECRET", "mono": true, "etq": "Con Stripe", "d": "Verifica el webhook <code>/webhooks/stripe</code>.", "extra": "Stripe → Developers → Webhooks → endpoint <code>TU_BASE_URL/webhooks/stripe</code> → Signing secret (<code>whsec_...</code>)." },
+        { "t": "STRIPE_PRICE_AMOUNT", "mono": true, "etq": "Opcional", "d": "Precio en centavos. Por defecto <code>49700</code> ($497)." },
+        { "t": "STRIPE_CURRENCY", "mono": true, "etq": "Opcional", "d": "Moneda. Por defecto <code>usd</code>." },
+        { "t": "CALENDAR_URL", "mono": true, "etq": "Opcional", "d": "Link de agenda para el botón de llamada en webs y emails. Sin él, el botón no aparece.", "extra": "Tu Calendly o similar." },
+        { "t": "TELEGRAM_BOT_TOKEN", "mono": true, "etq": "Opcional", "d": "Bot para avisos.", "extra": "Telegram → @BotFather → <code>/newbot</code>." },
+        { "t": "TELEGRAM_CHAT_ID", "mono": true, "etq": "Opcional", "d": "Tu chat.", "extra": "Envíale un mensaje al bot y ejecuta <code>npm run telegram:setup</code> en tu computadora." },
+        { "t": "AUTO_PIPELINE", "mono": true, "etq": "Opcional", "d": "<code>true</code> = pipeline automático de Google Maps cada 30 min. Cuesta dinero.", "extra": "Viene apagado." },
+        { "t": "PIPELINE_TIMEZONE", "mono": true, "etq": "Opcional", "d": "Zona horaria del pipeline.", "extra": "Nombre IANA, por ejemplo <code>America/New_York</code>." },
+        { "t": "SAAS_MODE", "mono": true, "etq": "Déjala en false", "d": "Modo SaaS experimental. No lo actives." }
+      ],
+      "nota": "<code>PORT</code> y <code>NODE_ENV</code> las maneja Render: no las toques. <code>SUPABASE_ANON_KEY</code>, <code>ADMIN_EMAILS</code> y las <code>STRIPE_*_MONTHLY/ANNUAL</code> son solo para el modo SaaS: déjalas vacías."
+    },
+    {
+      "id": "paso-4-local",
+      "h": "Pruébalo en tu computadora (opcional)",
+      "tipo": "instalacion",
+      "pasos": [
+        {
+          "t": "Instala las dependencias y crea tu archivo <code>.env</code>:",
+          "codigo": [
+            { "titulo": "macOS / Linux", "c": "npm install\ncp .env.example .env" },
+            { "titulo": "Windows (PowerShell)", "c": "npm install\ncopy .env.example .env" }
+          ]
+        },
+        "Completa en <code>.env</code> al menos <code>SUPABASE_URL</code>, <code>SUPABASE_SERVICE_KEY</code>, <code>NEW_LEADS_OWNER_USER_ID</code>, <code>DASHBOARD_USER</code> y <code>DASHBOARD_PASSWORD</code>.",
+        { "t": "Arranca el panel:", "codigo": [{ "titulo": "Terminal", "c": "npm run dev" }] },
+        "Abre <code>http://localhost:3001</code>. Para ejecutar los tests: <code>npm test</code>."
+      ]
+    },
+    {
+      "id": "paso-5-render",
+      "h": "Publícalo en Render",
+      "tipo": "instalacion",
+      "pasos": [
+        "En Render: <b>New → Web Service</b> → elige tu repo. Build <code>npm install</code>, start <code>node src/index.js</code>.",
+        "Ese servicio, <code>web-creator-360</code>, es el panel completo (privado, con usuario y contraseña).",
+        "Render te pide las variables marcadas como secretas. Completa al menos <code>DASHBOARD_USER</code>, <code>DASHBOARD_PASSWORD</code>, <code>SUPABASE_URL</code>, <code>SUPABASE_SERVICE_KEY</code>, <code>NEW_LEADS_OWNER_USER_ID</code>, <code>BASE_URL</code> y las claves de los servicios que uses.",
+        "<code>BASE_URL</code> la sabrás después del primer deploy: cárgala y haz <b>Manual Deploy</b>."
+      ]
+    },
+    {
+      "id": "paso-6-acceso",
+      "h": "Primer acceso",
+      "tipo": "instalacion",
+      "pasos": [
+        "Abre tu <code>BASE_URL</code>. El navegador muestra un cuadro de usuario y contraseña: pon <code>DASHBOARD_USER</code> y <code>DASHBOARD_PASSWORD</code>.",
+        "Comprueba que <code>TU_BASE_URL/health</code> devuelva <code>{\"status\":\"ok\"}</code>.",
+        "Recorre el menú: <b>Resumen</b>, <b>Prospección</b>, <b>Scraping</b>, <b>Crear webs</b>, <b>Enviar</b>, <b>Fuentes</b>, <b>Leads</b>, <b>Seguimiento</b> y <b>Pagos</b>."
+      ]
+    },
+    {
+      "id": "paso-7-envios",
+      "h": "Del modo prueba a envíos reales",
+      "tipo": "instalacion",
+      "p": ["Con <code>OUTREACH_DRY_RUN=true</code> no sale nada: ni Resend, ni Telegram. Todo se escribe en los logs de Render con <code>[dry-run]</code>."],
+      "pasos": [
+        "Busca unos pocos negocios en <b>Prospección</b>, crea sus webs y envía un lote desde <b>Enviar</b>. Después busca la línea <code>[dry-run]</code> en Render → Logs.",
+        "Cuando todo funcione: completa <code>POSTAL_ADDRESS</code>, pon <code>OUTREACH_DRY_RUN=false</code> en el servicio y redespliega."
+      ]
+    },
+    {
+      "id": "seguridad",
+      "h": "Seguridad: lo que no puedes saltarte",
+      "tipo": "seguridad",
+      "lista": [
+        "<b>Usuario y contraseña siempre.</b> La app no tiene otro login: sin <code>DASHBOARD_USER</code> y <code>DASHBOARD_PASSWORD</code> el panel responde 503; con una contraseña débil, cualquiera con la URL ve tus leads y puede mandar emails.",
+        "<b>No actives <code>SAAS_MODE</code>.</b> Es experimental y no separa datos entre usuarios: todas las cuentas verían los datos de todos.",
+        "<b>Empieza en modo prueba.</b> Deja <code>OUTREACH_DRY_RUN=true</code> y pásalo a <code>false</code> solo cuando hayas probado todo.",
+        "<b><code>POSTAL_ADDRESS</code> antes de enviar.</b> La ley CAN-SPAM de EE. UU. exige una dirección postal en cada email comercial.",
+        "<b>Nada de secretos en GitHub.</b> Nunca subas el <code>.env</code> ni CSV de leads.",
+        "<b><code>SUPABASE_SERVICE_KEY</code> es secreta.</b> Va solo en Render o en tu <code>.env</code>. Las tablas tienen RLS activado sin políticas a propósito: no agregues políticas.",
+        "<b><code>AUTO_PIPELINE</code> viene apagado</b> porque cada web consume Claude. Actívalo solo si sabes cuánto vas a gastar.",
+        "<b><code>ALLOW_NO_AUTH=true</code> solo en local.</b> Es para desarrollo y Render lo ignora. Nunca lo uses en un servidor."
+      ]
+    },
+    {
+      "id": "errores-frecuentes",
+      "h": "Si algo falla",
+      "tipo": "errores",
+      "p": ["Busca el mensaje que te aparece y ábrelo para ver qué hacer."],
+      "faq": [
+        { "q": "Panel bloqueado: configura DASHBOARD_USER y DASHBOARD_PASSWORD", "a": "Carga las dos variables en el servicio web y redespliega. <code>ALLOW_NO_AUTH=true</code> sirve solo en desarrollo local." },
+        { "q": "Autenticación requerida", "a": "Usuario o contraseña incorrectos. Revisa mayúsculas y espacios, o prueba en una ventana de incógnito." },
+        { "q": "Falta NEW_LEADS_OWNER_USER_ID en tu .env", "a": "Copia el User UID de Supabase → Authentication → Users y cárgalo." },
+        { "q": "SUPABASE_URL and SUPABASE_SERVICE_KEY must be set in your .env file", "a": "Carga las dos desde Project Settings → API (la <code>service_role</code>, no la <code>anon</code>)." },
+        { "q": "¿Has ejecutado src/db/schema-new-business-leads.sql en Supabase?", "a": "Ejecuta los 3 SQL en orden (paso 2). Si actualizaste el repo, vuelve a ejecutar el tercero." },
+        { "q": "Falta la columna demo_all", "a": "Vuelve a ejecutar <code>src/db/schema-new-business-leads.sql</code> en Supabase." },
+        { "q": "Falta ANTHROPIC_API_KEY en tu .env", "a": "Carga <code>ANTHROPIC_API_KEY</code>: Claude es quien escribe las webs." },
+        { "q": "Falta VERCEL_TOKEN en tu .env", "a": "Carga <code>VERCEL_TOKEN</code>: las webs se publican en Vercel." },
+        { "q": "Token de Vercel inválido", "a": "Crea un token nuevo en vercel.com/account/tokens." },
+        { "q": "Vercel: tu cuenta alcanzó el límite de N proyectos", "a": "Borra proyectos viejos en Vercel." },
+        { "q": "Business has not been scraped yet. Run scraping first.", "a": "Pasa primero por la pestaña <b>Scraping</b> y después por <b>Crear webs</b>." },
+        { "q": "Sin email disponible para contactar este negocio", "a": "Ese negocio no tiene email: cárgalo a mano o elige otro." },
+        { "q": "Ya contactado en las últimas 24 horas", "a": "Es la protección contra doble envío. Espera 24 h." },
+        { "q": "Contacto dado de baja o con rebote (lista de supresiones)", "a": "Ese email se dio de baja o rebotó. No se le escribe más, a propósito." },
+        { "q": "Webhook Error en /webhooks/stripe", "a": "El <code>STRIPE_WEBHOOK_SECRET</code> no corresponde a ese endpoint en Stripe. Copia el Signing secret correcto." }
+      ],
+      "nota": "Muchos errores muestran el detalle solo en los logs: Render → tu servicio → <b>Logs</b>."
+    },
+    {
+      "id": "adaptalo",
+      "h": "Adáptalo a tu cliente",
+      "tipo": "adaptar",
+      "lista": [
+        "<b>Nombre, marca y dirección:</b> variables <code>SENDER_NAME</code>, <code>BRAND_NAME</code> y <code>POSTAL_ADDRESS</code> (se leen en <code>src/lib/brand.js</code>).",
+        "<b>Precio de la web:</b> <code>STRIPE_PRICE_AMOUNT</code> (en centavos) y <code>STRIPE_CURRENCY</code>.",
+        "<b>Cómo escribe Claude las webs:</b> <code>src/prompts/generation.js</code> y <code>src/prompts/scraping.js</code> (cómo lee la información del negocio).",
+        "<b>Emails y seguimientos:</b> <code>src/services/resend.js</code>.",
+        "<b>Botón de agendar llamada:</b> <code>CALENDAR_URL</code>.",
+        "<b>Horario del pipeline automático:</b> <code>PIPELINE_TIMEZONE</code>.",
+        "<b>Interfaz del panel:</b> <code>public/index.html</code> y <code>public/app.js</code>."
+      ],
+      "aviso": "Si cambias el precio, el texto \"$497\" también está escrito en <code>src/services/resend.js</code>, <code>src/prompts/generation.js</code>, algunas plantillas de <code>templates/sites/</code> y en <code>public/</code>. Búscalo y cámbialo también ahí.",
+      "nota": "Después de cambiar código, haz commit y push: Render redespliega solo desde tu repo."
+    }
+  ]
+}

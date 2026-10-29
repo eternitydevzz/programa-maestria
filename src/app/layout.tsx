@@ -4,6 +4,7 @@ import "@/styles/base.css";
 import "@/styles/shell.css";
 import "@/styles/classroom.css";
 import "@/styles/sistemas.css";
+import "@/styles/guia-visual.css";
 import "@/styles/comunidad.css";
 import "@/styles/maestro.css";
 import "@/styles/login.css";
