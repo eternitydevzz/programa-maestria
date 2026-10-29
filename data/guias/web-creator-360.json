@@ -1,54 +1,22 @@
 {
-  "resumen": "Un sistema que encuentra negocios sin web en Google Maps, deja que Claude les escriba una, se la envía por email y la cobra con Stripe. Lo instalas copiando y pegando prompts en Claude Code: él hace el trabajo y tú solo inicias sesión y confirmas.",
+  "resumen": "Un sistema que encuentra empresas latinas recién creadas en los registros públicos de EE. UU., deja que Claude les cree directamente su propia web y se la envía por email. Lo instalas copiando y pegando prompts en Claude Code: él hace el trabajo y tú solo inicias sesión, pagas lo que toque y confirmas.",
   "usos": [
-    {
-      "e": "Prospectar",
-      "c": "azul",
-      "t": "Negocios sin web, en automático",
-      "d": "Busca negocios locales en Google Maps con Google Places."
-    },
-    {
-      "e": "Crear",
-      "c": "morado",
-      "t": "Una web hecha para cada negocio",
-      "d": "Claude lee la información del negocio y le escribe su propia web."
-    },
-    {
-      "e": "Enviar",
-      "c": "verde",
-      "t": "Emails y seguimientos",
-      "d": "Le envía su web por email con Resend y hace los seguimientos."
-    },
-    {
-      "e": "Cobrar",
-      "c": "naranja",
-      "t": "Cobro con Stripe",
-      "d": "El negocio paga su web en un checkout de Stripe ($497 por defecto)."
-    }
+    { "e": "Encontrar", "c": "azul", "t": "Empresas latinas recién creadas", "d": "Cada día revisa los registros públicos de empresas nuevas de EE. UU. y se queda con las que tienen señal latina." },
+    { "e": "Crear", "c": "morado", "t": "Una web lista para cada empresa", "d": "Claude les crea directamente su propia web y se publica en internet (en Vercel)." },
+    { "e": "Enviar", "c": "verde", "t": "El email con su web", "d": "Instantly les envía un email con el enlace a su web, desde tus propios buzones." },
+    { "e": "Automático", "c": "naranja", "t": "Funciona solo", "d": "El autopilot busca empresas cada día y envía cada 3 horas. Tú lo enciendes y lo apagas desde el panel." }
   ],
   "necesitas": [
-    {
-      "t": "Claude Code",
-      "d": "Con un plan Pro o superior de Claude. Es donde vas a pegar los prompts."
-    },
-    {
-      "t": "Unas 2 horas",
-      "d": "La primera vez. Puedes parar cuando quieras: hay un prompt para retomar donde lo dejaste."
-    },
-    {
-      "t": "Una tarjeta",
-      "d": "Render (donde vive el sistema), Anthropic y Google Cloud piden un método de pago. Cada web que crea Claude cuesta unos $0.25–0.30."
-    },
-    {
-      "t": "Un email propio",
-      "d": "Para crear las cuentas de los servicios y para enviar los emails a los negocios."
-    }
+    { "t": "Claude Code", "d": "Con un plan Pro o superior de Claude. Es donde vas a pegar los prompts." },
+    { "t": "Tiempo y paciencia", "d": "Unas 2–3 horas para instalarlo. Además, los buzones nuevos necesitan unos días de calentamiento antes de enviar." },
+    { "t": "Una tarjeta", "d": "Render (2 servicios), Anthropic, Instantly, un dominio y Google Workspace son de pago. Los pagos los haces siempre tú." },
+    { "t": "Un email propio", "d": "Para crear las cuentas de todos los servicios." }
   ],
   "pasos": [
     {
       "id": "descarga",
       "h": "Descarga el sistema",
-      "porque": "Claude baja el código a tu computadora y deja todo preparado para configurarlo.",
+      "porque": "Claude baja el código desde el repo a tu computadora y deja todo preparado para configurarlo.",
       "prompt": "Quiero instalar el sistema {{NOMBRE}}. Crea una carpeta llamada sistemas-maestria en mi Escritorio (si no existe) y descarga dentro el repositorio {{REPO}}. Después, dentro de la carpeta del sistema, instala sus dependencias con npm install y crea el archivo .env copiando .env.example. Cuando termines, explícame en 3 frases sencillas qué has hecho.",
       "veras": "En tu Escritorio aparece la carpeta sistemas-maestria/{{CARPETA}} y Claude te resume lo que hizo."
     },
@@ -57,28 +25,44 @@
       "h": "Crea tus cuentas",
       "porque": "El sistema usa varios servicios de internet. Claude te abre cada página y tú solo te registras.",
       "tu": "Crea cada cuenta tú mismo y escribe «listo» en Claude cuando termines. Tus contraseñas y tu tarjeta las pones siempre tú.",
-      "prompt": "Usa el navegador de Playwright para abrirme, una por una, la página para crear cuenta o iniciar sesión en estos servicios: GitHub, Supabase, Render, Anthropic Console (console.anthropic.com), Google Cloud Console y Resend. En cada una, espera a que yo cree la cuenta o inicie sesión y te escriba «listo» antes de pasar a la siguiente. Nunca escribas tú mis contraseñas ni mis datos de pago.",
+      "prompt": "Usa el navegador de Playwright para abrirme, una por una, la página para crear cuenta o iniciar sesión en estos servicios: GitHub, Supabase, Render, Anthropic Console (console.anthropic.com), Vercel e Instantly. En cada una, espera a que yo cree la cuenta o inicie sesión y te escriba «listo» antes de pasar a la siguiente. Nunca escribas tú mis contraseñas ni mis datos de pago.",
       "veras": "Tienes la sesión iniciada en los 6 servicios dentro del navegador de Claude."
+    },
+    {
+      "id": "buzones",
+      "h": "Prepara tus buzones de envío",
+      "porque": "Instantly envía los emails desde buzones de Google Workspace con tu propio dominio. Los buzones nuevos se «calientan» unos días para que tus emails no acaben en spam.",
+      "tu": "Tú pagas el dominio, Google Workspace y el plan de Instantly cuando Claude te avise.",
+      "prompt": "Quiero enviar emails con Instantly y no tengo nada preparado. Explícame con palabras simples qué necesito (un dominio, buzones de Google Workspace y el calentamiento o warm-up) y si me conviene usar un dominio distinto del principal. Después, guíame paso a paso con el navegador de Playwright para:\n1. Comprar un dominio parecido a mi marca: [TU MARCA].\n2. Crear 2 o 3 buzones de Google Workspace con ese dominio.\n3. Conectar esos buzones a Instantly y activar su calentamiento (warm-up).\nCada vez que haya que pagar o elegir un plan, para y avísame: los pagos los hago yo.",
+      "veras": "En Instantly aparecen tus buzones conectados y con el calentamiento activado.",
+      "aviso": "El calentamiento tarda unos días. Mientras tanto puedes seguir con los demás pasos: no enviaremos nada de verdad hasta el último."
     },
     {
       "id": "base-de-datos",
       "h": "Crea la base de datos",
-      "porque": "Es donde el sistema guarda los negocios, las webs y los emails. Se crea en Supabase.",
+      "porque": "Es donde el sistema guarda las empresas, sus webs y el estado de cada email. Se crea en Supabase.",
       "prompt": "Con el navegador de Playwright, entra en Supabase y crea un proyecto nuevo llamado {{CARPETA}}. Para la contraseña de la base de datos, genera una segura y enséñamela una sola vez para que la guarde. Cuando el proyecto esté listo:\n1. Abre el SQL Editor y ejecuta, en este orden y uno por uno, el contenido de estos archivos de mi carpeta: src/db/schema.sql, src/db/schema-saas.sql y src/db/schema-new-business-leads.sql.\n2. En Authentication → Users crea un usuario con mi email [TU EMAIL] y copia su User UID.\n3. En Project Settings → API copia la Project URL y la clave service_role.\nGuarda esos datos en mi archivo .env como NEW_LEADS_OWNER_USER_ID, SUPABASE_URL y SUPABASE_SERVICE_KEY. No me muestres la clave service_role en el chat.",
       "veras": "Claude te confirma que ejecutó los 3 archivos y que guardó los 3 datos en el .env."
     },
     {
       "id": "claves",
       "h": "Consigue las claves de los servicios",
-      "porque": "Las claves conectan el sistema con Claude (para escribir las webs), con Google Maps (para buscar negocios) y con Resend (para enviar emails).",
-      "tu": "Anthropic y Google Cloud te pedirán añadir un método de pago: hazlo tú cuando Claude te avise.",
-      "prompt": "Ahora vamos a rellenar mi archivo .env. Usa el navegador de Playwright (ya inicié sesión en todo) y guarda cada valor en el .env sin enseñarme las claves en el chat:\n1. ANTHROPIC_API_KEY: en console.anthropic.com → API Keys → Create Key.\n2. GOOGLE_PLACES_API_KEY: en Google Cloud Console crea un proyecto si no tengo, habilita Places API y crea una API key en Credentials.\n3. RESEND_API_KEY: en resend.com → API Keys.\n4. RESEND_FROM_EMAIL: un email de un dominio verificado en Resend. Si no tengo ningún dominio verificado, para y explícame con palabras simples qué tengo que hacer.\n5. DASHBOARD_USER y DASHBOARD_PASSWORD: invéntate un usuario y una contraseña larga y única, y enséñamelos una sola vez para que los apunte.\n6. Deja OUTREACH_DRY_RUN=true y SAAS_MODE=false.\nAl final dime qué variables quedaron rellenas y cuáles faltan.",
-      "veras": "Claude te dice que están todas las claves obligatorias y te enseña tu usuario y contraseña del panel. Apúntalos."
+      "porque": "Las claves conectan el sistema con Claude (que crea las webs), con Vercel (que las publica) y con Instantly (que envía los emails).",
+      "tu": "Anthropic te pedirá añadir un método de pago para usar su API: hazlo tú cuando Claude te avise.",
+      "prompt": "Ahora vamos a rellenar mi archivo .env. Usa el navegador de Playwright (ya inicié sesión en todo) y guarda cada valor en el .env sin enseñarme las claves en el chat:\n1. ANTHROPIC_API_KEY: en console.anthropic.com → API Keys → Create Key.\n2. VERCEL_TOKEN: en vercel.com/account/tokens crea un token nuevo.\n3. INSTANTLY_API_KEY: en Instantly → Settings → Integrations → API keys, crea una clave de la API v2 con permiso (scope) «leads».\n4. DASHBOARD_USER y DASHBOARD_PASSWORD: invéntate un usuario y una contraseña larga y única, y enséñamelos una sola vez para que los apunte.\n5. Pon LEAD_DEMOS=true y OUTREACH_DRY_RUN=true (en minúsculas, exactamente así).\n6. Si en el .env existe una línea SAAS_MODE, bórrala entera: con cualquier valor se activa.\nAl final dime qué variables quedaron rellenas y cuáles faltan.",
+      "veras": "Claude te dice que están las claves y te enseña tu usuario y contraseña del panel. Apúntalos."
+    },
+    {
+      "id": "campana",
+      "h": "Crea la campaña de emails",
+      "porque": "La campaña de Instantly guarda el texto del email que recibe cada empresa, con el enlace a su web.",
+      "prompt": "Dentro de la carpeta del sistema, ejecuta npm run leads:email-template -- --demo para sacar el texto del email que lleva el enlace a la web de cada empresa. Después, con el navegador de Playwright, crea en Instantly una campaña nueva llamada {{NOMBRE}}, pega el asunto y el cuerpo tal cual (con sus {{variables}}), asígnale mis buzones y copia el ID de la campaña (sale en la URL) en mi .env como INSTANTLY_CAMPAIGN_ID. No actives la campaña todavía: lo haremos en el último paso.",
+      "veras": "En Instantly tienes la campaña creada, en pausa, con el texto del email y tus buzones."
     },
     {
       "id": "prueba-local",
       "h": "Pruébalo en tu computadora",
-      "porque": "Antes de subirlo a internet, comprobamos que todo funciona en tu computadora.",
+      "porque": "Antes de subirlo a internet, comprobamos que el panel funciona en tu computadora.",
       "prompt": "Arranca el sistema con npm run dev. Abre http://localhost:3001 con el navegador de Playwright, entra con el usuario y la contraseña de mi .env y comprueba que http://localhost:3001/health devuelve status ok. Dime con palabras simples si todo funciona o qué falla, y arréglalo si puedes.",
       "veras": "Se abre el panel en el navegador de Claude y él te confirma que todo está ok."
     },
@@ -93,311 +77,90 @@
     {
       "id": "render",
       "h": "Publícalo en internet",
-      "porque": "Render pone el sistema en internet para que funcione las 24 horas, aunque apagues tu computadora.",
-      "tu": "Si Render te pide elegir un plan o poner la tarjeta, hazlo tú (el sistema usa el plan Starter, que es de pago).",
-      "prompt": "Con el navegador de Playwright, entra en Render y crea un New → Web Service con mi repositorio {{CARPETA}}. Build command: npm install. Start command: node src/index.js. En Environment copia todas las variables de mi archivo .env (menos PORT y NODE_ENV, que las pone Render). Si Render me pide elegir plan o pagar, para y avísame. Cuando termine el primer deploy, copia la URL pública (la que acaba en onrender.com), guárdala en Render como BASE_URL (sin / al final) y haz Manual Deploy.",
-      "veras": "Claude te da la dirección de tu panel en internet (algo como https://….onrender.com)."
+      "porque": "Necesitas 2 servicios en Render: el panel, donde controlas todo, y el servidor de campaña, que trabaja solo las 24 horas y abre la página que ve cada empresa.",
+      "tu": "Render te pedirá elegir el plan Starter (de pago) para cada servicio: hazlo tú cuando Claude te avise.",
+      "prompt": "Con el navegador de Playwright, entra en Render y crea 2 servicios con New → Web Service, uno a uno (no uses Blueprint), los dos con mi repositorio {{CARPETA}}:\n1. El panel: nombre {{CARPETA}}. Build command: npm install. Start command: node src/index.js. En Environment copia todas las variables de mi .env, menos PORT, NODE_ENV y SAAS_MODE.\n2. El servidor de campaña: nombre {{CARPETA}}-campaign. Build command: npm install --omit=dev. Start command: node src/campaign-server.js. En Environment pon solo: SUPABASE_URL, SUPABASE_SERVICE_KEY, NEW_LEADS_OWNER_USER_ID, INSTANTLY_API_KEY, INSTANTLY_CAMPAIGN_ID, ANTHROPIC_API_KEY, VERCEL_TOKEN, LEAD_DEMOS=true y OUTREACH_DRY_RUN=true.\nCuando terminen los primeros deploys: guarda la URL pública del panel como BASE_URL en el panel (sin / al final), guarda la URL pública del servidor de campaña como CAMPAIGN_PUBLIC_URL en los 2 servicios y haz Manual Deploy de los dos. Si Render me pide elegir plan o pagar, para y avísame.",
+      "veras": "Claude te da las 2 direcciones (acaban en onrender.com) y te confirma que las dos responden en /health."
     },
     {
       "id": "prueba-real",
       "h": "Haz tu primera prueba",
-      "porque": "El sistema viene en modo prueba: hace todo el proceso pero no envía ningún email de verdad. Así ves que funciona sin riesgo.",
-      "prompt": "Abre mi panel publicado con el navegador de Playwright y entra con mi usuario. En Prospección busca 3 negocios, crea sus webs y envía un lote desde Enviar. Como está en modo prueba no sale ningún email: revisa en Render → Logs que aparezca la línea [dry-run] y explícame con palabras simples qué ha pasado.",
-      "veras": "Claude te enseña las webs creadas y te confirma que en los logs aparece [dry-run]."
+      "porque": "El sistema está en modo prueba: hace todo el proceso pero no le pasa nada a Instantly, así que no sale ningún email. Así ves que funciona sin riesgo.",
+      "prompt": "Abre mi panel publicado con el navegador de Playwright y entra con mi usuario. En Fuentes trae unas pocas empresas nuevas del registro y, en Envío, envía un lote pequeño. Como está en modo prueba no sale ningún email: comprueba en Render → Logs del panel que aparece la línea [dry-run] y que se crearon las webs de esas empresas. Explícame con palabras simples qué ha pasado y enséñame una de las webs.",
+      "veras": "Claude te enseña la web de una empresa y te confirma que en los logs aparece [dry-run]."
     },
     {
-      "id": "envios-reales",
-      "h": "Activa los envíos reales",
-      "porque": "Cuando la prueba sale bien, quitas el modo prueba y el sistema empieza a enviar emails de verdad.",
-      "prompt": "Ya probé todo y quiero activar los envíos reales. En Render: pon mi dirección postal [TU DIRECCIÓN POSTAL: calle, ciudad, estado y código postal] en POSTAL_ADDRESS, cambia OUTREACH_DRY_RUN a false y haz un redeploy. Confírmame cuando esté hecho.",
-      "aviso": "Hazlo solo cuando la prueba anterior haya salido bien. La dirección postal es obligatoria: la exige la ley de EE. UU. en cada email comercial."
+      "id": "encender",
+      "h": "Enciende el autopilot",
+      "porque": "Cuando la prueba sale bien y tus buzones ya están calentados, quitas el modo prueba y el sistema empieza a trabajar solo.",
+      "prompt": "Ya probé todo y mis buzones están calentados. Con el navegador de Playwright:\n1. En Instantly activa la campaña {{NOMBRE}}.\n2. En Render cambia OUTREACH_DRY_RUN a false en los 2 servicios y haz un redeploy de los dos.\n3. En mi panel, pestaña Envío, enciende el autopilot y pon que envíe [TU NÚMERO DE EMPRESAS POR TANDA] empresas por tanda.\nConfírmame cuando esté todo hecho.",
+      "aviso": "Hazlo solo cuando la prueba anterior haya salido bien y el calentamiento de tus buzones haya terminado."
     }
   ],
-  "siFalla": "Me ha salido este error mientras instalaba {{NOMBRE}}: [PEGA AQUÍ EL ERROR]. Revisa el código del sistema, mi archivo .env y, si ya está publicado, los logs de Render. Explícame en una frase qué pasa y arréglalo.",
+  "siFalla": "Me ha salido este error mientras instalaba {{NOMBRE}}: [PEGA AQUÍ EL ERROR]. Revisa el código del sistema, mi archivo .env y, si ya está publicado, los logs de mis 2 servicios en Render. Explícame en una frase qué pasa y arréglalo.",
   "reglas": [
     "<b>Tu archivo .env es como las llaves de tu casa:</b> nunca lo subas a GitHub ni se lo pases a nadie.",
-    "<b>Empieza siempre en modo prueba.</b> No sale ningún email hasta que tú lo actives en el último paso.",
-    "<b>Cada web gasta dinero de Claude</b> (unos $0.25–0.30). No actives <code>AUTO_PIPELINE</code> si no sabes cuánto vas a gastar.",
-    "<b>Nunca actives <code>SAAS_MODE</code>:</b> es experimental y mezcla los datos de todos los usuarios.",
-    "<b>Usa una contraseña larga para tu panel.</b> Con ella, nadie más puede ver tus negocios ni enviar emails."
+    "<b>El modo prueba depende de una sola línea.</b> <code>OUTREACH_DRY_RUN=true</code> en los 2 servicios. Si esa línea falta, el sistema envía de verdad.",
+    "<b>No crees la variable <code>SAAS_MODE</code>.</b> Con cualquier valor, aunque pongas «false», se activa.",
+    "<b>Calienta tus buzones antes de enviar.</b> Si envías desde buzones nuevos, tus emails acaban en spam.",
+    "<b>Usa una contraseña larga para tu panel.</b> Con ella, nadie más puede ver tus empresas ni enviar emails."
   ],
   "detalles": [
     {
-      "id": "paso-3-variables",
-      "h": "Prepara las variables de entorno",
+      "id": "variables",
+      "h": "Las variables de entorno",
       "tipo": "variables",
-      "p": [
-        "Son los datos que el panel necesita para conectarse a cada servicio. Ten a mano al menos las <b>obligatorias</b> antes de seguir."
-      ],
+      "p": ["Son los datos que guarda el archivo <code>.env</code> y que pones en Render. Claude las rellena por ti en los pasos 4, 5, 6 y 9."],
       "tarjetas": [
-        {
-          "t": "DASHBOARD_USER",
-          "mono": true,
-          "etq": "Obligatoria",
-          "d": "Usuario del login del panel. Sin él, el panel responde 503.",
-          "extra": "Lo inventas tú."
-        },
-        {
-          "t": "DASHBOARD_PASSWORD",
-          "mono": true,
-          "etq": "Obligatoria",
-          "d": "Contraseña del panel.",
-          "extra": "La inventas tú: larga y única."
-        },
-        {
-          "t": "SUPABASE_URL",
-          "mono": true,
-          "etq": "Obligatoria",
-          "d": "URL del proyecto.",
-          "extra": "Supabase → Project Settings → API → Project URL."
-        },
-        {
-          "t": "SUPABASE_SERVICE_KEY",
-          "mono": true,
-          "etq": "Obligatoria",
-          "d": "Clave de servidor. Secreta.",
-          "extra": "Supabase → Project Settings → API → <code>service_role</code>."
-        },
-        {
-          "t": "NEW_LEADS_OWNER_USER_ID",
-          "mono": true,
-          "etq": "Obligatoria",
-          "d": "UUID de tu usuario; cada lead lo lleva.",
-          "extra": "Supabase → Authentication → Users → User UID."
-        },
-        {
-          "t": "BASE_URL",
-          "mono": true,
-          "etq": "Obligatoria",
-          "d": "URL pública del panel: links de preview, checkout y Stripe.",
-          "extra": "La URL <code>https://...onrender.com</code> de tu servicio, sin <code>/</code> al final."
-        },
-        {
-          "t": "ANTHROPIC_API_KEY",
-          "mono": true,
-          "etq": "Para crear webs",
-          "d": "Claude escribe y analiza.",
-          "extra": "console.anthropic.com → API Keys → Create Key."
-        },
-        {
-          "t": "GOOGLE_PLACES_API_KEY",
-          "mono": true,
-          "etq": "Para Google Maps",
-          "d": "Búsqueda de negocios.",
-          "extra": "Google Cloud Console → habilita Places API → Credentials → Create API key."
-        },
-        {
-          "t": "RESEND_API_KEY",
-          "mono": true,
-          "etq": "Para Google Maps",
-          "d": "Envío de emails.",
-          "extra": "resend.com → API Keys."
-        },
-        {
-          "t": "RESEND_FROM_EMAIL",
-          "mono": true,
-          "etq": "Con Resend",
-          "d": "Remitente. Tiene que ser de un dominio verificado en Resend.",
-          "extra": "Resend → Domains."
-        },
-        {
-          "t": "POSTAL_ADDRESS",
-          "mono": true,
-          "etq": "Antes de enviar",
-          "d": "Dirección postal al pie del email (la exige la ley CAN-SPAM de EE. UU.).",
-          "extra": "Tu dirección física o casilla postal (calle, ciudad, estado, ZIP)."
-        },
-        {
-          "t": "OUTREACH_DRY_RUN",
-          "mono": true,
-          "etq": "Opcional",
-          "d": "<code>true</code> = modo prueba, no sale nada. Viene en <code>true</code>.",
-          "extra": "Lo pasas a <code>false</code> cuando hayas probado todo."
-        },
-        {
-          "t": "SENDER_NAME",
-          "mono": true,
-          "etq": "Opcional",
-          "d": "Tu nombre en la firma. Por defecto <code>Tu Nombre</code>.",
-          "extra": "Lo escribes tú."
-        },
-        {
-          "t": "BRAND_NAME",
-          "mono": true,
-          "etq": "Opcional",
-          "d": "Tu marca (firma y texto de consentimiento de llamada). Por defecto <code>Tu Marca</code>.",
-          "extra": "Lo escribes tú."
-        },
-        {
-          "t": "VERCEL_TOKEN",
-          "mono": true,
-          "etq": "Con Vercel",
-          "d": "Publica webs en Vercel.",
-          "extra": "vercel.com/account/tokens."
-        },
-        {
-          "t": "VERCEL_SCOPE",
-          "mono": true,
-          "etq": "Opcional",
-          "d": "Equipo de Vercel. Vacío = cuenta personal.",
-          "extra": "El slug de tu team en Vercel."
-        },
-        {
-          "t": "STRIPE_SECRET_KEY",
-          "mono": true,
-          "etq": "Opcional",
-          "d": "Cobros.",
-          "extra": "Stripe → Developers → API keys."
-        },
-        {
-          "t": "STRIPE_WEBHOOK_SECRET",
-          "mono": true,
-          "etq": "Con Stripe",
-          "d": "Verifica el webhook <code>/webhooks/stripe</code>.",
-          "extra": "Stripe → Developers → Webhooks → endpoint <code>TU_BASE_URL/webhooks/stripe</code> → Signing secret (<code>whsec_...</code>)."
-        },
-        {
-          "t": "STRIPE_PRICE_AMOUNT",
-          "mono": true,
-          "etq": "Opcional",
-          "d": "Precio en centavos. Por defecto <code>49700</code> ($497)."
-        },
-        {
-          "t": "STRIPE_CURRENCY",
-          "mono": true,
-          "etq": "Opcional",
-          "d": "Moneda. Por defecto <code>usd</code>."
-        },
-        {
-          "t": "CALENDAR_URL",
-          "mono": true,
-          "etq": "Opcional",
-          "d": "Link de agenda para el botón de llamada en webs y emails. Sin él, el botón no aparece.",
-          "extra": "Tu Calendly o similar."
-        },
-        {
-          "t": "TELEGRAM_BOT_TOKEN",
-          "mono": true,
-          "etq": "Opcional",
-          "d": "Bot para avisos.",
-          "extra": "Telegram → @BotFather → <code>/newbot</code>."
-        },
-        {
-          "t": "TELEGRAM_CHAT_ID",
-          "mono": true,
-          "etq": "Opcional",
-          "d": "Tu chat.",
-          "extra": "Envíale un mensaje al bot y ejecuta <code>npm run telegram:setup</code> en tu computadora."
-        },
-        {
-          "t": "AUTO_PIPELINE",
-          "mono": true,
-          "etq": "Opcional",
-          "d": "<code>true</code> = pipeline automático de Google Maps cada 30 min. Cuesta dinero.",
-          "extra": "Viene apagado."
-        },
-        {
-          "t": "PIPELINE_TIMEZONE",
-          "mono": true,
-          "etq": "Opcional",
-          "d": "Zona horaria del pipeline.",
-          "extra": "Nombre IANA, por ejemplo <code>America/New_York</code>."
-        },
-        {
-          "t": "SAAS_MODE",
-          "mono": true,
-          "etq": "Déjala en false",
-          "d": "Modo SaaS experimental. No lo actives."
-        }
-      ],
-      "nota": "<code>PORT</code> y <code>NODE_ENV</code> las maneja Render: no las toques. <code>SUPABASE_ANON_KEY</code>, <code>ADMIN_EMAILS</code> y las <code>STRIPE_*_MONTHLY/ANNUAL</code> son solo para el modo SaaS: déjalas vacías."
+        { "t": "DASHBOARD_USER", "mono": true, "etq": "Obligatoria", "d": "Usuario del login del panel. Sin él, el panel responde 503.", "extra": "Lo inventas tú." },
+        { "t": "DASHBOARD_PASSWORD", "mono": true, "etq": "Obligatoria", "d": "Contraseña del panel.", "extra": "La inventas tú: larga y única." },
+        { "t": "SUPABASE_URL", "mono": true, "etq": "Obligatoria", "d": "URL del proyecto. Va en los 2 servicios.", "extra": "Supabase → Project Settings → API → Project URL." },
+        { "t": "SUPABASE_SERVICE_KEY", "mono": true, "etq": "Obligatoria", "d": "Clave de servidor. Secreta. Va en los 2 servicios.", "extra": "Supabase → Project Settings → API → <code>service_role</code>." },
+        { "t": "NEW_LEADS_OWNER_USER_ID", "mono": true, "etq": "Obligatoria", "d": "UUID de tu usuario; cada empresa lo lleva. Va en los 2 servicios.", "extra": "Supabase → Authentication → Users → User UID." },
+        { "t": "BASE_URL", "mono": true, "etq": "Obligatoria", "d": "URL pública del panel.", "extra": "La URL <code>https://...onrender.com</code> del panel, sin <code>/</code> al final." },
+        { "t": "ANTHROPIC_API_KEY", "mono": true, "etq": "Obligatoria", "d": "Claude crea los textos de cada web.", "extra": "console.anthropic.com → API Keys → Create Key." },
+        { "t": "VERCEL_TOKEN", "mono": true, "etq": "Obligatoria", "d": "Publica las webs de las empresas en Vercel.", "extra": "vercel.com/account/tokens." },
+        { "t": "VERCEL_SCOPE", "mono": true, "etq": "Opcional", "d": "Equipo de Vercel. Vacío = cuenta personal." },
+        { "t": "INSTANTLY_API_KEY", "mono": true, "etq": "Obligatoria", "d": "Conecta con Instantly para enviar los emails.", "extra": "Instantly → Settings → Integrations → API keys (API v2, scope «leads»)." },
+        { "t": "INSTANTLY_CAMPAIGN_ID", "mono": true, "etq": "Obligatoria", "d": "ID de la campaña que guarda el texto del email.", "extra": "Instantly → abre la campaña → el ID sale en la URL." },
+        { "t": "CAMPAIGN_PUBLIC_URL", "mono": true, "etq": "Obligatoria", "d": "URL https del servidor de campaña. Los enlaces de los emails apuntan ahí. Va en los 2 servicios.", "extra": "La URL <code>https://...onrender.com</code> del servicio <code>-campaign</code>." },
+        { "t": "LEAD_DEMOS", "mono": true, "etq": "Pon true", "d": "<code>true</code> = cada empresa recibe su propia web antes del email." },
+        { "t": "OUTREACH_DRY_RUN", "mono": true, "etq": "true hasta probar", "d": "<code>true</code> = modo prueba, no sale nada. Si falta, se envía de verdad. Va en los 2 servicios." },
+        { "t": "SOCRATA_APP_TOKEN", "mono": true, "etq": "Opcional", "d": "Evita el límite de peticiones al descargar el registro público. Es gratis." },
+        { "t": "TELEGRAM_BOT_TOKEN", "mono": true, "etq": "Opcional", "d": "Bot para recibir avisos en el celular cuando una empresa pide llamada o responde.", "extra": "Telegram → @BotFather → <code>/newbot</code>." },
+        { "t": "TELEGRAM_CHAT_ID", "mono": true, "etq": "Opcional", "d": "Tu chat de Telegram.", "extra": "Envíale un mensaje al bot y ejecuta <code>npm run telegram:setup</code>." },
+        { "t": "SAAS_MODE", "mono": true, "etq": "No la crees", "d": "Con cualquier valor se activa el modo SaaS. Déjala fuera." }
+      ]
     },
     {
-      "id": "errores-frecuentes",
-      "h": "Si algo falla",
+      "id": "errores",
+      "h": "Errores conocidos",
       "tipo": "errores",
-      "p": [
-        "Busca el mensaje que te aparece y ábrelo para ver qué hacer."
-      ],
+      "p": ["Lo más fácil es pegar el error en el prompt de «¿Algo salió mal?». Estos son los más comunes:"],
       "faq": [
-        {
-          "q": "Panel bloqueado: configura DASHBOARD_USER y DASHBOARD_PASSWORD",
-          "a": "Carga las dos variables en el servicio web y redespliega. <code>ALLOW_NO_AUTH=true</code> sirve solo en desarrollo local."
-        },
-        {
-          "q": "Autenticación requerida",
-          "a": "Usuario o contraseña incorrectos. Revisa mayúsculas y espacios, o prueba en una ventana de incógnito."
-        },
-        {
-          "q": "Falta NEW_LEADS_OWNER_USER_ID en tu .env",
-          "a": "Copia el User UID de Supabase → Authentication → Users y cárgalo."
-        },
-        {
-          "q": "SUPABASE_URL and SUPABASE_SERVICE_KEY must be set in your .env file",
-          "a": "Carga las dos desde Project Settings → API (la <code>service_role</code>, no la <code>anon</code>)."
-        },
-        {
-          "q": "¿Has ejecutado src/db/schema-new-business-leads.sql en Supabase?",
-          "a": "Ejecuta los 3 SQL en orden (paso 2). Si actualizaste el repo, vuelve a ejecutar el tercero."
-        },
-        {
-          "q": "Falta la columna demo_all",
-          "a": "Vuelve a ejecutar <code>src/db/schema-new-business-leads.sql</code> en Supabase."
-        },
-        {
-          "q": "Falta ANTHROPIC_API_KEY en tu .env",
-          "a": "Carga <code>ANTHROPIC_API_KEY</code>: Claude es quien escribe las webs."
-        },
-        {
-          "q": "Falta VERCEL_TOKEN en tu .env",
-          "a": "Carga <code>VERCEL_TOKEN</code>: las webs se publican en Vercel."
-        },
-        {
-          "q": "Token de Vercel inválido",
-          "a": "Crea un token nuevo en vercel.com/account/tokens."
-        },
-        {
-          "q": "Vercel: tu cuenta alcanzó el límite de N proyectos",
-          "a": "Borra proyectos viejos en Vercel."
-        },
-        {
-          "q": "Business has not been scraped yet. Run scraping first.",
-          "a": "Pasa primero por la pestaña <b>Scraping</b> y después por <b>Crear webs</b>."
-        },
-        {
-          "q": "Sin email disponible para contactar este negocio",
-          "a": "Ese negocio no tiene email: cárgalo a mano o elige otro."
-        },
-        {
-          "q": "Ya contactado en las últimas 24 horas",
-          "a": "Es la protección contra doble envío. Espera 24 h."
-        },
-        {
-          "q": "Contacto dado de baja o con rebote (lista de supresiones)",
-          "a": "Ese email se dio de baja o rebotó. No se le escribe más, a propósito."
-        },
-        {
-          "q": "Webhook Error en /webhooks/stripe",
-          "a": "El <code>STRIPE_WEBHOOK_SECRET</code> no corresponde a ese endpoint en Stripe. Copia el Signing secret correcto."
-        }
-      ],
-      "nota": "Muchos errores muestran el detalle solo en los logs: Render → tu servicio → <b>Logs</b>."
+        { "q": "Panel bloqueado: configura DASHBOARD_USER y DASHBOARD_PASSWORD", "a": "Carga las dos variables en el panel de Render y redespliega." },
+        { "q": "Autenticación requerida", "a": "Usuario o contraseña incorrectos. Revisa mayúsculas y espacios, o prueba en una ventana de incógnito." },
+        { "q": "Falta NEW_LEADS_OWNER_USER_ID", "a": "Copia el User UID de Supabase → Authentication → Users y cárgalo en los 2 servicios." },
+        { "q": "SUPABASE_URL and SUPABASE_SERVICE_KEY must be set in your .env file", "a": "Carga las dos desde Project Settings → API (la <code>service_role</code>, no la <code>anon</code>)." },
+        { "q": "¿Has ejecutado src/db/schema-new-business-leads.sql en Supabase?", "a": "Ejecuta los 3 SQL en orden (paso 4). Si actualizaste el repo, vuelve a ejecutar el tercero." },
+        { "q": "Falta la columna demo_all", "a": "Vuelve a ejecutar <code>src/db/schema-new-business-leads.sql</code> en Supabase." },
+        { "q": "Falta ANTHROPIC_API_KEY o VERCEL_TOKEN", "a": "Las dos hacen falta para crear y publicar las webs (<code>LEAD_DEMOS=true</code>). Cárgalas en los 2 servicios." },
+        { "q": "Vercel: tu cuenta alcanzó el límite de proyectos", "a": "Borra proyectos viejos en Vercel." },
+        { "q": "Configuración incompleta para enviar leads a Instantly", "a": "Revisa la variable que nombra el mensaje. <code>INSTANTLY_CAMPAIGN_ID</code> tiene que ser un UUID y <code>CAMPAIGN_PUBLIC_URL</code> tiene que empezar por <code>https://</code>." },
+        { "q": "Instantly respondió 401", "a": "La clave está mal copiada o no tiene el permiso «leads». Crea una API key v2 nueva con ese permiso." },
+        { "q": "Contacto dado de baja o con rebote (lista de supresiones)", "a": "Ese email se dio de baja o rebotó. No se le escribe más, a propósito." }
+      ]
     },
     {
       "id": "adaptalo",
-      "h": "Adáptalo a tu cliente",
+      "h": "Adáptalo a tu marca",
       "tipo": "adaptar",
       "lista": [
-        "<b>Nombre, marca y dirección:</b> variables <code>SENDER_NAME</code>, <code>BRAND_NAME</code> y <code>POSTAL_ADDRESS</code> (se leen en <code>src/lib/brand.js</code>).",
-        "<b>Precio de la web:</b> <code>STRIPE_PRICE_AMOUNT</code> (en centavos) y <code>STRIPE_CURRENCY</code>.",
-        "<b>Cómo escribe Claude las webs:</b> <code>src/prompts/generation.js</code> y <code>src/prompts/scraping.js</code> (cómo lee la información del negocio).",
-        "<b>Emails y seguimientos:</b> <code>src/services/resend.js</code>.",
-        "<b>Botón de agendar llamada:</b> <code>CALENDAR_URL</code>.",
-        "<b>Horario del pipeline automático:</b> <code>PIPELINE_TIMEZONE</code>.",
-        "<b>Interfaz del panel:</b> <code>public/index.html</code> y <code>public/app.js</code>."
+        "<b>Texto del email:</b> <code>src/prompts/newBusinessEmails.js</code>. Después saca el texto final con <code>npm run leads:email-template -- --demo</code> y pégalo en Instantly.",
+        "<b>Plantillas de las webs:</b> <code>templates/sites/</code>, una por tipo de negocio. Cuál usa cada uno se decide en <code>src/sitegen/templates.js</code>.",
+        "<b>Interfaz del panel:</b> <code>public/</code>."
       ],
-      "aviso": "Si cambias el precio, el texto \"$497\" también está escrito en <code>src/services/resend.js</code>, <code>src/prompts/generation.js</code>, algunas plantillas de <code>templates/sites/</code> y en <code>public/</code>. Búscalo y cámbialo también ahí.",
-      "nota": "Después de cambiar código, haz commit y push: Render redespliega solo desde tu repo."
+      "nota": "Pídeselo a Claude: «Cambia el texto del email para que suene a mi marca [TU MARCA]» y él lo hace y lo sube a GitHub. Render se actualiza solo."
     }
   ]
 }
