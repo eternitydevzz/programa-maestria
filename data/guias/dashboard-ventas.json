@@ -1,0 +1,134 @@
+{
+  "resumen": "Un panel para dirigir la parte comercial de un negocio online: todos tus leads en un CRM, tu equipo de callers y closers, el reparto de leads, las ventas, las comisiones y los pagos pendientes. Lo instalas copiando y pegando prompts en Claude Code: él hace el trabajo y tú solo inicias sesión y confirmas.",
+  "usos": [
+    { "e": "CRM", "c": "azul", "t": "Todos tus leads en un sitio", "d": "Pipelines con columnas, como en GoHighLevel. Subes tus leads con un CSV y no se duplican." },
+    { "e": "Equipo", "c": "morado", "t": "Callers y closers", "d": "Cada uno con su rol, su horario, sus leads y su reporte de fin de día. El reparto de leads puede ser automático." },
+    { "e": "Finanzas", "c": "verde", "t": "Ventas, comisiones y pagos", "d": "Comisiones por tramos, pagos pendientes de las ventas en cuotas y liquidaciones de cada persona." },
+    { "e": "IA", "c": "naranja", "t": "Análisis de llamadas (opcional)", "d": "Claude analiza las llamadas de ventas, puntúa y responde como coach dentro de la ficha de cada lead." }
+  ],
+  "necesitas": [
+    { "t": "Claude Code", "d": "Con un plan Pro o superior de Claude. Es donde vas a pegar los prompts." },
+    { "t": "Alrededor de una hora", "d": "Puedes parar cuando quieras: hay un prompt para retomar donde lo dejaste." },
+    { "t": "3 cuentas gratuitas", "d": "GitHub, Supabase y Vercel. La IA (Claude y Deepgram) es opcional y se paga por uso." },
+    { "t": "Los datos de tu negocio", "d": "Su nombre, qué vendes (tus productos o programas) y quién hay en tu equipo." }
+  ],
+  "pasos": [
+    {
+      "id": "descarga",
+      "h": "Descarga el sistema",
+      "porque": "Claude baja el código desde el repo a tu computadora y deja todo preparado para configurarlo.",
+      "prompt": "Quiero instalar el sistema {{NOMBRE}}. Crea una carpeta llamada sistemas-maestria en mi Escritorio (si no existe) y descarga dentro el repositorio {{REPO}}. Después, dentro de la carpeta del sistema, instala sus dependencias con npm install y crea el archivo .env.local copiando .env.example. Cuando termines, explícame en 3 frases sencillas qué has hecho.",
+      "veras": "En tu Escritorio aparece la carpeta sistemas-maestria/{{CARPETA}} y Claude te resume lo que hizo."
+    },
+    {
+      "id": "cuentas",
+      "h": "Crea tus cuentas",
+      "porque": "El sistema usa 3 servicios gratuitos: GitHub guarda el código, Supabase guarda los datos y Vercel lo pone en internet.",
+      "tu": "Crea cada cuenta tú mismo y escribe «listo» en Claude cuando termines. Tus contraseñas las pones siempre tú.",
+      "prompt": "Usa el navegador de Playwright para abrirme, una por una, la página para crear cuenta o iniciar sesión en GitHub, Supabase y Vercel (en Vercel, entra con mi cuenta de GitHub). En cada una, espera a que yo cree la cuenta o inicie sesión y te escriba «listo» antes de pasar a la siguiente. Nunca escribas tú mis contraseñas.",
+      "veras": "Tienes la sesión iniciada en los 3 servicios dentro del navegador de Claude."
+    },
+    {
+      "id": "base-de-datos",
+      "h": "Crea la base de datos",
+      "porque": "Supabase guarda tus leads, ventas y usuarios, y se encarga del inicio de sesión de tu equipo.",
+      "tu": "Cuando Claude te pida la contraseña de la base de datos para crear las tablas, escríbela tú.",
+      "prompt": "Con el navegador de Playwright, entra en Supabase y crea un proyecto nuevo llamado {{CARPETA}}, en la región más cercana a mi equipo: [TU PAÍS O CIUDAD]. Para la contraseña de la base de datos, genera una segura y enséñamela una sola vez para que la guarde. Cuando el proyecto esté listo:\n1. Cierra el registro libre: en Authentication desactiva «Allow new users to sign up», para que solo entre quien yo cree.\n2. Copia la Project URL, la Publishable key (sb_publishable_…), la Secret key (sb_secret_…) y el Project ref (el código de la URL). Guárdalas en mi .env.local como NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY y SUPABASE_SECRET_KEY, sin enseñarme la Secret key en el chat.\n3. Crea las tablas con la CLI de Supabase (npx supabase): haz login, enlaza el proyecto con su Project ref, ejecuta db push --dry-run para ver qué va a crear y, si está bien, db push. Cuando haga falta la contraseña de la base de datos, pídemela.",
+      "veras": "Claude te confirma que las tablas están creadas y que el registro libre está cerrado."
+    },
+    {
+      "id": "claves",
+      "h": "Crea tu clave de cifrado",
+      "porque": "Es una clave maestra que protege los datos más delicados (tokens de GoHighLevel y claves de grabaciones). Sin ella no puedes conectar GoHighLevel.",
+      "prompt": "Genera una clave aleatoria segura de 32 bytes en base64 y guárdala en mi .env.local como CLAVE_CIFRADO. Enséñamela una sola vez para que la guarde en un sitio seguro (un gestor de contraseñas) y explícame en una frase por qué no debo perderla.",
+      "veras": "Tienes CLAVE_CIFRADO guardada en el .env.local y apuntada en un sitio seguro.",
+      "aviso": "Si pierdes o cambias esta clave, tendrás que volver a pegar el token de GoHighLevel y las claves de Fathom en la app."
+    },
+    {
+      "id": "tu-negocio",
+      "h": "Prepara el panel para tu negocio",
+      "porque": "El sistema viene preparado para el negocio de su autor. Claude lo cambia por el tuyo: nombre, moneda, pipelines y productos.",
+      "prompt": "El archivo scripts/proyecto-base.json tiene la configuración del proyecto Maestria (el negocio del autor). Quiero cambiarla por la de mi negocio. Hazme preguntas sencillas, una a una, sobre: el nombre de mi negocio, mi moneda y mi zona horaria, por dónde me llegan los leads (para los pipelines y sus columnas) y qué productos o programas vendo con su precio. Con mis respuestas, actualiza scripts/proyecto-base.json. Después ejecuta node --env-file=.env.local scripts/preparar-proyecto.mjs para simular y, si todo está bien, repítelo con --confirmar para crearlo de verdad.",
+      "veras": "Claude te enseña los pipelines y los productos de tu negocio creados en la base de datos."
+    },
+    {
+      "id": "equipo",
+      "h": "Crea tu usuario y el de tu equipo",
+      "porque": "Como el registro está cerrado, Claude crea las cuentas: tú como CEO y, si quieres, tu equipo.",
+      "prompt": "Crea el archivo scripts/salida/equipo.csv con las columnas nombre,email,rol,proyecto. Pon mi fila con rol ceo (mi nombre: [TU NOMBRE], mi email: [TU EMAIL]) y, en la columna proyecto, el nombre de mi negocio del paso anterior. Pregúntame si quiero añadir a alguien más de mi equipo y con qué rol (director, closer o caller). Después ejecuta node --env-file=.env.local scripts/crear-usuarios.mjs scripts/salida/equipo.csv para simular y, si está bien, repítelo con --confirmar. Las contraseñas se guardan en scripts/salida: dime la mía y cómo pasarle la suya a cada persona.",
+      "veras": "Claude te da tu contraseña de CEO y te dice dónde están las de tu equipo."
+    },
+    {
+      "id": "github",
+      "h": "Guárdalo en tu GitHub",
+      "porque": "Vercel, el servicio que lo publica en internet, lo coge desde tu GitHub. Por eso necesitas tu propia copia, privada.",
+      "tu": "Si se abre una ventana para iniciar sesión en GitHub, acéptala.",
+      "prompt": "Con el navegador de Playwright, crea en mi GitHub un repositorio nuevo PRIVADO y vacío (sin README) llamado {{CARPETA}}. Después, en la carpeta del sistema, cambia el origen de git a ese repositorio nuevo y sube el código a la rama main. Antes de subir, comprueba que .env.local y la carpeta scripts/salida NO se van a subir: si aparecen en git status, para y avísame.",
+      "veras": "En tu GitHub aparece el repositorio {{CARPETA}} (privado) con el código, sin claves y sin contraseñas."
+    },
+    {
+      "id": "vercel",
+      "h": "Publícalo en internet",
+      "porque": "Vercel pone el panel en internet para que tu equipo entre desde cualquier sitio, también desde el móvil.",
+      "prompt": "Con el navegador de Playwright, entra en Vercel → Add New → Project y elige mi repositorio {{CARPETA}}. Deja Root Directory vacío. En Environment Variables, ANTES de pulsar Deploy, añade estas variables de mi .env.local: NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY, SUPABASE_SECRET_KEY y CLAVE_CIFRADO. Pulsa Deploy y espera a que termine. Después abre la dirección que te dé Vercel, entra con mi email y mi contraseña de CEO y comprueba que veo mi negocio con sus pipelines y productos.",
+      "veras": "Claude te da la dirección de tu panel (acaba en vercel.app) y entras como CEO viendo tu negocio."
+    },
+    {
+      "id": "emails",
+      "h": "Emails de avisos (opcional)",
+      "porque": "Con Resend, el panel te avisa por email de cada reporte de tu equipo y puede enviar enlaces para entrar sin contraseña. Necesitas un dominio propio.",
+      "tu": "Si hay que añadir registros DNS en tu dominio, Claude te guía; tú inicias sesión donde compraste el dominio.",
+      "prompt": "Quiero activar los emails del panel con Resend. Con el navegador de Playwright: abre resend.com (espera a que cree la cuenta o inicie sesión), añade mi dominio [TU DOMINIO] en Domains y guíame para añadir sus registros DNS donde tengo el dominio; espera a que salga «Verified». Después crea una API key con permiso «Sending access» para ese dominio. En Vercel → Settings → Environment Variables añade RESEND_API_KEY (la clave), APP_URL (la dirección de mi panel) y EMAIL_REMITENTE (por ejemplo: Mi negocio <no-reply@[TU DOMINIO]>), y vuelve a publicar con Redeploy. Por último, envía un enlace de prueba desde la ficha de una persona de mi equipo.",
+      "veras": "Llega un email de prueba enviado desde tu panel."
+    },
+    {
+      "id": "ghl",
+      "h": "Conecta GoHighLevel (opcional)",
+      "porque": "Si usas GoHighLevel, tus leads, citas y llamadas entran solos en el panel.",
+      "prompt": "Lee el archivo docs/GUIA-GHL.md de mi carpeta. Es la guía para conectar GoHighLevel, escrita para el negocio del autor: adáptala al mío. Explícame en palabras simples qué vamos a conectar y guíame paso a paso con el navegador de Playwright en mi cuenta de GoHighLevel y en mi panel. Para por cada cosa que tenga que hacer o aprobar yo.",
+      "veras": "En tu panel, Administración → Integraciones → «Últimos eventos», aparece un lead de prueba que llegó desde GoHighLevel."
+    }
+  ],
+  "siFalla": "Me ha salido este error mientras instalaba {{NOMBRE}}: [PEGA AQUÍ EL ERROR]. Revisa el código del sistema, mi archivo .env.local, las guías de la carpeta docs y, si ya está publicado, los logs de Vercel (Deployments → Logs). Explícame en una frase qué pasa y arréglalo.",
+  "reglas": [
+    "<b>La Secret key de Supabase (sb_secret_…) da acceso a todo:</b> nunca la compartas ni la subas a GitHub.",
+    "<b>Cierra el registro libre de Supabase.</b> Así solo entra en tu panel quien tú crees.",
+    "<b>Guarda tu <code>CLAVE_CIFRADO</code> en un gestor de contraseñas.</b> Si la pierdes, tendrás que volver a conectar GoHighLevel.",
+    "<b>Las contraseñas de tu equipo están en <code>scripts/salida</code>.</b> Pásaselas por privado y luego borra ese archivo.",
+    "<b>Si alguien deja tu equipo, desactívalo.</b> Solo el CEO puede hacerlo, desde su ficha → Acceso → Desactivar."
+  ],
+  "detalles": [
+    {
+      "id": "variables",
+      "h": "Las variables de entorno",
+      "tipo": "variables",
+      "p": ["Son los datos del archivo <code>.env.local</code> y de Vercel. Claude los rellena por ti."],
+      "tarjetas": [
+        { "t": "NEXT_PUBLIC_SUPABASE_URL", "mono": true, "etq": "Obligatoria", "d": "Dirección del proyecto de Supabase. Tiene que estar en Vercel antes del primer Deploy.", "extra": "Supabase → Project Settings." },
+        { "t": "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY", "mono": true, "etq": "Obligatoria", "d": "Clave pública (empieza por <code>sb_publishable_</code>). Solo se usa para iniciar sesión.", "extra": "Supabase → Project Settings → API Keys." },
+        { "t": "SUPABASE_SECRET_KEY", "mono": true, "etq": "Obligatoria", "d": "Clave secreta (empieza por <code>sb_secret_</code>). Da acceso total: nunca la compartas.", "extra": "Supabase → Project Settings → API Keys." },
+        { "t": "CLAVE_CIFRADO", "mono": true, "etq": "Obligatoria", "d": "Cifra el token de GoHighLevel y las claves de Fathom en la base de datos.", "extra": "La genera Claude una vez. Guárdala en un gestor de contraseñas." },
+        { "t": "RESEND_API_KEY", "mono": true, "etq": "Opcional", "d": "Envía los avisos de reportes y los enlaces para entrar sin contraseña. Sin ella, el resto funciona.", "extra": "resend.com → API Keys (permiso «Sending access»)." },
+        { "t": "APP_URL", "mono": true, "etq": "Con Resend", "d": "Dirección pública de tu panel, para los enlaces de los emails." },
+        { "t": "EMAIL_REMITENTE", "mono": true, "etq": "Opcional", "d": "Quién firma los emails, con un email de tu dominio verificado en Resend." },
+        { "t": "ANTHROPIC_API_KEY", "mono": true, "etq": "Opcional", "d": "Claude analiza las llamadas, hace de coach y puntúa. Sin ella, la app funciona pero no analiza.", "extra": "console.anthropic.com → API Keys." },
+        { "t": "DEEPGRAM_API_KEY", "mono": true, "etq": "Opcional", "d": "Pasa a texto las llamadas de GoHighLevel que GoHighLevel no haya transcrito.", "extra": "Consola de Deepgram → API Keys." }
+      ]
+    },
+    {
+      "id": "errores",
+      "h": "Errores conocidos",
+      "tipo": "errores",
+      "p": ["Lo más fácil es pegar el error en el prompt de «¿Algo salió mal?». Estos son los más comunes:"],
+      "faq": [
+        { "q": "La web da error al entrar", "a": "Mira Vercel → Deployments → Logs. Suele ser una variable mal copiada." },
+        { "q": "Email o contraseña incorrectos (con la contraseña buena)", "a": "Comprueba que el usuario existe (paso 6). Un administrador puede ponerle otra contraseña en su ficha → Acceso." },
+        { "q": "Falta la variable CLAVE_CIFRADO", "a": "Ponla en Vercel (paso 8) y vuelve a publicar con Deployments → Redeploy." },
+        { "q": "Hay que volver a pegar el token de GHL o la API key de Fathom", "a": "La <code>CLAVE_CIFRADO</code> ha cambiado: pega otra vez el token o la clave." },
+        { "q": "No se pueden subir PDF o CSV", "a": "<code>NEXT_PUBLIC_SUPABASE_URL</code> tiene que estar en Vercel al publicar: compruébala y vuelve a publicar." },
+        { "q": "GoHighLevel no crea leads", "a": "Mira Administración → Integraciones → «Últimos eventos». Comprueba que el workflow de GoHighLevel está publicado (en borrador no se dispara)." },
+        { "q": "No llegan los emails de avisos", "a": "Comprueba que <code>RESEND_API_KEY</code> está en Vercel y que el dominio sigue «Verified» en Resend." }
+      ]
+    }
+  ]
+}

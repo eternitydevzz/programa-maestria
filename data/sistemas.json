@@ -8,13 +8,14 @@
     {
       "slug": "dashboard-ventas",
       "nombre": "Dashboard de Ventas",
-      "plataforma": "Web · Panel comercial",
+      "plataforma": "Web · Supabase + Vercel",
       "nivel": "Intermedio",
-      "descripcion": "Un panel para gestionar un negocio online completo: toda la parte comercial en un solo lugar, con todo lo que pasa en tus ventas a la vista.",
+      "descripcion": "Un panel para dirigir la parte comercial de tu negocio: CRM con pipelines, equipo de callers y closers, reparto de leads, ventas, comisiones y pagos. Opcional: análisis de llamadas con IA y conexión con GoHighLevel.",
       "stack": [
-        "Ventas",
-        "Gestión comercial",
-        "Panel web"
+        "Next.js",
+        "Supabase",
+        "Vercel",
+        "Claude API"
       ],
       "tiempo": "45–60 min",
       "indice": [
