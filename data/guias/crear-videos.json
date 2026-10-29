@@ -1,0 +1,93 @@
+{
+  "resumen": "Dos skills de Claude Code: la primera saca de un reel de Instagram una ficha medible de su estilo de edición, y la segunda edita tus vídeos hablando a cámara con ese estilo (cortes, subtítulos, gráficos animados y música). Las instalas pegando prompts en Claude Code y después solo le pides «edita mi vídeo».",
+  "usos": [
+    { "e": "Estilo", "c": "azul", "t": "Copia el estilo de un reel", "d": "Pegas el link de un reel y sale una ficha con sus cortes, subtítulos, colores y audio, todo medido." },
+    { "e": "Cortes", "c": "morado", "t": "Fuera los silencios", "d": "Corta los silencios de tu vídeo y lo transcribe palabra a palabra." },
+    { "e": "Subtítulos", "c": "verde", "t": "Subtítulos y gráficos animados", "d": "Subtítulos palabra a palabra y gráficos animados con el estilo de la ficha." },
+    { "e": "Música", "c": "naranja", "t": "Música y efectos", "d": "Pone música y efectos, y baja la música cuando hablas." }
+  ],
+  "necesitas": [
+    { "t": "Claude Code", "d": "Con un plan Pro o superior de Claude. Las skills viven dentro de Claude Code." },
+    { "t": "Mac o Windows", "d": "Funcionan en los dos. Unos 600 MB libres: solo el modelo que transcribe ocupa 488 MB." },
+    { "t": "Tu vídeo y un reel de referencia", "d": "Un vídeo tuyo hablando a cámara y el link de un reel cuya edición te guste." },
+    { "t": "Una clave de ScrapeCreators (opcional)", "d": "Solo hace falta si un reel no se deja descargar de la forma normal." }
+  ],
+  "pasos": [
+    {
+      "id": "descarga",
+      "h": "Descarga las skills",
+      "porque": "Claude baja el repo con las dos skills y su guía de instalación.",
+      "prompt": "Quiero instalar las skills {{NOMBRE}}. Crea una carpeta llamada sistemas-maestria en mi Escritorio (si no existe) y descarga dentro el repositorio {{REPO}}. Cuando termines, explícame en 2 frases qué hay dentro.",
+      "veras": "En tu Escritorio aparece la carpeta sistemas-maestria/{{CARPETA}} con las dos skills."
+    },
+    {
+      "id": "instala",
+      "h": "Instala las skills y sus herramientas",
+      "porque": "Las skills usan varios programas (ffmpeg, Python, yt-dlp, Node, whisper.cpp y el plugin HyperFrames). La guía del repo está escrita para que Claude lo instale todo.",
+      "tu": "Si Claude te pide permiso para instalar algo, acéptalo. Cuando te diga que cierres y vuelvas a abrir Claude Code, hazlo y pega el siguiente prompt.",
+      "prompt": "En la carpeta sistemas-maestria/{{CARPETA}} de mi Escritorio, lee INSTALAR.md y sigue sus pasos en orden para mi sistema (Mac o Windows): copia las dos skills, instala las herramientas que falten (antes de instalar algo, comprueba si ya está), descarga el modelo de Whisper e instala el plugin HyperFrames. Explícame con palabras simples lo que vas haciendo. Si en algún momento tengo que cerrar y volver a abrir Claude Code, dímelo claramente y dime qué prompt pegar después.",
+      "veras": "Claude te confirma que copió las skills, instaló las herramientas y te dice si tienes que reiniciar Claude Code."
+    },
+    {
+      "id": "comprueba",
+      "h": "Comprueba que todo está listo",
+      "porque": "Cada skill trae una comprobación que dice exactamente qué falta. Se repite hasta que las dos digan «Todo listo».",
+      "prompt": "Ejecuta las comprobaciones de las dos skills (~/.claude/skills/crear-estilo-videos/scripts/comprobar.sh y ~/.claude/skills/editar-con-estilo/scripts/comprobar.sh). Si alguna dice que falta algo, instálalo y vuelve a ejecutarla, hasta que las dos digan «Todo listo». Comprueba también que el plugin hyperframes@hyperframes aparece instalado.",
+      "veras": "Las dos comprobaciones dicen «Todo listo»."
+    },
+    {
+      "id": "primer-estilo",
+      "h": "Crea tu primer estilo",
+      "porque": "La skill descarga el reel, lo mide fotograma a fotograma y guarda su estilo en una ficha que podrás usar con todos tus vídeos.",
+      "tu": "Abre Claude Code en la carpeta donde quieras guardar tus vídeos y tus estilos (por ejemplo, crea una carpeta «mis-videos» en tu Escritorio y elígela en Claude Code).",
+      "prompt": "Crea un estilo de edición llamado [TU NOMBRE PARA EL ESTILO] a partir de este reel: [TU LINK DE UN REEL]. Usa la skill crear-estilo-videos y, al terminar, explícame con palabras simples cómo es este estilo.",
+      "veras": "En tu carpeta aparece estilos-de-edicion/ con tu estilo y su ficha estilo.md.",
+      "aviso": "Si el reel no se deja descargar, Claude te pedirá una clave de ScrapeCreators. Pídele: «Crea el archivo de la clave vacío y ábremelo para que la pegue yo». Así nunca la escribes en el chat."
+    },
+    {
+      "id": "primer-video",
+      "h": "Edita tu primer vídeo",
+      "porque": "Ahora la segunda skill edita tu vídeo con ese estilo. Te lo entrega por pasadas para que vayas revisando.",
+      "tu": "Pon tu vídeo en la misma carpeta (o arrástralo a la ventana de Claude Code). Revisa cada pasada y dile qué cambiar.",
+      "prompt": "Edita mi vídeo [TU VÍDEO: su nombre o arrástralo aquí] con el estilo [TU NOMBRE PARA EL ESTILO]. Usa la skill editar-con-estilo. Antes de cambiar el diseño de una escena, enséñame un fotograma y espera mi visto bueno.",
+      "veras": "Claude te entrega tu vídeo editado, con cortes, subtítulos, gráficos y música."
+    }
+  ],
+  "siFalla": "Me ha salido este problema con las skills {{NOMBRE}}: [PEGA AQUÍ EL ERROR]. Ejecuta las comprobaciones de las dos skills (comprobar.sh), revisa el INSTALAR.md del repo, explícame en una frase qué pasa y arréglalo.",
+  "reglas": [
+    "<b>Claude solo hace lo que le pides.</b> Si algo no está claro, te pregunta. Antes de cambiar el diseño de una escena, te enseña un fotograma.",
+    "<b>Claude no oye el audio:</b> lo que tú digas sobre el sonido manda sobre sus mediciones.",
+    "<b>Tu clave de ScrapeCreators nunca va en el chat.</b> Se guarda en un archivo de tu computadora, fuera de la carpeta del estilo.",
+    "<b>Trabaja siempre dentro de una carpeta de proyecto.</b> Claude no sale de la carpeta que tengas abierta.",
+    "<b>Revisa cada pasada</b> antes de dar el vídeo por terminado."
+  ],
+  "detalles": [
+    {
+      "id": "herramientas",
+      "h": "Lo que se instala",
+      "tipo": "variables",
+      "p": ["Claude lo instala por ti siguiendo INSTALAR.md. Esto es para que sepas qué es cada cosa."],
+      "tarjetas": [
+        { "t": "ffmpeg", "etq": "Obligatoria", "d": "Corta, une y convierte el vídeo y el audio (versión 5.1 o más)." },
+        { "t": "Python 3", "etq": "Obligatoria", "d": "Ejecuta las mediciones de los fotogramas y del audio." },
+        { "t": "yt-dlp", "etq": "Obligatoria", "d": "Descarga el reel de referencia." },
+        { "t": "Node.js 22", "etq": "Obligatoria", "d": "Lo usa HyperFrames para los gráficos animados." },
+        { "t": "whisper.cpp + modelo", "etq": "Obligatoria", "d": "Transcribe tu vídeo palabra a palabra. El modelo ocupa 488 MB." },
+        { "t": "Plugin HyperFrames", "etq": "Obligatoria", "d": "Monta los gráficos animados y baja la música bajo la voz. Se instala en Claude Code y hay que reiniciarlo después." },
+        { "t": "Clave de ScrapeCreators", "etq": "Opcional", "d": "Descarga los reels que yt-dlp no puede bajar. Cada persona usa la suya." }
+      ]
+    },
+    {
+      "id": "errores",
+      "h": "Si algo falla",
+      "tipo": "errores",
+      "p": ["Lo más fácil es usar el prompt de «¿Algo salió mal?». Estos son los casos más comunes:"],
+      "faq": [
+        { "q": "Claude no encuentra un programa que acabas de instalar", "a": "Cierra y vuelve a abrir Claude Code: después de instalar algo (sobre todo en Windows) no lo ve hasta reiniciar." },
+        { "q": "comprobar.sh dice que falta algo", "a": "Dice qué falta y con qué comando instalarlo. Pídele a Claude que lo instale y que repita la comprobación." },
+        { "q": "No se puede descargar el reel", "a": "Hace falta la clave de ScrapeCreators. Pídele a Claude que cree el archivo vacío y te lo abra para pegarla tú." },
+        { "q": "whisper-cli no aparece en Windows", "a": "Hay que añadir su carpeta al PATH y reiniciar Claude Code. Está en el INSTALAR.md: pídeselo a Claude." }
+      ]
+    }
+  ]
+}
