@@ -1,0 +1,101 @@
+{
+  "resumen": "Tu asistente personal en WhatsApp, con Claude como cerebro. Le escribes o le mandas notas de voz desde tu WhatsApp; te contesta, te prepara mensajes para tus clientes, contratos y enlaces de pago, y solo envía algo cuando tú respondes «sí». Funciona en tu Mac y lo instalas pegando prompts en Claude Code.",
+  "usos": [
+    { "e": "Asistente", "c": "azul", "t": "Tu asistente en WhatsApp", "d": "Le escribes o le mandas notas de voz y te contesta. Los audios te los transcribe primero." },
+    { "e": "Mensajes", "c": "morado", "t": "Borradores para tus clientes", "d": "Te prepara un seguimiento o una respuesta y solo lo envía cuando escribes «sí» y su número." },
+    { "e": "Contratos", "c": "verde", "t": "Contratos en Word", "d": "Le pides un contrato y te llega el Word por WhatsApp, listo para revisar y enviar." },
+    { "e": "Cobros", "c": "naranja", "t": "Enlaces de pago (opcional)", "d": "Crea enlaces de pago de Stripe y te los manda. Crearlos no cobra nada." }
+  ],
+  "necesitas": [
+    { "t": "Un Mac", "d": "Jarvis funciona en tu ordenador. El instalador automático es, de momento, solo para Mac." },
+    { "t": "Claude Code con tu cuenta", "d": "Con tu propio plan Pro o superior de Claude: Jarvis usa tu Claude como cerebro." },
+    { "t": "Un número secundario de WhatsApp", "d": "En un móvil. Ese número será Jarvis y es el que verán tus clientes." },
+    { "t": "Unos 4 GB libres", "d": "Y buena conexión: la primera instalación descarga unos 2-3 GB." }
+  ],
+  "pasos": [
+    {
+      "id": "prepara-mac",
+      "h": "Prepara tu Mac",
+      "porque": "Jarvis necesita Docker Desktop (donde corre WhatsApp y la transcripción de audios) y Node.js 22 o más nuevo.",
+      "tu": "Cuando Docker Desktop esté instalado, ábrelo una vez y acepta los permisos que te pida.",
+      "prompt": "Comprueba si en mi Mac están instalados Node.js (versión 22 o más nueva) y Docker Desktop. Si falta alguno o Node.js está viejo, instálalo tú o guíame paso a paso, como si fuera la primera vez que hago esto. Después comprueba que Docker Desktop está abierto y funcionando.",
+      "veras": "Claude te confirma que tienes Node.js 22 o más y que Docker Desktop está funcionando."
+    },
+    {
+      "id": "descarga",
+      "h": "Descarga Jarvis",
+      "porque": "Jarvis va en tu carpeta personal, no en el Escritorio ni en Documentos: ahí macOS puede bloquear que arranque solo.",
+      "prompt": "Descarga el repositorio {{REPO}} en una carpeta llamada jarvis-os dentro de mi carpeta personal (~/jarvis-os), no en el Escritorio ni en Documentos. Cuando termines, explícame en 2 frases qué hay dentro.",
+      "veras": "Tienes la carpeta jarvis-os dentro de tu carpeta personal."
+    },
+    {
+      "id": "instala",
+      "h": "Instala Jarvis y conecta su WhatsApp",
+      "porque": "El instalador lo deja todo listo y conecta el número secundario, que será Jarvis.",
+      "tu": "Ten a mano el móvil del número secundario. Cuando Claude te avise, escanea el QR: WhatsApp → Dispositivos vinculados → Vincular dispositivo. Tienes 5 minutos.",
+      "prompt": "Ejecuta el instalador scripts/setup.sh de la carpeta ~/jarvis-os. Me va a hacer 4 preguntas: respóndelas tú con estos datos:\n- Mi nombre: [TU NOMBRE]\n- A qué me dedico, en una línea: [TU PROFESIÓN]\n- Mi WhatsApp PERSONAL, con prefijo: [TU WHATSAPP PERSONAL, por ejemplo +34600111222]\n- Mi zona horaria: [TU ZONA HORARIA, por ejemplo America/Mexico_City]\nLa primera vez descarga unos 2-3 GB, así que puede tardar. Cuando abra el QR en el navegador, avísame enseguida para que lo escanee con el móvil del número secundario. Si falla algo, explícame qué pasa con palabras simples.",
+      "veras": "Te llega a tu WhatsApp personal un mensaje: «Hola, soy Jarvis»."
+    },
+    {
+      "id": "empresa",
+      "h": "Añade los datos de tu empresa",
+      "porque": "Jarvis usa estos datos para hacer tus contratos. Se quedan en tu Mac y nunca se suben a internet.",
+      "prompt": "En la carpeta ~/jarvis-os, lee perfil/emisor.example.txt para saber qué datos de mi empresa hacen falta para los contratos. Pregúntamelos uno a uno, con palabras simples, y guárdalos en perfil/emisor.txt.",
+      "veras": "Claude te confirma que perfil/emisor.txt tiene todos los datos de tu empresa."
+    },
+    {
+      "id": "stripe",
+      "h": "Enlaces de pago con Stripe (opcional)",
+      "porque": "Si cobras con Stripe, Jarvis puede crear enlaces de pago. La clave que crearemos solo sirve para eso: no puede tocar tu dinero ni tus clientes.",
+      "tu": "Inicia sesión en Stripe cuando Claude te lo pida.",
+      "prompt": "Quiero que Jarvis cree enlaces de pago de Stripe. Con el navegador de Playwright, entra en Stripe (espera a que inicie sesión) → Desarrolladores → Claves de API → Crear clave restringida → Elige la tuya. Dale permiso de Escritura SOLO a Products, Prices y Payment Links, y deja todo lo demás en Ninguno. Guarda la clave en ~/jarvis-os/.secrets/stripe.env como STRIPE_API_KEY=rk_live_… sin enseñármela en el chat, y reinicia Jarvis para que la use.",
+      "veras": "Le pides a Jarvis «Enlace de pago de 100 USD por una sesión» y te llega el enlace de Stripe."
+    },
+    {
+      "id": "prueba",
+      "h": "Prueba a Jarvis",
+      "porque": "Comprobamos que funciona y aprendes a usarlo en 5 minutos.",
+      "tu": "Desde tu WhatsApp personal, escríbele «Hola» al número de Jarvis y mándale una nota de voz.",
+      "prompt": "Comprueba que Jarvis está funcionando: mira ~/jarvis-os/logs/start.log y ~/jarvis-os/logs/bridge.log y dime si hay algún error. Después explícame con 5 ejemplos sencillos cómo usarlo desde mi WhatsApp: un mensaje normal, una nota de voz, un borrador para un cliente que se envía con «sí N», un contrato en Word y un enlace de pago.",
+      "veras": "Jarvis te contesta en WhatsApp y te transcribe la nota de voz («Te entendí: …»)."
+    }
+  ],
+  "siFalla": "Mi Jarvis OS (en ~/jarvis-os) tiene este problema: [PEGA AQUÍ EL ERROR O QUÉ PASA]. Revisa logs/start.log y logs/bridge.log, explícame en una frase qué pasa y arréglalo. Si hace falta reiniciarlo, hazlo tú.",
+  "reglas": [
+    "<b>Nada sale sin tu «sí N» escrito.</b> Por voz no vale, a propósito. Con «no N» descartas el borrador.",
+    "<b>Solo tu WhatsApp personal le da órdenes.</b> Lo que le escriban otros te llega reenviado como información; nunca lo obedece.",
+    "<b>Un número secundario, un solo Jarvis.</b> Si vinculas el mismo número en dos ordenadores, los dos contestarán a cada mensaje.",
+    "<b>Tus claves se quedan en tu Mac.</b> Viven en la carpeta <code>.secrets</code> y nunca se suben a internet.",
+    "<b>Si tu Mac se duerme, Jarvis no contesta</b> hasta que se despierte."
+  ],
+  "detalles": [
+    {
+      "id": "como-se-usa",
+      "h": "Cómo se usa",
+      "tipo": "contexto",
+      "p": ["Todo se hace escribiéndole a Jarvis desde tu WhatsApp personal:"],
+      "tarjetas": [
+        { "t": "Cualquier mensaje o nota de voz", "d": "Te contesta. Las notas de voz te las transcribe primero («Te entendí: …»)." },
+        { "t": "«Haz seguimiento a Ana (+34600111222) sobre la propuesta»", "d": "Te enseña un <b>Borrador N</b> con el texto exacto." },
+        { "t": "«Hazme un contrato de mentoría para Ana, 3 meses, 1.500 USD…»", "d": "Te llega el contrato en Word por WhatsApp (es un borrador: revísalo)." },
+        { "t": "«Envíaselo a Ana (+34600111222)»", "d": "<b>Borrador N</b> con el Word adjunto; se envía con <code>sí N</code>." },
+        { "t": "«Enlace de pago de 1.500 USD por la mentoría de Ana»", "d": "Te llega el enlace de Stripe (crearlo no cobra nada)." },
+        { "t": "sí N / no N", "d": "<code>sí N</code> (escrito) envía el borrador; <code>no N</code> lo descarta." },
+        { "t": "/nuevo", "d": "Empieza una conversación desde cero." }
+      ]
+    },
+    {
+      "id": "errores",
+      "h": "Si algo falla",
+      "tipo": "errores",
+      "p": ["Lo más fácil es usar el prompt de «¿Algo salió mal?»: Claude mira los registros y lo arregla. Estos son los casos conocidos:"],
+      "faq": [
+        { "q": "No contesta", "a": "Mira <code>logs/start.log</code> y <code>logs/bridge.log</code>. Si tu Mac estaba dormido, despiértalo." },
+        { "q": "Reiniciar Jarvis", "a": "Pídeselo a Claude: «Reinicia mi Jarvis OS»." },
+        { "q": "Volver a vincular WhatsApp", "a": "Hay que borrar <code>config.env</code>, <code>.secrets/</code> y <code>waha/.sessions/</code> y repetir el instalador. Pídeselo a Claude y ten el móvil a mano para el QR." },
+        { "q": "No se escaneó el QR en 5 minutos", "a": "Vuelve a ejecutar el instalador y escanea el QR en cuanto aparezca." },
+        { "q": "Tu número personal no aparece en WhatsApp", "a": "Revisa que lo escribiste con el prefijo del país (por ejemplo +34…) y vuelve a ejecutar el instalador." }
+      ]
+    }
+  ]
+}

@@ -35,16 +35,17 @@
     {
       "slug": "jarvis-os",
       "nombre": "Jarvis OS",
-      "plataforma": "Asistente personal · IA",
-      "nivel": "Avanzado",
-      "descripcion": "Tu asistente personal con acceso a todo lo que le permitas: envía WhatsApps, crea links de pago y contratos, e incluso apaga las luces de tu casa. Hace lo que quieras que haga.",
+      "plataforma": "Mac · local (WhatsApp)",
+      "nivel": "Intermedio",
+      "descripcion": "Tu asistente personal en WhatsApp con Claude como cerebro: le escribes o le mandas notas de voz y te prepara mensajes para tus clientes, contratos en Word y enlaces de pago. Solo envía algo cuando tú respondes «sí».",
       "stack": [
+        "Claude Code",
         "WhatsApp",
-        "Pagos",
-        "Contratos",
-        "Domótica"
+        "Whisper",
+        "Docker",
+        "Stripe (opcional)"
       ],
-      "tiempo": "90–120 min",
+      "tiempo": "30–45 min",
       "indice": [
         {
           "id": "que-es",
