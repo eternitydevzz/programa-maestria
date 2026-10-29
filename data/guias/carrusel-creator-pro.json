@@ -1,0 +1,98 @@
+{
+  "resumen": "Una app que convierte carruseles virales de Instagram (o tu propio guion) en carruseles con tu cara, tu marca y tu estilo, listos para subir. Claude escribe los textos y Codex crea las imágenes. Funciona en tu computadora y la instalas pegando prompts en Claude Code.",
+  "usos": [
+    { "e": "Copiar", "c": "azul", "t": "La estructura de un carrusel que ya funciona", "d": "Pegas el link de un carrusel viral y la app baja sus slides para hacer tu versión." },
+    { "e": "Escribir", "c": "morado", "t": "Tu versión, con tu ángulo", "d": "Claude escribe el texto de cada slide con tu ángulo y sin inventar cifras." },
+    { "e": "Crear", "c": "verde", "t": "Slides con tu cara y tu estilo", "d": "Codex genera los slides con tus fotos. Si quieres, anima uno de ellos." },
+    { "e": "Publicar", "c": "naranja", "t": "Listo para subir", "d": "JPG de 1080×1350 en un ZIP con la descripción y 5 variaciones. Con varios clientes, cada uno con su marca." }
+  ],
+  "necesitas": [
+    { "t": "Claude Code y ChatGPT", "d": "Claude Code (plan Pro o superior) escribe los textos. Codex, con tu cuenta de ChatGPT, crea las imágenes: unas 60 al día, es decir, 5 o 6 carruseles." },
+    { "t": "Mac o Windows", "d": "La app funciona en tu computadora: Mac, o Windows 10 u 11." },
+    { "t": "Tus fotos", "d": "De 1 a 3 fotos tuyas y de 1 a 3 referencias del estilo que te gusta." },
+    { "t": "Una clave de ScrapeCreators", "d": "Para bajar los carruseles originales: 1 crédito por carrusel. Si escribes tu propio guion, no hace falta." }
+  ],
+  "pasos": [
+    {
+      "id": "descarga",
+      "h": "Descarga la app",
+      "porque": "Claude baja el código desde el repo a tu computadora.",
+      "prompt": "Quiero instalar la app {{NOMBRE}}. Crea una carpeta llamada sistemas-maestria en mi Escritorio (si no existe) y descarga dentro el repositorio {{REPO}}. Cuando termines, explícame en 2 frases qué hay dentro.",
+      "veras": "En tu Escritorio aparece la carpeta sistemas-maestria/{{CARPETA}}."
+    },
+    {
+      "id": "instala",
+      "h": "Instálala",
+      "porque": "La app trae su propia guía de instalación para Mac y para Windows. Claude la sigue y te avisa solo de lo que tienes que hacer tú.",
+      "tu": "Si te pide la contraseña de tu computadora o aceptar un permiso, hazlo tú.",
+      "prompt": "Dentro de la carpeta sistemas-maestria/{{CARPETA}} de mi Escritorio, instálame esta app. Sigue la guía de mi sistema: mac/install.md si estoy en Mac o windows/install.md si estoy en Windows. Ejecuta tú el instalador, lee lo que dice al final y arregla lo que marque con «!». Después ejecuta las pruebas del motor (las que no gastan imágenes ni créditos) y dime si terminan con «fallan 0».",
+      "veras": "Claude te confirma que el instalador terminó sin avisos y que las pruebas dicen «fallan 0»."
+    },
+    {
+      "id": "codex",
+      "h": "Conecta Codex a tu ChatGPT",
+      "porque": "Codex es quien crea las imágenes, usando tu plan de ChatGPT. Sin pagar API.",
+      "tu": "Se abrirá el navegador para entrar con tu cuenta de ChatGPT: esa parte la haces tú.",
+      "prompt": "Comprueba si Codex tiene la sesión iniciada. Si no la tiene, ejecuta codex login y espera a que yo entre con mi cuenta de ChatGPT en el navegador. Cuando termine, confírmame que Codex está conectado.",
+      "veras": "Claude te confirma que Codex tiene la sesión iniciada."
+    },
+    {
+      "id": "arranca",
+      "h": "Abre la app",
+      "porque": "La app se abre en tu navegador. Además, Claude te deja un icono para abrirla con un clic las próximas veces.",
+      "prompt": "Arranca la app siguiendo la guía de mi sistema (mac/install.md o windows/install.md) y ábrela en Chrome en http://carrusel.localhost:3000. Después explícame con palabras simples cómo abrirla las próximas veces sin pedírtelo a ti: en Windows, con el acceso directo del escritorio; en Mac, crea el icono del Dock siguiendo el paso opcional de la guía y dime qué clic tengo que hacer yo.",
+      "veras": "Se abre la app en http://carrusel.localhost:3000 y sabes cómo abrirla con un clic."
+    },
+    {
+      "id": "bienvenida",
+      "h": "Rellena la bienvenida",
+      "porque": "La primera vez la app te hace una bienvenida de unos 3 minutos para conocer tu marca: así los carruseles salen con tu cara y tu estilo.",
+      "tu": "Rellénala tú en la app: tu nombre, tu Instagram, tu color, a quién le hablas, tus fotos, tus referencias de estilo y la ropa. La clave de ScrapeCreators la pegas tú en la app, nunca en el chat.",
+      "prompt": "Voy a rellenar la bienvenida de la app. Usa el navegador de Playwright para abrirme scrapecreators.com y espera a que cree mi cuenta y consiga mi clave (la pego yo en la app). Mientras relleno la bienvenida, explícame con palabras simples qué pide cada pantalla y qué fotos me conviene subir.",
+      "veras": "En la app, Ajustes → Herramientas de tu equipo, todo sale en verde y tu marca está guardada."
+    },
+    {
+      "id": "primer-carrusel",
+      "h": "Haz tu primer carrusel",
+      "porque": "Comprobamos que todo funciona con un carrusel de verdad. Tarda de 5 a 12 minutos.",
+      "tu": "Abre Claude Code dentro de la carpeta sistemas-maestria/{{CARPETA}} (en la app de Claude Code, elige esa carpeta). Así Claude lee el manual de la app y te recuerda la próxima vez.",
+      "prompt": "Hola, soy [TU NOMBRE]. Créame datos/usuario.md como dice el CLAUDE.md de esta carpeta. Después hazme mi primer carrusel a partir de este carrusel de Instagram: [TU LINK DE UN CARRUSEL VIRAL]. Enséñame la ficha antes de generar las imágenes y, al final, el resultado para que lo revise antes de cerrarlo.",
+      "veras": "En la app aparece tu primer carrusel, con tu cara y tu marca, listo para revisar y cerrar."
+    }
+  ],
+  "siFalla": "Me ha salido este error con la app {{NOMBRE}}: [PEGA AQUÍ EL ERROR]. Revisa la guía de instalación de mi sistema (mac/install.md o windows/install.md), el CLAUDE.md de la carpeta y lo que marque Ajustes → Herramientas de tu equipo. Explícame en una frase qué pasa y arréglalo.",
+  "reglas": [
+    "<b>Tus claves se pegan en la app, nunca en el chat.</b> Viven en la carpeta <code>datos</code>, que nunca se sube a internet.",
+    "<b>Revisa siempre el resultado antes de cerrar.</b> Hoy salen bien a la primera unos 5 de cada 7 slides: corrige el que falle.",
+    "<b>Codex tiene un límite diario</b> de unas 60 imágenes por cuenta. La app lleva la cuenta.",
+    "<b>Al cerrar, la app borra los metadatos de las imágenes.</b> Úsalo bajo tu criterio y el de las normas de la plataforma donde publiques.",
+    "<b>Deja abierta la ventana de la app</b> mientras la usas: si la cierras, se apaga."
+  ],
+  "detalles": [
+    {
+      "id": "lo-que-no-hace",
+      "h": "Lo que no hace",
+      "tipo": "contexto",
+      "lista": [
+        "<b>No acelera a Codex:</b> cada carrusel tarda de 5 a 12 minutos.",
+        "<b>No publica en Instagram:</b> te deja el ZIP listo para subir.",
+        "<b>No funciona sin Codex conectado.</b>",
+        "<b>No sustituye tu ojo:</b> hay que mirar el resultado antes de cerrar.",
+        "<b>No se puede subir a internet tal cual:</b> usa la sesión de tus planes de ChatGPT y Claude y guarda todo en tu disco."
+      ]
+    },
+    {
+      "id": "errores",
+      "h": "Errores conocidos",
+      "tipo": "errores",
+      "p": ["Lo más fácil es pegar el error en el prompt de «¿Algo salió mal?». Estos son los casos conocidos:"],
+      "faq": [
+        { "q": "El python3 de Homebrew no encuentra numpy (Mac)", "a": "Pídele a Claude que reinstale numpy y vuelva a ejecutar el instalador." },
+        { "q": "Node es antiguo", "a": "Pídele a Claude que actualice Node y vuelva a ejecutar el instalador." },
+        { "q": "codex X: el motor está probado con 0.158.0", "a": "Si falla al generar, pídele a Claude que instale Codex en la versión 0.158.0." },
+        { "q": "Ajustes marca una herramienta en rojo", "a": "Pídele a Claude que vuelva a ejecutar el instalador y lea lo que dice al final." },
+        { "q": "Codex sin sesión", "a": "Repite el paso «Conecta Codex a tu ChatGPT»." }
+      ]
+    }
+  ]
+}
