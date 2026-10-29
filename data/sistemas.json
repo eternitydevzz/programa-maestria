@@ -134,13 +134,14 @@
       "nombre": "AutoGuiones PRO",
       "plataforma": "Web · Render",
       "nivel": "Intermedio",
-      "descripcion": "Genera guiones de video listos para grabar a partir de noticias de IA y de videos virales de la competencia, con la voz de tu marca. Opcional: videos con avatar de HeyGen y publicación con Metricool.",
+      "descripcion": "Trae noticias de IA en vivo, elige las mejores para tu negocio y te escribe guiones de Reels y YouTube con tu marca y tu tono, puntuados del 0 al 10. Opcional: espiar a tu competencia, vídeos con avatar de HeyGen y publicar con Metricool.",
       "stack": [
         "Next.js",
-        "SQLite",
         "Claude API",
-        "Whisper (OpenAI)",
-        "Render"
+        "SQLite",
+        "Render",
+        "Apify (opcional)",
+        "OpenAI (opcional)"
       ],
       "tiempo": "45–60 min",
       "indice": [

@@ -1,0 +1,122 @@
+{
+  "resumen": "Un panel que trae noticias de IA en vivo, elige las mejores para tu negocio y te escribe guiones de Reels y YouTube con tu marca y tu tono, puntuados del 0 al 10. Tú solo grabas. Lo publicas en internet copiando y pegando prompts en Claude Code: él hace el trabajo y tú solo inicias sesión y confirmas.",
+  "usos": [
+    { "e": "Noticias", "c": "azul", "t": "Noticias de IA en vivo", "d": "Trae noticias de Reddit, webs oficiales y Hacker News, las puntúa de 0 a 100 y te dice qué ángulo de negocio tienen." },
+    { "e": "Guiones", "c": "morado", "t": "Guiones listos para grabar", "d": "Para Reels o YouTube, con tu marca y tu tono. Cada guion trae su nota del 0 al 10 y cómo mejorarlo." },
+    { "e": "Competencia", "c": "verde", "t": "Espía a tu competencia (opcional)", "d": "Coge los vídeos de las cuentas que sigues, los transcribe y te da un guion adaptado a ti." },
+    { "e": "Control", "c": "naranja", "t": "Gasto bajo control", "d": "Pones un tope de guiones y de gasto al día: al llegar, se pausa solo." }
+  ],
+  "necesitas": [
+    { "t": "Claude Code", "d": "Con un plan Pro o superior de Claude. Es donde vas a pegar los prompts." },
+    { "t": "Alrededor de una hora", "d": "Puedes parar cuando quieras: hay un prompt para retomar donde lo dejaste." },
+    { "t": "Una tarjeta", "d": "Render (con disco para guardar tus datos) es de pago, y la API de Claude se paga por uso. Tú pones el tope de gasto diario." },
+    { "t": "Los datos de tu marca", "d": "Qué problema resuelves, tu cliente ideal, tu oferta, tu competencia, tu tono y tu historia." }
+  ],
+  "pasos": [
+    {
+      "id": "descarga",
+      "h": "Descarga el sistema y ponte como admin",
+      "porque": "El sistema trae el email de su autor como administrador. Claude lo cambia por el tuyo para que el admin de tu panel seas tú.",
+      "prompt": "Quiero instalar el sistema {{NOMBRE}}. Crea una carpeta llamada sistemas-maestria en mi Escritorio (si no existe) y descarga dentro el repositorio {{REPO}}. Después, en el archivo render.yaml, cambia el valor de ADMIN_EMAILS por mi email: [TU EMAIL]. Cuando termines, explícame en 3 frases sencillas qué has hecho.",
+      "veras": "Tienes la carpeta sistemas-maestria/{{CARPETA}} y Claude te confirma que ADMIN_EMAILS ya tiene tu email."
+    },
+    {
+      "id": "cuentas",
+      "h": "Crea tus cuentas",
+      "porque": "GitHub guarda el código, Render lo pone en internet y Anthropic te da la clave para que Claude escriba los guiones.",
+      "tu": "Crea cada cuenta tú mismo y escribe «listo» en Claude cuando termines. Tus contraseñas y tu tarjeta las pones siempre tú.",
+      "prompt": "Usa el navegador de Playwright para abrirme, una por una, la página para crear cuenta o iniciar sesión en GitHub, Render y Anthropic Console (console.anthropic.com). En cada una, espera a que yo cree la cuenta o inicie sesión y te escriba «listo» antes de pasar a la siguiente. Nunca escribas tú mis contraseñas ni mis datos de pago.",
+      "veras": "Tienes la sesión iniciada en los 3 servicios dentro del navegador de Claude."
+    },
+    {
+      "id": "github",
+      "h": "Guárdalo en tu GitHub",
+      "porque": "Render, el servicio que lo publica en internet, lo coge desde tu GitHub. Por eso necesitas tu propia copia, privada.",
+      "tu": "Si se abre una ventana para iniciar sesión en GitHub, acéptala.",
+      "prompt": "Con el navegador de Playwright, crea en mi GitHub un repositorio nuevo PRIVADO y vacío (sin README) llamado {{CARPETA}}. Después, en la carpeta del sistema, cambia el origen de git a ese repositorio nuevo y sube el código a la rama main (con mi cambio de ADMIN_EMAILS). Antes de subir, comprueba que ningún archivo .env se va a subir: si aparece en git status, para y avísame.",
+      "veras": "En tu GitHub aparece el repositorio {{CARPETA}} (privado) con el código."
+    },
+    {
+      "id": "render",
+      "h": "Publícalo en internet",
+      "porque": "Render lo pone en internet y le da un disco donde se guardan tus cuentas y tus guiones. Sin ese disco, se borraría todo en cada actualización.",
+      "tu": "Render te pedirá el plan Starter (de pago): el disco lo necesita. Hazlo tú cuando Claude te avise.",
+      "prompt": "Con el navegador de Playwright, entra en Render → New + → Blueprint y conecta mi repositorio {{CARPETA}}. Render leerá el archivo render.yaml, que crea el servicio y su disco. Pulsa Apply y, si me pide elegir plan o pagar, para y avísame. Cuando termine el deploy, mira los logs y comprueba que aparece la línea «[db] Base de datos: /data/app.db (DB_PATH)», que confirma que los datos se guardan en el disco. Dame la dirección pública de mi panel.",
+      "veras": "Claude te da la dirección de tu panel (acaba en onrender.com) y te confirma que la base de datos está en el disco."
+    },
+    {
+      "id": "cuenta-claude",
+      "h": "Crea tu cuenta y conecta Claude",
+      "porque": "Cada persona tiene su cuenta en el panel y pone su propia clave de Claude. Como tu email es el del admin, tu cuenta será la de administrador.",
+      "tu": "Cuando Claude te lo pida, escribe tú la contraseña de tu cuenta del panel.",
+      "prompt": "Abre la dirección de mi panel con el navegador de Playwright y crea una cuenta con mi email [TU EMAIL] (la contraseña la escribo yo: espérame). Después, en console.anthropic.com → API Keys, crea una clave nueva y pégala en mi panel, en Ajustes, sin enseñármela en el chat. Por último, en Ajustes pon un tope de gasto diario de [TU TOPE DE GASTO AL DÍA EN DÓLARES] y dime qué más se puede configurar ahí.",
+      "veras": "Entras en tu panel, ves la pestaña de Admin y en Ajustes aparece tu clave de Claude conectada."
+    },
+    {
+      "id": "marca",
+      "h": "Enséñale tu marca",
+      "porque": "Los guiones salen con tu negocio y tu tono. Cuanto mejor expliques tu marca, mejores guiones.",
+      "prompt": "En mi panel, abre la pestaña Marca. Hazme preguntas sencillas, una a una, para rellenar cada apartado: el problema que resuelvo, mi cliente ideal, mi oferta, mi competencia, mi tono (cómo hablo) y mi historia. Con mis respuestas, rellena tú cada apartado en el panel y guárdalo.",
+      "veras": "La pestaña Marca tiene todos los apartados rellenos con tu información."
+    },
+    {
+      "id": "primer-guion",
+      "h": "Consigue tu primer guion",
+      "porque": "Comprobamos que todo funciona: entran noticias, se puntúan y sale un guion con tu marca.",
+      "prompt": "En mi panel, ve a Noticias y pulsa «Actualizar ahora». Espera a que entren noticias y se puntúen (puede tardar un rato) y después abre la pestaña Guiones. Enséñame el mejor guion, con su nota y sus mejoras, y explícame en palabras simples cómo usar el panel cada día.",
+      "veras": "En la pestaña Guiones aparece un guion con su nota del 0 al 10 y cómo mejorarlo."
+    },
+    {
+      "id": "competencia",
+      "h": "Espía a tu competencia (opcional)",
+      "porque": "El panel coge los vídeos de las cuentas que le digas, los pasa a texto y te escribe un guion adaptado a ti. Para Instagram usa Apify y para transcribir usa OpenAI.",
+      "tu": "Crea tu cuenta en Apify y en OpenAI cuando Claude te las abra. Las dos son de pago por uso (Apify tiene crédito gratis cada mes).",
+      "prompt": "Quiero usar el espionaje de competencia. Con el navegador de Playwright:\n1. En apify.com (espera a que cree la cuenta o inicie sesión) copia mi token en Account → Integrations y pégalo en mi panel, en Ajustes → Instagram (Apify).\n2. En platform.openai.com (espera a que inicie sesión) crea una API key y pégala en mi panel, en Ajustes → OpenAI (transcripción).\nNo me enseñes las claves en el chat. Después, en la pestaña Competencia, añade estas cuentas: [TUS CUENTAS DE COMPETENCIA].",
+      "veras": "En la pestaña Competencia aparecen tus cuentas y, en el siguiente ciclo, sus vídeos con su guion adaptado."
+    },
+    {
+      "id": "extras",
+      "h": "Vídeos con avatar y publicación (opcional)",
+      "porque": "El panel también puede conectarse con HeyGen (vídeos con tu avatar) y con Metricool (para publicar).",
+      "prompt": "Lee el código de la pestaña Ajustes de mi sistema (src/app/ajustes/page.tsx) para ver cómo se conectan HeyGen y Metricool. Explícame en palabras simples qué hace cada uno y qué cuesta, y si quiero usarlos, guíame con el navegador de Playwright para conectarlos. Para antes de cada pago.",
+      "veras": "En Ajustes aparecen HeyGen y Metricool conectados."
+    }
+  ],
+  "siFalla": "Me ha salido este error mientras instalaba {{NOMBRE}}: [PEGA AQUÍ EL ERROR]. Revisa el código del sistema, sus guías README.md y DEPLOY.md y, si ya está publicado, los logs de Render. Explícame en una frase qué pasa y arréglalo.",
+  "reglas": [
+    "<b>Pon tu email como admin antes de publicar.</b> Si no, el admin de tu panel sería el autor del sistema, no tú.",
+    "<b>Usa el plan con disco en Render.</b> Sin disco, tus cuentas y tus guiones se borran en cada actualización.",
+    "<b>Pon un tope de gasto diario.</b> Al llegar, el panel pausa los guiones solo.",
+    "<b>Tus claves se pegan en Ajustes, no en archivos.</b> Nunca subas un archivo .env a GitHub.",
+    "<b>Cualquiera con la dirección puede crear su cuenta</b>, pero cada uno usa su propia clave de Claude: no gasta la tuya."
+  ],
+  "detalles": [
+    {
+      "id": "configuracion",
+      "h": "Configuración y costes",
+      "tipo": "variables",
+      "p": ["Lo que viene en <code>render.yaml</code> y lo que cuesta cada parte. Claude lo configura por ti."],
+      "tarjetas": [
+        { "t": "ADMIN_EMAILS", "mono": true, "etq": "Obligatoria", "d": "El email del administrador. Tiene que ser el tuyo.", "extra": "En <code>render.yaml</code> (paso 1)." },
+        { "t": "DB_PATH", "mono": true, "etq": "Obligatoria", "d": "Dónde se guarda la base de datos: <code>/data/app.db</code>, dentro del disco." },
+        { "t": "POLL_CRON", "mono": true, "etq": "Opcional", "d": "Cada cuánto busca noticias y escribe guiones. En <code>render.yaml</code>: cada 2 horas." },
+        { "t": "Clave de Claude", "etq": "Obligatoria", "d": "La pone cada usuario en Ajustes. Clasifica noticias con un modelo barato y escribe guiones con uno mejor.", "extra": "console.anthropic.com → API Keys." },
+        { "t": "Token de Apify", "etq": "Opcional", "d": "Para espiar Instagram. Unos $0.5–2 por cada 1.000 reels.", "extra": "console.apify.com/account/integrations." },
+        { "t": "Clave de OpenAI", "etq": "Opcional", "d": "Transcribe los vídeos de la competencia. Unos $0.006 por minuto.", "extra": "platform.openai.com → API keys." }
+      ]
+    },
+    {
+      "id": "errores",
+      "h": "Errores conocidos",
+      "tipo": "errores",
+      "p": ["Lo más fácil es pegar el error en el prompt de «¿Algo salió mal?». Estos son los más comunes:"],
+      "faq": [
+        { "q": "Se me borra la cuenta en cada deploy", "a": "La base de datos no está en el disco. En Render → Settings → Disks tiene que haber un disco en <code>/data</code>, y en Environment <code>DB_PATH=/data/app.db</code>. Después, Manual Deploy." },
+        { "q": "Los logs dicen «local (efímero)»", "a": "Lo mismo: falta el disco o <code>DB_PATH</code>. El panel también muestra un aviso rojo arriba." },
+        { "q": "Reddit da error 403", "a": "Es normal desde un servidor: Reddit bloquea esas direcciones. El panel sigue con las webs oficiales y Hacker News." },
+        { "q": "Entran noticias pero no salen guiones", "a": "Revisa que tu clave de Claude está en Ajustes y que no has llegado al tope de gasto del día." },
+        { "q": "Un vídeo de la competencia se queda «pending»", "a": "Falta la clave de OpenAI en Ajustes: sin ella no se puede transcribir." }
+      ]
+    }
+  ]
+}
