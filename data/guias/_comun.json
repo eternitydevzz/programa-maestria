@@ -1,0 +1,35 @@
+{
+  "palabras": [
+    { "t": "Prompt", "d": "El mensaje que le escribes a Claude. Aquí te los damos hechos: solo copias y pegas." },
+    { "t": "Navegador de Claude", "d": "Se llama Playwright MCP: una ventana de internet que Claude maneja solo. Tú solo inicias sesión cuando te lo pida." },
+    { "t": "Repositorio (repo)", "d": "La carpeta del sistema guardada en GitHub. Es como un Google Drive, pero para código." },
+    { "t": "Clave (API key)", "d": "Una contraseña larga que conecta el sistema con un servicio, por ejemplo con Claude o con Google." },
+    { "t": "Archivo .env", "d": "Un archivo secreto donde se guardan todas las claves. Nunca se comparte ni se sube a internet." },
+    { "t": "Desplegar (deploy)", "d": "Subir el sistema a internet para que funcione solo, las 24 horas, aunque apagues tu computadora." }
+  ],
+  "preparacion": [
+    {
+      "id": "prepara-computadora",
+      "h": "Prepara tu computadora",
+      "porque": "Los sistemas necesitan dos programas: Node.js, el motor que los hace funcionar, y Git, para descargarlos. Claude los revisa y los instala por ti.",
+      "prompt": "Comprueba si en mi computadora están instalados Node.js (versión 20 o más nueva) y Git. Si falta alguno o está viejo, instálalo tú. Si necesitas que yo haga algo (aceptar un permiso o poner la contraseña de mi computadora), explícamelo paso a paso, como si fuera la primera vez que hago esto. Al final dime en una frase si está todo listo.",
+      "tu": "Si aparece una ventana pidiendo permiso para instalar algo, acéptala.",
+      "veras": "Claude te dice que Node.js y Git están instalados y qué versión tienes."
+    },
+    {
+      "id": "navegador-claude",
+      "h": "Dale un navegador a Claude",
+      "porque": "Con el MCP de Playwright, Claude puede abrir páginas web, hacer clics y copiar datos por ti. Así no tienes que buscar nada en ningún panel.",
+      "prompt": "Instala el MCP de Playwright (https://github.com/microsoft/playwright-mcp) a nivel de usuario, para que funcione en todas mis carpetas. Cuando termines, dime exactamente qué tengo que hacer para que se active.",
+      "tu": "Cuando Claude te lo diga, cierra Claude Code y vuelve a abrirlo para que cargue el navegador."
+    },
+    {
+      "id": "prueba-navegador",
+      "h": "Comprueba que el navegador funciona",
+      "porque": "Una prueba de 10 segundos para asegurarte de que Claude ya puede usar internet por ti.",
+      "prompt": "Abre google.com con el navegador de Playwright y dime qué ves en la página.",
+      "veras": "Se abre sola una ventana de navegador con Google y Claude te describe la página."
+    }
+  ],
+  "retomar": "Estoy instalando el sistema {{NOMBRE}} siguiendo su guía. La carpeta está en mi Escritorio, dentro de sistemas-maestria/{{CARPETA}}. Revisa qué está hecho (la carpeta, el archivo .env y si ya está subido a GitHub y publicado en internet) y dime en qué paso me quedé y qué toca ahora."
+}

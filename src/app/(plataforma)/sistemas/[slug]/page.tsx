@@ -5,7 +5,7 @@ import { Suspense, type CSSProperties } from "react";
 import { Icon } from "@/components/Icon";
 import { GuiaVisual } from "@/components/sistemas/GuiaVisual";
 import { GuiaHtml, Repo } from "@/components/sistemas/Repo";
-import { leerGuia, leerSistemas } from "@/lib/datos";
+import { leerGuia, leerGuiaComun, leerSistemas } from "@/lib/datos";
 import { colorSistema } from "@/lib/tipos";
 
 type Params = Promise<{ slug: string }>;
@@ -14,20 +14,23 @@ export const metadata: Metadata = { title: "Sistemas" };
 
 async function Guia({ params }: { params: Params }) {
   const { slug } = await params;
-  const [{ sistemas }, guia] = await Promise.all([leerSistemas(), leerGuia(slug)]);
+  const [{ sistemas }, guia, comun] = await Promise.all([leerSistemas(), leerGuia(slug), leerGuiaComun()]);
   const i = sistemas.findIndex((s) => s.slug === slug);
   if (i < 0) notFound();
   const s = sistemas[i];
-  // Con guía visual el índice sale de sus partes; sin ella, del índice de la guía antigua
+  // Con guía visual el índice sale de sus partes y pasos; sin ella, del índice de la guía antigua
   const indice = guia
     ? [
         { id: "en-corto", label: "En corto" },
-        { id: "ficha", label: "Ficha" },
-        { id: "para-que", label: "Para qué lo vas a usar" },
-        ...guia.secciones.map((sec) => ({ id: sec.id, label: sec.h })),
+        { id: "necesitas", label: "Lo que necesitas" },
+        { id: "preparacion", label: "1 · Prepara tu computadora" },
+        { id: "instalacion", label: `2 · Instala ${s.nombre}` },
+        ...guia.pasos.map((p, n) => ({ id: `paso-${p.id}`, label: `${n + 1}. ${p.h}` })),
+        { id: "si-falla", label: "3 · Si algo falla" },
+        { id: "reglas", label: "4 · Reglas de oro" },
       ]
     : s.indice;
-  const totalPasos = guia?.secciones.reduce((n, sec) => n + (sec.pasos?.length ?? 0), 0) ?? 0;
+  const totalPasos = guia?.pasos.length ?? 0;
 
   return (
     <div style={{ "--c": colorSistema(i) } as CSSProperties}>
@@ -51,7 +54,7 @@ async function Guia({ params }: { params: Params }) {
           </span>
           {totalPasos > 0 && (
             <span>
-              <Icon nombre="check" /> {totalPasos} pasos
+              <Icon nombre="maestro" /> {totalPasos} prompts para copiar y pegar
             </span>
           )}
           <span>
@@ -71,7 +74,7 @@ async function Guia({ params }: { params: Params }) {
             </a>
           ))}
         </nav>
-        {guia ? <GuiaVisual slug={s.slug} guia={guia} /> : <GuiaHtml html={s.html} />}
+        {guia ? <GuiaVisual slug={s.slug} nombre={s.nombre} repo={s.repo} guia={guia} comun={comun} /> : <GuiaHtml html={s.html} />}
       </div>
     </div>
   );

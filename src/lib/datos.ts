@@ -2,7 +2,7 @@
 // los cambios del administrador se vean al momento. Solo para el servidor.
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { clasesDe, type Fase, type GuiaVisual, type Modulo, type Sistema } from "@/lib/tipos";
+import { clasesDe, type Fase, type GuiaComun, type GuiaVisual, type Modulo, type Sistema } from "@/lib/tipos";
 
 const CARPETA = path.join(process.cwd(), "data");
 const ARCHIVO_MODULOS = path.join(CARPETA, "modulos.json");
@@ -42,6 +42,9 @@ export async function leerGuia(slug: string): Promise<GuiaVisual | null> {
     throw error;
   }
 }
+
+// Preparación de la computadora y glosario, comunes a todas las guías
+export const leerGuiaComun = (): Promise<GuiaComun> => leerJson<GuiaComun>(path.join(CARPETA, "guias", "_comun.json"));
 
 export const totalClases = (modulos: Modulo[]): number => modulos.reduce((n, m) => n + clasesDe(m).length, 0);
 
