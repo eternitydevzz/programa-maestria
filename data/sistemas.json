@@ -56,7 +56,7 @@
           "label": "Qué hace"
         }
       ],
-      "html": "<div><h2 id=\"que-es\">Qué es</h2><p>Jarvis OS es una especie de asistente personal que tiene acceso a absolutamente todo lo que le des permiso. Puede hacer lo que tú quieras que haga.</p><h2 id=\"que-hace\">Qué hace</h2><ul><li>Envía mensajes de WhatsApp.</li><li>Crea links de pago.</li><li>Crea contratos.</li><li>Controla tu casa, por ejemplo apagando las luces.</li><li>Solo actúa sobre lo que tú le das permiso.</li></ul></div>",
+      "html": "<div><h2 id=\"que-es\">Qué es</h2><p>Jarvis OS es una especie de asistente personal que tiene acceso a absolutamente todo lo que le des permiso. Puede hacer lo que tú quieras que haga.</p><h2 id=\"que-hace\">Qué hace</h2><ul><li>Envía mensajes de WhatsApp.</li><li>Crea links de pago.</li><li>Crea contratos.</li><li>Solo actúa sobre lo que tú le das permiso.</li></ul></div>",
       "repo": "https://github.com/eternitydevzz/jarvis-os",
       "portada": "/portadas/sistemas/jarvis-os.webp"
     },
