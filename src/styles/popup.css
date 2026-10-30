@@ -25,7 +25,9 @@
 .pop-botones .btn { padding: 14px 18px; font-size: 15px; }
 .pop-botones svg { width: 18px; height: 18px; }
 .pop-nota { text-align: center; font-size: 12px; color: var(--muted); padding: 4px 0 2px; }
-.pop-agenda { width: 100%; height: min(78dvh, 720px); border: 0; border-radius: 20px; background: #fff; display: block; }
+.pop-agenda { position: relative; width: 100%; height: min(78dvh, 720px); border-radius: 20px; background: #fff; overflow: hidden; }
+.pop-agenda iframe { position: relative; z-index: 1; display: block; width: 100%; height: 100%; border: 0; background: transparent; }
+.pop-agenda-cargando { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; color: #55667f; font-size: 14px; }
 .placa { display: inline-grid; place-items: center; background: #fff; border-radius: 9px; padding: 3px; }
 .placa img { width: 100%; height: 100%; object-fit: contain; }
 @media (max-width: 720px) {

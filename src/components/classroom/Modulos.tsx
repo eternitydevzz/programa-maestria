@@ -1,10 +1,18 @@
 "use client";
 // Rejilla de módulos con filtro por fase. Datos de la base de datos (con el drip y el plan del alumno).
 // Candado de tiempo: solo el candado en el centro, sin texto. Candado de plan (Club): candado + «Incluido en el
-// programa completo» pequeño debajo (Cristian, 30 oct). Módulo sin clases: «Próximamente».
+// programa completo» pequeño debajo (Cristian, 30 oct), y al pulsarla abre el popup de subir de plan (§7.4).
+// Módulo sin clases: «Próximamente».
 import Link from "next/link";
 import { useState } from "react";
 import { Icon } from "@/components/Icon";
+import { useSubirPlan } from "@/components/planes/PopupSubirPlan";
+import { BarraProgreso } from "@/components/ui/BarraProgreso";
+import { BuscadorSeccion, coincide } from "@/components/ui/BuscadorSeccion";
+import { Candado } from "@/components/ui/Candado";
+import { Chip, Chips } from "@/components/ui/Chips";
+import { Etiqueta } from "@/components/ui/Etiqueta";
+import { TituloSeccion } from "@/components/ui/TituloSeccion";
 import type { ModuloTarjeta } from "@/lib/datos/programa";
 
 type Props = { modulos: ModuloTarjeta[]; club: boolean; hoy: string };
@@ -14,6 +22,7 @@ function diasDesde(fecha: string, hoy: string) {
 }
 
 function Tarjeta({ m, club, hoy, indice }: { m: ModuloTarjeta; club: boolean; hoy: string; indice: number }) {
+  const { abrir } = useSubirPlan();
   const sistemas = m.slug === "maestria-systems";
   const proximamente = !m.esBonus && m.clasesTotal === 0;
   const candadoPlan = club && (m.esBonus || sistemas);
@@ -32,24 +41,15 @@ function Tarjeta({ m, club, hoy, indice }: { m: ModuloTarjeta; club: boolean; ho
         ) : (
           <div className="portada-texto">{m.titulo}</div>
         )}
-        {nuevo && <span className="tipo nuevo">Nuevo</span>}
-        {proximamente && <span className="tipo">Próximamente</span>}
+        {nuevo && <Etiqueta className="nuevo">Nuevo</Etiqueta>}
+        {proximamente && <Etiqueta>Próximamente</Etiqueta>}
         {pct === 100 && (
           <span className="hecho" aria-label="Módulo completado">
             <Icon nombre="check" />
           </span>
         )}
-        {candadoTiempo && !candadoPlan && (
-          <div className="candado" role="img" aria-label="Módulo cerrado">
-            <Icon nombre="candado" />
-          </div>
-        )}
-        {candadoPlan && (
-          <div className="candado">
-            <Icon nombre="candado" />
-            <small>Incluido en el programa completo</small>
-          </div>
-        )}
+        {candadoTiempo && !candadoPlan && <Candado motivo="tiempo" />}
+        {candadoPlan && <Candado motivo="plan" />}
       </div>
       <div className="mod-txt">
         <span className="mono">{m.codigo}</span>
@@ -62,9 +62,7 @@ function Tarjeta({ m, club, hoy, indice }: { m: ModuloTarjeta; club: boolean; ho
         )}
         {!m.esBonus && m.clasesPlan > 0 && (
           <div className="mod-pie">
-            <div className="barra">
-              <div style={{ width: `${pct}%` }} />
-            </div>
+            <BarraProgreso valor={pct} etiqueta={`Progreso de ${m.titulo}`} />
             <b>{pct}%</b>
           </div>
         )}
@@ -73,6 +71,13 @@ function Tarjeta({ m, club, hoy, indice }: { m: ModuloTarjeta; club: boolean; ho
   );
   const clase = `mod glass aparece${candadoTiempo ? " bloq" : ""}`;
   const estilo = { animationDelay: `${indice * 35}ms` };
+  if (candadoPlan) {
+    return (
+      <button type="button" className={clase} style={estilo} onClick={() => abrir(m.titulo)}>
+        {contenido}
+      </button>
+    );
+  }
   return href ? (
     <Link href={href} className={clase} style={estilo}>
       {contenido}
@@ -86,35 +91,38 @@ function Tarjeta({ m, club, hoy, indice }: { m: ModuloTarjeta; club: boolean; ho
 
 export function Modulos({ modulos, club, hoy }: Props) {
   const [filtro, setFiltro] = useState<number | null>(null);
+  const [busca, setBusca] = useState("");
   const fases = [...new Set(modulos.map((m) => m.fase).filter((f): f is number => f !== null))].sort((a, b) => a - b);
   const normales = modulos.filter((m) => !m.esBonus);
-  const visibles = normales.filter((m) => filtro === null || m.fase === filtro);
-  const bonus = modulos.filter((m) => m.esBonus);
+  const buscable = (m: ModuloTarjeta) => `${m.codigo} ${m.titulo}`;
+  const visibles = normales.filter((m) => (filtro === null || m.fase === filtro) && coincide(buscable(m), busca));
+  const bonus = modulos.filter((m) => m.esBonus && filtro === null && coincide(buscable(m), busca));
 
   return (
     <>
-      <div className="titulo-sec primero">
-        <div>
-          <span className="mono">Módulos</span>
-          <h2>{filtro === null ? "Todo el programa" : `Fase ${filtro}`}</h2>
-        </div>
-        <div className="chips">
-          <button type="button" className="chip" aria-pressed={filtro === null} onClick={() => setFiltro(null)}>
-            Todos<span>{normales.length}</span>
-          </button>
-          {fases.map((f) => (
-            <button type="button" key={f} className="chip" aria-pressed={filtro === f} onClick={() => setFiltro(f)}>
-              Fase {f}
-              <span>{normales.filter((m) => m.fase === f).length}</span>
-            </button>
-          ))}
-        </div>
-      </div>
+      <TituloSeccion
+        primero
+        mono="Módulos"
+        titulo={filtro === null ? "Todo el programa" : `Fase ${filtro}`}
+        extra={
+          <Chips etiqueta="Filtrar por fase">
+            <Chip activo={filtro === null} contador={normales.length} onClick={() => setFiltro(null)}>
+              Todos
+            </Chip>
+            {fases.map((f) => (
+              <Chip key={f} activo={filtro === f} contador={normales.filter((m) => m.fase === f).length} onClick={() => setFiltro(f)}>
+                Fase {f}
+              </Chip>
+            ))}
+          </Chips>
+        }
+      />
+      <BuscadorSeccion valor={busca} onCambio={setBusca} placeholder="Buscar un módulo" sinResultados={!visibles.length && !bonus.length} />
       <div className="mod-grid" key={filtro ?? "todos"}>
         {visibles.map((m, i) => (
           <Tarjeta key={m.slug} m={m} club={club} hoy={hoy} indice={i} />
         ))}
-        {filtro === null && bonus.map((m, i) => <Tarjeta key={m.slug} m={m} club={club} hoy={hoy} indice={visibles.length + i} />)}
+        {bonus.map((m, i) => <Tarjeta key={m.slug} m={m} club={club} hoy={hoy} indice={visibles.length + i} />)}
       </div>
     </>
   );

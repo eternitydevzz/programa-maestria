@@ -27,3 +27,4 @@
 .foto-perfil small { display: block; margin-top: 6px; color: var(--muted); font-size: 12px; }
 .foto-perfil .error { color: #d33; font-size: 13px; margin-top: 6px; }
 .foto-perfil .ok { color: #1aa486; font-size: 13px; margin-top: 6px; }
+.clase-cerrada .fila-botones { justify-content: center; margin-top: 6px; }

@@ -145,8 +145,9 @@ export async function leerAvance(yo: Perfil): Promise<Avance> {
 
 export type ClaseInicio = { modulo: string; slug: string; codigo: string; num: string; titulo: string; portada: string | null };
 
-// Inicio (§7.3): «Continuar», clase destacada (la elige el admin en ajustes.clase_destacada; si no hay, la de
-// «Continuar»), «Empieza por aquí» (la primera clase de los 4 primeros módulos abiertos) y «Tu ruta» (las 3 siguientes)
+// Inicio (§7.3): «Continuar» (la primera clase abierta sin ver), clase destacada (la elige el admin en
+// ajustes.clase_destacada; si no hay, M01 · Clase 01, Cristian 30 oct), «Empieza por aquí» (la primera clase de los
+// 4 primeros módulos abiertos) y «Tu ruta» (las 3 que van después de «Continuar», sin repetirla)
 export async function leerInicio(yo: Perfil) {
   const supabase = await clienteServidor();
   const [mods, { data: clases }, hechas, { data: ajuste }] = await Promise.all([
@@ -162,6 +163,7 @@ export async function leerInicio(yo: Perfil) {
   const pendientes = abiertos.flatMap((m) => deModulo(m)).filter((c) => !hechas.has(c.id));
   const empieza = abiertos.slice(0, 4).map((m) => deModulo(m)[0]).filter(Boolean).map((c) => ({ ...c, hecha: hechas.has(c.id) }));
   const destacadaAjuste = ajuste?.valor as { slug?: string; num?: string } | undefined;
-  const destacada = (destacadaAjuste && abiertos.flatMap((m) => deModulo(m)).find((c) => c.slug === destacadaAjuste.slug && c.num === destacadaAjuste.num)) ?? pendientes[0] ?? empieza[0] ?? null;
-  return { continuar: pendientes[0] ?? null, destacada, empieza, ruta: pendientes.slice(0, 3), club };
+  const elegida = destacadaAjuste ?? { slug: "m01", num: "01" };
+  const destacada = abiertos.flatMap((m) => deModulo(m)).find((c) => c.slug === elegida.slug && c.num === elegida.num) ?? empieza[0] ?? null;
+  return { continuar: pendientes[0] ?? null, destacada, empieza, ruta: pendientes.slice(1, 4), club };
 }

@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense, type CSSProperties } from "react";
 import { Icon, type NombreIcono } from "@/components/Icon";
+import { CANDADO_SISTEMAS, SoloCompleto } from "@/components/planes/SoloCompleto";
+import { esClub, exigirSesion } from "@/lib/dal";
 import { leerSistemas } from "@/lib/datos";
 import { colorSistema } from "@/lib/tipos";
 
@@ -18,6 +20,7 @@ const ICONOS: Record<string, NombreIcono> = {
 };
 
 async function Listado() {
+  if (esClub(await exigirSesion("/sistemas"))) return <SoloCompleto {...CANDADO_SISTEMAS} />;
   const { intro, sistemas } = await leerSistemas();
   return (
     <>

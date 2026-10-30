@@ -7,8 +7,16 @@ import { useEffect, useMemo, useOptimistic, useRef, useState, useTransition } fr
 import { Icon } from "@/components/Icon";
 import { useSubirPlan } from "@/components/planes/PopupSubirPlan";
 import { guardarNota, marcarClase, marcarPaso } from "@/lib/acciones/progreso";
-import { nivelesDiagrama, partirHuecos, textoParaClaude, type ContenidoClase, type Diagrama } from "@/lib/clase/contenido";
+import { BloquePrompt, BotonCopiar, copiarTexto } from "@/components/ui/BloquePrompt";
+import { IndiceFijo } from "@/components/ui/IndiceFijo";
+import { IrDirectoA } from "@/components/ui/IrDirectoA";
+import { Pasos } from "@/components/ui/Pasos";
+import { nivelesDiagrama, textoParaClaude, type ContenidoClase, type Diagrama } from "@/lib/clase/contenido";
 import type { ArchivoClase, ClaseLista, ModuloTarjeta, RecursoRel, SkillClase } from "@/lib/datos/programa";
+
+// «Sigue leyendo» abre /recursos/[slug], que llega en la Fase 6 (Biblioteca). Hasta entonces el bloque no sale,
+// como cualquier bloque vacío, para no llevar a nadie a una página que no existe (Cristian, 30 oct).
+const RECURSOS_LISTOS = false;
 
 type Props = {
   modulo: ModuloTarjeta;
@@ -24,24 +32,6 @@ type Props = {
   pasos: number[];
   nota: string;
 };
-
-async function copiar(texto: string): Promise<boolean> {
-  try {
-    await navigator.clipboard.writeText(texto);
-    return true;
-  } catch {
-    return false;
-  }
-}
-
-function BotonCopiar({ texto, etiqueta = "Copiar" }: { texto: string; etiqueta?: string }) {
-  const [hecho, setHecho] = useState(false);
-  return (
-    <button type="button" className="btn-sec peque" onClick={async () => { if (await copiar(texto)) { setHecho(true); setTimeout(() => setHecho(false), 1800); } }}>
-      <Icon nombre={hecho ? "check" : "copiar"} /> {hecho ? "Copiado" : etiqueta}
-    </button>
-  );
-}
 
 const tamano = (b: number) => (b < 1024 * 1024 ? `${Math.max(1, Math.round(b / 1024))} KB` : `${(b / 1024 / 1024).toFixed(1).replace(".", ",")} MB`);
 
@@ -72,21 +62,42 @@ function DiagramaClase({ d }: { d: Diagrama }) {
   );
 }
 
+// Se guarda 800 ms después de dejar de escribir. Si sale antes (siguiente clase, atrás, cerrar la pestaña, o Next
+// esconde la página al navegar), lo pendiente se guarda en ese momento: nunca se descarta.
 function Notas({ claseId, inicial }: { claseId: string; inicial: string }) {
   const [texto, setTexto] = useState(inicial);
   const [estado, setEstado] = useState<"" | "guardando" | "guardado" | "error">("");
   const espera = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const pendiente = useRef<string | null>(null);
+  const ultimo = useRef(0); // solo el último guardado pinta el estado (si dos se cruzan)
+
+  const guardar = async (v: string) => {
+    pendiente.current = null;
+    const n = ++ultimo.current;
+    setEstado("guardando");
+    const r = await guardarNota(claseId, v);
+    if (n === ultimo.current) setEstado(r.ok ? "guardado" : "error");
+  };
   const cambiar = (v: string) => {
     setTexto(v);
     setEstado("");
+    pendiente.current = v;
     if (espera.current) clearTimeout(espera.current);
-    espera.current = setTimeout(async () => {
-      setEstado("guardando");
-      const r = await guardarNota(claseId, v);
-      setEstado(r.ok ? "guardado" : "error");
-    }, 800);
+    espera.current = setTimeout(() => guardar(v), 800);
   };
-  useEffect(() => () => { if (espera.current) clearTimeout(espera.current); }, []);
+  useEffect(() => {
+    const alSalir = () => {
+      if (espera.current) clearTimeout(espera.current);
+      const v = pendiente.current;
+      pendiente.current = null;
+      if (v !== null) void guardarNota(claseId, v);
+    };
+    addEventListener("pagehide", alSalir);
+    return () => {
+      removeEventListener("pagehide", alSalir);
+      alSalir(); // al desmontar o al esconderse la página: se guarda lo pendiente
+    };
+  }, [claseId]);
   return (
     <div className="notas">
       <textarea value={texto} onChange={(e) => cambiar(e.target.value)} maxLength={20000} placeholder="Escribe aquí lo que quieras recordar de esta clase. Se guarda solo." aria-label="Mis notas" />
@@ -136,18 +147,18 @@ export function VistaClase(p: Props) {
   const grupos = [...new Set(p.clases.map((x) => x.grupo))];
 
   // Bloques que existen (los vacíos no salen ni en «Ir directo a»)
-  const bloques = [
+  const bloques = useMemo(() => [
     c?.resumen && { id: "en-corto", etq: "En corto" },
     c?.checklist.length && { id: "checklist", etq: "Checklist" },
     c?.diagrama && { id: "diagrama", etq: "Diagrama" },
     c?.prompts.length && { id: "prompts", etq: "Prompts" },
     p.skills.length && { id: "skills", etq: "Skills" },
     p.archivos.length && { id: "archivos", etq: "Archivos" },
-    (p.activo || c?.tu_tarea) && { id: "activo", etq: "Tu tarea" },
-    p.relacionados.length && { id: "relacionados", etq: "Sigue leyendo" },
+    (p.activo || c?.tu_tarea) && { id: "activo", etq: "Activo" },
+    RECURSOS_LISTOS && p.relacionados.length && { id: "relacionados", etq: "Sigue leyendo" },
     c?.transcripcion && { id: "transcripcion", etq: "Transcripción" },
     { id: "notas", etq: "Mis notas" },
-  ].filter(Boolean) as { id: string; etq: string }[];
+  ].filter(Boolean) as { id: string; etq: string }[], [c, p.skills.length, p.archivos.length, p.activo, p.relacionados.length]);
   const num = (id: string) => String(bloques.findIndex((b) => b.id === id) + 1).padStart(2, "0");
 
   const alternarHecha = () =>
@@ -173,7 +184,7 @@ export function VistaClase(p: Props) {
   };
 
   const copiarClaude = async () => {
-    const ok = await copiar(textoParaClaude({ modulo: `${p.modulo.codigo} · ${p.modulo.titulo}`, clase: `Clase ${p.actual.num} · ${p.actual.titulo}`, resumen: c?.resumen ?? null, transcripcion: c?.transcripcion ?? null, checklist: c?.checklist ?? [], prompts: c?.prompts ?? [] }));
+    const ok = await copiarTexto(textoParaClaude({ modulo: `${p.modulo.codigo} · ${p.modulo.titulo}`, clase: `Clase ${p.actual.num} · ${p.actual.titulo}`, resumen: c?.resumen ?? null, transcripcion: c?.transcripcion ?? null, checklist: c?.checklist ?? [], prompts: c?.prompts ?? [] }));
     setCopiado(ok);
     setAviso(ok ? "" : "Tu navegador no deja copiar. Selecciona el texto a mano.");
     if (ok) setTimeout(() => setCopiado(false), 2000);
@@ -211,9 +222,7 @@ export function VistaClase(p: Props) {
 
   return (
     <div className="zona">
-      <nav className="indice" aria-label="Índice de la clase">
-        {bloques.map((b) => <a key={b.id} href={`#${b.id}`}>{b.etq}</a>)}
-      </nav>
+      <IndiceFijo atajos={bloques} />
 
       <div className="lectura">
         <div className="video">
@@ -244,11 +253,7 @@ export function VistaClase(p: Props) {
           <section className="bloque glass" id="en-corto">
             <span className="mono">{num("en-corto")} · En corto</span>
             <p className="resumen">{c.resumen}</p>
-            {bloques.length > 2 && (
-              <div className="ir" aria-label="Ir directo a">
-                {bloques.filter((b) => b.id !== "en-corto").map((b) => <a key={b.id} href={`#${b.id}`}>{b.etq}</a>)}
-              </div>
-            )}
+            {bloques.length > 2 && <IrDirectoA atajos={bloques.filter((b) => b.id !== "en-corto")} />}
           </section>
         )}
 
@@ -256,20 +261,7 @@ export function VistaClase(p: Props) {
           <section className="bloque glass" id="checklist">
             <span className="mono">{num("checklist")} · Checklist</span>
             <h2>Pasos de esta clase</h2>
-            <ul className="pasos">
-              {c.checklist.map((paso, i) => (
-                <li key={i} className={pasos.has(i) ? "hecho" : undefined}>
-                  <button type="button" onClick={() => alternarPaso(i)} aria-pressed={pasos.has(i)} aria-label={pasos.has(i) ? `Desmarcar: ${paso}` : `Marcar: ${paso}`}>
-                    <i aria-hidden="true">{pasos.has(i) && <Icon nombre="check" />}</i>
-                  </button>
-                  <span>{paso}</span>
-                </li>
-              ))}
-            </ul>
-            <div className="progreso-pasos">
-              <span>{pasos.size} de {c.checklist.length} hechos{pasos.size === c.checklist.length ? " · ¡Listo!" : ""}</span>
-              <div className="barra"><div style={{ width: `${Math.round((pasos.size / c.checklist.length) * 100)}%` }} /></div>
-            </div>
+            <Pasos pasos={c.checklist} hechos={pasos} onAlternar={alternarPaso} />
           </section>
         )}
 
@@ -285,12 +277,7 @@ export function VistaClase(p: Props) {
           <section className="bloque glass" id="prompts">
             <span className="mono">{num("prompts")} · Prompts</span>
             <h2>{c.prompts.length === 1 ? "Prompt de la clase" : "Prompts de la clase"}</h2>
-            {c.prompts.map((pr, i) => (
-              <div key={i} className="prompt-card">
-                <header><b>{pr.titulo}</b><BotonCopiar texto={pr.texto} etiqueta="Copiar prompt" /></header>
-                <pre>{partirHuecos(pr.texto).map((x, j) => (x.hueco ? <span key={j} className="hueco">{x.texto}</span> : x.texto))}</pre>
-              </div>
-            ))}
+            {c.prompts.map((pr, i) => <BloquePrompt key={i} titulo={pr.titulo} texto={pr.texto} />)}
           </section>
         )}
 
@@ -299,19 +286,23 @@ export function VistaClase(p: Props) {
             <span className="mono">{num("skills")} · Skills</span>
             <h2>Skills para Claude</h2>
             {p.skills.map((s) => (
-              <div key={s.id} className="prompt-card">
-                <header>
-                  <b>{s.nombre}</b>
-                  {s.texto_pegar && <BotonCopiar texto={s.texto_pegar} etiqueta="Copiar texto" />}
-                  {s.skill_md && (
-                    <a className="btn-sec peque" download="SKILL.md" href={`data:text/markdown;charset=utf-8,${encodeURIComponent(s.skill_md)}`}>
-                      <Icon nombre="descarga" /> Descargar SKILL.md
-                    </a>
-                  )}
-                </header>
+              <BloquePrompt
+                key={s.id}
+                titulo={s.nombre}
+                acciones={
+                  <>
+                    {s.texto_pegar && <BotonCopiar texto={s.texto_pegar} etiqueta="Copiar texto" />}
+                    {s.skill_md && (
+                      <a className="btn-sec peque" download="SKILL.md" href={`data:text/markdown;charset=utf-8,${encodeURIComponent(s.skill_md)}`}>
+                        <Icon nombre="descarga" /> Descargar SKILL.md
+                      </a>
+                    )}
+                  </>
+                }
+              >
                 {s.descripcion && <p className="skill-desc">{s.descripcion}</p>}
                 {s.skill_md && <p className="skill-desc">Cómo instalarla: guarda el archivo en <code>~/.claude/skills/{s.nombre.toLowerCase().replace(/[^a-z0-9]+/g, "-")}/SKILL.md</code> y abre Claude Code.</p>}
-              </div>
+              </BloquePrompt>
             ))}
           </section>
         )}
@@ -348,11 +339,10 @@ export function VistaClase(p: Props) {
             {!p.club && !!c?.rubrica.length && (
               <div className="rubrica"><span className="mono">Lo que miramos al revisar</span><ul>{c.rubrica.map((r, i) => <li key={i}>{r}</li>)}</ul></div>
             )}
-            {!p.club && <p className="nota-fase">El envío del entregable llega en la Fase 4.</p>}
           </section>
         )}
 
-        {!!p.relacionados.length && (
+        {RECURSOS_LISTOS && !!p.relacionados.length && (
           <section className="bloque glass" id="relacionados">
             <span className="mono">{num("relacionados")} · Recursos relacionados</span>
             <h2>Sigue leyendo</h2>

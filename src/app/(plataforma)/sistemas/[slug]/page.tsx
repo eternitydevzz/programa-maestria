@@ -5,6 +5,8 @@ import { Suspense, type CSSProperties } from "react";
 import { Icon } from "@/components/Icon";
 import { GuiaVisual } from "@/components/sistemas/GuiaVisual";
 import { GuiaHtml, Repo } from "@/components/sistemas/Repo";
+import { CANDADO_SISTEMAS, SoloCompleto } from "@/components/planes/SoloCompleto";
+import { esClub, exigirSesion } from "@/lib/dal";
 import { leerGuia, leerGuiaComun, leerSistemas } from "@/lib/datos";
 import { colorSistema } from "@/lib/tipos";
 
@@ -14,6 +16,7 @@ export const metadata: Metadata = { title: "Sistemas" };
 
 async function Guia({ params }: { params: Params }) {
   const { slug } = await params;
+  if (esClub(await exigirSesion(`/sistemas/${slug}`))) return <SoloCompleto {...CANDADO_SISTEMAS} />;
   const [{ sistemas }, guia, comun] = await Promise.all([leerSistemas(), leerGuia(slug), leerGuiaComun()]);
   const i = sistemas.findIndex((s) => s.slug === slug);
   if (i < 0) notFound();

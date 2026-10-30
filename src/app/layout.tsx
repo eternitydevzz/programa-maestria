@@ -12,6 +12,7 @@ import "@/styles/panel.css";
 import "@/styles/planes.css";
 import "@/styles/popup.css";
 import "@/styles/clase.css";
+import "@/styles/ui.css";
 import "@/styles/inicio.css";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });

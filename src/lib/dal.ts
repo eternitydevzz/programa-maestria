@@ -43,6 +43,10 @@ export function tieneAcceso(p: Perfil): boolean {
   return estadoOk && (!p.acceso_hasta || new Date(p.acceso_hasta) > new Date());
 }
 
+// Club (membresía): lo «solo programa completo» se le cierra también en el servidor, no solo en el menú.
+// Quien viene del completo y paga el Club (via_club) conserva plan «completo», así que no entra aquí.
+export const esClub = (p: Perfil): boolean => p.rol === "alumno" && p.plan === "membresia";
+
 // Páginas de la plataforma: sin sesión → login. Sin perfil (cuenta sin alta) → login con aviso.
 export async function exigirSesion(desde?: string): Promise<Perfil> {
   const yo = await usuarioActual();

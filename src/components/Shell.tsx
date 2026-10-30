@@ -83,9 +83,12 @@ function NavegacionActiva({ onNavegar, club }: { onNavegar: () => void; club: bo
   return <Navegacion onNavegar={onNavegar} activa={actual?.href} club={club} />;
 }
 
+// Páginas que no están en el menú lateral
+const OTRAS: [string, string][] = [["/perfil", "Perfil"], ["/admin", "Panel"]];
+
 function TituloPagina() {
-  const { actual } = useActual();
-  return <>{actual?.label ?? "Código Maestria"}</>;
+  const { ruta, actual } = useActual();
+  return <>{actual?.label ?? OTRAS.find(([r]) => ruta.startsWith(r))?.[1] ?? "Código Maestria"}</>;
 }
 
 function BotonMaestro() {

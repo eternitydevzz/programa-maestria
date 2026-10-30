@@ -2,7 +2,7 @@
 // Abre el portal de Stripe (tarjeta, facturas, cambiar mensual/anual, cancelar al final del periodo)
 import { useState } from "react";
 
-export function GestionarPago() {
+export function GestionarPago({ principal = false }: { principal?: boolean }) {
   const [aviso, setAviso] = useState("");
   const [abriendo, setAbriendo] = useState(false);
   const abrir = async () => {
@@ -15,7 +15,7 @@ export function GestionarPago() {
   };
   return (
     <>
-      <button type="button" className="btn-sec" onClick={abrir} disabled={abriendo}>{abriendo ? "Abriendo…" : "Gestionar pago"}</button>
+      <button type="button" className={principal ? "btn" : "btn-sec"} onClick={abrir} disabled={abriendo}>{abriendo ? "Abriendo…" : "Gestionar pago"}</button>
       {aviso && <p className="panel-aviso" role="status">{aviso}</p>}
     </>
   );

@@ -107,3 +107,5 @@
 .clase-cerrada p { color: var(--muted); max-width: 520px; }
 .clase-resumen { margin-top: 12px; font-size: 16.5px; line-height: 1.7; color: var(--lectura, inherit); }
 .franja-impago { display: block; text-align: center; padding: 10px 16px; margin-bottom: 14px; border-radius: 14px; font-size: 14px; color: #fff; background: linear-gradient(90deg, #c62828, #ff3b5c); }
+/* Tarjeta con candado de plan (Club): es un botón que abre el popup; se ve igual que las demás */
+button.mod { width: 100%; padding: 0; text-align: left; font: inherit; color: inherit; cursor: pointer; }
