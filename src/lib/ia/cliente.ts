@@ -1,20 +1,23 @@
 // «Generar con IA» para una clase (plan técnico §8.3): con ANTHROPIC_API_KEY llama a Claude (modelo de
 // ajustes.ia_modelo_generar); sin ella, el simulador. En los dos casos lo apunta en generaciones_ia.
-// La interfaz (elegir bloques, diferencias, aceptar) la hace A1; esto solo genera y apunta.
+// Solo genera los bloques elegidos y lo apunta; la interfaz (diferencias, aceptar) está en el editor de clase.
 import "server-only";
 import Anthropic from "@anthropic-ai/sdk";
 import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
 import { z } from "zod";
 import { clienteAdmin } from "@/lib/supabase/admin";
 import { apuntarGeneracion } from "./apunte";
-import { esquemaGeneracion, generacionValida, type Generacion } from "./esquemas";
+import { esquemaDeBloques, NOMBRE_BLOQUE, soloBloques, validarBloques, type Bloque, type Propuesta } from "./esquemas";
 import { esModeloConocido, type Modelo } from "./precios";
 import { simularGeneracion } from "./simulador";
 
-export type PeticionGenerar = { claseId: string; titulo: string; transcripcion: string; por: string };
-export type ResultadoGenerar = { contenido: Generacion; modelo: string; coste: number };
+export type PeticionGenerar = { claseId: string; titulo: string; transcripcion: string; por: string; bloques: readonly Bloque[] };
+export type ResultadoGenerar = { contenido: Propuesta; modelo: string; coste: number };
 
 const MODELO_POR_DEFECTO: Modelo = "claude-sonnet-5-5";
+
+// Errores que se pueden enseñar tal cual al editor (los demás son técnicos: van al log y se enseña un mensaje genérico)
+export class AvisoIA extends Error {}
 
 // La transcripción va marcada como dato, no como instrucciones (plan §16)
 const INSTRUCCIONES = `Eres el equipo de contenido de Código Maestria, un programa en español para aprender a usar la IA en un negocio.
@@ -27,9 +30,10 @@ No inventes datos que no estén en la transcripción. Si la transcripción no da
 - rubrica: criterios para revisar la tarea.
 - prompts: prompts listos para copiar que ayuden a aplicar la clase.
 - diagrama: de 2 a 12 recuadros (inicio, pasos, decisiones, fin) y las flechas que los unen, usando sus id.
-- faq: preguntas que un alumno haría sobre esta clase, con su respuesta.`;
+- faq: preguntas que un alumno haría sobre esta clase, con su respuesta.
+Escribe solo los bloques que te pidan.`;
 
-async function modeloGenerar(): Promise<Modelo> {
+export async function modeloGenerar(): Promise<Modelo> {
   const { data, error } = await clienteAdmin().from("ajustes").select("valor").eq("clave", "ia_modelo_generar").maybeSingle();
   if (error) throw new Error(`No se pudo leer el modelo de Generar con IA: ${error.message}`);
   const modelo = z.string().safeParse(data?.valor).data ?? MODELO_POR_DEFECTO;
@@ -40,10 +44,11 @@ async function modeloGenerar(): Promise<Modelo> {
 
 export async function generarContenidoClase(p: PeticionGenerar): Promise<ResultadoGenerar> {
   const transcripcion = p.transcripcion.trim();
-  if (!transcripcion) throw new Error("La clase no tiene transcripción: pégala antes de generar.");
+  if (!transcripcion) throw new AvisoIA("La clase no tiene transcripción: pégala y guárdala antes de generar.");
+  if (!p.bloques.length) throw new AvisoIA("Elige al menos un bloque.");
 
   if (!process.env.ANTHROPIC_API_KEY) {
-    const contenido = simularGeneracion(p.titulo, transcripcion);
+    const contenido = soloBloques(simularGeneracion(p.titulo, transcripcion), p.bloques);
     const coste = await apuntarGeneracion({ herramienta: "generar", modelo: "simulador", uso: { tokensIn: 0, tokensOut: 0 }, claseId: p.claseId, por: p.por });
     return { contenido, modelo: "simulador", coste };
   }
@@ -55,8 +60,8 @@ export async function generarContenidoClase(p: PeticionGenerar): Promise<Resulta
     betas: ["server-side-fallback-2026-07-01"],
     fallbacks: "default", // si el modelo declina, la API reintenta con el modelo recomendado
     system: INSTRUCCIONES,
-    messages: [{ role: "user", content: `<titulo>${p.titulo}</titulo>\n<transcripcion>\n${transcripcion}\n</transcripcion>` }],
-    output_config: { format: betaZodOutputFormat(esquemaGeneracion) },
+    messages: [{ role: "user", content: `<titulo>${p.titulo}</titulo>\n<transcripcion>\n${transcripcion}\n</transcripcion>\nBloques: ${p.bloques.map((b) => `${b} (${NOMBRE_BLOQUE[b]})`).join(", ")}.` }],
+    output_config: { format: betaZodOutputFormat(esquemaDeBloques(p.bloques)) },
   });
 
   // Primero se apunta (el gasto ya está hecho) y luego se mira si sirve. Si respondió otro modelo (fallback) y tiene
@@ -71,9 +76,9 @@ export async function generarContenidoClase(p: PeticionGenerar): Promise<Resulta
     por: p.por,
   });
 
-  if (respuesta.stop_reason === "refusal") throw new Error("La IA no quiso generar este contenido. Revisa la transcripción y prueba de nuevo.");
-  if (respuesta.stop_reason === "max_tokens") throw new Error("La respuesta de la IA se cortó (demasiado larga). Prueba con una transcripción más corta.");
-  const contenido = generacionValida.safeParse(respuesta.parsed_output);
-  if (!contenido.success) throw new Error("La IA devolvió un contenido que no encaja con el editor. Prueba de nuevo.");
-  return { contenido: contenido.data, modelo: servido, coste };
+  if (respuesta.stop_reason === "refusal") throw new AvisoIA("La IA no quiso generar este contenido. Revisa la transcripción y prueba de nuevo.");
+  if (respuesta.stop_reason === "max_tokens") throw new AvisoIA("La respuesta de la IA se cortó (demasiado larga). Prueba con una transcripción más corta.");
+  const contenido = validarBloques(p.bloques).safeParse(respuesta.parsed_output);
+  if (!contenido.success) throw new AvisoIA("La IA devolvió un contenido que no encaja con el editor. Prueba de nuevo.");
+  return { contenido: contenido.data as Propuesta, modelo: servido, coste };
 }

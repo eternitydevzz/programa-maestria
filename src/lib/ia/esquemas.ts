@@ -22,3 +22,19 @@ export type Generacion = z.infer<typeof esquemaGeneracion>;
 
 // Lo que se acepta al final: lo de arriba + que cada flecha del diagrama una recuadros que existen
 export const generacionValida = esquemaGeneracion.extend({ diagrama: diagramaValido });
+
+// Los bloques que elige el editor antes de generar (los 7 del JSON; la skill no la propone la IA: Cristian, 30 oct)
+export const NOMBRE_BLOQUE: Record<Bloque, string> = {
+  resumen: "Resumen", tu_tarea: "Tu tarea", checklist: "Checklist", rubrica: "Rúbrica", prompts: "Prompts", diagrama: "Diagrama", faq: "Preguntas para Maestro",
+};
+export const esquemaBloques = z.array(z.enum(BLOQUES)).min(1, "Elige al menos un bloque.").max(BLOQUES.length)
+  .transform((b) => BLOQUES.filter((x) => b.includes(x)));
+
+// Solo los bloques elegidos (en tiempo de ejecución; el tipo sigue siendo el del JSON entero, por eso se usa Partial al leer)
+const mascara = (bloques: readonly Bloque[]) => Object.fromEntries(bloques.map((b) => [b, true])) as Record<Bloque, true>;
+export const esquemaDeBloques = (bloques: readonly Bloque[]) => esquemaGeneracion.pick(mascara(bloques));
+export const validarBloques = (bloques: readonly Bloque[]) => generacionValida.pick(mascara(bloques));
+export type Propuesta = Partial<Generacion>;
+
+export const soloBloques = (g: Generacion, bloques: readonly Bloque[]): Propuesta =>
+  Object.fromEntries(bloques.map((b) => [b, g[b]])) as Propuesta;
