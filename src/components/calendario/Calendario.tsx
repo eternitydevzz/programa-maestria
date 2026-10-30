@@ -50,7 +50,7 @@ function enlaceGoogle(fecha: Date, d: Directo): string {
   const dos = (n: number) => String(n).padStart(2, "0");
   const fmt = (f: Date) => `${f.getFullYear()}${dos(f.getMonth() + 1)}${dos(f.getDate())}T${dos(f.getHours())}${dos(f.getMinutes())}00`;
   const fin = new Date(fecha.getTime() + DURACION_MIN * 60_000);
-  const q = new URLSearchParams({ action: "TEMPLATE", text: `Directo MaestrIA · ${d.titulo}`, dates: `${fmt(fecha)}/${fmt(fin)}`, details: d.descripcion });
+  const q = new URLSearchParams({ action: "TEMPLATE", text: `Directo Maestria · ${d.titulo}`, dates: `${fmt(fecha)}/${fmt(fin)}`, details: d.descripcion });
   return `https://calendar.google.com/calendar/render?${q}`;
 }
 
@@ -182,7 +182,7 @@ function Detalle({ fecha, ahora, onCerrar }: { fecha: Date; ahora: Date; onCerra
             <Icon nombre="reloj" /> 7:00 PM · {DURACION_MIN} minutos
           </span>
           <span className="fila">
-            <Icon nombre="video" /> Sala de directos MaestrIA
+            <Icon nombre="video" /> Sala de directos Maestria
           </span>
           <div className="acciones">
             <button type="button" className="btn-sec" onClick={onCerrar}>

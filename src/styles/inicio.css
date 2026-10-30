@@ -31,7 +31,8 @@ section.sec { margin-top: 64px; }
 .inicio .tit .ver { color: var(--sky); font-weight: 700; font-size: 14px; white-space: nowrap; }
 
 /* 01 · Empieza por aquí: portadas grandes, como las clases en vídeo de la Biblioteca */
-.inicio .clases { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+/* auto-fit: con 4 tarjetas, 4 columnas; con menos (el Club puede tener solo 3 módulos abiertos), llenan la fila sin hueco */
+.inicio .clases { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; }
 .inicio .clase { border-radius: 22px; overflow: hidden; display: block; }
 .inicio .clase .img { position: relative; aspect-ratio: 16/9; background: #0b1a33; }
 .inicio .clase img { aspect-ratio: 16/9; object-fit: cover; width: 100%; display: block; }

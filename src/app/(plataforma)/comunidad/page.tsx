@@ -19,8 +19,8 @@ export default function Comunidad() {
             </i>
           </div>
           <div className="com-card-txt">
-            <h3>Comunidad MaestrIA</h3>
-            <p>Avances, dudas y victorias de los alumnos del Sistema MaestrIA 2X. Comparte tu entregable y ayuda a otros.</p>
+            <h3>Comunidad Maestria</h3>
+            <p>Avances, dudas y victorias de los alumnos del Sistema Maestria 2X. Comparte tu entregable y ayuda a otros.</p>
             <div className="com-cifras">
               <div>
                 <b>{MIEMBROS.total.toLocaleString("es")}</b>

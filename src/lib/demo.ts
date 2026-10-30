@@ -20,7 +20,7 @@ export type Publicacion = {
 };
 
 const A = {
-  equipo: { nombre: "Equipo MaestrIA", iniciales: "CM", nivel: 9, color: "#0070f8", rol: "Admin" },
+  equipo: { nombre: "Equipo Maestria", iniciales: "CM", nivel: 9, color: "#0070f8", rol: "Admin" },
   valentina: { nombre: "Valentina Ríos", iniciales: "VR", nivel: 6, color: "#ff5fa2" },
   diego: { nombre: "Diego Fernández", iniciales: "DF", nivel: 4, color: "#20c997" },
   laura: { nombre: "Laura Méndez", iniciales: "LM", nivel: 5, color: "#a46bff" },
@@ -52,7 +52,7 @@ export const PUBLICACIONES: Publicacion[] = [
     titulo: "¡Primer cliente cerrado! 💸 $1.200 por un agente de WhatsApp",
     texto:
       "Seguí el guion de M16 al pie de la letra. El diagnóstico de M04 fue lo que cambió todo: le mostré dónde perdía las ventas antes de hablar de precio. Gracias equipo, ahora a por el segundo.",
-    clase: { href: "/classroom/m16", etiqueta: "M16 · Ventas y Cierre MaestrIA" },
+    clase: { href: "/classroom/m16", etiqueta: "M16 · Ventas y Cierre Maestria" },
     likes: 24,
     comentarios: 9,
     quienesComentan: [A.equipo, A.martin, A.sofia],
@@ -91,7 +91,7 @@ export const PUBLICACIONES: Publicacion[] = [
     titulo: "Empecé hoy. Vengo de cero total 👋",
     texto:
       "Soy de Rosario, trabajo en logística y quiero cambiar de rubro este año. Ya vi las dos primeras clases de M01 y firmé el compromiso del workbook. ¿Algún consejo para no atrasarme con el ritmo semanal?",
-    clase: { href: "/classroom/m01", etiqueta: "M01 · Primeros Pasos en MaestrIA" },
+    clase: { href: "/classroom/m01", etiqueta: "M01 · Primeros Pasos en Maestria" },
     likes: 16,
     comentarios: 7,
     quienesComentan: [A.valentina, A.sofia, A.equipo],

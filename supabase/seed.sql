@@ -20,13 +20,13 @@ insert into public.grupos (modulo_id, nombre, orden) select id, 'Bienvenida', 1 
 insert into public.grupos (modulo_id, nombre, orden) select id, 'Operación', 2 from public.modulos where slug = 'm01';
 insert into public.grupos (modulo_id, nombre, orden) select id, 'Soporte', 3 from public.modulos where slug = 'm01';
 insert into public.clases (modulo_id, grupo_id, num, titulo, tipo, activo, orden, estado, solo_completo)
-select m.id, g.id, '01', 'Bienvenida: por qué MaestrIA y por qué ahora', 'grabada', 'Compromiso firmado en el workbook', 1, 'publicada', false
+select m.id, g.id, '01', 'Bienvenida: por qué Maestria y por qué ahora', 'grabada', 'Compromiso firmado en el workbook', 1, 'publicada', false
 from public.modulos m join public.grupos g on g.modulo_id = m.id and g.orden = 1 where m.slug = 'm01';
 insert into public.clases (modulo_id, grupo_id, num, titulo, tipo, activo, orden, estado, solo_completo)
 select m.id, g.id, '02', 'Qué encontrarás dentro: mapa del programa de 24 semanas', 'grabada', 'Ruta personal marcada', 2, 'publicada', false
 from public.modulos m join public.grupos g on g.modulo_id = m.id and g.orden = 1 where m.slug = 'm01';
 insert into public.clases (modulo_id, grupo_id, num, titulo, tipo, activo, orden, estado, solo_completo)
-select m.id, g.id, '03', 'Presentación del Método MaestrIA 2X (los 8 pasos)', 'grabada', 'Diagrama del método descargado', 3, 'publicada', false
+select m.id, g.id, '03', 'Presentación del Método Maestria 2X (los 8 pasos)', 'grabada', 'Diagrama del método descargado', 3, 'publicada', false
 from public.modulos m join public.grupos g on g.modulo_id = m.id and g.orden = 1 where m.slug = 'm01';
 insert into public.clases (modulo_id, grupo_id, num, titulo, tipo, activo, orden, estado, solo_completo)
 select m.id, g.id, '04', 'Cómo usar la plataforma y la comunidad', 'grabada', 'Perfil creado y comunidad activada', 4, 'publicada', false
@@ -38,7 +38,7 @@ insert into public.clases (modulo_id, grupo_id, num, titulo, tipo, activo, orden
 select m.id, g.id, '06', 'COMIENZA POR AQUÍ: tu primer entregable en 48 horas', 'grabada', 'Primer entregable publicado', 6, 'publicada', false
 from public.modulos m join public.grupos g on g.modulo_id = m.id and g.orden = 2 where m.slug = 'm01';
 insert into public.clases (modulo_id, grupo_id, num, titulo, tipo, activo, orden, estado, solo_completo)
-select m.id, g.id, '07', 'Workbook MaestrIA: cómo registrar tu avance', 'recurso', 'Workbook duplicado', 7, 'publicada', true
+select m.id, g.id, '07', 'Workbook Maestria: cómo registrar tu avance', 'recurso', 'Workbook duplicado', 7, 'publicada', true
 from public.modulos m join public.grupos g on g.modulo_id = m.id and g.orden = 2 where m.slug = 'm01';
 insert into public.clases (modulo_id, grupo_id, num, titulo, tipo, activo, orden, estado, solo_completo)
 select m.id, g.id, '08', 'Cómo pedir ayuda y usar el soporte sin trabarte', 'grabada', 'Primera pregunta publicada', 8, 'publicada', true
@@ -195,7 +195,7 @@ insert into public.clases (modulo_id, grupo_id, num, titulo, tipo, activo, orden
 select m.id, g.id, '13', '[Título pendiente]', 'recurso', null, 13, 'publicada', true
 from public.modulos m join public.grupos g on g.modulo_id = m.id and g.orden = 6 where m.slug = 'm03';
 insert into public.modulos (slug, codigo, titulo, fase, portada, orden, drip_membresia_semana, drip_completo_semana, estado)
-values ('m04', 'M04', 'Diagnóstico MaestrIA: dónde se pierde la venta', 1, '/portadas/m4.webp', 9, 4, 4, 'publicada');
+values ('m04', 'M04', 'Diagnóstico Maestria: dónde se pierde la venta', 1, '/portadas/m4.webp', 9, 4, 4, 'publicada');
 insert into public.grupos (modulo_id, nombre, orden) select id, 'Mapear', 1 from public.modulos where slug = 'm04';
 insert into public.grupos (modulo_id, nombre, orden) select id, 'Auditar', 2 from public.modulos where slug = 'm04';
 insert into public.grupos (modulo_id, nombre, orden) select id, 'Presentar', 3 from public.modulos where slug = 'm04';
@@ -249,7 +249,7 @@ insert into public.clases (modulo_id, grupo_id, num, titulo, tipo, activo, orden
 select m.id, g.id, '05', 'Prompts de contexto aplicados al negocio del cliente', 'grabada', 'Contexto del cliente cargado', 5, 'publicada', false
 from public.modulos m join public.grupos g on g.modulo_id = m.id and g.orden = 2 where m.slug = 'm05';
 insert into public.clases (modulo_id, grupo_id, num, titulo, tipo, activo, orden, estado, solo_completo)
-select m.id, g.id, '06', 'Asistente de Diagnóstico MaestrIA', 'grabada', 'Asistente de diagnóstico funcionando', 6, 'publicada', false
+select m.id, g.id, '06', 'Asistente de Diagnóstico Maestria', 'grabada', 'Asistente de diagnóstico funcionando', 6, 'publicada', false
 from public.modulos m join public.grupos g on g.modulo_id = m.id and g.orden = 3 where m.slug = 'm05';
 insert into public.clases (modulo_id, grupo_id, num, titulo, tipo, activo, orden, estado, solo_completo)
 select m.id, g.id, '07', 'Asistente de soporte y postventa', 'grabada', 'Asistente de soporte funcionando', 7, 'publicada', false
@@ -677,7 +677,7 @@ insert into public.clases (modulo_id, grupo_id, num, titulo, tipo, activo, orden
 select m.id, g.id, '09', 'Alternativas a Claude y cuándo usarlas', 'grabada', null, 9, 'publicada', true
 from public.modulos m join public.grupos g on g.modulo_id = m.id and g.orden = 4 where m.slug = 'm14';
 insert into public.modulos (slug, codigo, titulo, fase, portada, orden, drip_membresia_semana, drip_completo_semana, estado)
-values ('m15', 'M15', 'Agencia MaestrIA', 4, '/portadas/m15.webp', 19, 14, 14, 'publicada');
+values ('m15', 'M15', 'Agencia Maestria', 4, '/portadas/m15.webp', 19, 14, 14, 'publicada');
 insert into public.grupos (modulo_id, nombre, orden) select id, 'Estructura', 1 from public.modulos where slug = 'm15';
 insert into public.grupos (modulo_id, nombre, orden) select id, 'Oferta', 2 from public.modulos where slug = 'm15';
 insert into public.grupos (modulo_id, nombre, orden) select id, 'Adquisición', 3 from public.modulos where slug = 'm15';
@@ -717,7 +717,7 @@ insert into public.clases (modulo_id, grupo_id, num, titulo, tipo, activo, orden
 select m.id, g.id, '11', 'Roadmap de 0 a 10K', 'grabada', 'Plan de 90 días', 11, 'publicada', true
 from public.modulos m join public.grupos g on g.modulo_id = m.id and g.orden = 5 where m.slug = 'm15';
 insert into public.modulos (slug, codigo, titulo, fase, portada, orden, drip_membresia_semana, drip_completo_semana, estado)
-values ('m16', 'M16', 'Ventas y Cierre MaestrIA', 4, '/portadas/m16.webp', 20, 15, 15, 'publicada');
+values ('m16', 'M16', 'Ventas y Cierre Maestria', 4, '/portadas/m16.webp', 20, 15, 15, 'publicada');
 insert into public.grupos (modulo_id, nombre, orden) select id, 'Fundamentos', 1 from public.modulos where slug = 'm16';
 insert into public.grupos (modulo_id, nombre, orden) select id, 'La llamada', 2 from public.modulos where slug = 'm16';
 insert into public.grupos (modulo_id, nombre, orden) select id, 'Cierre', 3 from public.modulos where slug = 'm16';
@@ -759,7 +759,7 @@ insert into public.clases (modulo_id, grupo_id, num, titulo, tipo, activo, orden
 select m.id, g.id, '12', 'Role-play en vivo y corrección', 'grabada', 'Role-play evaluado', 12, 'publicada', true
 from public.modulos m join public.grupos g on g.modulo_id = m.id and g.orden = 4 where m.slug = 'm16';
 insert into public.modulos (slug, codigo, titulo, fase, portada, orden, drip_membresia_semana, drip_completo_semana, estado)
-values ('m17', 'M17', 'Certificación y Portafolio MaestrIA', 4, '/portadas/m17.webp', 21, 16, 16, 'publicada');
+values ('m17', 'M17', 'Certificación y Portafolio Maestria', 4, '/portadas/m17.webp', 21, 16, 16, 'publicada');
 insert into public.grupos (modulo_id, nombre, orden) select id, 'Certificación', 1 from public.modulos where slug = 'm17';
 insert into public.grupos (modulo_id, nombre, orden) select id, 'Portafolio', 2 from public.modulos where slug = 'm17';
 insert into public.grupos (modulo_id, nombre, orden) select id, 'Cierre', 3 from public.modulos where slug = 'm17';
@@ -776,7 +776,7 @@ insert into public.clases (modulo_id, grupo_id, num, titulo, tipo, activo, orden
 select m.id, g.id, '04', 'Portafolio y oferta comercial final', 'grabada', 'Portafolio publicado', 4, 'publicada', true
 from public.modulos m join public.grupos g on g.modulo_id = m.id and g.orden = 2 where m.slug = 'm17';
 insert into public.clases (modulo_id, grupo_id, num, titulo, tipo, activo, orden, estado, solo_completo)
-select m.id, g.id, '05', 'Presentación final y Certificación MaestrIA', 'grabada', 'Certificación emitida', 5, 'publicada', true
+select m.id, g.id, '05', 'Presentación final y Certificación Maestria', 'grabada', 'Certificación emitida', 5, 'publicada', true
 from public.modulos m join public.grupos g on g.modulo_id = m.id and g.orden = 3 where m.slug = 'm17';
 insert into public.modulos (slug, codigo, titulo, portada, orden, es_bonus, enlace, estado)
 values ('b01', 'B01', 'Acompañamiento en vivo (grabaciones)', '/portadas/b1.webp', 22, true, '/calendario', 'publicada');

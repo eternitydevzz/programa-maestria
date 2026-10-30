@@ -3,7 +3,7 @@
     {
       "slug": "m01",
       "codigo": "M01",
-      "titulo": "Primeros Pasos en MaestrIA",
+      "titulo": "Primeros Pasos en Maestria",
       "estado": "disponible",
       "fase": 0,
       "semanas": "Semana 1",
@@ -15,7 +15,7 @@
           "clases": [
             {
               "num": "01",
-              "titulo": "Bienvenida: por qué MaestrIA y por qué ahora",
+              "titulo": "Bienvenida: por qué Maestria y por qué ahora",
               "tipo": "grabada",
               "activo": "Compromiso firmado en el workbook"
             },
@@ -27,7 +27,7 @@
             },
             {
               "num": "03",
-              "titulo": "Presentación del Método MaestrIA 2X (los 8 pasos)",
+              "titulo": "Presentación del Método Maestria 2X (los 8 pasos)",
               "tipo": "grabada",
               "activo": "Diagrama del método descargado"
             }
@@ -56,7 +56,7 @@
             },
             {
               "num": "07",
-              "titulo": "Workbook MaestrIA: cómo registrar tu avance",
+              "titulo": "Workbook Maestria: cómo registrar tu avance",
               "tipo": "recurso",
               "activo": "Workbook duplicado"
             }
@@ -256,7 +256,7 @@
     {
       "slug": "m04",
       "codigo": "M04",
-      "titulo": "Diagnóstico MaestrIA: dónde se pierde la venta",
+      "titulo": "Diagnóstico Maestria: dónde se pierde la venta",
       "estado": "disponible",
       "fase": 1,
       "semanas": "Semana 4",
@@ -394,7 +394,7 @@
           "clases": [
             {
               "num": "06",
-              "titulo": "Asistente de Diagnóstico MaestrIA",
+              "titulo": "Asistente de Diagnóstico Maestria",
               "tipo": "grabada",
               "activo": "Asistente de diagnóstico funcionando"
             },
@@ -1559,7 +1559,7 @@
     {
       "slug": "m15",
       "codigo": "M15",
-      "titulo": "Agencia MaestrIA",
+      "titulo": "Agencia Maestria",
       "estado": "disponible",
       "fase": 4,
       "semanas": "Semanas 20-21",
@@ -1662,7 +1662,7 @@
     {
       "slug": "m16",
       "codigo": "M16",
-      "titulo": "Ventas y Cierre MaestrIA",
+      "titulo": "Ventas y Cierre Maestria",
       "estado": "disponible",
       "fase": 4,
       "semanas": "Semanas 22-23",
@@ -1766,7 +1766,7 @@
     {
       "slug": "m17",
       "codigo": "M17",
-      "titulo": "Certificación y Portafolio MaestrIA",
+      "titulo": "Certificación y Portafolio Maestria",
       "estado": "nuevo",
       "fase": 4,
       "semanas": "Semana 24",
@@ -1812,7 +1812,7 @@
           "clases": [
             {
               "num": "05",
-              "titulo": "Presentación final y Certificación MaestrIA",
+              "titulo": "Presentación final y Certificación Maestria",
               "tipo": "grabada",
               "activo": "Certificación emitida"
             }

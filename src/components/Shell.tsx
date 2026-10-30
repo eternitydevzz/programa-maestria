@@ -192,7 +192,7 @@ function Marco({ children, avance, usuario }: { children: ReactNode; avance: Rea
             <Icon nombre="menu" />
           </button>
           <h1>
-            <Suspense fallback="Código MaestrIA">
+            <Suspense fallback="Código Maestria">
               <TituloPagina />
             </Suspense>
           </h1>

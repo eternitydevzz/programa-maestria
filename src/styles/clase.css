@@ -11,7 +11,7 @@
 .cabeza h1 { font-size: clamp(26px, 3.4vw, 38px); letter-spacing: -.025em; line-height: 1.1; }
 
 .zona { display: grid; grid-template-columns: minmax(0, 820px); justify-content: center; gap: 24px; margin-top: 20px; }
-.zona .lectura { min-width: 0; display: grid; gap: 22px; }
+.zona .lectura { min-width: 0; display: grid; gap: 22px; container: lectura / inline-size; }
 .zona .lectura > * { min-width: 0; }   /* sin esto, el diagrama (560 px mínimo) ensanchaba la columna en móvil */
 /* Lista de clases: desplegable por debajo de 1.440 px; al lado desde 1.440 px */
 .lista { border-radius: 22px; }
@@ -180,3 +180,16 @@
 }
 .cabeza a svg { width: 16px; height: 16px; }
 .video .play svg { width: 30px; height: 30px; }
+
+/* Columna estrecha (con índice y lista a los lados, ~1680–1760 px): los 3 botones necesitan ~602 px.
+   Por debajo de 640 px la barra pasa al formato de móvil en vez de partirse dentro de la píldora. */
+@container lectura (max-width: 639px) {
+  .zona .acciones { border-radius: 18px; }
+  .zona .acciones .btn { flex: 1; }
+  .zona .acciones .sp { display: none; }
+  /* el diagrama en vertical, como en móvil: sin barras de scroll no se ve que hay más cajas a la derecha */
+  .diagrama-niveles { flex-direction: column; align-items: stretch; }
+  .diagrama-nivel { flex-direction: column; align-items: stretch; }
+  .diagrama-flecha { transform: rotate(90deg); align-self: center; }
+  .nodo { width: 100%; }
+}
