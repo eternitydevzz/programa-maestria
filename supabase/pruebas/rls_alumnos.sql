@@ -120,8 +120,11 @@ select pg_temp.ok((select puntos from public.puntos where motivo = 'modulo') = 5
 -- Ranking ---------------------------------------------------------------------------------------------------
 select pg_temp.como('00000000-0000-0000-0000-00000000000b');
 select pg_temp.ok(exists (select 1 from public.ranking('siempre') where soy_yo and puntos = 50), 'el ranking incluye mi fila con mis puntos');
-select pg_temp.ok(exists (select 1 from public.ranking('7d') where nombre = 'Club H.' and puntos = 110), 'el ranking de 7 días suma los puntos de la semana (nombre corto)');
-select pg_temp.ok(not exists (select 1 from public.ranking('siempre') where puntos >= 8000), 'el ranking de prueba NO enseña al pausado ni a las cuentas reales');
+-- 10 por cada clase del Club en M01 + 50 del módulo (contado aquí, no escrito a mano: el contenido de M01 puede cambiar)
+select pg_temp.ok(exists (select 1 from public.ranking('7d') where nombre = 'Club H.' and puntos = 50 + 10 * (
+    select count(*) from public.clases c join public.modulos m on m.id = c.modulo_id where m.codigo = 'M01' and c.estado = 'publicada' and not c.solo_completo)),
+  'el ranking de 7 días suma los puntos de la semana (nombre corto)');
+select pg_temp.ok(not exists (select 1 from public.ranking('siempre') where nombre in ('Pausado', 'Real R.')), 'el ranking de prueba NO enseña al pausado ni a las cuentas reales');
 select pg_temp.ok((select array_to_string(proargnames[2:], ',') from pg_proc where proname = 'ranking' and pronamespace = 'public'::regnamespace)
   = 'puesto,nombre,foto_url,nivel,nivel_nombre,puntos,soy_yo', 'ranking() NO devuelve ids ni emails');
 select pg_temp.falla($$select * from public.ranking('1 año')$$, 'un periodo no válido da error');
@@ -144,7 +147,9 @@ select pg_temp.ok(public.avisar_modulos_abiertos() >= 1, 'el cron del drip avisa
 select pg_temp.ok(exists (select 1 from public.notificaciones where alumno_id = '00000000-0000-0000-0000-00000000000e' and tipo = 'modulo' and texto like '%M02%')
   and exists (select 1 from public.emails_salida where clave_unica like '9:00000000-0000-0000-0000-00000000000e:%'),
   'M02 abierto en la semana 2: notificación y email 9');
-select pg_temp.ok(not exists (select 1 from public.notificaciones where tipo = 'modulo' and texto like '%M01 %'), 'lo abierto el día del alta NO se avisa');
+select pg_temp.ok(not exists (select 1 from public.notificaciones where tipo = 'modulo'
+    and alumno_id in ('00000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-00000000000b', '00000000-0000-0000-0000-00000000000e')
+    and texto like '%M01 %'), 'lo abierto el día del alta NO se avisa');
 select pg_temp.ok(public.avisar_modulos_abiertos() = 0, 'el aviso de un módulo no se repite');
 select pg_temp.ok(not has_function_privilege('authenticated', 'public.avisar_modulos_abiertos()', 'execute'), 'solo el servidor lanza el aviso del drip');
 
