@@ -1,6 +1,6 @@
 "use server";
 // Marcar o desmarcar una clase como completada. RLS exige clase_visible(): no se puede marcar lo que no se ve.
-// Los puntos los pondrá un trigger en la Fase 4 (desmarcar no resta ni deja volver a sumar).
+// Los puntos los pone el trigger puntos_por_progreso (migración 0502): desmarcar no resta ni deja volver a sumar.
 import { z } from "zod";
 import { perfilParaAccion, tieneAcceso } from "@/lib/dal";
 import { clienteServidor } from "@/lib/supabase/servidor";

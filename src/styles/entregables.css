@@ -1,0 +1,43 @@
+/* Entregables (Fase 4): el bloque de la clase (.z-clase .entregable / .ent-…) y la bandeja del revisor (.z-panel .pent-…).
+   El formulario reutiliza .form-ent de clase.css. */
+.z-clase .entregable { margin-top: 16px; display: grid; gap: 12px; }
+.z-clase .ent-envio { display: grid; gap: 8px; padding: 14px 16px; border-radius: 16px; border: 1px solid var(--line); background: var(--glass-2); }
+.z-clase .ent-cab { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+.z-clase .ent-cab small { font-size: 12.5px; color: var(--muted); }
+.z-clase .ent-texto { font-size: 14.5px !important; white-space: pre-wrap; overflow-wrap: anywhere; }
+.z-clase .ent-feedback { padding: 12px 14px; border-left: 4px solid var(--sky); border-radius: 0 12px 12px 0; background: var(--glass); }
+.z-clase .ent-feedback p { font-size: 14.5px !important; white-space: pre-wrap; margin-top: 4px; }
+.z-clase .ent-error { font-size: 13.5px; color: #c62828; }
+[data-tema="oscuro"] .z-clase .ent-error { color: #ff8f8f; }
+.z-clase .ent-anteriores { display: grid; gap: 10px; justify-items: start; }
+.z-clase .ent-anteriores .ent-envio { justify-self: stretch; opacity: .85; }
+.z-clase .entregable .tipo.naranja, .z-panel .pent .tipo.naranja { color: #a24b00; background: rgba(255, 154, 60, .15); border-color: rgba(255, 154, 60, .4); }
+[data-tema="oscuro"] .z-clase .entregable .tipo.naranja, [data-tema="oscuro"] .z-panel .pent .tipo.naranja { color: #ffb36b; }
+.z-panel .pent .tipo.gris { color: var(--muted); background: var(--glass); border-color: var(--line); }
+
+.z-panel .pent { display: grid; gap: 14px; }
+.z-panel .pent-dos { display: grid; grid-template-columns: 1fr 1.15fr; gap: 14px; align-items: start; }
+.z-panel .pent .tabla a { color: var(--ink); font-weight: 600; text-decoration: none; }
+.z-panel .pent .tabla a:hover { color: var(--sky); }
+.z-panel .pent .tabla tr.abierta td { background: rgba(0, 112, 248, .1); }
+.z-panel .pent-ficha { border-radius: 22px; padding: 18px; display: grid; gap: 12px; }
+.z-panel .pent-ficha h3 { font-size: 18px; }
+.z-panel .pent-meta { display: flex; gap: 8px; align-items: center; font-size: 13px; color: var(--muted); }
+.z-panel .pent-bloque { display: grid; gap: 6px; }
+.z-panel .pent-bloque p { font-size: 14.5px; }
+.z-panel .pent-bloque a { color: var(--sky); overflow-wrap: anywhere; }
+.z-panel .pent-texto { white-space: pre-wrap; overflow-wrap: anywhere; padding: 12px 14px; border-radius: 14px; background: var(--glass-2); border: 1px solid var(--line); }
+.z-panel .pent-criterios { display: grid; gap: 6px; }
+.z-panel .pent-criterio { display: flex; justify-content: space-between; gap: 12px; padding: 9px 12px; border-radius: 12px; background: var(--glass); border: 1px solid var(--line); font-size: 14px; }
+.z-panel .pent-criterio small { display: block; color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+.z-panel .pent-criterio b { white-space: nowrap; }
+.z-panel .pent-criterio.v-cumple b { color: #0f8f6a; }
+.z-panel .pent-criterio.v-a_medias b { color: #ff9a3c; }
+.z-panel .pent-criterio.v-no_cumple b { color: #c62828; }
+.z-panel .pent-criterio.v-sin_evaluar b { color: var(--muted); }
+.z-panel .pent-nota { font-size: 13px !important; color: var(--muted); }
+.z-panel .pent-rubrica { margin: 0 0 0 18px; font-size: 14px; display: grid; gap: 4px; }
+.z-panel .pent-campo { display: grid; gap: 6px; font-size: 13px; font-weight: 600; }
+.z-panel .pent-campo textarea { font: 400 15px/1.55 var(--sans); color: var(--ink); background: var(--glass-2); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; resize: vertical; width: 100%; }
+.z-panel .pent-campo textarea:focus { outline: 2px solid var(--sky); outline-offset: 1px; }
+@media (max-width: 1100px) { .z-panel .pent-dos { grid-template-columns: 1fr; } }

@@ -1,0 +1,23 @@
+/* Notificaciones (Fase 4): la campanita de la cabecera (.campana-…, en todas las páginas, como los componentes de ui)
+   y la lista (.notif-…), que sale en la campanita y en /notificaciones (.z-notificaciones). */
+.campana { position: relative; }
+.campana .redondo { position: relative; }
+.campana-punto { position: absolute; top: 7px; right: 8px; width: 8px; height: 8px; border-radius: 999px; background: #ff3b5c; box-shadow: 0 0 0 2px var(--navy-2); }
+.campana-caja { position: absolute; right: 0; top: calc(100% + 8px); width: min(360px, calc(100vw - 32px)); max-height: min(70vh, 520px); overflow-y: auto; border-radius: 20px; padding: 12px; z-index: 60; background: var(--glass-2); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+.campana-cab { display: flex; justify-content: space-between; align-items: center; padding: 2px 4px 8px; }
+.campana-cab a { font-size: 13px; font-weight: 600; color: var(--sky); text-decoration: none; }
+@media (max-width: 560px) { .campana-caja { position: fixed; left: 16px; right: 16px; top: 72px; width: auto; } }
+
+.notif-lista { display: grid; gap: 8px; }
+.notif-lista ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.notif-lista li > a, .notif-lista li > div { display: grid; gap: 3px; padding: 10px 12px; border-radius: 12px; color: var(--ink); text-decoration: none; border: 1px solid transparent; }
+.notif-lista li > a:hover { background: var(--glass); border-color: var(--line); }
+.notif-lista li.nueva > a, .notif-lista li.nueva > div { background: rgba(0, 112, 248, .08); border-color: rgba(0, 112, 248, .25); }
+.notif-lista li.nueva .notif-texto { font-weight: 600; }
+.notif-texto { font-size: 14px; line-height: 1.45; }
+.notif-lista small { font-size: 12px; color: var(--muted); }
+.notif-todas { justify-self: end; }
+.notif-vacio { font-size: 14px; color: var(--muted); padding: 10px 4px; }
+.notif-error { font-size: 13px; color: #c62828; }
+[data-tema="oscuro"] .notif-error { color: #ff8f8f; }
+.z-notificaciones .notif-pagina { border-radius: 22px; padding: 16px; max-width: 760px; }

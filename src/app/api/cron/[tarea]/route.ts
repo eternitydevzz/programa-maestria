@@ -1,5 +1,6 @@
 // Crons de Vercel (plan técnico §8.2), protegidos con CRON_SECRET (Vercel lo manda en «Authorization: Bearer …»).
-// Fase 1B: «emails» (cola) y «accesos» (impagos y fechas de fin). Cada uno guarda su última ejecución en ajustes.crons.
+// Fase 1B: «emails» (cola) y «accesos» (impagos y fechas de fin). Fase 4: «drip» (módulo nuevo abierto).
+// Cada uno guarda su última ejecución en ajustes.crons.
 import { timingSafeEqual } from "node:crypto";
 import { enviarPendientes } from "@/lib/correo/enviar";
 import { encolarEmail } from "@/lib/correo/enviar";
@@ -43,7 +44,15 @@ async function accesos() {
   return { pausados_por_impago: pausados, pausados_por_fecha: vencidos?.length ?? 0 };
 }
 
-const TAREAS: Record<string, () => Promise<unknown>> = { emails: enviarPendientes, accesos };
+// Cada hora: módulos que el drip acaba de abrir a cada alumno (en su zona) → notificación + email 9 en la cola.
+// La base de datos decide a quién y no repite (avisar_modulos_abiertos(), migración 0504); el cron «emails» los envía.
+async function drip() {
+  const { data, error } = await clienteAdmin().rpc("avisar_modulos_abiertos");
+  if (error) throw new Error(`drip: ${error.message}`);
+  return { avisados: data as number };
+}
+
+const TAREAS: Record<string, () => Promise<unknown>> = { emails: enviarPendientes, accesos, drip };
 
 export async function GET(req: Request, ctx: RouteContext<"/api/cron/[tarea]">): Promise<Response> {
   if (!autorizado(req)) return new Response("No autorizado", { status: 401 });
