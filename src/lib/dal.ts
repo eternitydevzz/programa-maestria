@@ -3,7 +3,7 @@
 import "server-only";
 import { cache } from "react";
 import { notFound, redirect } from "next/navigation";
-import { connection } from "next/server";
+import { after, connection } from "next/server";
 import { clienteServidor } from "@/lib/supabase/servidor";
 
 export type Rol = "alumno" | "editor" | "revisor" | "admin";
@@ -22,9 +22,10 @@ export type Perfil = {
   zona_horaria: string;
   tratamiento: "masculino" | "femenino" | null;
   foto_url: string | null;
+  ultimo_acceso: string | null;
 };
 
-const COLUMNAS = "id, nombre, email, rol, plan, estado, fecha_alta, acceso_hasta, zona_horaria, tratamiento, foto_url";
+const COLUMNAS = "id, nombre, email, rol, plan, estado, fecha_alta, acceso_hasta, zona_horaria, tratamiento, foto_url, ultimo_acceso";
 
 // Una vez por petición (cache de React): el layout y la página no consultan dos veces
 export const usuarioActual = cache(async (): Promise<Perfil | null> => {
@@ -51,6 +52,13 @@ export const esClub = (p: Perfil): boolean => p.rol === "alumno" && p.plan === "
 export async function exigirSesion(desde?: string): Promise<Perfil> {
   const yo = await usuarioActual();
   if (!yo) redirect(desde ? `/login?desde=${encodeURIComponent(desde)}` : "/login");
+  // Último acceso (Fase 5: email 13, activos 7/30 días): como mucho una vez por hora, después de responder
+  if (!yo.ultimo_acceso || Date.now() - new Date(yo.ultimo_acceso).getTime() > 3_600_000) {
+    after(async () => {
+      const supabase = await clienteServidor();
+      await supabase.from("perfiles").update({ ultimo_acceso: new Date().toISOString() }).eq("id", yo.id);
+    });
+  }
   return yo;
 }
 
