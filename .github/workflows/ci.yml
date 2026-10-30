@@ -37,4 +37,4 @@ jobs:
         with:
           version: 2.90.0
       - run: supabase db start   # aplica las migraciones y el seed
-      - run: psql postgresql://postgres:postgres@127.0.0.1:54322/postgres -v ON_ERROR_STOP=1 -q -At -f supabase/pruebas/rls_fase1.sql
+      - run: npm run test:rls   # todos los supabase/pruebas/rls_*.sql, uno detrás de otro; para en el primer fallo
