@@ -110,7 +110,7 @@ const ajustes = {
   duracion_completo_meses: 6,
 };
 for (const [clave, valor] of Object.entries(ajustes)) {
-  sql.push(`insert into public.ajustes (clave, valor) values (${q(clave)}, ${j(valor)});`);
+  sql.push(`insert into public.ajustes (clave, valor) values (${q(clave)}, ${j(valor)}) on conflict (clave) do nothing;`); // las migraciones pueden haberla creado ya
 }
 
 sql.push('commit;');
