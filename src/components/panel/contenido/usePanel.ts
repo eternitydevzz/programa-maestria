@@ -1,0 +1,133 @@
+"use client";
+// Estado del panel de contenido: el cambio se ve al momento y se guarda en cola (uno detrás de otro, para no
+// pisar la versión de un módulo con dos guardados a la vez). Si falla, vuelve a como estaba y dice por qué.
+// Cada cambio deja en la pila cómo deshacerlo («↶ Deshacer»).
+import { useCallback, useRef, useState } from "react";
+import { guardarEstructura, guardarModulo, ordenarModulos, renombrarClase, renombrarGrupo, type CambiosModulo } from "@/lib/acciones/contenido";
+import { buscarClase, estructuraDe, moverModulo, type ModuloArbol } from "@/lib/contenido/arbol";
+import type { Resultado } from "@/lib/validacion";
+
+export type EstadoGuardado = { tipo: "listo" | "guardando" | "guardado" | "error"; mensaje?: string };
+type Paso = { etiqueta: string; deshacer: () => void };
+
+// Vuelve al orden de «previos» (grupos y clases) sin traer sus datos viejos: títulos, nombres y versiones son los
+// de ahora (si no, el siguiente guardado daría un conflicto falso)
+function conOrdenDe(lista: ModuloArbol[], previos: ModuloArbol[]): ModuloArbol[] {
+  const clases = new Map(lista.flatMap((m) => m.grupos.flatMap((g) => g.clases)).map((c) => [c.id, c]));
+  return lista.map((m) => {
+    const p = previos.find((x) => x.id === m.id);
+    if (!p) return m;
+    return { ...m, grupos: p.grupos.map((g) => ({ ...g, nombre: m.grupos.find((x) => x.id === g.id)?.nombre ?? g.nombre, clases: g.clases.map((c) => clases.get(c.id) ?? c) })) };
+  });
+}
+
+const SIN_RED: Resultado<never> = { ok: false, error: { codigo: "red", mensaje: "Sin conexión. Revisa tu internet y vuelve a intentarlo." } };
+
+export function usePanel(inicial: ModuloArbol[]) {
+  const [lista, setLista] = useState(inicial);
+  const [estado, setEstado] = useState<EstadoGuardado>({ tipo: "listo" });
+  const [pila, setPila] = useState<Paso[]>([]);
+  const actual = useRef(inicial); // la lista más reciente, para leer versiones dentro de la cola
+  const cola = useRef<Promise<unknown>>(Promise.resolve());
+  const pendientes = useRef(0);
+
+  const poner = useCallback((nueva: ModuloArbol[] | ((l: ModuloArbol[]) => ModuloArbol[])) => {
+    const valor = typeof nueva === "function" ? nueva(actual.current) : nueva;
+    actual.current = valor;
+    setLista(valor);
+  }, []);
+
+  // Guarda en cola. alFallar deshace el cambio en pantalla; alAcabar aplica lo que devuelve el servidor.
+  const guardar = useCallback(<T,>(llamada: () => Promise<Resultado<T>>, alFallar: () => void, alAcabar?: (d: T) => void) => {
+    pendientes.current++;
+    setEstado({ tipo: "guardando" });
+    cola.current = cola.current.then(async () => {
+      const r = await llamada().catch(() => SIN_RED as Resultado<T>);
+      pendientes.current--;
+      if (r.ok) {
+        alAcabar?.(r.datos);
+        if (pendientes.current === 0) setEstado({ tipo: "guardado" });
+      } else {
+        alFallar();
+        setEstado({ tipo: "error", mensaje: r.error.mensaje });
+      }
+    });
+  }, []);
+
+  const apilar = useCallback((paso: Paso) => setPila((p) => [...p.slice(-49), paso]), []);
+  const deshacer = useCallback(() => {
+    setPila((p) => {
+      const ultimo = p[p.length - 1];
+      if (ultimo) queueMicrotask(ultimo.deshacer);
+      return p.slice(0, -1);
+    });
+  }, []);
+
+  const versionModulo = (id: string) => actual.current.find((m) => m.id === id)?.version ?? "";
+  const ponerModulo = (id: string, cambio: Partial<ModuloArbol>) => poner((l) => l.map((m) => (m.id === id ? { ...m, ...cambio } : m)));
+
+  // Módulo: título, visible, planes, drip o fecha
+  function cambiarModulo(id: string, cambios: CambiosModulo, etiqueta: string, apilable = true) {
+    const m = actual.current.find((x) => x.id === id);
+    if (!m) return;
+    const antes = Object.fromEntries(Object.keys(cambios).map((k) => [k, m[k as keyof CambiosModulo]])) as CambiosModulo;
+    ponerModulo(id, cambios);
+    if (apilable) apilar({ etiqueta, deshacer: () => cambiarModulo(id, antes, etiqueta, false) });
+    guardar(() => guardarModulo(id, versionModulo(id), cambios), () => ponerModulo(id, antes), (d) => ponerModulo(id, { version: d.version }));
+  }
+
+  function cambiarTituloClase(claseId: string, titulo: string, apilable = true) {
+    const o = buscarClase(actual.current, claseId);
+    if (!o || o.clase.titulo === titulo) return;
+    const antes = o.clase.titulo;
+    const ponerClase = (c: Partial<typeof o.clase>) =>
+      poner((l) => l.map((m) => ({ ...m, grupos: m.grupos.map((g) => ({ ...g, clases: g.clases.map((x) => (x.id === claseId ? { ...x, ...c } : x)) })) })));
+    ponerClase({ titulo });
+    if (apilable) apilar({ etiqueta: "Renombrar clase", deshacer: () => cambiarTituloClase(claseId, antes, false) });
+    guardar(
+      () => renombrarClase(claseId, buscarClase(actual.current, claseId)?.clase.version ?? "", titulo),
+      () => ponerClase({ titulo: antes }),
+      (d) => ponerClase({ version: d.version }),
+    );
+  }
+
+  function cambiarNombreGrupo(grupoId: string, nombre: string, apilable = true) {
+    const g0 = actual.current.flatMap((m) => m.grupos).find((g) => g.id === grupoId);
+    if (!g0 || g0.nombre === nombre) return;
+    const antes = g0.nombre;
+    const ponerGrupo = (n: string) => poner((l) => l.map((m) => ({ ...m, grupos: m.grupos.map((g) => (g.id === grupoId ? { ...g, nombre: n } : g)) })));
+    ponerGrupo(nombre);
+    if (apilable) apilar({ etiqueta: "Renombrar grupo", deshacer: () => cambiarNombreGrupo(grupoId, antes, false) });
+    guardar(() => renombrarGrupo(grupoId, nombre), () => ponerGrupo(antes));
+  }
+
+  function reordenarModulo(id: string, indice: number, apilable = true) {
+    const antes = actual.current;
+    const nueva = moverModulo(antes, id, indice);
+    if (nueva === antes || nueva.every((m, i) => m.id === antes[i].id)) return;
+    const posAntes = antes.findIndex((m) => m.id === id);
+    poner(nueva);
+    if (apilable) apilar({ etiqueta: "Mover módulo", deshacer: () => reordenarModulo(id, posAntes, false) });
+    guardar(() => ordenarModulos(nueva.map((m) => m.id)), () => poner((l) => antes.map((m) => l.find((x) => x.id === m.id) ?? m)));
+  }
+
+  // Estructura: la lista ya movida (arrastrar, ↑ ↓, «Mover a…»). Se guardan los módulos tocados y se ponen sus números nuevos.
+  function aplicarEstructura(nueva: ModuloArbol[], afectados: string[], etiqueta: string, apilable = true) {
+    const antes = actual.current;
+    if (nueva === antes) return;
+    const previos = antes.filter((m) => afectados.includes(m.id));
+    poner(nueva);
+    const restaurar = () => poner((l) => conOrdenDe(l, previos));
+    if (apilable) apilar({ etiqueta, deshacer: () => aplicarEstructura(conOrdenDe(actual.current, previos), afectados, etiqueta, false) });
+    guardar(
+      () => guardarEstructura(estructuraDe(actual.current, afectados)),
+      restaurar,
+      (renumeradas) => {
+        const porId = new Map(renumeradas.map((c) => [c.id, c]));
+        poner((l) => l.map((m) => ({ ...m, grupos: m.grupos.map((g) => ({ ...g, clases: g.clases.map((c) => { const r = porId.get(c.id); return r ? { ...c, num: r.num, version: r.version } : c; }) })) })));
+      },
+    );
+  }
+
+  return { lista, estado, pila, deshacer, cambiarModulo, cambiarTituloClase, cambiarNombreGrupo, reordenarModulo, aplicarEstructura };
+}

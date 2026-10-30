@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { GestionarPago } from "@/components/planes/GestionarPago";
 import { AvanceTarjeta } from "@/components/Progreso";
-import { FijarPlan, Shell } from "@/components/Shell";
+import { FijarPlan, FijarRol, Shell } from "@/components/Shell";
 import { exigirSesion, tieneAcceso, usuarioActual, type Perfil } from "@/lib/dal";
 import { leerAvance } from "@/lib/datos/programa";
 import { clienteServidor } from "@/lib/supabase/servidor";
@@ -18,6 +18,12 @@ async function Avance() {
       <AvanceTarjeta {...await leerAvance(yo)} />
     </>
   );
+}
+
+// El rol para el menú (el equipo ve «Panel»). Lo que de verdad protege el panel es exigirRol en cada página y acción.
+async function Rol() {
+  const yo = await usuarioActual();
+  return yo ? <FijarRol rol={yo.rol} /> : null;
 }
 
 async function Usuario() {
@@ -81,6 +87,7 @@ export default function LayoutPlataforma({ children }: LayoutProps<"/">) {
     <Shell
       avance={
         <Suspense fallback={null}>
+          <Rol />
           <Avance />
         </Suspense>
       }

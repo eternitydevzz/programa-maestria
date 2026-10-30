@@ -28,3 +28,73 @@
 .foto-perfil .error { color: #d33; font-size: 13px; margin-top: 6px; }
 .foto-perfil .ok { color: #1aa486; font-size: 13px; margin-top: 6px; }
 .clase-cerrada .fila-botones { justify-content: center; margin-top: 6px; }
+
+/* Panel → Contenido (Fase 3 · entrega 1), copiado de maquetas/panel-contenido.html. Todo con .pcont delante:
+   el CSS se carga en todas las páginas y una regla sin prefijo se cuela en otras (revisión de la Fase 2). */
+.pcont .titulo-sec .sub { color: var(--muted); margin-top: 8px; max-width: 640px; font-size: 14.5px; }
+.pcont .acciones-pc { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.pcont .tipo.gris { color: var(--muted); background: var(--glass); border-color: var(--line); }
+.pcont .tipo.naranja { color: #a24b00; background: rgba(255, 154, 60, .15); border-color: rgba(255, 154, 60, .4); }
+[data-tema="oscuro"] .pcont .tipo.naranja { color: #ffb36b; }
+.pcont .tipo.rojo { color: #c62828; background: rgba(255, 59, 92, .12); border-color: rgba(255, 59, 92, .35); text-transform: none; letter-spacing: 0; font-family: var(--font-inter), sans-serif; font-size: 12.5px; }
+[data-tema="oscuro"] .pcont .tipo.rojo { color: #ff8f8f; }
+.pcont .btn.peque { padding: 7px 14px; font-size: 13px; }
+.pcont .dos-col { display: grid; grid-template-columns: 380px 1fr; gap: 14px; align-items: start; }
+.pcont .dos-col > *, .pcont .arbol > * { min-width: 0; }
+.pcont .arbol { border-radius: 22px; padding: 14px; display: grid; gap: 4px; }
+.pcont .pc-mod { display: flex; align-items: center; gap: 8px; padding: 8px; border-radius: 12px; font-size: 13.5px; border: 1px solid transparent; }
+.pcont .pc-mod:hover { background: var(--glass-2); }
+.pcont .pc-mod.abierto { background: rgba(0, 112, 248, .1); }
+.pcont .pc-mod.si { border-color: var(--sky); }
+.pcont .pc-mod.oculto .nombre, .pcont .pc-mod.oculto .cod { opacity: .5; }
+.pcont .asa { cursor: grab; color: var(--muted); letter-spacing: -2px; font-weight: 700; user-select: none; }
+.pcont .pc-mod .cod { font: 600 11px var(--mono); color: var(--glow); width: 34px; flex: none; }
+.pcont .nombre { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border: 0; background: none; padding: 0; text-align: left; font: inherit; color: inherit; cursor: pointer; }
+.pcont .vacio-mod { color: var(--muted); }
+.pcont .pc-mod .sem { font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+.pcont .sw { width: 30px; height: 18px; border-radius: 999px; background: var(--line); position: relative; flex: none; border: 0; padding: 0; cursor: pointer; transition: background .2s; }
+.pcont .sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff; transition: left .2s; box-shadow: 0 1px 3px rgba(0, 0, 0, .25); }
+.pcont .sw[aria-checked="true"] { background: var(--blue); }
+.pcont .sw[aria-checked="true"]::after { left: 14px; }
+.pcont .clases-arbol { margin: 2px 0 8px 30px; display: grid; gap: 2px; border-left: 1px solid var(--line); padding-left: 8px; }
+.pcont .clases-arbol .pc-g { font: 600 10px var(--mono); text-transform: uppercase; color: var(--muted); padding: 6px 6px 2px; letter-spacing: .06em; border-radius: 8px; }
+.pcont .clases-arbol .vacio { font-size: 12.5px; color: var(--muted); padding: 6px; }
+.pcont .pc-cl { display: flex; gap: 8px; align-items: center; font-size: 12.5px; padding: 5px 6px; border-radius: 8px; min-width: 0; border: 1px solid transparent; }
+.pcont .pc-cl:hover { background: var(--glass-2); }
+.pcont .pc-cl.si { background: var(--glass-2); border-color: var(--sky); }
+.pcont .pc-cl .est { flex: none; }
+.pcont .pc-cl .est:first-of-type { margin-left: auto; }
+.pcont .sobre { box-shadow: inset 0 2px 0 var(--sky); background: rgba(0, 112, 248, .08); }
+.pcont .mover { display: none; gap: 2px; flex: none; }
+.pcont .mover button { width: 24px; height: 24px; border-radius: 8px; border: 1px solid var(--line); background: var(--glass-2); font-size: 12px; cursor: pointer; color: var(--ink); padding: 0; }
+.pcont .mover button:disabled { opacity: .35; cursor: default; }
+/* Con teclado también se ven (y al pasar el ratón), no solo en el móvil */
+.pcont .pc-mod:focus-within .mover, .pcont .pc-cl:focus-within .mover { display: flex; }
+.pcont .editable { border: 0; background: none; padding: 0; font: inherit; color: inherit; letter-spacing: inherit; text-transform: inherit; cursor: text; text-align: left; border-bottom: 1px dashed transparent; }
+.pcont .editable:hover { border-bottom-color: var(--sky); }
+.pcont .editable-campo { font: inherit; color: var(--ink); background: var(--glass-2); border: 1px solid var(--sky); border-radius: 8px; padding: 2px 6px; width: 100%; text-transform: none; letter-spacing: normal; }
+.pcont .editor { border-radius: 22px; padding: 20px; display: grid; gap: 16px; }
+.pcont .titulo-ed { font-size: 22px; letter-spacing: -.02em; margin-top: 6px; line-height: 1.2; }
+.pcont input.titulo-ed { font-size: 20px; font-weight: 700; }
+.pcont .grupo-campos { border: 0; padding: 0; margin: 0; display: grid; gap: 10px; }
+.pcont .grupo-campos legend { font-weight: 700; font-size: 14px; margin-bottom: 8px; }
+.pcont .casilla { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; }
+.pcont .casilla input { width: 18px; height: 18px; accent-color: var(--blue); margin-top: 1px; flex: none; }
+.pcont .casilla span { color: var(--muted); } .pcont .casilla b { color: var(--ink); }
+.pcont .dos-c { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.pcont .campo-ed { display: grid; gap: 6px; font-size: 13px; font-weight: 600; }
+.pcont .campo-ed input, .pcont .campo-ed select, .pcont .drip input { font: 400 16px var(--font-inter), sans-serif; color: var(--ink); background: var(--glass-2); border: 1px solid var(--line); border-radius: 12px; padding: 9px 12px; }
+.pcont .drip input[type="number"] { width: 76px; }
+.pcont .ayuda-ed { font-size: 12.5px; color: var(--muted); }
+.pcont .aviso-ed { font-size: 13px; color: #a24b00; }
+.pcont .vacio-ed h2 { font-size: 20px; } .pcont .vacio-ed p { color: var(--muted); font-size: 14px; }
+.pcont .drip tr.oculto td { opacity: .55; }
+.pcont .drip .mono { margin-right: 6px; }
+.pcont .pc-ajustes { display: grid; gap: 10px; scroll-margin-top: 90px; min-width: 0; }
+.pcont .solo-estrecho { display: none; justify-self: start; }
+@media (max-width: 1100px) { .pcont .dos-col { grid-template-columns: 1fr; } .pcont .solo-estrecho { display: inline-flex; } .pcont .arbol { scroll-margin-top: 90px; } }
+@media (max-width: 720px) {
+  .pcont .dos-c { grid-template-columns: 1fr; }
+  .pcont .pc-mod .sem, .pcont .asa, .pcont .drip .oc { display: none; }
+  .pcont .mover { display: flex; }
+}

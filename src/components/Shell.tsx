@@ -18,7 +18,13 @@ const PRINCIPAL: Item[] = [
   { href: "/sistemas", label: "Sistemas", icono: "sistemas", soloCompleto: true },
 ];
 const HERRAMIENTAS: Item[] = [{ href: "/maestro", label: "Maestro", icono: "maestro" }];
-const TODOS = [...PRINCIPAL, ...HERRAMIENTAS];
+// Menú propio del Panel (§8, maqueta marca.js): solo las secciones que ya existen, cada una para sus roles
+type Rol = "alumno" | "editor" | "revisor" | "admin";
+const PANEL: (Item & { roles: Rol[] })[] = [
+  { href: "/admin/solicitudes", label: "Solicitudes", icono: "usuario", roles: ["admin"] },
+  { href: "/admin/contenido", label: "Contenido", icono: "libro", roles: ["editor", "admin"] },
+];
+const TODOS = [...PRINCIPAL, ...HERRAMIENTAS, ...PANEL];
 
 // Tema claro/oscuro guardado en el navegador; el script del <head> lo aplica antes de pintar
 function suscribirTema(aviso: () => void) {
@@ -64,7 +70,19 @@ const useActual = () => {
   return { ruta, actual: TODOS.find((i) => ruta.startsWith(i.href)) };
 };
 
-function Navegacion({ onNavegar, activa, club }: { onNavegar: () => void; activa?: string; club: boolean }) {
+function Navegacion({ onNavegar, activa, club, rol, enPanel }: { onNavegar: () => void; activa?: string; club: boolean; rol?: Rol | null; enPanel?: boolean }) {
+  const delPanel = PANEL.filter((i) => rol && i.roles.includes(rol));
+  if (enPanel)
+    return (
+      <>
+        <div className="m-etq">Panel</div>
+        {delPanel.map((item) => (
+          <MenuItem key={item.href} item={item} activo={activa === item.href} club={false} onClick={onNavegar} />
+        ))}
+        <div className="m-etq">Volver</div>
+        <MenuItem item={{ href: "/inicio", label: "A la plataforma", icono: "izquierda" }} activo={false} club={false} onClick={onNavegar} />
+      </>
+    );
   return (
     <>
       {PRINCIPAL.map((item) => (
@@ -74,13 +92,19 @@ function Navegacion({ onNavegar, activa, club }: { onNavegar: () => void; activa
       {HERRAMIENTAS.map((item) => (
         <MenuItem key={item.href} item={item} activo={activa === item.href} club={club} onClick={onNavegar} />
       ))}
+      {delPanel.length > 0 && (
+        <>
+          <div className="m-etq">Equipo</div>
+          <MenuItem item={{ href: delPanel[delPanel.length - 1].href, label: "Panel", icono: "escudo" }} activo={false} club={false} onClick={onNavegar} />
+        </>
+      )}
     </>
   );
 }
 
-function NavegacionActiva({ onNavegar, club }: { onNavegar: () => void; club: boolean }) {
-  const { actual } = useActual();
-  return <Navegacion onNavegar={onNavegar} activa={actual?.href} club={club} />;
+function NavegacionActiva({ onNavegar, club, rol }: { onNavegar: () => void; club: boolean; rol: Rol | null }) {
+  const { ruta, actual } = useActual();
+  return <Navegacion onNavegar={onNavegar} activa={actual?.href} club={club} rol={rol} enPanel={ruta.startsWith("/admin")} />;
 }
 
 // Páginas que no están en el menú lateral
@@ -132,6 +156,20 @@ const suscribirPlan = (aviso: () => void) => {
   avisosPlan.add(aviso);
   return () => avisosPlan.delete(aviso);
 };
+// El rol (equipo o alumno), fijado igual desde el servidor: con él sale «Panel» en el menú del equipo
+let rolActual: Rol | null = null;
+const avisosRol = new Set<() => void>();
+const suscribirRol = (aviso: () => void) => {
+  avisosRol.add(aviso);
+  return () => avisosRol.delete(aviso);
+};
+export function FijarRol({ rol }: { rol: Rol }) {
+  useEffect(() => {
+    rolActual = rol;
+    avisosRol.forEach((a) => a());
+  }, [rol]);
+  return null;
+}
 export function FijarPlan({ club }: { club: boolean }) {
   useEffect(() => {
     clubActual = club;
@@ -152,6 +190,7 @@ export function Shell({ children, avance, usuario }: { children: ReactNode; avan
 
 function Marco({ children, avance, usuario }: { children: ReactNode; avance: ReactNode; usuario: ReactNode }) {
   const club = useSyncExternalStore(suscribirPlan, () => clubActual, () => false);
+  const rol = useSyncExternalStore(suscribirRol, () => rolActual, () => null);
   const [abierto, setAbierto] = useState(false);
   const tema = useSyncExternalStore(suscribirTema, leerTema, () => "claro");
   const plegado = useSyncExternalStore(suscribirPlegado, leerPlegado, () => false);
@@ -174,8 +213,8 @@ function Marco({ children, avance, usuario }: { children: ReactNode; avance: Rea
           <Icon nombre="izquierda" />
         </button>
         <nav>
-          <Suspense fallback={<Navegacion onNavegar={cerrar} club={club} />}>
-            <NavegacionActiva onNavegar={cerrar} club={club} />
+          <Suspense fallback={<Navegacion onNavegar={cerrar} club={club} rol={rol} />}>
+            <NavegacionActiva onNavegar={cerrar} club={club} rol={rol} />
           </Suspense>
         </nav>
         {avance}

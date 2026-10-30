@@ -1,4 +1,4 @@
--- Pruebas de RLS de las Fases 1 y 2 (plan técnico §12). Todo dentro de una transacción que se deshace al final.
+-- Pruebas de RLS de las Fases 1, 2 y 3 (plan técnico §12). Todo dentro de una transacción que se deshace al final.
 -- Uso: psql "$DB" -v ON_ERROR_STOP=1 -f supabase/pruebas/rls_fase1.sql
 -- Cada comprobación que falla lanza un error con su nombre; si termina con «RLS fase 1: N comprobaciones OK», todo pasó.
 begin;
@@ -148,8 +148,53 @@ select pg_temp.como('00000000-0000-0000-0000-00000000000d');
 select pg_temp.ok((select count(*) from public.perfiles) = 1, 'el editor NO lee los perfiles (emails) de los alumnos');
 select pg_temp.ok((select count(*) from public.clases_contenido) = (select contenido_total from ids), 'el editor lee todo el contenido');
 
--- Sin sesión ---------------------------------------------------------------------------
+-- Fase 3: ordenar módulos y guardar la estructura (panel de contenido) ------------------
+create or replace function pg_temp.falla(sentencia text, nombre text) returns void language plpgsql as $$
+begin
+  begin
+    execute sentencia;
+  exception when others then
+    insert into resultados (prueba) values (nombre);
+    return;
+  end;
+  raise exception 'FALLA (debía dar error): %', nombre;
+end $$;
+-- Estructura actual de un módulo, sin una clase (p_sin) o con una clase añadida al final del primer grupo (p_mas)
+create or replace function pg_temp.estructura(p_mod uuid, p_sin uuid default null, p_mas uuid default null) returns jsonb language sql as $$
+  select jsonb_build_object('modulo', p_mod, 'grupos', coalesce(jsonb_agg(jsonb_build_object('grupo', g.id, 'clases',
+    coalesce((select jsonb_agg(c.id order by c.orden) from public.clases c where c.grupo_id = g.id and c.id is distinct from p_sin), '[]'::jsonb)
+    || case when p_mas is not null and g.orden = (select min(orden) from public.grupos where modulo_id = p_mod) then jsonb_build_array(p_mas) else '[]'::jsonb end)
+    order by g.orden), '[]'::jsonb))
+  from public.grupos g where g.modulo_id = p_mod $$;
+-- ¿Los números del módulo van 01, 02… seguidos en el orden de grupos y clases?
+create or replace function pg_temp.numeros_seguidos(p_mod uuid) returns boolean language sql as $$
+  select coalesce(bool_and(num = lpad(n::text, 2, '0')), true)
+  from (select c.num, row_number() over (order by g.orden, c.orden) n from public.clases c join public.grupos g on g.id = c.grupo_id where c.modulo_id = p_mod) x $$;
+
+select pg_temp.como('00000000-0000-0000-0000-00000000000a');
+select pg_temp.falla($$select public.ordenar_modulos(array(select id from public.modulos order by orden))$$, 'un alumno NO puede ordenar módulos');
+select pg_temp.falla($$select public.guardar_estructura('[]'::jsonb)$$, 'un alumno NO puede guardar la estructura');
+
+select pg_temp.como('00000000-0000-0000-0000-00000000000d');
+select public.ordenar_modulos(array(select id from public.modulos order by orden desc));
+select pg_temp.ok((select orden from public.modulos where slug = 'm01') = (select count(*) from public.modulos) and (select min(orden) from public.modulos) = 1, 'el editor ordena los módulos (M01 pasa al final)');
+select pg_temp.falla($$select public.ordenar_modulos(array(select id from public.modulos limit 3))$$, 'ordenar con la lista incompleta da error');
+select pg_temp.falla($$select public.guardar_estructura(jsonb_build_array(jsonb_build_object('modulo', (select id from public.modulos where slug = 'm01'), 'grupos', jsonb_build_array(jsonb_build_object('grupo', (select id from public.grupos where modulo_id = (select id from public.modulos where slug = 'm02') limit 1), 'clases', '[]'::jsonb)))))$$, 'un grupo de otro módulo da error');
+
 select pg_temp.yo_mismo();
+create temp table mov as select (select id from public.modulos where slug = 'm01') m01, (select id from public.modulos where slug = 'm02') m02,
+  (select c.id from public.clases c join public.modulos m on m.id = c.modulo_id where m.slug = 'm01' and c.num = '01') clase;
+grant select on mov to authenticated;
+select pg_temp.como('00000000-0000-0000-0000-00000000000d');
+select public.guardar_estructura(jsonb_build_array(pg_temp.estructura((select m02 from mov), null, (select clase from mov))));
+select pg_temp.ok((select modulo_id from public.clases where id = (select clase from mov)) = (select m02 from mov), 'mover una clase a otro módulo la cambia de módulo');
+select pg_temp.ok(pg_temp.numeros_seguidos((select m02 from mov)) and pg_temp.numeros_seguidos((select m01 from mov)), 'tras moverla, los dos módulos quedan numerados 01, 02… sin huecos (también el de origen)');
+select pg_temp.ok((select num from public.clases where id = (select clase from mov)) = lpad((select count(*) from public.clases c where c.grupo_id = (select id from public.grupos where modulo_id = (select m02 from mov) order by orden limit 1))::text, 2, '0'), 'la clase movida queda la última de su grupo de destino (y los grupos de después se renumeran detrás)');
+
+-- Sin sesión: se comprueba el permiso, no se llama como anon (en la imagen local de Supabase, llamar como anon a una
+-- función sin permiso tumba Postgres con un segfault, también con contar_intento de la Fase 1; por la API da 404).
+select pg_temp.yo_mismo();
+select pg_temp.ok(not has_function_privilege('anon', 'public.guardar_estructura(jsonb)', 'execute') and not has_function_privilege('anon', 'public.ordenar_modulos(uuid[])', 'execute'), 'sin sesión NO se puede ordenar ni guardar la estructura (sin permiso de ejecución)');
 set local role anon;
 select pg_temp.ok((select count(*) from public.modulos) = 0 and (select count(*) from public.clases) = 0 and (select count(*) from public.perfiles) = 0, 'sin sesión no se lee nada');
 
@@ -157,5 +202,5 @@ select pg_temp.ok((select count(*) from public.modulos) = 0 and (select count(*)
 reset role;
 select pg_temp.ok(public.custom_access_token_hook(jsonb_build_object('user_id', '00000000-0000-0000-0000-00000000000d', 'claims', '{}'::jsonb)) #>> '{claims,user_role}' = 'editor', 'el hook mete el rol en el JWT');
 
-select 'RLS fases 1 y 2: ' || count(*) || ' comprobaciones OK' from resultados;
+select 'RLS fases 1 a 3: ' || count(*) || ' comprobaciones OK' from resultados;
 rollback;

@@ -1,0 +1,76 @@
+"use client";
+// Panel → Contenido (Fase 3 · entrega 1, maqueta panel-contenido.html): árbol + ajustes, y la vista «Drip».
+// «Guardado ✓» y «↶ Deshacer» arriba, como la maqueta.
+import { useState } from "react";
+import { Icon } from "@/components/Icon";
+import type { ModuloArbol } from "@/lib/contenido/arbol";
+import { Arbol, type Seleccion } from "./Arbol";
+import { Detalle } from "./Detalle";
+import { TablaDrip } from "./TablaDrip";
+import { usePanel, type EstadoGuardado } from "./usePanel";
+
+function Estado({ e }: { e: EstadoGuardado }) {
+  if (e.tipo === "guardando") return <span className="tipo gris" role="status">Guardando…</span>;
+  if (e.tipo === "guardado") return <span className="tipo verde" role="status">Guardado ✓</span>;
+  if (e.tipo === "error") return <span className="tipo rojo" role="alert">{e.mensaje}</span>;
+  return null;
+}
+
+// Por debajo de 1100 px el panel de ajustes va debajo del árbol (una columna): al elegir algo, se baja hasta él
+const ESTRECHO = "(max-width: 1100px)";
+function verAjustes() {
+  if (!matchMedia(ESTRECHO).matches) return;
+  setTimeout(() => document.getElementById("pc-ajustes")?.scrollIntoView({ block: "start" }), 60);
+}
+
+export function PanelContenido({ inicial }: { inicial: ModuloArbol[] }) {
+  const panel = usePanel(inicial);
+  const [vista, setVista] = useState<"arbol" | "drip">("arbol");
+  const [abierto, setAbierto] = useState<string | null>(null);
+  const [seleccion, setSeleccion] = useState<Seleccion>(null);
+  const ultimo = panel.pila[panel.pila.length - 1];
+
+  return (
+    <div className="pcont">
+      <div className="titulo-sec primero">
+        <div>
+          <span className="mono">Panel</span>
+          <h2>Contenido</h2>
+          <p className="sub">Arrastra para cambiar el orden o mover clases de módulo. Todo se guarda solo y se puede deshacer.</p>
+        </div>
+        <div className="acciones-pc">
+          <Estado e={panel.estado} />
+          <button type="button" className="btn-sec peque" disabled={!ultimo} onClick={panel.deshacer} title={ultimo ? `Deshacer: ${ultimo.etiqueta}` : "Nada que deshacer"}>
+            <Icon nombre="deshacer" /> Deshacer
+          </button>
+          <div className="seg" role="group" aria-label="Vista">
+            <button type="button" aria-pressed={vista === "arbol"} onClick={() => setVista("arbol")}>Árbol</button>
+            <button type="button" aria-pressed={vista === "drip"} onClick={() => setVista("drip")}>Drip</button>
+          </div>
+        </div>
+      </div>
+
+      {vista === "drip" ? (
+        <TablaDrip panel={panel} />
+      ) : (
+        <div className="dos-col">
+          <Arbol
+            panel={panel}
+            abierto={abierto}
+            seleccion={seleccion}
+            onModulo={(id) => { setAbierto((a) => (a === id ? null : id)); setSeleccion({ tipo: "modulo", id }); verAjustes(); }}
+            onClase={(id) => { setSeleccion({ tipo: "clase", id }); verAjustes(); }}
+          />
+          <div id="pc-ajustes" className="pc-ajustes">
+            {seleccion && (
+              <button type="button" className="btn-sec peque solo-estrecho" onClick={() => document.querySelector(".pcont .arbol")?.scrollIntoView({ block: "start" })}>
+                ↑ Volver al árbol
+              </button>
+            )}
+            <Detalle seleccion={seleccion} panel={panel} />
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
