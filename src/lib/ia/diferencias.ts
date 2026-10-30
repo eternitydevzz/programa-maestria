@@ -87,3 +87,19 @@ export function lineasDeBloque(bloque: Bloque, valor: unknown): string[] {
   }
   return [];
 }
+
+// Lo que se pinta a cada lado: «Ahora» (igual + lo que se va) o «Nuevo» (igual + lo que entra). Un espacio igual entre
+// dos cambios va con ellos, y los trozos seguidos del mismo tipo se juntan: el resaltado sale de una pieza.
+export function ladoDe(trozos: readonly Trozo[], lado: "antes" | "nuevo"): Trozo[] {
+  const marca = lado === "antes" ? "menos" : "mas";
+  const vis = trozos.filter((t) => t.tipo === "igual" || t.tipo === marca);
+  const juntos: Trozo[] = [];
+  vis.forEach((t, i) => {
+    const entreCambios = t.tipo === "igual" && !t.texto.trim() && vis[i - 1]?.tipo === marca && vis[i + 1]?.tipo === marca;
+    const tipo = entreCambios ? marca : t.tipo;
+    const ultimo = juntos.at(-1);
+    if (ultimo && ultimo.tipo === tipo) ultimo.texto += t.texto;
+    else juntos.push({ tipo, texto: t.texto });
+  });
+  return juntos;
+}

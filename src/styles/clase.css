@@ -196,3 +196,8 @@
 
 /* Vista previa del panel (Fase 3 · entrega 2): aviso arriba de la clase */
 .z-clase .aviso-vista { border: 1px solid rgba(255, 154, 60, .45); background: rgba(255, 154, 60, .12); color: var(--ink); border-radius: 14px; padding: 10px 14px; font-size: 13.5px; margin-bottom: 14px; }
+
+/* Equipo con «Ver borradores» (Fase 3 · entrega 4): la clase o el episodio en borrador, en naranja como en el panel */
+.z-clase .tipo.borrador { color: #a24b00; background: rgba(255, 154, 60, .15); border-color: rgba(255, 154, 60, .4); }
+[data-tema="oscuro"] .z-clase .tipo.borrador { color: #ffb36b; }
+.z-clase .ep .tipo.borrador { flex: none; padding: 2px 7px; font-size: 9px; }

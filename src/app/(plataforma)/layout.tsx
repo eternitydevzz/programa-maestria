@@ -6,7 +6,8 @@ import { GestionarPago } from "@/components/planes/GestionarPago";
 import { AvanceTarjeta } from "@/components/Progreso";
 import { FijarPlan, FijarRol, Shell } from "@/components/Shell";
 import { exigirSesion, tieneAcceso, usuarioActual, type Perfil } from "@/lib/dal";
-import { leerAvance } from "@/lib/datos/programa";
+import { SimularSemana } from "@/components/equipo/SimularSemana";
+import { leerAvance, vistaDe } from "@/lib/datos/programa";
 import { clienteServidor } from "@/lib/supabase/servidor";
 
 async function Avance() {
@@ -31,10 +32,14 @@ async function Usuario() {
   if (!yo) return null;
   const iniciales = yo.nombre.split(" ").slice(0, 2).map((p) => p[0]?.toUpperCase()).join("");
   return (
-    <div className="usuario">
-      <i className="avatar">{iniciales}</i>
-      <span>{yo.nombre}</span>
-    </div>
+    <>
+      {/* «Ver como alumno» (A2): solo editor y admin */}
+      {(yo.rol === "editor" || yo.rol === "admin") && <SimularSemana actual={(await vistaDe(yo)).sim} />}
+      <div className="usuario">
+        <i className="avatar">{iniciales}</i>
+        <span>{yo.nombre}</span>
+      </div>
+    </>
   );
 }
 

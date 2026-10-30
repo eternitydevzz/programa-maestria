@@ -11,15 +11,19 @@ export const metadata: Metadata = { title: "Contenido" };
 export const maxDuration = 120;
 
 // Editor y admin (exigirRol en la primera línea). Lee con la sesión: RLS deja al equipo ver todo, también lo oculto.
-async function Contenido() {
+// ?modulo=<id>: el «Editar» del engranaje del Classroom abre el panel con ese módulo elegido (entrega 4)
+type Busqueda = Promise<{ modulo?: string | string[] }>;
+
+async function Contenido({ searchParams }: { searchParams: Busqueda }) {
   await exigirRol("editor", "admin");
-  return <PanelContenido inicial={await leerArbol()} />;
+  const { modulo } = await searchParams;
+  return <PanelContenido inicial={await leerArbol()} moduloInicial={typeof modulo === "string" ? modulo : null} />;
 }
 
-export default function PaginaContenido() {
+export default function PaginaContenido({ searchParams }: { searchParams: Busqueda }) {
   return (
     <Suspense fallback={<p className="cargando">Cargando el contenido…</p>}>
-      <Contenido />
+      <Contenido searchParams={searchParams} />
     </Suspense>
   );
 }

@@ -2,7 +2,7 @@
 // Pestañas sencillas del editor de clase: Datos (se guarda al momento, con deshacer), Vídeo, los textos y Prompts.
 import Link from "next/link";
 import { useState } from "react";
-import type { DatosEditor } from "@/lib/acciones/editor-clase";
+import { destacarClase, type DatosEditor } from "@/lib/acciones/editor-clase";
 import type { PromptClase } from "@/lib/clase/contenido";
 import { buscarClase, moverClase, moverClasePaso } from "@/lib/contenido/arbol";
 import { ESTADOS_PRODUCCION, NOMBRE_ESTADO } from "@/lib/contenido/editor";
@@ -14,7 +14,9 @@ type DatosClase = DatosEditor["clase"];
 const TIPOS = { grabada: "Clase grabada", recurso: "Recurso", en_vivo: "En vivo" } as const;
 
 // Datos (el título se cambia con clic en la cabecera del editor): mover, «Solo programa completo», estado de producción, tipo, activo y duración
-export function PestanaDatos({ claseId, panel, datos, alCambiarDatos }: { claseId: string; panel: Panel; datos: DatosEditor; alCambiarDatos: (d: Partial<DatosClase>) => void }) {
+export function PestanaDatos({ claseId, panel, datos, alCambiarDatos, alDestacar }: {
+  claseId: string; panel: Panel; datos: DatosEditor; alCambiarDatos: (d: Partial<DatosClase>) => void; alDestacar: (esta: boolean) => void;
+}) {
   const { lista } = panel;
   const o = buscarClase(lista, claseId);
   const [destino, setDestino] = useState("");
@@ -22,6 +24,11 @@ export function PestanaDatos({ claseId, panel, datos, alCambiarDatos }: { claseI
   const [duracion, setDuracion] = useState(datos.clase.duracion ? String(datos.clase.duracion) : "");
   if (!o) return null;
   const { modulo: m, clase: c } = o;
+  // «Destacar en Inicio» (entrega 4): solo el admin; se ve al momento y vuelve atrás si no se pudo guardar
+  const destacar = () => {
+    alDestacar(true);
+    panel.guardar(() => destacarClase(claseId), () => alDestacar(false));
+  };
   const mover = () => {
     const destinoMod = lista.find((x) => x.grupos.some((g) => g.id === destino));
     const grupo = destinoMod?.grupos.find((g) => g.id === destino);
@@ -76,6 +83,16 @@ export function PestanaDatos({ claseId, panel, datos, alCambiarDatos }: { claseI
             onKeyDown={(e) => e.key === "Enter" && e.currentTarget.blur()} />
         </label>
       </div>
+      {datos.destacada.puede && (
+        <div className="campo-ed">Inicio
+          <span className="fila-botones">
+            {datos.destacada.esta
+              ? <span className="tipo verde">Clase destacada en Inicio</span>
+              : <button type="button" className="btn-sec peque" onClick={destacar}>Destacar en Inicio</button>}
+          </span>
+          <span className="ayuda-ed">Sale en Inicio a los alumnos que la tienen abierta; a los demás, M01 · Clase 01.</span>
+        </div>
+      )}
       <label className="campo-ed">Activo que te llevas
         <input value={activo} maxLength={200} placeholder="Por ejemplo: tu stack de herramientas elegido" onChange={(e) => setActivo(e.target.value)} onBlur={guardarActivo}
           onKeyDown={(e) => e.key === "Enter" && e.currentTarget.blur()} />

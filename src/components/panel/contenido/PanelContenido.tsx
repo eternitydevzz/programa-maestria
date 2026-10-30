@@ -1,9 +1,10 @@
 "use client";
 // Panel → Contenido (Fase 3 · entrega 1, maqueta panel-contenido.html): árbol + ajustes, y la vista «Drip».
-// «Guardado ✓» y «↶ Deshacer» arriba, como la maqueta.
+// «Guardado ✓» y «↶ Deshacer» arriba, como la maqueta. Con ?modulo=<id> (el «Editar» del engranaje del Classroom)
+// se abre con ese módulo elegido.
 import { useState } from "react";
 import { Icon } from "@/components/Icon";
-import type { ModuloArbol } from "@/lib/contenido/arbol";
+import type { FiltroArbol, ModuloArbol } from "@/lib/contenido/arbol";
 import { Arbol, type Seleccion } from "./Arbol";
 import { Detalle } from "./Detalle";
 import { TablaDrip } from "./TablaDrip";
@@ -23,11 +24,13 @@ function verAjustes() {
   setTimeout(() => document.getElementById("pc-ajustes")?.scrollIntoView({ block: "start" }), 60);
 }
 
-export function PanelContenido({ inicial }: { inicial: ModuloArbol[] }) {
+export function PanelContenido({ inicial, moduloInicial }: { inicial: ModuloArbol[]; moduloInicial?: string | null }) {
   const panel = usePanel(inicial);
+  const elegido = moduloInicial && inicial.some((m) => m.id === moduloInicial) ? moduloInicial : null;
   const [vista, setVista] = useState<"arbol" | "drip">("arbol");
-  const [abierto, setAbierto] = useState<string | null>(null);
-  const [seleccion, setSeleccion] = useState<Seleccion>(null);
+  const [abierto, setAbierto] = useState<string | null>(elegido);
+  const [seleccion, setSeleccion] = useState<Seleccion>(elegido ? { tipo: "modulo", id: elegido } : null);
+  const [filtro, setFiltro] = useState<FiltroArbol>("todo");
   const ultimo = panel.pila[panel.pila.length - 1];
 
   return (
@@ -60,6 +63,8 @@ export function PanelContenido({ inicial }: { inicial: ModuloArbol[] }) {
             seleccion={seleccion}
             onModulo={(id) => { setAbierto((a) => (a === id ? null : id)); setSeleccion({ tipo: "modulo", id }); verAjustes(); }}
             onClase={(id) => { setSeleccion({ tipo: "clase", id }); verAjustes(); }}
+            filtro={filtro}
+            onFiltro={setFiltro}
           />
           <div id="pc-ajustes" className="pc-ajustes">
             {seleccion && (
