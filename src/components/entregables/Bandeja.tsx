@@ -1,5 +1,6 @@
 "use client";
-// Panel → Entregables (plan §8.5, maqueta panel-gestion.html?tab=entregables): bandeja por estado → abrir → pre-revisión
+// Panel → Entregables (plan §8.5): mismo HTML y clases que maquetas/panel-gestion.html?tab=entregables (chips, dos-col,
+// envoltura-tabla glass + tabla, ficha en t glass, criterios, campo): bandeja por estado → abrir → pre-revisión
 // de la IA (solo propone) → feedback → Aprobar o Pedir cambios. Los puntos, la notificación y el email los pone la base de datos.
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -52,7 +53,7 @@ function Ficha({ e, puntosAprobar }: { e: EntregableRevisor; puntosAprobar: numb
     });
 
   return (
-    <section className="pent-ficha glass" aria-labelledby="pent-titulo">
+    <section className="t glass pent-ficha" aria-labelledby="pent-titulo">
       <span className="mono">{e.alumno} · {e.clase.split(" · ").slice(0, 2).join(" · ")}</span>
       <h3 id="pent-titulo">{e.clase.split(" · ").slice(2).join(" · ")}</h3>
       <p className="pent-meta" suppressHydrationWarning>
@@ -79,10 +80,10 @@ function Ficha({ e, puntosAprobar }: { e: EntregableRevisor; puntosAprobar: numb
         <span className="mono">Pre-revisión de la IA (solo propone)</span>
         {e.prerevision ? (
           <>
-            <div className="pent-criterios">
+            <div className="criterios">
               {e.prerevision.resultado.criterios.map((c, i) => (
-                <div key={i} className="pent-criterio">
-                  <div className="pent-criterio-txt">
+                <div key={i}>
+                  <div className="criterio-txt">
                     <span>{c.criterio}</span>
                     {c.nota && <small>{c.nota}</small>}
                   </div>
@@ -117,7 +118,7 @@ function Ficha({ e, puntosAprobar }: { e: EntregableRevisor; puntosAprobar: numb
 
       {pendiente ? (
         <>
-          <label className="pent-campo">
+          <label className="campo">
             Tu feedback
             <textarea rows={4} maxLength={5000} value={feedback} onChange={(ev) => setFeedback(ev.target.value)}
               placeholder="Qué está bien y qué tiene que mejorar (obligatorio para pedir cambios)" />
@@ -161,7 +162,7 @@ export function Bandeja({ estado, filas, cuenta, abierto, puntosAprobar }: Props
           </Chip>
         ))}
       </Chips>
-      <div className="pent-dos">
+      <div className="dos-col">
         {filas.length ? (
           <div className="envoltura-tabla glass">
             <table className="tabla">

@@ -16,33 +16,34 @@
 [data-tema="oscuro"] .z-clase .entregable .tipo.naranja, [data-tema="oscuro"] .z-panel .pent .tipo.naranja { color: #ffb36b; }
 .z-panel .pent .tipo.gris { color: var(--muted); background: var(--glass); border-color: var(--line); }
 
+/* Bandeja: copiado de maquetas/panel-gestion.html (dos-col, criterios) y marca.css (t, campo), con el prefijo .z-panel */
 .z-panel .pent { display: grid; gap: 14px; }
-.z-panel .pent-dos { display: grid; grid-template-columns: 1fr 1.15fr; gap: 14px; align-items: start; }
+.z-panel .dos-col { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+.z-panel .t { border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.z-panel .t h3 { font-size: 17px; letter-spacing: -.01em; line-height: 1.25; }
+.z-panel .criterios { display: grid; gap: 8px; font-size: 14px; }
+.z-panel .criterios > div { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--glass); }
+.z-panel .criterios .tipo { margin-left: auto; flex: none; }
+.z-panel .criterio-txt { display: grid; gap: 2px; min-width: 0; }
+.z-panel .criterio-txt small { color: var(--muted); font-size: 12.5px; }
+.z-panel .campo { display: grid; gap: 6px; font-size: 13px; font-weight: 600; }
+.z-panel .campo textarea { font: 400 16px var(--sans); color: var(--ink); background: var(--glass-2); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; width: 100%; resize: vertical; }
+.z-panel .campo textarea:focus { outline: 2px solid var(--sky); outline-offset: 1px; }
 .z-panel .pent .tabla a { color: var(--ink); font-weight: 600; text-decoration: none; }
 .z-panel .pent .tabla a:hover { color: var(--sky); }
 .z-panel .pent .tabla tr.abierta td { background: rgba(0, 112, 248, .1); }
-.z-panel .pent-ficha { border-radius: 22px; padding: 18px; display: grid; gap: 12px; }
-.z-panel .pent-ficha h3 { font-size: 18px; }
 .z-panel .pent-meta { display: flex; gap: 8px; align-items: center; font-size: 13px; color: var(--muted); }
 .z-panel .pent-bloque { display: grid; gap: 6px; }
-.z-panel .pent-bloque p { font-size: 14.5px; }
+.z-panel .pent-bloque p { font-size: 14px; color: var(--lectura); }
 .z-panel .pent-bloque a { color: var(--sky); overflow-wrap: anywhere; }
 .z-panel .pent-texto { white-space: pre-wrap; overflow-wrap: anywhere; padding: 12px 14px; border-radius: 14px; background: var(--glass-2); border: 1px solid var(--line); }
-.z-panel .pent-criterios { display: grid; gap: 6px; }
-.z-panel .pent-criterio { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px; background: var(--glass); border: 1px solid var(--line); font-size: 14px; }
-.z-panel .pent-criterio-txt { display: grid; gap: 2px; min-width: 0; }
-.z-panel .pent-criterio-txt small { color: var(--muted); font-size: 12.5px; }
-.z-panel .pent-criterio .tipo { flex: none; }
 .z-panel .pent .tipo.rojo { color: #c62828; background: rgba(255, 59, 92, .12); border-color: rgba(255, 59, 92, .35); }
 [data-tema="oscuro"] .z-panel .pent .tipo.rojo { color: #ff8f8f; }
 .z-panel .pent-otros { display: grid; gap: 8px; }
 .z-panel .pent-otro { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 12px; background: var(--glass); border: 1px solid var(--line); }
 .z-panel .pent-otro small { font-size: 12.5px; color: var(--muted); }
 .z-panel .pent-otro p { flex-basis: 100%; font-size: 14px; color: var(--lectura); white-space: pre-wrap; }
-.z-panel .pent-nota { font-size: 13px !important; color: var(--muted); }
+.z-panel .pent-nota { font-size: 13px !important; color: var(--muted) !important; }
 .z-panel .pent-rubrica { margin: 0 0 0 18px; font-size: 14px; display: grid; gap: 4px; }
-.z-panel .pent-campo { display: grid; gap: 6px; font-size: 13px; font-weight: 600; }
-.z-panel .pent-campo textarea { font: 400 15px/1.55 var(--sans); color: var(--ink); background: var(--glass-2); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; resize: vertical; width: 100%; }
-.z-panel .pent-campo textarea:focus { outline: 2px solid var(--sky); outline-offset: 1px; }
-@media (max-width: 1100px) { .z-panel .pent-dos { grid-template-columns: 1fr; } }
+@media (max-width: 1100px) { .z-panel .dos-col { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 560px) { .z-panel .pent .tabla .oc { display: none; } }

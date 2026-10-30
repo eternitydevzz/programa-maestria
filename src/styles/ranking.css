@@ -1,41 +1,46 @@
-/* Ranking (Fase 4, maqueta ranking.html). Toda regla empieza por .z-ranking (técnico §4). */
-.z-ranking .rk-tit { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; justify-content: space-between; }
+/* Ranking (Fase 4): copiado de maquetas/ranking.html y de las piezas comunes de maquetas/marca.css (seg, t, envoltura-tabla,
+   tabla, nombre-av, mini), con el prefijo .z-ranking (técnico §4). Valores y variables de la maqueta. */
 .z-ranking .seg { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; border: 1px solid var(--line); background: var(--glass); }
-.z-ranking .seg a { padding: 7px 14px; border-radius: 999px; font: 600 13px var(--sans); color: var(--muted); text-decoration: none; }
-.z-ranking .seg a.activo { background: var(--blue); color: #fff; }
-.z-ranking .rk-niveles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin: 18px 0 22px; }
-.z-ranking .rk-nivel { border-radius: 20px; padding: 16px; display: grid; justify-items: center; gap: 6px; text-align: center; }
-.z-ranking .rk-nivel b { font-size: 15px; }
-.z-ranking .rk-nivel span { font-size: 12.5px; color: var(--muted); }
-.z-ranking .rk-nivel.tu { border-color: rgba(164, 107, 255, .6); box-shadow: 0 0 0 3px rgba(164, 107, 255, .2); }
-.z-ranking .rk-dos { display: grid; grid-template-columns: 1.6fr 1fr; gap: 14px; align-items: start; }
-.z-ranking .rk-tabla { border-radius: 22px; overflow-x: auto; }
-.z-ranking .rk-tabla table { width: 100%; border-collapse: collapse; font-size: 14px; }
-.z-ranking .rk-tabla th { text-align: left; font: 600 10.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding: 10px 12px; border-bottom: 1px solid var(--line); }
-.z-ranking .rk-tabla td { padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: middle; }
-.z-ranking .rk-tabla tr:last-child td { border-bottom: 0; }
-.z-ranking .rk-tabla tr.yo td { background: rgba(0, 112, 248, .1); font-weight: 600; }
-.z-ranking .rk-tabla .pos { width: 34px; font-weight: 700; color: var(--muted); }
-.z-ranking .rk-tabla .pts { text-align: right; font-weight: 700; }
-.z-ranking .rk-alumno { display: inline-flex; align-items: center; gap: 8px; }
-.z-ranking .rk-alumno img, .z-ranking .rk-mini { width: 28px; height: 28px; border-radius: 999px; object-fit: cover; flex: none; }
-.z-ranking .rk-mini { display: grid; place-items: center; background: var(--blue); color: #fff; font-size: 12px; font-weight: 700; }
-.z-ranking .rk-nota, .z-ranking .rk-falta { font-size: 13px; color: var(--muted); padding: 10px 12px 0; }
-.z-ranking .rk-vacio { border-radius: 22px; padding: 22px; color: var(--muted); }
-.z-ranking .rk-lado { display: grid; gap: 14px; }
-.z-ranking .rk-tarjeta { border-radius: 22px; padding: 18px; display: grid; gap: 10px; }
-.z-ranking .rk-tarjeta h3 { font-size: 17px; }
-.z-ranking .rk-tarjeta .barra { height: 10px; }
-.z-ranking .rk-tarjeta .barra > div { background: linear-gradient(90deg, rgb(106, 43, 217), rgb(164, 107, 255)); box-shadow: none; }
-.z-ranking .rk-tarjeta .rk-falta { padding: 0; }
-.z-ranking .rk-como { display: grid; gap: 8px; font-size: 14px; }
-.z-ranking .rk-como div { display: flex; justify-content: space-between; padding: 8px 10px; border-radius: 10px; background: var(--glass); border: 1px solid var(--line); }
-.z-ranking .rk-como b { color: var(--sky); }
+.z-ranking .seg a { padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--muted); white-space: nowrap; text-decoration: none; }
+.z-ranking .seg a.si { background: var(--blue); color: #fff; }
+
+.z-ranking .niveles-cnt { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-bottom: 22px; }
+.z-ranking .nv { border-radius: 20px; padding: 16px; display: grid; justify-items: center; gap: 6px; text-align: center; min-width: 0; }
+.z-ranking .nv b { font-size: 15px; }
+.z-ranking .nv span { font-size: 12.5px; color: var(--muted); }
+.z-ranking .nv.tu { border-color: rgba(164, 107, 255, .6); box-shadow: 0 0 0 3px rgba(164, 107, 255, .2); }
+
+.z-ranking .dos-col { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+.z-ranking .columna { display: grid; gap: 14px; min-width: 0; }
+
+.z-ranking .envoltura-tabla { border-radius: 22px; overflow-x: auto; }
+.z-ranking .tabla { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.z-ranking .tabla th { text-align: left; font: 600 10.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding: 10px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.z-ranking .tabla td { padding: 11px 12px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.z-ranking .tabla tr:last-child td { border-bottom: 0; }
+.z-ranking .tabla .pos { width: 34px; font-weight: 700; color: var(--muted); }
+.z-ranking .tabla tr.yo td { background: rgba(0, 112, 248, .1); }
+.z-ranking .tabla .pts { text-align: right; font-weight: 700; }
+.z-ranking .nombre-av { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+.z-ranking .mini { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 700; color: #fff; background: var(--blue); flex: none; object-fit: cover; }
+
+.z-ranking .t { border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 10px; }
+.z-ranking .t h3 { font-size: 17px; letter-spacing: -.01em; line-height: 1.25; }
+.z-ranking .t p { color: var(--muted); font-size: 14px; }
+.z-ranking .tu-barra { display: grid; gap: 6px; font-size: 13px; color: var(--muted); }
+.z-ranking .tu-barra .barra { height: 10px; }
+.z-ranking .tu-barra .barra > div { background: linear-gradient(90deg, rgb(106, 43, 217), rgb(164, 107, 255)); box-shadow: none; }
+.z-ranking .como { display: grid; gap: 8px; font-size: 14px; }
+.z-ranking .como div { display: flex; justify-content: space-between; padding: 8px 10px; border-radius: 10px; background: var(--glass); border: 1px solid var(--line); }
+.z-ranking .como b { color: var(--sky); }
+.z-ranking .t .req { font-size: 12.5px; }
+.z-ranking .vacio-nota { color: var(--muted); font-size: 12px; padding: 10px 12px; }
+
 @media (max-width: 900px) {
-  .z-ranking .rk-dos { grid-template-columns: 1fr; }
-  .z-ranking .rk-niveles { gap: 6px; }
-  .z-ranking .rk-nivel { padding: 10px 4px; border-radius: 14px; }
-  .z-ranking .rk-nivel b { font-size: 11px; }
-  .z-ranking .rk-nivel span { font-size: 10.5px; }
+  .z-ranking .dos-col { grid-template-columns: minmax(0, 1fr); }
+  .z-ranking .niveles-cnt { gap: 6px; }
+  .z-ranking .nv { padding: 10px 4px; border-radius: 14px; }
+  .z-ranking .nv b { font-size: 11px; }
+  .z-ranking .nv span { font-size: 10.5px; }
 }
-@media (max-width: 560px) { .z-ranking .rk-tabla .oc { display: none; } }
+@media (max-width: 560px) { .z-ranking .tabla .oc { display: none; } }

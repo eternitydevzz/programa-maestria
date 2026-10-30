@@ -72,7 +72,7 @@ export function Campanita() {
         }}
       >
         <IconoCampana />
-        {sinLeer > 0 && <span className="campana-punto" aria-hidden="true" />}
+        {sinLeer > 0 && <span className="aviso" aria-hidden="true" />}
       </button>
       {abierta && (
         <div className="campana-caja glass" role="dialog" aria-label="Avisos">
