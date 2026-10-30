@@ -27,6 +27,7 @@ const CUENTAS = {
   completo_a: { email: "completo-a@test.dev", ...alumno("Completo A Prueba", "completo") },
   club_b: { email: "club-b@test.dev", ...alumno("Club B Prueba", "membresia") },
   completo_b: { email: "completo-b@test.dev", ...alumno("Completo B Prueba", "completo") },
+  revisor_b: { email: "revisor-b@test.dev", nombre: "Revisor B Prueba", rol: "revisor", plan: null, origen: "manual" },
 };
 
 const { data: lista, error: errorLista } = await admin.auth.admin.listUsers({ page: 1, perPage: 1000 });
