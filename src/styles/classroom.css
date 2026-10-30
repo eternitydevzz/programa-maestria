@@ -111,13 +111,14 @@
 .z-classroom button.mod { width: 100%; padding: 0; text-align: left; font: inherit; color: inherit; cursor: pointer; }
 
 /* Equipo (Fase 3 · entrega 4): engranaje con el desbloqueo y etiqueta «Borrador». Sin maqueta propia: el botón redondo
-   es el «Cerrar» del popup (popup.css) y el panel, el cristal de las tarjetas; «Borrador» en naranja, como en el panel. */
-.z-classroom .mod-caja { position: relative; display: flex; container-type: inline-size; min-width: 0; }
+   es el «Cerrar» del popup (popup.css) y el panel, el cristal de las tarjetas; «Borrador» en naranja, como en el panel.
+   Arriba a la izquierda: abajo tapaba el título de las portadas sin imagen (medido en el tramo 2). */
+.z-classroom .mod-caja { position: relative; display: flex; min-width: 0; }
 .z-classroom .mod-caja > .mod { flex: 1; min-width: 0; }
-.z-classroom .engranaje-boton { position: absolute; z-index: 3; top: calc(56.25cqw - 48px); left: 12px; width: 36px; height: 36px; border-radius: 999px; display: grid; place-items: center; border: 1px solid rgba(255, 255, 255, .25); background: rgba(3, 10, 34, .55); color: #fff; cursor: pointer; backdrop-filter: blur(8px); transition: transform .2s, border-color .2s; }
+.z-classroom .engranaje-boton { position: absolute; z-index: 3; top: 12px; left: 12px; width: 36px; height: 36px; border-radius: 999px; display: grid; place-items: center; border: 1px solid rgba(255, 255, 255, .25); background: rgba(3, 10, 34, .55); color: #fff; cursor: pointer; backdrop-filter: blur(8px); transition: transform .2s, border-color .2s; }
 .z-classroom .engranaje-boton:hover, .z-classroom .engranaje-boton[aria-expanded="true"] { transform: translateY(-1px); border-color: rgba(77, 163, 255, .7); }
 .z-classroom .engranaje-boton svg { width: 18px; height: 18px; }
-.z-classroom .engranaje-panel { position: absolute; z-index: 4; top: calc(56.25cqw - 6px); left: 12px; right: 12px; border-radius: 16px; padding: 14px; display: grid; gap: 8px; font-size: 13.5px; background: var(--navy-2); }
+.z-classroom .engranaje-panel { position: absolute; z-index: 4; top: 56px; left: 12px; right: 12px; border-radius: 16px; padding: 14px; display: grid; gap: 8px; font-size: 13.5px; background: var(--navy-2); }
 .z-classroom .engranaje-panel .mono { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--glow); }
 .z-classroom .engranaje-panel > .btn-sec { justify-self: start; display: inline-flex; align-items: center; gap: 6px; }
 .z-classroom .engranaje-panel svg { width: 14px; height: 14px; }

@@ -6,6 +6,7 @@
 // .seg de los planes; los estilos que faltan están en src/styles/equipo.css (todo dentro de .ver-como).
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
+import { Icon } from "@/components/Icon";
 import { Modal } from "@/components/ui/Modal";
 import { simularSemana } from "@/lib/acciones/simular";
 import type { Simulacion } from "@/lib/contenido/simular";
@@ -28,12 +29,15 @@ export function SimularSemana({ actual }: { actual: Simulacion | null }) {
     setAbierto(false);
     router.refresh();
   });
+  const texto = actual ? `Viendo: ${PLAN[actual.plan]} · semana ${actual.semana}${actual.borradores ? " · borradores" : ""}` : "Ver como alumno";
   const poner = (n: number) => setSemana(Math.min(60, Math.max(1, Number.isFinite(n) ? Math.round(n) : 1)));
 
   return (
     <div className="ver-como">
-      <button type="button" className={actual ? "btn peque" : "btn-sec peque"} onClick={() => setAbierto(true)}>
-        {actual ? `Viendo: ${PLAN[actual.plan]} · semana ${actual.semana}${actual.borradores ? " · borradores" : ""}` : "Ver como alumno"}
+      <button type="button" className={actual ? "btn peque" : "btn-sec peque"} aria-label={texto} onClick={() => setAbierto(true)}>
+        {/* En móvil, solo el icono: el texto empujaba «Cerrar sesión» fuera y montaba el tema sobre el título (medido a 390 px) */}
+        <span className="vc-largo" aria-hidden="true">{texto}</span>
+        <span className="vc-corto" aria-hidden="true"><Icon nombre="usuario" /></span>
       </button>
       <Modal abierto={abierto} onCerrar={() => setAbierto(false)} etiquetadoPor="ver-como-titulo">
         <div className="ver-como-pop">

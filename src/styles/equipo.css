@@ -18,4 +18,11 @@
 .ver-como-error { font-size: 13px; color: #c62828; }
 [data-tema="oscuro"] .ver-como-error { color: #ff8f8f; }
 .ver-como .pop-botones .btn:disabled, .ver-como .pop-botones .btn-sec:disabled { opacity: .5; cursor: default; transform: none; box-shadow: none; }
-@media (max-width: 560px) { .ver-como .pop-botones { grid-template-columns: 1fr; } }
+.ver-como .vc-corto { display: none; }
+@media (max-width: 560px) {
+  .ver-como .pop-botones { grid-template-columns: 1fr; }
+  .ver-como .vc-largo { display: none; }
+  .ver-como .vc-corto { display: grid; place-items: center; }
+  .ver-como .vc-corto svg { width: 16px; height: 16px; }
+  .ver-como > .btn.peque, .ver-como > .btn-sec.peque { width: 34px; height: 34px; padding: 0; border-radius: 999px; display: grid; place-items: center; }
+}
