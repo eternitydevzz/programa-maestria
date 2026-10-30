@@ -40,6 +40,7 @@ export type DatosEditor = {
   skills: (SkillEditor & { id: string })[];
   archivos: ArchivoEditor[];
   relacionados: RecursoEditor[];
+  destacada: { esta: boolean; puede: boolean };   // «Destacar en Inicio»: si es la destacada y si este usuario (admin) puede elegirla
 };
 const VACIO: ContenidoClase = { resumen: null, transcripcion: null, checklist: [], diagrama: null, prompts: [], tu_tarea: null, rubrica: [], bunny_video_id: null };
 
@@ -48,12 +49,13 @@ export async function leerClaseEditor(claseId: string): Promise<Resultado<DatosE
   if (!yo) return fallo("sin_permiso", SIN_PERMISO);
   if (!uuid.safeParse(claseId).success) return fallo("datos", "Esa clase no existe.");
   const supabase = await clienteServidor();
-  const [clase, contenido, skills, archivos, rel] = await Promise.all([
+  const [clase, contenido, skills, archivos, rel, destacada] = await Promise.all([
     supabase.from("clases").select("tipo, activo, duracion_min, estado, actualizado_en").eq("id", claseId).maybeSingle(),
     supabase.from("clases_contenido").select("bunny_video_id, resumen, transcripcion, checklist, diagrama, prompts, tu_tarea, rubrica, actualizado_en").eq("clase_id", claseId).maybeSingle(),
     supabase.from("skills").select("id, nombre, descripcion, formato, skill_md, texto_pegar").eq("clase_id", claseId).order("orden"),
     supabase.from("archivos").select("id, nombre, tipo, tamano").eq("clase_id", claseId).order("orden"),
     supabase.from("clase_recursos").select("orden, recursos(id, slug, titulo, tipo)").eq("clase_id", claseId).order("orden"),
+    supabase.rpc("clase_destacada"),
   ]);
   if (clase.error || contenido.error || skills.error || archivos.error || rel.error) return fallo("error", "No hemos podido abrir la clase. Recarga la página.");
   if (!clase.data) return fallo("no_existe", "Esa clase ya no existe.");
@@ -66,6 +68,7 @@ export async function leerClaseEditor(claseId: string): Promise<Resultado<DatosE
       skills: (skills.data ?? []) as DatosEditor["skills"],
       archivos: (archivos.data ?? []) as ArchivoEditor[],
       relacionados: ((rel.data ?? []) as unknown as { recursos: RecursoEditor | null }[]).map((r) => r.recursos).filter((r): r is RecursoEditor => Boolean(r)),
+      destacada: { esta: destacada.data === claseId, puede: yo.rol === "admin" },
     },
   };
 }
@@ -238,5 +241,22 @@ export async function borrarArchivo(id: string): Promise<Resultado> {
   if (error) return fallo("error", NO_GUARDADO);
   await clienteAdmin().storage.from(BUCKET).remove([antes.ruta as string]);
   await auditar(yo, "borrar_archivo", `clase:${antes.clase_id}`, antes, null);
+  return { ok: true, datos: undefined };
+}
+
+// ---------------------------------------------------------------------------------------------------------
+// «Destacar en Inicio» (entrega 4; Cristian, 30 oct): solo el admin. Se guarda por id en ajustes.clase_destacada (RLS
+// «admin escribe ajustes»); el alumno la lee con clase_destacada() y, si no le toca verla, Inicio enseña la de por defecto.
+export async function destacarClase(claseId: string): Promise<Resultado> {
+  const yo = await perfilParaAccion("admin");
+  if (!yo) return fallo("sin_permiso", "Solo el admin elige la clase destacada.");
+  if (!uuid.safeParse(claseId).success) return fallo("datos", NO_GUARDADO);
+  const supabase = await clienteServidor();
+  const { data: clase } = await supabase.from("clases").select("id").eq("id", claseId).maybeSingle();
+  if (!clase) return fallo("no_existe", "Esa clase ya no existe.");
+  const { data: antes } = await supabase.from("ajustes").select("valor").eq("clave", "clase_destacada").maybeSingle();
+  const { error } = await supabase.from("ajustes").upsert({ clave: "clase_destacada", valor: { clase_id: claseId } });
+  if (error) return fallo("error", NO_GUARDADO);
+  await auditar(yo, "destacar_clase", "ajustes:clase_destacada", antes?.valor ?? null, { clase_id: claseId });
   return { ok: true, datos: undefined };
 }

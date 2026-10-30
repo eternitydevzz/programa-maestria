@@ -55,5 +55,62 @@ set local role anon;
 select pg_temp.ok(not exists (select 1 from public.respuestas_guardadas), 'sin sesión no se leen las faq');
 reset role;
 
+-- =============================================================================================
+-- A2 (Fase 3 · entrega 4): clase destacada de Inicio y «Publicar módulo completo»
+-- (cada llamada que cambia algo va en su propia sentencia: dentro de una sentencia la consulta no ve el cambio)
+insert into auth.users (id, email) values ('00000000-0000-0000-0000-000000000010', 'admin-rls@test.dev');
+insert into public.perfiles (id, nombre, email, rol, plan, estado, origen, es_prueba, fecha_alta) values
+  ('00000000-0000-0000-0000-000000000010', 'Admin RLS', 'admin-rls@test.dev', 'admin', null, 'activo', 'manual', true, now());
+insert into public.ajustes (clave, valor) values ('clase_destacada', jsonb_build_object('clase_id', (select m01_08 from ids)))
+  on conflict (clave) do update set valor = excluded.valor;
+
+select pg_temp.como('00000000-0000-0000-0000-00000000000a');
+select pg_temp.ok(public.clase_destacada() = (select m01_08 from ids), 'el alumno del Club recibe el id de la destacada (Inicio decide si le toca verla)');
+select pg_temp.ok(not exists (select 1 from public.ajustes), 'el alumno sigue sin leer ajustes (la política no cambia)');
+
+select pg_temp.como('00000000-0000-0000-0000-00000000000d');
+update public.ajustes set valor = jsonb_build_object('clase_id', (select m01_01 from ids)) where clave = 'clase_destacada';
+select pg_temp.ok(public.clase_destacada() = (select m01_08 from ids), 'el editor NO puede cambiar la destacada (solo el admin)');
+
+select pg_temp.como('00000000-0000-0000-0000-000000000010');
+update public.ajustes set valor = jsonb_build_object('clase_id', (select m01_01 from ids)) where clave = 'clase_destacada';
+select pg_temp.ok(public.clase_destacada() = (select m01_01 from ids), 'el admin cambia la destacada');
+update public.ajustes set valor = '{"clase_id":"no-es-un-id"}' where clave = 'clase_destacada';
+select pg_temp.ok(public.clase_destacada() is null, 'un valor raro en ajustes = sin destacada (sale la de por defecto)');
+
+-- Un módulo en borrador con 2 clases en borrador (M02), y una clase en borrador de otro módulo (M03)
+select pg_temp.yo_mismo();
+update public.modulos set estado = 'borrador' where codigo = 'M02';
+update public.clases set estado = 'borrador' where id in (select c.id from public.clases c join public.modulos m on m.id = c.modulo_id where m.codigo = 'M02' order by c.orden limit 2);
+update public.clases set estado = 'borrador' where id = (select c.id from public.clases c join public.modulos m on m.id = c.modulo_id where m.codigo = 'M03' order by c.orden limit 1);
+create temp table publicado (r jsonb);
+grant all on publicado to authenticated;
+
+select pg_temp.como('00000000-0000-0000-0000-00000000000a');
+select pg_temp.falla($$select public.publicar_modulo((select id from public.modulos where codigo = 'M02'))$$, 'el alumno NO puede publicar un módulo');
+
+select pg_temp.como('00000000-0000-0000-0000-00000000000d');
+insert into publicado select public.publicar_modulo((select id from public.modulos where codigo = 'M02'));
+select pg_temp.ok((select jsonb_array_length(r->'clases') = 2 and (r->>'modulo_estaba_en_borrador')::boolean from publicado), 'el editor publica el módulo: devuelve sus 2 clases y que estaba en borrador');
+select pg_temp.ok((select estado from public.modulos where codigo = 'M02') = 'publicada'
+  and not exists (select 1 from public.clases c join public.modulos m on m.id = c.modulo_id where m.codigo = 'M02' and c.estado = 'borrador'),
+  'el módulo y todas sus clases quedan publicados');
+select pg_temp.ok(exists (select 1 from public.clases c join public.modulos m on m.id = c.modulo_id where m.codigo = 'M03' and c.estado = 'borrador'), 'no toca las clases de otro módulo');
+select pg_temp.falla($$select public.publicar_modulo('00000000-0000-0000-0000-0000000000ff')$$, 'un módulo que no existe da error');
+
+select pg_temp.como('00000000-0000-0000-0000-00000000000a');
+select pg_temp.falla($$select public.deshacer_publicar_modulo((select id from public.modulos where codigo = 'M02'), '{}', true)$$, 'el alumno NO puede deshacer');
+
+select pg_temp.como('00000000-0000-0000-0000-00000000000d');
+select pg_temp.ok(public.deshacer_publicar_modulo((select id from public.modulos where codigo = 'M02'),
+  (select array(select jsonb_array_elements_text(r->'clases')::uuid) from publicado), true) = 2, '«Deshacer» vuelve a borrador las 2 clases que se publicaron');
+select pg_temp.ok((select estado from public.modulos where codigo = 'M02') = 'borrador'
+  and (select count(*) from public.clases c join public.modulos m on m.id = c.modulo_id where m.codigo = 'M02' and c.estado = 'borrador') = 2,
+  '…y el módulo vuelve a borrador, sin tocar las otras clases');
+select pg_temp.ok(public.deshacer_publicar_modulo((select id from public.modulos where codigo = 'M02'),
+  array[(select c.id from public.clases c join public.modulos m on m.id = c.modulo_id where m.codigo = 'M03' order by c.orden offset 1 limit 1)], false) = 0,
+  '«Deshacer» no toca una clase de otro módulo aunque se la pasen');
+select pg_temp.yo_mismo();
+
 select 'RLS contenido: ' || count(*) || ' comprobaciones OK' from resultados;
 rollback;

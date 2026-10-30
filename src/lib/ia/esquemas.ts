@@ -38,3 +38,14 @@ export type Propuesta = Partial<Generacion>;
 
 export const soloBloques = (g: Generacion, bloques: readonly Bloque[]): Propuesta =>
   Object.fromEntries(bloques.map((b) => [b, g[b]])) as Propuesta;
+
+// §16: lo que devuelve la IA se guarda sin HTML (React ya lo escapa al pintar; así tampoco queda en la base).
+// Quita etiquetas (<b>, <script …>, </p>) y comentarios; un «<» suelto («3 < 5») se queda.
+export const sinHtml = (t: string) => t.replace(/<!--[\s\S]*?-->/g, "").replace(/<\/?[a-zA-Z][^<>]*>/g, "");
+
+const limpiar = (v: unknown): unknown =>
+  typeof v === "string" ? sinHtml(v)
+    : Array.isArray(v) ? v.map(limpiar)
+    : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, limpiar(x)]))
+    : v;
+export const limpiarPropuesta = <T>(p: T): T => limpiar(p) as T;

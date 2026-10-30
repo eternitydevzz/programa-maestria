@@ -5,6 +5,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useOptimistic, useRef, useState, useTransition, type ReactNode } from "react";
 import { Icon } from "@/components/Icon";
+import { Etiqueta } from "@/components/ui/Etiqueta";
 import { useSubirPlan } from "@/components/planes/PopupSubirPlan";
 import { guardarNota, marcarClase, marcarPaso } from "@/lib/acciones/progreso";
 import { BloquePrompt, BotonCopiar, copiarTexto } from "@/components/ui/BloquePrompt";
@@ -211,6 +212,7 @@ export function VistaClase(p: Props) {
                 <>
                   <span className="n">{ok ? <Icon nombre="check" /> : x.num}</span>
                   <span>{x.titulo}</span>
+                  {x.borrador && <Etiqueta className="borrador">Borrador</Etiqueta>}
                   {x.candado && <span className="cand" aria-label={x.candado.motivo === "plan" ? "Incluido en el programa completo" : "Todavía cerrada"}><Icon nombre="candado" /></span>}
                 </>
               );
@@ -242,6 +244,7 @@ export function VistaClase(p: Props) {
           </div>
         </div>
 
+        {p.actual.borrador && <Etiqueta className="borrador">Borrador · solo lo ve el equipo</Etiqueta>}
         <h1 className="clase-titulo">{p.actual.titulo}</h1>
 
         <div className="acciones glass">

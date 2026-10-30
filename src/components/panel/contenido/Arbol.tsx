@@ -1,9 +1,11 @@
 "use client";
 // Árbol Módulo → Grupo → Clase (§8.4, maqueta panel-contenido.html). Arrastrar en escritorio (arrastre nativo del
-// navegador); en móvil y con teclado, botones ↑ ↓ («Mover a…» está en el panel de la derecha).
+// navegador); en móvil y con teclado, botones ↑ ↓ («Mover a…» está en el panel de la derecha). Arriba, los filtros
+// «Todo / Sin vídeo / Borradores» de la maqueta (entrega 4): con uno puesto no se arrastra ni se mueve (Cristian, 30 oct).
 import { useRef, useState, type DragEvent } from "react";
 import { Icon } from "@/components/Icon";
-import { buscarClase, moverClase, moverClasePaso, type ModuloArbol } from "@/lib/contenido/arbol";
+import { Chip, Chips } from "@/components/ui/Chips";
+import { buscarClase, contarFiltros, filtrarArbol, moverClase, moverClasePaso, type FiltroArbol, type ModuloArbol } from "@/lib/contenido/arbol";
 import { TextoEditable } from "./TextoEditable";
 import type { usePanel } from "./usePanel";
 
@@ -22,10 +24,16 @@ export function textoDesbloqueo(m: ModuloArbol) {
   return m.dripMembresia === m.dripCompleto ? `sem. ${m.dripMembresia}` : `sem. ${m.dripMembresia}/${m.dripCompleto}`;
 }
 
-type Props = { panel: Panel; abierto: string | null; seleccion: Seleccion; onModulo: (id: string) => void; onClase: (id: string) => void };
+type Props = {
+  panel: Panel; abierto: string | null; seleccion: Seleccion; onModulo: (id: string) => void; onClase: (id: string) => void;
+  filtro: FiltroArbol; onFiltro: (f: FiltroArbol) => void;
+};
 
-export function Arbol({ panel, abierto, seleccion, onModulo, onClase }: Props) {
+export function Arbol({ panel, abierto, seleccion, onModulo, onClase, filtro, onFiltro }: Props) {
   const { lista } = panel;
+  const filtrado = filtro !== "todo";
+  const vista = filtrarArbol(lista, filtro);
+  const cuenta = contarFiltros(lista);
   const arrastre = useRef<Arrastre>(null);
   const [sobre, setSobre] = useState<string | null>(null);
 
@@ -69,14 +77,21 @@ export function Arbol({ panel, abierto, seleccion, onModulo, onClase }: Props) {
 
   return (
     <div className="arbol glass" onDragEnd={terminar}>
-      {lista.map((m, i) => {
+      <Chips etiqueta="Filtrar clases">
+        <Chip activo={filtro === "todo"} onClick={() => onFiltro("todo")}>Todo</Chip>
+        <Chip activo={filtro === "sin_video"} contador={cuenta.sinVideo} onClick={() => onFiltro("sin_video")}>Sin vídeo</Chip>
+        <Chip activo={filtro === "borradores"} contador={cuenta.borradores} onClick={() => onFiltro("borradores")}>Borradores</Chip>
+      </Chips>
+      {filtrado && <p className="ayuda-ed">{vista.length ? "Con un filtro puesto no se puede arrastrar ni cambiar el orden." : "No hay ninguna clase así."}</p>}
+      {vista.map((m, i) => {
+        const abiertoAqui = filtrado || abierto === m.id;
         const marcado = seleccion?.tipo === "modulo" && seleccion.id === m.id;
         const nClases = m.grupos.reduce((n, g) => n + g.clases.length, 0);
         return (
           <div key={m.id}>
             <div
-              className={["pc-mod", abierto === m.id && "abierto", marcado && "si", sobre === m.id && "sobre", m.oculto && "oculto"].filter(Boolean).join(" ")}
-              draggable
+              className={["pc-mod", abiertoAqui && "abierto", marcado && "si", sobre === m.id && "sobre", m.oculto && "oculto"].filter(Boolean).join(" ")}
+              draggable={!filtrado}
               onDragStart={empezar({ tipo: "modulo", id: m.id })}
               onDragOver={permitir(m.id, (a) => a.tipo === "modulo" ? a.id !== m.id : m.grupos.length > 0)}
               onDragLeave={() => sobre === m.id && setSobre(null)}
@@ -84,15 +99,15 @@ export function Arbol({ panel, abierto, seleccion, onModulo, onClase }: Props) {
             >
               <span className="asa" aria-hidden="true">⋮⋮</span>
               <span className="cod">{m.codigo}</span>
-              <button type="button" className="nombre" aria-expanded={abierto === m.id} onClick={() => onModulo(m.id)}>
+              <button type="button" className="nombre" aria-expanded={abiertoAqui} onClick={() => onModulo(m.id)}>
                 {m.titulo}
                 {!nClases && !m.esBonus && <span className="vacio-mod"> · sin clases</span>}
                 {m.esBonus && <span className="vacio-mod"> · bonus</span>}
               </button>
               <span className="sem" title="Club / Completo">{textoDesbloqueo(m)}</span>
               <span className="mover">
-                <button type="button" aria-label={`Subir ${m.titulo}`} disabled={i === 0} onClick={() => panel.reordenarModulo(m.id, i - 1)}>↑</button>
-                <button type="button" aria-label={`Bajar ${m.titulo}`} disabled={i === lista.length - 1} onClick={() => panel.reordenarModulo(m.id, i + 1)}>↓</button>
+                <button type="button" aria-label={`Subir ${m.titulo}`} disabled={filtrado || i === 0} onClick={() => panel.reordenarModulo(m.id, i - 1)}>↑</button>
+                <button type="button" aria-label={`Bajar ${m.titulo}`} disabled={filtrado || i === lista.length - 1} onClick={() => panel.reordenarModulo(m.id, i + 1)}>↓</button>
               </span>
               <button
                 type="button" role="switch" className="sw" aria-checked={!m.oculto}
@@ -102,7 +117,7 @@ export function Arbol({ panel, abierto, seleccion, onModulo, onClase }: Props) {
               />
             </div>
 
-            {abierto === m.id && (
+            {abiertoAqui && (
               <div className="clases-arbol">
                 {!m.grupos.length && <p className="vacio">Este módulo aún no tiene clases.</p>}
                 {m.grupos.map((g) => (
@@ -120,7 +135,7 @@ export function Arbol({ panel, abierto, seleccion, onModulo, onClase }: Props) {
                         <div
                           key={c.id}
                           className={["pc-cl", seleccion?.tipo === "clase" && seleccion.id === c.id && "si", sobre === c.id && "sobre"].filter(Boolean).join(" ")}
-                          draggable
+                          draggable={!filtrado}
                           onDragStart={(e) => { e.stopPropagation(); empezar({ tipo: "clase", id: c.id })(e); }}
                           onDragOver={permitir(c.id, (a) => a.tipo === "clase" && a.id !== c.id)}
                           onDrop={(e) => {
@@ -134,8 +149,8 @@ export function Arbol({ panel, abierto, seleccion, onModulo, onClase }: Props) {
                           {c.soloCompleto && <span className="pc-completo" title="Solo programa completo" aria-label="Solo programa completo" role="img"><Icon nombre="candado" /></span>}
                           <span className={`tipo est ${color}`}>{txt}</span>
                           <span className="mover">
-                            <button type="button" aria-label={`Subir ${c.titulo}`} onClick={() => pasoClase(c.id, -1)}>↑</button>
-                            <button type="button" aria-label={`Bajar ${c.titulo}`} onClick={() => pasoClase(c.id, 1)}>↓</button>
+                            <button type="button" aria-label={`Subir ${c.titulo}`} disabled={filtrado} onClick={() => pasoClase(c.id, -1)}>↑</button>
+                            <button type="button" aria-label={`Bajar ${c.titulo}`} disabled={filtrado} onClick={() => pasoClase(c.id, 1)}>↓</button>
                           </span>
                         </div>
                       );

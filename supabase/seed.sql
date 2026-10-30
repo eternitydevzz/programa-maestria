@@ -780,10 +780,10 @@ select m.id, g.id, '05', 'Presentación final y Certificación Maestria', 'graba
 from public.modulos m join public.grupos g on g.modulo_id = m.id and g.orden = 3 where m.slug = 'm17';
 insert into public.modulos (slug, codigo, titulo, portada, orden, es_bonus, enlace, estado)
 values ('b01', 'B01', 'Acompañamiento en vivo (grabaciones)', '/portadas/b1.webp', 22, true, '/calendario', 'publicada');
-insert into public.ajustes (clave, valor) values ('puntos', '{"clase":10,"modulo":50,"entregable_enviado":20,"entregable_aprobado":30,"directo":20,"comentario":5}'::jsonb);
-insert into public.ajustes (clave, valor) values ('niveles', '[{"nivel":"aprendiz","m":"Aprendiz","f":"Aprendiz","puntos":300},{"nivel":"explorador","m":"Explorador","f":"Exploradora","puntos":600},{"nivel":"mago","m":"Mago","f":"Maga","puntos":1000},{"nivel":"maestro","m":"Maestro","f":"Maestra","puntos":1800,"entregables_completo":5,"dias_club":60},{"nivel":"gran_maestro","m":"Gran Maestro","f":"Gran Maestra","puntos":2500,"entregables_completo":10,"dias_club":120}]'::jsonb);
-insert into public.ajustes (clave, valor) values ('maestro_usos_dia', '{"membresia":2,"completo":10}'::jsonb);
-insert into public.ajustes (clave, valor) values ('simulador_llamadas_dia', '5'::jsonb);
-insert into public.ajustes (clave, valor) values ('maestro_umbral_texto', '0.45'::jsonb);
-insert into public.ajustes (clave, valor) values ('duracion_completo_meses', '6'::jsonb);
+insert into public.ajustes (clave, valor) values ('puntos', '{"clase":10,"modulo":50,"entregable_enviado":20,"entregable_aprobado":30,"directo":20,"comentario":5}'::jsonb) on conflict (clave) do nothing;
+insert into public.ajustes (clave, valor) values ('niveles', '[{"nivel":"aprendiz","m":"Aprendiz","f":"Aprendiz","puntos":300},{"nivel":"explorador","m":"Explorador","f":"Exploradora","puntos":600},{"nivel":"mago","m":"Mago","f":"Maga","puntos":1000},{"nivel":"maestro","m":"Maestro","f":"Maestra","puntos":1800,"entregables_completo":5,"dias_club":60},{"nivel":"gran_maestro","m":"Gran Maestro","f":"Gran Maestra","puntos":2500,"entregables_completo":10,"dias_club":120}]'::jsonb) on conflict (clave) do nothing;
+insert into public.ajustes (clave, valor) values ('maestro_usos_dia', '{"membresia":2,"completo":10}'::jsonb) on conflict (clave) do nothing;
+insert into public.ajustes (clave, valor) values ('simulador_llamadas_dia', '5'::jsonb) on conflict (clave) do nothing;
+insert into public.ajustes (clave, valor) values ('maestro_umbral_texto', '0.45'::jsonb) on conflict (clave) do nothing;
+insert into public.ajustes (clave, valor) values ('duracion_completo_meses', '6'::jsonb) on conflict (clave) do nothing;
 commit;

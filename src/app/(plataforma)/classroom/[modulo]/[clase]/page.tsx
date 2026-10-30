@@ -5,7 +5,7 @@ import { CabeceraClase, ClaseCerrada } from "@/components/clase/PartesClase";
 import { VistaClase } from "@/components/clase/VistaClase";
 import { Entregable } from "@/components/entregables/Entregable";
 import { exigirSesion } from "@/lib/dal";
-import { leerClaseCompleta, leerModulo } from "@/lib/datos/programa";
+import { leerClaseCompleta, leerModulo, vistaDe } from "@/lib/datos/programa";
 
 type Params = Promise<{ modulo: string; clase: string }>;
 
@@ -31,11 +31,11 @@ async function Contenido({ params }: { params: Params }) {
       </>
     );
   }
-  const todo = await leerClaseCompleta(yo, actual.id);
+  const [todo, v] = await Promise.all([leerClaseCompleta(yo, actual.id), vistaDe(yo)]);
   return (
     <>
       {cabecera}
-      <VistaClase modulo={m} clases={datos.clases} actual={actual} club={yo.plan === "membresia"} {...todo}
+      <VistaClase modulo={m} clases={datos.clases} actual={actual} club={v.plan === "membresia"} {...todo}
         entregable={<Suspense fallback={null}><Entregable claseId={actual.id} /></Suspense>} />
     </>
   );

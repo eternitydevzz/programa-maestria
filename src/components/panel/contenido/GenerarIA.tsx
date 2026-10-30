@@ -5,7 +5,7 @@
 // al aceptar, en borrador, sustituyendo las anteriores de la IA. Sin clave de Anthropic, el simulador (coste 0).
 import { useEffect, useState } from "react";
 import { generarConIA, guardarFaqIA, leerInfoIA, type InfoIA } from "@/lib/acciones/ia-clase";
-import { diferencias, diferenciasTexto, lineasDeBloque } from "@/lib/ia/diferencias";
+import { diferencias, diferenciasTexto, hayCambios, lineasDeBloque } from "@/lib/ia/diferencias";
 import { BLOQUES, NOMBRE_BLOQUE, type Bloque, type Generacion, type Propuesta } from "@/lib/ia/esquemas";
 import { estimarGeneracion, formatoDolares } from "@/lib/ia/estimacion";
 import { Diferencias } from "./Diferencias";
@@ -115,7 +115,10 @@ export function GenerarIA({ claseId, actual, transcripcionSinGuardar, recarga, a
         return (
           <div key={b} className="bloque-g">
             <header>
-              <b>{NOMBRE_BLOQUE[b]}</b>
+              <span className="fila-botones">
+                <b>{NOMBRE_BLOQUE[b]}</b>
+                {!hayCambios(trozos) && <span className="tipo gris">Sin cambios</span>}
+              </span>
               <span className="fila-botones">
                 <button type="button" className="btn-sec peque" disabled={bloqueado} onClick={() => generar([b])}>{regenerando ? "Generando…" : "Regenerar"}</button>
                 <button type="button" className="btn-sec peque" disabled={generando !== null} onClick={() => quitar(b)}>Descartar</button>

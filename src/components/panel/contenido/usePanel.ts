@@ -3,7 +3,10 @@
 // pisar la versión de un módulo con dos guardados a la vez). Si falla, vuelve a como estaba y dice por qué.
 // Cada cambio deja en la pila cómo deshacerlo («↶ Deshacer»).
 import { useCallback, useRef, useState } from "react";
-import { guardarEstructura, guardarModulo, ordenarModulos, renombrarClase, renombrarGrupo, type CambiosModulo } from "@/lib/acciones/contenido";
+import {
+  deshacerPublicarModulo, guardarEstructura, guardarModulo, ordenarModulos, publicarModuloCompleto, renombrarClase, renombrarGrupo,
+  type CambiosModulo, type ModuloPublicado,
+} from "@/lib/acciones/contenido";
 import { guardarClase } from "@/lib/acciones/editor-clase";
 import { buscarClase, estructuraDe, moverModulo, type ClaseArbol, type ModuloArbol } from "@/lib/contenido/arbol";
 import type { CambiosDatosClase } from "@/lib/contenido/editor";
@@ -164,5 +167,27 @@ export function usePanel(inicial: ModuloArbol[]) {
     );
   }
 
-  return { lista, estado, pila, deshacer, guardar, cambiarModulo, cambiarClase, cambiarTituloClase, cambiarNombreGrupo, reordenarModulo, aplicarEstructura };
+  // «Publicar módulo completo» (entrega 4): el módulo y todas sus clases en borrador. Se apila al acabar, cuando ya se
+  // sabe qué clases cambiaron; «Deshacer» devuelve a borrador solo esas (y el módulo, si lo estaba).
+  function aplicarEstado(id: string, d: ModuloPublicado, estado: "publicada" | "borrador") {
+    const porId = new Map(d.clases.map((c) => [c.id, c.version]));
+    poner((l) => l.map((m) => m.id !== id ? m : {
+      ...m, version: d.moduloVersion || m.version, estado: d.moduloEstabaEnBorrador ? estado : m.estado,
+      grupos: m.grupos.map((g) => ({ ...g, clases: g.clases.map((c) => (porId.has(c.id) ? { ...c, estado, version: porId.get(c.id)! } : c)) })),
+    }));
+  }
+  function publicarModulo(id: string) {
+    guardar(() => publicarModuloCompleto(id), () => {}, (d) => {
+      aplicarEstado(id, d, "publicada");
+      apilar({
+        etiqueta: "Publicar módulo completo",
+        deshacer: () => guardar(() => deshacerPublicarModulo(id, d.clases.map((c) => c.id), d.moduloEstabaEnBorrador), () => {}, (r) => aplicarEstado(id, r, "borrador")),
+      });
+    });
+  }
+
+  // Al guardar el ID de Bunny en el editor: el filtro «Sin vídeo» del árbol lo sabe sin recargar
+  const marcarVideo = (claseId: string, conVideo: boolean) => ponerClase(claseId, { conVideo });
+
+  return { lista, estado, pila, deshacer, guardar, cambiarModulo, cambiarClase, cambiarTituloClase, cambiarNombreGrupo, reordenarModulo, aplicarEstructura, publicarModulo, marcarVideo };
 }

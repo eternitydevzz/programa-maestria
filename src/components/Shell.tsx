@@ -239,7 +239,9 @@ function Marco({ children, avance, usuario }: { children: ReactNode; avance: Rea
             </Suspense>
           </h1>
           <div className="der">
-            <Campanita />
+            <Suspense fallback={null}>
+              <Campanita />
+            </Suspense>
             <button
               type="button"
               className="redondo"

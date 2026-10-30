@@ -1,0 +1,28 @@
+/* «Ver como alumno» del equipo (Fase 3 · entrega 4, src/components/equipo/SimularSemana.tsx). Va en la cabecera, que no
+   es de ninguna sección: todo dentro de .ver-como. El popup, el texto y los botones son los de popup.css; .seg, el de los
+   planes. Aquí solo lo que falta, con las variables de base.css (plan §4). La importa el director (contrato 6). */
+.ver-como { display: inline-flex; }
+.ver-como > .btn, .ver-como > .btn-sec { white-space: nowrap; }
+.ver-como .btn.peque { padding: 7px 14px; font-size: 13px; }
+.ver-como .pop { width: min(520px, 100%); }
+.ver-como-campos { display: grid; justify-items: center; gap: 16px; padding: 16px 10px 4px; }
+.ver-como-semana { display: flex; align-items: center; gap: 10px; }
+.ver-como-semana label { display: flex; align-items: center; gap: 8px; font: 600 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--glow); }
+.ver-como-semana input { width: 72px; text-align: center; font: 600 16px var(--font-inter), sans-serif; color: var(--ink); background: var(--glass-2); border: 1px solid var(--line); border-radius: 14px; padding: 9px 10px; }
+.ver-como-semana input:focus { outline: 2px solid var(--sky); outline-offset: 1px; }
+.ver-como-semana .btn-sec { width: 36px; height: 36px; padding: 0; display: grid; place-items: center; font-size: 18px; }
+.ver-como-semana .btn-sec:disabled { opacity: .4; cursor: default; }
+.ver-como-casilla { display: flex; gap: 10px; align-items: flex-start; max-width: 380px; font-size: 14px; color: var(--muted); }
+.ver-como-casilla b { color: var(--ink); }
+.ver-como-casilla input { width: 18px; height: 18px; accent-color: var(--blue); margin-top: 1px; flex: none; }
+.ver-como-error { font-size: 13px; color: #c62828; }
+[data-tema="oscuro"] .ver-como-error { color: #ff8f8f; }
+.ver-como .pop-botones .btn:disabled, .ver-como .pop-botones .btn-sec:disabled { opacity: .5; cursor: default; transform: none; box-shadow: none; }
+.ver-como .vc-corto { display: none; }
+@media (max-width: 560px) {
+  .ver-como .pop-botones { grid-template-columns: 1fr; }
+  .ver-como .vc-largo { display: none; }
+  .ver-como .vc-corto { display: grid; place-items: center; }
+  .ver-como .vc-corto svg { width: 16px; height: 16px; }
+  .ver-como > .btn.peque, .ver-como > .btn-sec.peque { width: 34px; height: 34px; padding: 0; border-radius: 999px; display: grid; place-items: center; }
+}
