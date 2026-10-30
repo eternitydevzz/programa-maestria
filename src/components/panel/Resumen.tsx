@@ -103,7 +103,7 @@ export function Resumen({ r, modulos, entregables, solicitudes }: Props) {
                 ))}
               </div>
             ) : <p>No hay solicitudes pendientes.</p>}
-            <Link href="/admin/solicitudes" className="enlace-mas">Ver {n(r.solicitudes) === 1 ? "la solicitud" : `las ${n(r.solicitudes)} solicitudes`} →</Link>
+            <Link href="/admin/solicitudes" className="enlace-mas">{n(r.solicitudes) === 0 ? "Ver solicitudes" : n(r.solicitudes) === 1 ? "Ver la solicitud" : `Ver las ${n(r.solicitudes)} solicitudes`} →</Link>
           </section>
         </div>
       </div>

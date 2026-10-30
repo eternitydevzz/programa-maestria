@@ -61,11 +61,11 @@ export function FichaAlumno({ f, esAdmin }: { f: Ficha; esAdmin: boolean }) {
         {f.stripeCustomer && (<><dt>Stripe</dt><dd><a href={`https://dashboard.stripe.com/customers/${encodeURIComponent(f.stripeCustomer)}`} target="_blank" rel="noopener noreferrer">Ver cliente →</a></dd></>)}
       </dl>
 
-      {!!f.modulos.length && (
+      <span className="mono">Avance por módulo</span>
+      {!f.modulos.some((m) => m.hechas > 0) ? <p className="nota">Todavía no ha completado ninguna clase.</p> : (
         <>
-          <span className="mono">Avance por módulo</span>
           <div className="barras">
-            {f.modulos.slice(0, 21).map((m) => {
+            {f.modulos.filter((m) => m.hechas > 0).map((m) => {
               const p = m.total ? Math.round((100 * m.hechas) / m.total) : 0;
               return <div key={m.codigo} className="barra-mod" title={m.titulo}><span className="mono">{m.codigo}</span><div className="barra"><div style={{ width: `${p}%` }} /></div><span>{p} %</span></div>;
             })}

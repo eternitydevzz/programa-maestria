@@ -1,7 +1,7 @@
 /* Panel de la Fase 5 (B2): Resumen, Alumnos y ficha, Solicitudes, Equipo, Anuncios y Ajustes → Emails. Copiado de
    maquetas/panel.html, panel-alumnos.html y panel-gestion.html y de las piezas de marca.css, con el prefijo de su sección
    (técnico §4). Lo que ya existe (.glass, .chips, .tipo, .btn, .envoltura-tabla, .tabla, .dos-col, .t, .campo) no se repite.
-   También la tarjeta del anuncio en Inicio (.z-inicio .anuncio) y Perfil (.z-perfil). */
+   También la tarjeta del anuncio en Inicio (.inicio .anuncio) y Perfil (.z-perfil). */
 
 /* Piezas comunes del panel ------------------------------------------------------------------------------------ */
 .z-panel .tipo.naranja { color: #a24b00; background: rgba(255, 154, 60, .15); border-color: rgba(255, 154, 60, .4); }
@@ -61,6 +61,7 @@
 .z-panel .buscar input { border: 0; background: none; font: 400 16px var(--sans); color: var(--ink); width: 100%; min-width: 0; outline: none; }
 .z-panel .ficha-col { grid-template-columns: minmax(0, 1fr) 360px; }
 .z-panel .ficha-col .tabla tbody tr { cursor: pointer; }
+.z-panel .ficha-col .tabla td, .z-panel .ficha-col .tabla th { white-space: nowrap; }
 .z-panel .ficha { border-radius: 22px; padding: 20px; display: grid; gap: 14px; position: sticky; top: 90px; min-width: 0; }
 .z-panel .ficha .cara { display: flex; gap: 12px; align-items: center; min-width: 0; }
 .z-panel .ficha .cara p { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
@@ -96,6 +97,7 @@
   .z-panel .negocio { --cols: 2; }
   .z-panel .resumen-col, .z-panel .ficha-col { grid-template-columns: minmax(0, 1fr); }
   .z-panel .ficha { position: static; }
+  .z-panel .ficha-col > .ficha { order: -1; }   /* en móvil, la ficha abierta antes que la lista */
 }
 @media (max-width: 720px) {
   .z-panel .negocio.rejilla { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
@@ -105,11 +107,11 @@
   .z-panel .cifra b { font-size: 24px; }
 }
 
-/* El anuncio en Inicio (maqueta inicio.html, «04 · Esta semana») ------------------------------------------------------ */
-.z-inicio .anuncio, .z-panel .anuncio { border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 10px; }
-.z-inicio .anuncio h3, .z-panel .anuncio h3 { font-size: 17px; letter-spacing: -.01em; line-height: 1.25; }
-.z-inicio .anuncio p, .z-panel .anuncio p { color: var(--muted); font-size: 14px; }
-.z-inicio .anuncio .enlace-mas { color: var(--sky); font-weight: 600; font-size: 14px; text-decoration: none; }
+/* El anuncio en Inicio (maqueta inicio.html, «04 · Esta semana»; Inicio usa .inicio, no una zona) ------------------------------------------------------ */
+.inicio .anuncio, .z-panel .anuncio { border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 10px; }
+.inicio .anuncio h3, .z-panel .anuncio h3 { font-size: 17px; letter-spacing: -.01em; line-height: 1.25; }
+.inicio .anuncio p, .z-panel .anuncio p { color: var(--muted); font-size: 14px; }
+.inicio .anuncio .enlace-mas { color: var(--sky); font-weight: 600; font-size: 14px; text-decoration: none; }
 
 /* Perfil: avisos por email y Mis datos (maqueta perfil.html) ------------------------------------------------------------- */
 .z-perfil .interruptor { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; font: 400 14px var(--sans); color: var(--ink); padding: 10px 0; border: 0; background: none; text-align: left; cursor: pointer; }
