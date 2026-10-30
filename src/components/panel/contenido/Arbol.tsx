@@ -2,6 +2,7 @@
 // Árbol Módulo → Grupo → Clase (§8.4, maqueta panel-contenido.html). Arrastrar en escritorio (arrastre nativo del
 // navegador); en móvil y con teclado, botones ↑ ↓ («Mover a…» está en el panel de la derecha).
 import { useRef, useState, type DragEvent } from "react";
+import { Icon } from "@/components/Icon";
 import { buscarClase, moverClase, moverClasePaso, type ModuloArbol } from "@/lib/contenido/arbol";
 import { TextoEditable } from "./TextoEditable";
 import type { usePanel } from "./usePanel";
@@ -130,7 +131,7 @@ export function Arbol({ panel, abierto, seleccion, onModulo, onClase }: Props) {
                         >
                           <span className="asa" aria-hidden="true">⋮⋮</span>
                           <button type="button" className="nombre" onClick={() => onClase(c.id)}>{c.num} · {c.titulo}</button>
-                          {c.soloCompleto && <span className="tipo est" title="Solo programa completo">Completo</span>}
+                          {c.soloCompleto && <span className="pc-completo" title="Solo programa completo" aria-label="Solo programa completo" role="img"><Icon nombre="candado" /></span>}
                           <span className={`tipo est ${color}`}>{txt}</span>
                           <span className="mover">
                             <button type="button" aria-label={`Subir ${c.titulo}`} onClick={() => pasoClase(c.id, -1)}>↑</button>
