@@ -169,3 +169,17 @@
 .pcont .arbol > .chips { margin-bottom: 6px; }
 .pcont .arbol > .ayuda-ed { margin: 0 0 6px; }
 
+
+/* Panel → Respuestas de Maestro (Fase 6 · A3a). Sin maqueta propia: el mismo árbol, editor y etiquetas que Contenido
+   (.pcont); aquí solo las filas de la lista y el buscador, con las variables de base.css. */
+.pcont.presp .presp-lista { gap: 6px; align-content: start; }
+.pcont.presp .presp-lista > .chips { margin-bottom: 4px; }
+.pcont.presp .presp-buscar { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin-bottom: 6px; }
+.pcont.presp .presp-buscar input, .pcont.presp .presp-buscar select { min-width: 0; width: 100%; font: 400 15px var(--font-inter), sans-serif; color: var(--ink); background: var(--glass-2); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; }
+.pcont.presp .presp-buscar input:focus, .pcont.presp .presp-buscar select:focus { outline: 2px solid var(--sky); outline-offset: 1px; }
+.pcont.presp .presp-fila { display: grid; gap: 6px; width: 100%; text-align: left; padding: 10px 12px; border-radius: 14px; border: 1px solid transparent; background: none; font: inherit; color: var(--ink); cursor: pointer; min-width: 0; }
+.pcont.presp .presp-fila:hover { background: var(--glass); border-color: var(--line); }
+.pcont.presp .presp-fila.si { background: rgba(0, 112, 248, .08); border-color: rgba(77, 163, 255, .5); }
+.pcont.presp .presp-preg { font-size: 14px; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+.pcont.presp .presp-fila .mono { font-size: 11px; color: var(--sky); }
+.pcont.presp .presp-fila .tipo.rojo { font-size: 11px; }

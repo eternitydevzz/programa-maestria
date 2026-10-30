@@ -1,8 +1,34 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Maestro } from "@/components/maestro/Maestro";
+import { exigirSesion } from "@/lib/dal";
+import { catalogoDe } from "@/lib/datos/comun";
+import { clienteServidor } from "@/lib/supabase/servidor";
 
 export const metadata: Metadata = { title: "Maestro" };
 
+// Con datos reales (Fase 6 · A3a): el nombre del alumno, los módulos y clases de su plan y sus usos de IA de hoy
+async function Contenido() {
+  const yo = await exigirSesion("/maestro");
+  const supabase = await clienteServidor();
+  const [{ modulos, clases }, { data: usos }] = await Promise.all([catalogoDe(yo), supabase.rpc("usos_maestro_hoy")]);
+  const club = yo.plan === "membresia";
+  const u = (usos as { usados: number; limite: number }[] | null)?.[0] ?? { usados: 0, limite: 0 };
+  return (
+    <Maestro
+      nombre={yo.nombre.split(" ")[0]}
+      club={club}
+      modulos={modulos.filter((m) => !m.es_bonus).length}
+      clases={clases.filter((c) => !(club && c.solo_completo)).length}
+      usos={{ quedan: Math.max(0, u.limite - u.usados), limite: u.limite }}
+    />
+  );
+}
+
 export default function PaginaMaestro() {
-  return <Maestro />;
+  return (
+    <Suspense fallback={<p className="cargando">Abriendo Maestro…</p>}>
+      <Contenido />
+    </Suspense>
+  );
 }
