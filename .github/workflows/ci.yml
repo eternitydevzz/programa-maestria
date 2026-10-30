@@ -1,0 +1,40 @@
+# CI en cada push (plan técnico §2): lint → tipos → pruebas → build, y RLS contra una base de datos de Supabase en Docker.
+# Si algo falla, no se fusiona.
+name: CI
+on:
+  push:
+  pull_request:
+
+jobs:
+  app:
+    runs-on: ubuntu-latest
+    env:
+      # Valores de mentira solo para compilar: la app nunca se conecta a nada en la CI
+      SUPABASE_URL: http://127.0.0.1:54321
+      SUPABASE_PUBLISHABLE_KEY: sb_publishable_ci_no_es_una_clave_real
+      SUPABASE_SECRET_KEY: sb_secret_ci_no_es_una_clave_real_xx
+      SITE_URL: http://localhost:3000
+      CODIGO_SECRETO: "0000000000000000000000000000000000000000000000000000000000000000"
+      ADMIN_EMAIL: ci@test.dev
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx eslint .
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: npm audit --omit=dev --audit-level=high
+
+  rls:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 2.90.0
+      - run: supabase db start   # aplica las migraciones y el seed
+      - run: psql postgresql://postgres:postgres@127.0.0.1:54322/postgres -v ON_ERROR_STOP=1 -q -At -f supabase/pruebas/rls_fase1.sql
