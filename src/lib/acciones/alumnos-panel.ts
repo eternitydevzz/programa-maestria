@@ -3,6 +3,7 @@
 // alta, reenviar el acceso y aprobar o rechazar que se borren sus datos. Solo el admin (el revisor solo lee). Escriben con
 // la sesión del admin (RLS «admin edita») salvo Auth (clave del servidor, después de exigir admin). Todo queda en auditoria.
 // Sacar del equipo de GitHub al pausar o dar de baja: Fase C (Cristian, 31 oct).
+import { createHash } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { perfilParaAccion } from "@/lib/dal";
@@ -94,9 +95,20 @@ export async function revisarBorrado(id: string, aprobar: boolean): Promise<Resu
   }
   const { data: subs } = await supabase.from("suscripciones").select("id").eq("alumno_id", pedido.alumno_id).in("estado", ["active", "past_due", "trialing"]);
   if (subs?.length) return fallo("stripe", "Tiene una suscripción activa en Stripe: cancélala en Stripe y vuelve a aprobar el borrado.");
-  // Primero la auditoría (sin datos personales: el perfil desaparece) y luego la cuenta
-  await clienteAdmin().from("auditoria").insert({ quien: yo.id, accion: "borrado_aprobado", objeto: `perfil:${pedido.alumno_id}` });
-  const { error } = await clienteAdmin().auth.admin.deleteUser(pedido.alumno_id);
+  // Lo que queda fuera de la cascada también se limpia (§16): en auditoria, el antes/después de esa persona; en la cola
+  // de emails, su dirección y los datos; su solicitud de acceso, si la hubo. Luego la cuenta (y en cascada, todo lo suyo)
+  const admin = clienteAdmin();
+  const { data: p } = await admin.from("perfiles").select("email").eq("id", pedido.alumno_id).maybeSingle();
+  const borrado = { datos: "borrados" };
+  await admin.from("auditoria").update({ antes: null, despues: borrado }).eq("objeto", `perfil:${pedido.alumno_id}`);
+  await admin.from("auditoria").update({ despues: borrado }).eq("accion", "aprobar_solicitud").eq("despues->>alumno", pedido.alumno_id);
+  if (p?.email) {
+    const huella = createHash("sha256").update(p.email.toLowerCase()).digest("hex").slice(0, 12);
+    await admin.from("emails_salida").update({ para: `borrado-${huella}`, datos: {} }).eq("para", p.email);
+    await admin.from("solicitudes").update({ nombre: "Borrado", email: `borrado-${huella}@borrado.invalid`, whatsapp: null, respuestas: {} }).ilike("email", p.email);
+  }
+  await admin.from("auditoria").insert({ quien: yo.id, accion: "borrado_aprobado", objeto: `perfil:${pedido.alumno_id}` });
+  const { error } = await admin.auth.admin.deleteUser(pedido.alumno_id);
   if (error) return fallo("error", "No se ha podido borrar la cuenta.");
   revalidatePath("/admin/alumnos");
   return { ok: true, datos: { aviso: "Cuenta y datos borrados. Los pagos siguen en Stripe por obligación contable." } };
