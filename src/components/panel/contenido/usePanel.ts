@@ -108,7 +108,15 @@ export function usePanel(inicial: ModuloArbol[]) {
     const posAntes = antes.findIndex((m) => m.id === id);
     poner(nueva);
     if (apilable) apilar({ etiqueta: "Mover módulo", deshacer: () => reordenarModulo(id, posAntes, false) });
-    guardar(() => ordenarModulos(nueva.map((m) => m.id)), () => poner((l) => antes.map((m) => l.find((x) => x.id === m.id) ?? m)));
+    guardar(
+      () => ordenarModulos(nueva.map((m) => m.id)),
+      () => poner((l) => antes.map((m) => l.find((x) => x.id === m.id) ?? m)),
+      // El drip sigue al orden: semanas y versiones nuevas que devuelve el servidor
+      (mods) => {
+        const porId = new Map(mods.map((x) => [x.id, x]));
+        poner((l) => l.map((m) => { const r = porId.get(m.id); return r ? { ...m, dripMembresia: r.dripMembresia, dripCompleto: r.dripCompleto, version: r.version } : m; }));
+      },
+    );
   }
 
   // Estructura: la lista ya movida (arrastrar, ↑ ↓, «Mover a…»). Se guardan los módulos tocados y se ponen sus números nuevos.

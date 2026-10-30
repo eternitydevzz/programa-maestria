@@ -17,6 +17,12 @@ begin
   update public.modulos m set orden = x.pos
     from unnest(p_ids) with ordinality as x(id, pos)
    where m.id = x.id and m.orden <> x.pos;
+  -- El drip sigue al orden (Cristian, 30 oct; §2): los 6 primeros en la semana 1 y luego uno por semana
+  -- (2, 3, 4…), en los dos planes. El bonus no cuenta. Se puede ajustar a mano después en la vista «Drip».
+  update public.modulos m set drip_membresia_semana = x.semana, drip_completo_semana = x.semana
+    from (select id, case when n <= 6 then 1 else n - 5 end as semana
+            from (select id, row_number() over (order by orden) as n from public.modulos where not es_bonus) y) x
+   where m.id = x.id and (m.drip_membresia_semana <> x.semana or m.drip_completo_semana <> x.semana);
 end $$;
 
 -- p: [{"modulo": uuid, "grupos": [{"grupo": uuid, "clases": [uuid, …]}, …]}, …]

@@ -6,6 +6,8 @@ import type { usePanel } from "./usePanel";
 
 export function TablaDrip({ panel }: { panel: ReturnType<typeof usePanel> }) {
   return (
+    <>
+    <p className="ayuda-ed">Al cambiar el orden de los módulos, las semanas se recalculan solas: los 6 primeros en la semana 1 y luego uno por semana. Aquí puedes ajustarlas a mano.</p>
     <div className="envoltura-tabla glass">
       <table className="tabla drip">
         <thead>
@@ -42,5 +44,6 @@ export function TablaDrip({ panel }: { panel: ReturnType<typeof usePanel> }) {
         </tbody>
       </table>
     </div>
+    </>
   );
 }

@@ -176,8 +176,15 @@ select pg_temp.falla($$select public.ordenar_modulos(array(select id from public
 select pg_temp.falla($$select public.guardar_estructura('[]'::jsonb)$$, 'un alumno NO puede guardar la estructura');
 
 select pg_temp.como('00000000-0000-0000-0000-00000000000d');
-select public.ordenar_modulos(array(select id from public.modulos order by orden desc));
+-- M01 al final y el resto en su orden (no depende de cómo esté ordenada la base al empezar)
+select public.ordenar_modulos(array(select id from public.modulos where slug <> 'm01' order by orden) || (select id from public.modulos where slug = 'm01'));
 select pg_temp.ok((select orden from public.modulos where slug = 'm01') = (select count(*) from public.modulos) and (select min(orden) from public.modulos) = 1, 'el editor ordena los módulos (M01 pasa al final)');
+select pg_temp.ok((select bool_and(drip_membresia_semana = semana and drip_completo_semana = semana)
+                     from (select drip_membresia_semana, drip_completo_semana, case when n <= 6 then 1 else n - 5 end semana
+                             from (select *, row_number() over (order by orden) n from public.modulos where not es_bonus) y) x),
+                  'el drip sigue al orden: los 6 primeros en la semana 1 y luego uno por semana, en los dos planes');
+select pg_temp.ok((select drip_membresia_semana from public.modulos where slug = 'm01') = (select count(*) from public.modulos where not es_bonus) - 5, 'M01, ahora el último, se abre en la última semana');
+select pg_temp.ok((select bool_and(drip_membresia_semana = 1) from public.modulos where es_bonus), 'el bonus no cuenta en el drip (sigue en la semana 1 del seed)');
 select pg_temp.falla($$select public.ordenar_modulos(array(select id from public.modulos limit 3))$$, 'ordenar con la lista incompleta da error');
 select pg_temp.falla($$select public.guardar_estructura(jsonb_build_array(jsonb_build_object('modulo', (select id from public.modulos where slug = 'm01'), 'grupos', jsonb_build_array(jsonb_build_object('grupo', (select id from public.grupos where modulo_id = (select id from public.modulos where slug = 'm02') limit 1), 'clases', '[]'::jsonb)))))$$, 'un grupo de otro módulo da error');
 

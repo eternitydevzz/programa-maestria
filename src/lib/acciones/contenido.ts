@@ -87,18 +87,21 @@ export async function renombrarGrupo(id: string, nuevo: string): Promise<Resulta
 }
 
 // ---------------------------------------------------------------------------------------------------------
-// Orden de los módulos (la lista entera)
-export async function ordenarModulos(ids: string[]): Promise<Resultado> {
+// Orden de los módulos (la lista entera). El drip sigue al orden (lo recalcula ordenar_modulos): devuelve las
+// semanas y versiones nuevas de cada módulo para que el panel no se quede con las viejas.
+export type ModuloReordenado = { id: string; dripMembresia: number; dripCompleto: number; version: string };
+export async function ordenarModulos(ids: string[]): Promise<Resultado<ModuloReordenado[]>> {
   const yo = await perfilParaAccion("editor", "admin");
   if (!yo) return fallo("sin_permiso", SIN_PERMISO);
   const datos = z.array(uuid).min(1).max(200).safeParse(ids);
   if (!datos.success) return fallo("datos", NO_GUARDADO);
   const supabase = await clienteServidor();
-  const { data: antes } = await supabase.from("modulos").select("id").order("orden");
+  const { data: antes } = await supabase.from("modulos").select("id, drip_membresia_semana, drip_completo_semana").order("orden");
   const { error } = await supabase.rpc("ordenar_modulos", { p_ids: datos.data });
   if (error) return fallo("error", error.message.includes("lista_incompleta") ? "La lista de módulos no está completa. Recarga la página." : NO_GUARDADO);
-  await auditar(yo, "ordenar_modulos", "modulos", (antes ?? []).map((m) => m.id), datos.data);
-  return { ok: true, datos: undefined };
+  const { data: despues } = await supabase.from("modulos").select("id, drip_membresia_semana, drip_completo_semana, actualizado_en");
+  await auditar(yo, "ordenar_modulos", "modulos", antes ?? [], datos.data);
+  return { ok: true, datos: (despues ?? []).map((m) => ({ id: m.id as string, dripMembresia: m.drip_membresia_semana as number, dripCompleto: m.drip_completo_semana as number, version: m.actualizado_en as string })) };
 }
 
 // ---------------------------------------------------------------------------------------------------------
