@@ -13,8 +13,8 @@ describe("rutas", () => {
     expect(destinoSeguro(undefined)).toBe("/inicio");
   });
   it("sabe qué páginas son públicas", () => {
-    for (const r of ["/login", "/solicitar-acceso", "/recuperar", "/crear-clave", "/auth/confirmar", "/api/webhooks/stripe", "/certificado/ABC"]) expect(esPublica(r)).toBe(true);
-    for (const r of ["/inicio", "/classroom", "/admin/solicitudes", "/api/maestro", "/loginx"]) expect(esPublica(r)).toBe(false);
+    for (const r of ["/login", "/solicitar-acceso", "/recuperar", "/crear-clave", "/auth/confirmar", "/api/webhooks/stripe", "/api/pago/checkout", "/api/cron/accesos", "/certificado/ABC"]) expect(esPublica(r)).toBe(true);
+    for (const r of ["/inicio", "/classroom", "/admin/solicitudes", "/api/maestro", "/api/pago/portal", "/loginx"]) expect(esPublica(r)).toBe(false);
   });
 });
 

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { FormAltaManual, TablaSolicitudes, type FilaSolicitud } from "@/components/panel/Solicitudes";
+import { FormAccesoGratis, FormAltaManual, TablaSolicitudes, type FilaSolicitud } from "@/components/panel/Solicitudes";
 import { exigirRol } from "@/lib/dal";
 import { clienteAdmin } from "@/lib/supabase/admin";
 
@@ -18,6 +18,7 @@ async function Contenido() {
     <>
       <TablaSolicitudes filas={(data ?? []) as FilaSolicitud[]} />
       <FormAltaManual />
+      <FormAccesoGratis />
     </>
   );
 }

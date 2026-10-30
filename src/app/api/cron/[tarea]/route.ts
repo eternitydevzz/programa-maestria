@@ -1,0 +1,60 @@
+// Crons de Vercel (plan técnico §8.2), protegidos con CRON_SECRET (Vercel lo manda en «Authorization: Bearer …»).
+// Fase 1B: «emails» (cola) y «accesos» (impagos y fechas de fin). Cada uno guarda su última ejecución en ajustes.crons.
+import { timingSafeEqual } from "node:crypto";
+import { enviarPendientes } from "@/lib/correo/enviar";
+import { encolarEmail } from "@/lib/correo/enviar";
+import { entorno } from "@/lib/entorno";
+import { clienteAdmin } from "@/lib/supabase/admin";
+
+export const maxDuration = 60;
+
+function autorizado(req: Request): boolean {
+  const secreto = entorno().CRON_SECRET;
+  const llega = (req.headers.get("authorization") ?? "").replace(/^Bearer /, "");
+  if (!secreto || !llega) return false;
+  const a = Buffer.from(llega);
+  const b = Buffer.from(secreto);
+  return a.length === b.length && timingSafeEqual(a, b);
+}
+
+// Impago con más de 1 día → pausado (email 5). Acceso con fecha de fin pasada → pausado.
+async function accesos() {
+  const admin = clienteAdmin();
+  const haceUnDia = new Date(Date.now() - 24 * 3600 * 1000).toISOString();
+  const { data: impagos } = await admin
+    .from("suscripciones")
+    .select("id, alumno_id, impago_desde, perfiles!inner(nombre, email, estado)")
+    .lt("impago_desde", haceUnDia)
+    .eq("perfiles.estado", "aviso_impago");
+  let pausados = 0;
+  for (const s of (impagos ?? []) as unknown as { alumno_id: string; impago_desde: string; perfiles: { nombre: string; email: string } }[]) {
+    await admin.from("perfiles").update({ estado: "pausado" }).eq("id", s.alumno_id).eq("estado", "aviso_impago");
+    await encolarEmail(5, s.perfiles.email, `5:${s.alumno_id}:${s.impago_desde}`, { nombre: s.perfiles.nombre });
+    pausados++;
+  }
+  // Fin del completo, de una cancelación al final del periodo o de un acceso gratis (emails 15 y 23: Fase 5)
+  const { data: vencidos } = await admin
+    .from("perfiles")
+    .update({ estado: "pausado" })
+    .in("estado", ["activo", "cancela_al_final"])
+    .eq("rol", "alumno")
+    .lt("acceso_hasta", new Date().toISOString())
+    .select("id");
+  return { pausados_por_impago: pausados, pausados_por_fecha: vencidos?.length ?? 0 };
+}
+
+const TAREAS: Record<string, () => Promise<unknown>> = { emails: enviarPendientes, accesos };
+
+export async function GET(req: Request, ctx: RouteContext<"/api/cron/[tarea]">): Promise<Response> {
+  if (!autorizado(req)) return new Response("No autorizado", { status: 401 });
+  const { tarea } = await ctx.params;
+  const hacer = TAREAS[tarea];
+  if (!hacer) return new Response("No encontrado", { status: 404 });
+  const inicio = Date.now();
+  const resultado = await hacer();
+  const admin = clienteAdmin();
+  const { data } = await admin.from("ajustes").select("valor").eq("clave", "crons").maybeSingle();
+  await admin.from("ajustes").upsert({ clave: "crons", valor: { ...(data?.valor as object), [tarea]: new Date().toISOString() } });
+  console.info(JSON.stringify({ ruta: `cron/${tarea}`, resultado, ms: Date.now() - inicio }));
+  return Response.json({ ok: true, datos: resultado });
+}

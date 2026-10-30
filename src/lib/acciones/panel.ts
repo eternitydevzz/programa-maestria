@@ -3,9 +3,9 @@
 // Usan la clave secreta (se saltan RLS): por eso exigen admin en su primera línea (plan técnico §9).
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
+import { crearAlumno } from "@/lib/alumnos";
 import { encolarEmail } from "@/lib/correo/enviar";
 import { perfilParaAccion } from "@/lib/dal";
-import { entorno } from "@/lib/entorno";
 import { finDelDiaNY, inicioDelDiaNY } from "@/lib/horario";
 import { clienteAdmin } from "@/lib/supabase/admin";
 import * as v from "@/lib/validacion";
@@ -27,35 +27,6 @@ async function finDeAcceso(p: "membresia" | "completo", fecha: string | null, de
   const fin = new Date(desde);
   fin.setMonth(fin.getMonth() + meses);
   return fin.toISOString();
-}
-
-// Crea el usuario de Auth (con o sin el email 1) y su perfil
-async function crearAlumno(d: {
-  nombre: string; email: string; whatsapp: string | null; plan: "membresia" | "completo"; origen: "solicitud" | "manual";
-  fechaAlta: Date; accesoHasta: string | null; enviarEmail: boolean;
-}): Promise<Resultado<{ id: string }>> {
-  const admin = clienteAdmin();
-  const { SITE_URL } = entorno();
-  const creado = d.enviarEmail
-    ? await admin.auth.admin.inviteUserByEmail(d.email, { data: { nombre: d.nombre }, redirectTo: `${SITE_URL}/crear-clave` })
-    : await admin.auth.admin.createUser({ email: d.email, email_confirm: true, user_metadata: { nombre: d.nombre } });
-  if (creado.error || !creado.data.user) {
-    const ya = /already|registered|exists/i.test(creado.error?.message ?? "");
-    return fallo(ya ? "ya_existe" : "error", ya ? `Ya hay una cuenta con ${d.email}.` : `No se pudo crear la cuenta de ${d.email}.`);
-  }
-  const id = creado.data.user.id;
-  const { error } = await admin.from("perfiles").insert({
-    id, nombre: d.nombre, email: d.email, whatsapp: d.whatsapp, rol: "alumno", plan: d.plan, origen: d.origen,
-    fecha_alta: d.fechaAlta.toISOString(), acceso_hasta: d.accesoHasta, es_prueba: v.esCorreoDePrueba(d.email),
-  });
-  if (error) {
-    await admin.auth.admin.deleteUser(id); // sin perfil la cuenta no sirve: se deshace
-    return fallo("error", `No se pudo crear el perfil de ${d.email}.`);
-  }
-  if (!v.esCorreoDePrueba(d.email)) {
-    await admin.from("eventos_ghl").insert({ tipo: "alta", datos: { email: d.email, nombre: d.nombre, plan: d.plan, origen: d.origen } });
-  }
-  return { ok: true, datos: { id } };
 }
 
 const esquemaAprobar = z.object({ ids: z.array(z.uuid()).min(1).max(50), plan, acceso_hasta: fechaOpcional });
@@ -131,4 +102,36 @@ export async function altaManual(_: unknown, form: FormData): Promise<Resultado<
     revalidatePath("/admin/solicitudes");
   }
   return r;
+}
+
+// Dar acceso gratis (como el club): hasta una fecha (hora de Nueva York) o para siempre. Si no tiene cuenta, se crea
+// y le llega el email 1. Al llegar la fecha, el cron «accesos» lo pausa.
+const esquemaGratis = z.object({ nombre: v.nombre, email: v.email, plan, hasta: fechaOpcional, para_siempre: z.boolean() });
+
+export async function darAccesoGratis(_: unknown, form: FormData): Promise<Resultado<{ id: string }>> {
+  const yo = await perfilParaAccion("admin");
+  if (!yo) return fallo("sin_permiso", "Solo el admin puede dar acceso gratis.");
+  const datos = esquemaGratis.safeParse({
+    nombre: form.get("nombre"), email: form.get("email"), plan: form.get("plan"), hasta: form.get("hasta") ?? "", para_siempre: form.get("para_siempre") === "on",
+  });
+  if (!datos.success) return fallo("datos", datos.error.issues[0]?.message ?? "Revisa los datos.");
+  const d = datos.data;
+  if (!d.para_siempre && !d.hasta) return fallo("datos", "Elige hasta qué día o marca «Para siempre».");
+  const hasta = d.para_siempre ? null : finDelDiaNY(d.hasta!).toISOString();
+  const admin = clienteAdmin();
+  const { data: existe } = await admin.from("perfiles").select("id").eq("email", d.email).maybeSingle();
+  let id = existe?.id as string | undefined;
+  if (id) {
+    await admin.from("perfiles").update({ acceso_gratis: true, acceso_hasta: hasta, estado: "activo", plan: d.plan }).eq("id", id);
+  } else {
+    const r = await crearAlumno({
+      nombre: d.nombre, email: d.email, whatsapp: null, plan: d.plan, origen: "gratis", fechaAlta: new Date(),
+      accesoHasta: hasta, enviarEmail: true, extra: { acceso_gratis: true },
+    });
+    if (!r.ok) return r;
+    id = r.datos.id;
+  }
+  await admin.from("auditoria").insert({ quien: yo.id, accion: "acceso_gratis", objeto: `perfil:${id}`, despues: { plan: d.plan, hasta } });
+  revalidatePath("/admin/solicitudes");
+  return { ok: true, datos: { id } };
 }

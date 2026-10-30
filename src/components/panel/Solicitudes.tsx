@@ -2,7 +2,7 @@
 // Panel → Solicitudes: tabla con casillas (aprobar en lote eligiendo plan y fecha de fin), rechazar y alta a mano.
 // El rol no se elige aquí: solo en Equipo (plan principal §8.2).
 import { useActionState, useState, useTransition } from "react";
-import { altaManual, aprobarSolicitudes, rechazarSolicitud } from "@/lib/acciones/panel";
+import { altaManual, aprobarSolicitudes, darAccesoGratis, rechazarSolicitud } from "@/lib/acciones/panel";
 
 export type FilaSolicitud = { id: string; nombre: string; email: string; whatsapp: string | null; creado_en: string; email_verificado_en: string | null };
 
@@ -126,6 +126,45 @@ export function FormAltaManual() {
       </button>
       <p className="panel-aviso" role="status">
         {r && (r.ok ? "Alumno dado de alta." : r.error.mensaje)}
+      </p>
+    </form>
+  );
+}
+
+export function FormAccesoGratis() {
+  const [r, accion, enviando] = useActionState(darAccesoGratis, null);
+  return (
+    <form action={accion} className="panel-alta glass">
+      <h3>Dar acceso gratis</h3>
+      <div className="panel-campos">
+        <label>
+          <span>Nombre y apellido</span>
+          <input name="nombre" required minLength={2} maxLength={80} />
+        </label>
+        <label>
+          <span>Email</span>
+          <input name="email" type="email" required maxLength={200} />
+        </label>
+        <label>
+          <span>Plan</span>
+          <select name="plan" defaultValue="membresia">
+            <option value="membresia">Club Código Maestria</option>
+            <option value="completo">Programa completo</option>
+          </select>
+        </label>
+        <label>
+          <span>Hasta el día (hora de Nueva York)</span>
+          <input type="date" name="hasta" />
+        </label>
+      </div>
+      <label className="casilla">
+        <input type="checkbox" name="para_siempre" /> Para siempre
+      </label>
+      <button type="submit" className="btn" disabled={enviando}>
+        {enviando ? "Guardando…" : "Dar acceso gratis"}
+      </button>
+      <p className="panel-aviso" role="status">
+        {r && (r.ok ? "Acceso gratis guardado." : r.error.mensaje)}
       </p>
     </form>
   );

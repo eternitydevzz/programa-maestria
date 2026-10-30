@@ -18,3 +18,4 @@
 .panel-vacio { color: var(--muted); padding: 18px 0; }
 .btn-sec.peque { padding: 6px 12px; font-size: 12.5px; }
 @media (max-width: 900px) { .panel-aprobar, .panel-campos { grid-template-columns: 1fr; } }
+.fila-botones { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }

@@ -11,6 +11,11 @@ const esquema = z.object({
   ADMIN_EMAIL: z.email(),
   RESEND_API_KEY: z.string().optional(),
   RESEND_FROM: z.string().default("Código Maestria <info@codigomaestria.com>"),
+  // Stripe (Fase 1B). sk_test_ en la URL de prueba y en local, sk_live_ solo en producción
+  STRIPE_SECRET_KEY: z.string().startsWith("sk_").optional(),
+  STRIPE_WEBHOOK_SECRET: z.string().startsWith("whsec_").optional(),
+  STRIPE_API_BASE: z.url().optional(),   // solo local: stripe-mock (http://127.0.0.1:12111)
+  CRON_SECRET: z.string().min(16).optional(),
 });
 
 export type Entorno = z.infer<typeof esquema>;

@@ -63,5 +63,71 @@ export function email21(sitio: string, d: { nombre: string; email: string }): Em
   };
 }
 
-export const PLANTILLAS = { 19: email19, 20: email20, 21: email21 } as const;
+const fechaLarga = (iso: string) => new Date(iso).toLocaleDateString("es-ES", { day: "numeric", month: "long", timeZone: "America/New_York" });
+
+// 4 · Tu pago falló (1 día para actualizarlo)
+export function email4(sitio: string, d: { nombre: string }): Email {
+  return {
+    asunto: "Tu pago de Código Maestria no se ha podido cobrar",
+    html: base(sitio, `Hola, ${esc(d.nombre)}: tu pago falló`, ["No hemos podido cobrar tu pago. Tienes <b>1 día</b> para actualizar tu tarjeta; si no, tu acceso se pausa. Tu progreso se guarda."],
+      { texto: "Actualizar mi pago", url: `${sitio}/perfil#plan` }),
+    texto: `Hola, ${d.nombre}. No hemos podido cobrar tu pago. Tienes 1 día para actualizar tu tarjeta: ${sitio}/perfil#plan`,
+  };
+}
+
+// 5 · Acceso pausado
+export function email5(sitio: string, d: { nombre: string }): Email {
+  return {
+    asunto: "Tu acceso a Código Maestria está pausado",
+    html: base(sitio, `Hola, ${esc(d.nombre)}: tu acceso está pausado`, ["No hemos podido cobrar tu pago y tu acceso se ha pausado. Tu progreso está guardado: en cuanto pagues, vuelves a entrar."],
+      { texto: "Actualizar mi pago", url: `${sitio}/perfil#plan` }),
+    texto: `Hola, ${d.nombre}. Tu acceso está pausado por un pago pendiente. Tu progreso está guardado: ${sitio}/perfil#plan`,
+  };
+}
+
+// 6 · Acceso reactivado
+export function email6(sitio: string, d: { nombre: string }): Email {
+  return {
+    asunto: "Ya tienes otra vez acceso a Código Maestria",
+    html: base(sitio, `¡Listo, ${esc(d.nombre)}!`, ["Hemos recibido tu pago y tu acceso vuelve a estar activo. Sigue donde lo dejaste."], { texto: "Entrar", url: `${sitio}/inicio` }),
+    texto: `¡Listo, ${d.nombre}! Tu acceso vuelve a estar activo: ${sitio}/inicio`,
+  };
+}
+
+// 7 · Bienvenida (primer acceso), un texto para cada plan
+export function email7(sitio: string, d: { nombre: string; plan: "membresia" | "completo" }): Email {
+  const club = d.plan === "membresia";
+  const parrafos = club
+    ? ["Ya eres del <b>Club Código Maestria</b>. Tienes 6 módulos abiertos desde hoy y cada semana se abre uno nuevo.", "Empieza por <b>Primer paso Maestria</b> y pregúntale a Maestro lo que necesites."]
+    : ["Ya estás dentro del <b>programa completo</b>: módulos, Sistemas, directos L · X · V y entregables revisados.", "Empieza por <b>Primer paso Maestria</b> y apunta tu usuario de GitHub en Sistemas para recibir los repos."];
+  return {
+    asunto: "Bienvenido a Código Maestria",
+    html: base(sitio, `Bienvenido, ${esc(d.nombre)}, crack`, parrafos, { texto: "Empezar", url: `${sitio}/classroom` }),
+    texto: `Bienvenido, ${d.nombre}. ${club ? "Ya eres del Club Código Maestria." : "Ya estás dentro del programa completo."} Empieza aquí: ${sitio}/classroom`,
+  };
+}
+
+// 8 · Bienvenida al programa completo (sube desde el Club)
+export function email8(sitio: string, d: { nombre: string; accesoHasta: string }): Email {
+  return {
+    asunto: "Ya tienes el programa completo",
+    html: base(sitio, `¡Bienvenido al programa completo, ${esc(d.nombre)}!`, [
+      "Se ha cancelado tu Club y tu progreso sigue igual. Ya tienes todos los episodios, los Sistemas, los directos y los entregables revisados.",
+      `Tu acceso al programa completo dura hasta el <b>${fechaLarga(d.accesoHasta)}</b>.`,
+    ], { texto: "Ver mis Sistemas", url: `${sitio}/sistemas` }),
+    texto: `¡Bienvenido al programa completo, ${d.nombre}! Tu acceso dura hasta el ${fechaLarga(d.accesoHasta)}.`,
+  };
+}
+
+// 17 · Cancelaste tu suscripción
+export function email17(sitio: string, d: { nombre: string; accesoHasta: string }): Email {
+  return {
+    asunto: "Has cancelado tu suscripción a Código Maestria",
+    html: base(sitio, `Hola, ${esc(d.nombre)}`, [`Hemos recibido tu cancelación. Tu acceso sigue hasta el <b>${fechaLarga(d.accesoHasta)}</b> y tu progreso se guarda.`, "Si cambias de idea, puedes reactivarla antes de esa fecha desde tu perfil."],
+      { texto: "Gestionar mi suscripción", url: `${sitio}/perfil#plan` }),
+    texto: `Hola, ${d.nombre}. Tu acceso sigue hasta el ${fechaLarga(d.accesoHasta)}. Puedes reactivar la suscripción desde tu perfil: ${sitio}/perfil#plan`,
+  };
+}
+
+export const PLANTILLAS = { 4: email4, 5: email5, 6: email6, 7: email7, 8: email8, 17: email17, 19: email19, 20: email20, 21: email21 } as const;
 export type TipoEmail = keyof typeof PLANTILLAS;
