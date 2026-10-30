@@ -9,7 +9,7 @@
 .titulo-sec.primero { margin-top: 8px; }
 
 /* Tarjetas de módulo */
-.mod-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 18px; }
+.z-classroom .mod-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 18px; }
 .z-classroom .mod { position: relative; display: flex; flex-direction: column; border-radius: 22px; overflow: hidden; transition: transform .3s cubic-bezier(.16, 1, .3, 1), box-shadow .3s, border-color .3s; }
 .z-classroom .mod:hover { transform: translateY(-4px); border-color: rgba(0, 112, 248, .45); box-shadow: 0 24px 50px -24px rgba(0, 80, 200, .55); }
 .z-classroom .mod-img { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #030a22; }
@@ -29,7 +29,7 @@
 
 
 /* ---------- Página de clase ---------- */
-.clase-cab { position: relative; overflow: hidden; border-radius: 26px; padding: 26px clamp(20px, 3vw, 34px); color: #fff; isolation: isolate; }
+.z-classroom .clase-cab { position: relative; overflow: hidden; border-radius: 26px; padding: 26px clamp(20px, 3vw, 34px); color: #fff; isolation: isolate; }
 .z-classroom .clase-cab > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; filter: blur(2px) saturate(1.1); transform: scale(1.05); }
 .z-classroom .clase-cab::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(3, 10, 34, .95) 30%, rgba(3, 10, 34, .55)); }
 .volver { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; color: #c7d6ee; }
@@ -91,7 +91,7 @@
 }
 
 /* Fase 1: candados del Classroom (tiempo: solo el candado; plan: candado + texto pequeño), clase cerrada e impago */
-.mod-img.con-candado img, .z-classroom .mod-img.con-candado .portada-texto { filter: blur(6px) grayscale(.4); transform: scale(1.06); }
+.z-classroom .mod-img.con-candado img, .z-classroom .mod-img.con-candado .portada-texto { filter: blur(6px) grayscale(.4); transform: scale(1.06); }
 .z-classroom .mod-img .candado { position: absolute; inset: 0; z-index: 2; display: grid; place-content: center; justify-items: center; gap: 8px; color: #fff; text-align: center; background: rgba(3, 10, 34, .42); }
 .z-classroom .mod-img .candado svg { width: 34px; height: 34px; }
 .z-classroom .mod-img .candado small { font-size: 11.5px; font-weight: 500; color: #dce7f7; }
@@ -108,4 +108,4 @@
 .z-classroom .clase-resumen { margin-top: 12px; font-size: 16.5px; line-height: 1.7; color: var(--lectura, inherit); }
 .franja-impago { display: block; text-align: center; padding: 10px 16px; margin-bottom: 14px; border-radius: 14px; font-size: 14px; color: #fff; background: linear-gradient(90deg, #c62828, #ff3b5c); }
 /* Tarjeta con candado de plan (Club): es un botón que abre el popup; se ve igual que las demás */
-button.mod { width: 100%; padding: 0; text-align: left; font: inherit; color: inherit; cursor: pointer; }
+.z-classroom button.mod { width: 100%; padding: 0; text-align: left; font: inherit; color: inherit; cursor: pointer; }

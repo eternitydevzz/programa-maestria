@@ -2,7 +2,7 @@
 
 /* Clase: §7.5 del plan principal, con los anchos corregidos el 30 oct:
    lectura fluida (máx. 820 px); lista al lado solo desde 1.440 px; índice fijo desde 1.680 px. */
-.cabeza { position: relative; border-radius: 22px; overflow: hidden; padding: 28px; color: #fff; max-width: 1200px; margin: 0 auto; }
+.z-classroom .cabeza { position: relative; border-radius: 22px; overflow: hidden; padding: 28px; color: #fff; max-width: 1200px; margin: 0 auto; }
 .z-classroom .cabeza img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(14px) saturate(1.2); transform: scale(1.15); }
 .z-classroom .cabeza::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(3, 10, 34, .9), rgba(3, 10, 34, .55)); }
 .z-classroom .cabeza > * { position: relative; z-index: 1; }
@@ -14,7 +14,7 @@
 .z-clase .zona .lectura { min-width: 0; display: grid; gap: 22px; container: lectura / inline-size; }
 .z-clase .zona .lectura > * { min-width: 0; }   /* sin esto, el diagrama (560 px mínimo) ensanchaba la columna en móvil */
 /* Lista de clases: desplegable por debajo de 1.440 px; al lado desde 1.440 px */
-.lista { border-radius: 22px; }
+.z-clase .lista { border-radius: 22px; }
 .z-clase .lista summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px; padding: 16px 18px; font-weight: 700; }
 .z-clase .lista summary::-webkit-details-marker { display: none; }
 .z-clase .lista summary .pctm { margin-left: auto; font-size: 13px; color: var(--muted); font-weight: 600; }
@@ -38,7 +38,7 @@
   .z-clase .lista .grupos { max-height: calc(100vh - 190px); }
 }
 /* Entre 721 y 1.439 px: el desplegable va encima del vídeo */
-@media (min-width: 721px) and (max-width: 1439px) { .lista { order: -1; } }
+@media (min-width: 721px) and (max-width: 1439px) { .z-clase .lista { order: -1; } }
 .z-clase .zona .indice { display: none; }
 @media (min-width: 1680px) {
   .z-clase .zona { grid-template-columns: 200px minmax(0, 820px) 360px; }
@@ -128,12 +128,12 @@
   .ir a::before { counter-increment: ir; content: counter(ir) ". "; color: var(--muted); }
   .z-clase .relacionados { grid-template-columns: 1fr; }
   /* En móvil la lista va después de la clase (como el club) */
-  .lista { order: 99; }
+  .z-clase .lista { order: 99; }
   .z-clase .zona { display: flex; flex-direction: column; }
 }
 
 /* Fase 2 (React): piezas que la maqueta no tenía */
-.cabeza h1 { color: #fff; }
+.z-classroom .cabeza h1 { color: #fff; }
 .z-clase .clase-titulo { font-size: clamp(22px, 2.6vw, 30px); letter-spacing: -.02em; line-height: 1.2; }
 .z-clase .lista summary .flecha svg, .z-clase .transcripcion summary svg { width: 16px; height: 16px; }
 .z-clase .ep { width: 100%; border: 0; background: none; text-align: left; font: inherit; color: inherit; cursor: pointer; }
@@ -184,12 +184,12 @@
 /* Columna estrecha (con índice y lista a los lados, ~1680–1760 px): los 3 botones necesitan ~602 px.
    Por debajo de 640 px la barra pasa al formato de móvil en vez de partirse dentro de la píldora. */
 @container lectura (max-width: 639px) {
-  .zona .acciones { border-radius: 18px; }
-  .zona .acciones .btn { flex: 1; }
-  .zona .acciones .sp { display: none; }
+  .z-clase .zona .acciones { border-radius: 18px; }
+  .z-clase .zona .acciones .btn { flex: 1; }
+  .z-clase .zona .acciones .sp { display: none; }
   /* el diagrama en vertical, como en móvil: sin barras de scroll no se ve que hay más cajas a la derecha */
-  .diagrama-niveles { flex-direction: column; align-items: stretch; }
-  .diagrama-nivel { flex-direction: column; align-items: stretch; }
-  .diagrama-flecha { transform: rotate(90deg); align-self: center; }
-  .nodo { width: 100%; }
+  .z-clase .diagrama-niveles { flex-direction: column; align-items: stretch; }
+  .z-clase .diagrama-nivel { flex-direction: column; align-items: stretch; }
+  .z-clase .diagrama-flecha { transform: rotate(90deg); align-self: center; }
+  .z-clase .nodo { width: 100%; }
 }

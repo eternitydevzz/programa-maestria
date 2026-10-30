@@ -99,7 +99,7 @@ body:not(.captura) .inicio .nuevo { bottom: 64px; }   /* deja sitio a los botone
 .inicio .nuevo small { color: var(--muted); font-size: 12px; }
 .inicio .nuevo .cerrar { position: absolute; top: -8px; right: -8px; width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--line); background: var(--navy-2); color: var(--ink); cursor: pointer; }
 
-@media (max-width: 1180px) { .camino { grid-template-columns: 1fr; } }
+@media (max-width: 1180px) { .inicio .camino { grid-template-columns: 1fr; } }
 @media (max-width: 900px) {
   .inicio .bento { grid-template-columns: repeat(2, 1fr); }
   .inicio .clases { grid-template-columns: repeat(2, 1fr); }

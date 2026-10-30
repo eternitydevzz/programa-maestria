@@ -2,7 +2,7 @@
 .z-maestro .maestro { max-width: 860px; margin: 0 auto; min-height: calc(100vh - 150px); display: flex; flex-direction: column; }
 
 /* Orbe: esfera de luz azul que gira despacio */
-.orbe { position: relative; flex: none; width: 96px; height: 96px; border-radius: 50%; display: grid; place-items: center; isolation: isolate;
+.z-maestro .orbe { position: relative; flex: none; width: 96px; height: 96px; border-radius: 50%; display: grid; place-items: center; isolation: isolate;
   background: radial-gradient(circle at 35% 30%, #ffffff, #8cc6ff 18%, #0070f8 50%, #030a22 100%);
   box-shadow: 0 0 0 10px rgba(0, 112, 248, .08), 0 0 60px rgba(0, 112, 248, .55), inset 0 -10px 30px rgba(3, 10, 34, .6); }
 .z-maestro .orbe::before { content: ""; position: absolute; inset: -8px; z-index: -1; border-radius: 50%;
@@ -30,7 +30,7 @@
 .z-maestro .sugerencia:hover .flecha { transform: translateX(3px); color: var(--sky); }
 
 /* Conversación */
-.conversacion { flex: 1; display: flex; flex-direction: column; gap: 18px; padding: 8px 0 24px; }
+.z-maestro .conversacion { flex: 1; display: flex; flex-direction: column; gap: 18px; padding: 8px 0 24px; }
 .z-maestro .conv-cab { display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
 .z-maestro .conv-cab > span { display: flex; align-items: center; gap: 10px; font-weight: 700; }
 .z-maestro .burbuja.yo { align-self: flex-end; max-width: 78%; padding: 12px 16px; border-radius: 18px 18px 4px 18px; color: #fff; font-size: 15px; line-height: 1.5; white-space: pre-wrap;
@@ -52,7 +52,7 @@
 @keyframes punto { 0%, 80%, 100% { opacity: .25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-4px); } }
 
 /* Caja para escribir, pegada abajo */
-.maestro-caja { position: sticky; bottom: 18px; display: flex; align-items: flex-end; gap: 10px; padding: 10px 10px 10px 20px; border-radius: 22px; box-shadow: var(--sombra), 0 0 0 4px rgba(0, 112, 248, .06); }
+.z-maestro .maestro-caja { position: sticky; bottom: 18px; display: flex; align-items: flex-end; gap: 10px; padding: 10px 10px 10px 20px; border-radius: 22px; box-shadow: var(--sombra), 0 0 0 4px rgba(0, 112, 248, .06); }
 .z-maestro .maestro-caja:focus-within { border-color: var(--sky); box-shadow: var(--sombra), 0 0 0 4px rgba(0, 112, 248, .14); }
 .z-maestro .maestro-caja textarea { flex: 1; resize: none; border: 0; outline: none; background: transparent; font: inherit; font-size: 15.5px; color: var(--ink); padding: 10px 0; max-height: 160px; field-sizing: content; }
 .z-maestro .enviar { flex: none; width: 44px; height: 44px; border-radius: 14px; border: 0; display: grid; place-items: center; cursor: pointer; color: #fff; background: linear-gradient(135deg, #1aa0ff, #0057d8); box-shadow: 0 8px 20px -8px rgba(0, 112, 248, .8); transition: transform .2s, opacity .2s; }
@@ -67,4 +67,4 @@
 }
 
 /* Énfasis sin cursiva (regla 5 de branding.md): en color */
-.enfasis { font-style: normal; color: var(--sky); }
+.z-maestro .enfasis { font-style: normal; color: var(--sky); }
