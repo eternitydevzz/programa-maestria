@@ -98,7 +98,7 @@ export async function altaManual(_: unknown, form: FormData): Promise<Resultado<
     accesoHasta: await finDeAcceso(d.plan, d.acceso_hasta, fechaAlta), enviarEmail: d.enviar_email,
   });
   if (r.ok) {
-    await clienteAdmin().from("auditoria").insert({ quien: yo.id, accion: "alta_manual", objeto: `perfil:${r.datos.id}`, despues: { plan: d.plan, email: d.email } });
+    await clienteAdmin().from("auditoria").insert({ quien: yo.id, accion: "alta_manual", objeto: `perfil:${r.datos.id}`, despues: { plan: d.plan } });   // sin el email: el id del perfil basta (§16)
     revalidatePath("/admin/solicitudes");
   }
   return r;
