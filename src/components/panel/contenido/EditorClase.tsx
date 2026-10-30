@@ -2,7 +2,8 @@
 // Editor de clase por pestañas (Fase 3 · entrega 2, maqueta panel-contenido.html). Datos y Archivos se guardan
 // solos al momento (como el árbol); el resto de pestañas se editan en borrador y se guardan con «Guardar cambios»
 // (un punto en la pestaña marca lo que falta por guardar). Al cambiar de clase o salir, lo pendiente se guarda.
-// «Publicar» pide antes guardar, para no publicar a medias.
+// «Publicar» pide antes guardar, para no publicar a medias. «Generar con IA» (entrega 3) propone bloques y, al
+// aceptarlos, los pone aquí en borrador como si se hubieran escrito a mano.
 import { useCallback, useEffect, useRef, useState } from "react";
 import { guardarContenido, guardarRelacionados, guardarSkills, leerClaseEditor, type DatosEditor, type RecursoEditor } from "@/lib/acciones/editor-clase";
 import type { Diagrama, PromptClase } from "@/lib/clase/contenido";
@@ -12,7 +13,9 @@ import { EditorArchivos } from "./EditorArchivos";
 import { EditorDiagrama } from "./EditorDiagrama";
 import { EditorRelacionados } from "./EditorRelacionados";
 import { EditorSkills } from "./EditorSkills";
+import { GenerarIA, type ContenidoActual } from "./GenerarIA";
 import { PestanaDatos, PestanaPrompts, PestanaTexto, PestanaVideo } from "./PestanasEditor";
+import { PestanaTranscripcion } from "./PestanaTranscripcion";
 import { TextoEditable } from "./TextoEditable";
 import type { usePanel } from "./usePanel";
 
@@ -57,6 +60,21 @@ function aCambios(f: Formulario, campos: Campo[]): CambiosContenido {
 }
 
 const igual = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+
+// Un bloque aceptado, con la forma del formulario (rúbrica y checklist como texto: una línea por criterio o paso)
+function deIA(b: keyof ContenidoActual, v: unknown): Partial<Formulario> {
+  switch (b) {
+    case "checklist": case "rubrica": return { [b]: (v as string[]).join("\n") };
+    case "resumen": case "tu_tarea": return { [b]: v as string };
+    case "prompts": return { prompts: v as PromptClase[] };
+    case "diagrama": return { diagrama: v as Diagrama };
+  }
+}
+
+// Lo que hay ahora en el formulario (también lo que aún no se guardó), con la forma del JSON de «Generar con IA»
+const actualParaIA = (f: Formulario): ContenidoActual => ({
+  resumen: f.resumen, tu_tarea: f.tu_tarea, checklist: lineas(f.checklist), rubrica: lineas(f.rubrica), prompts: f.prompts, diagrama: f.diagrama,
+});
 
 export function EditorClase({ claseId, panel }: { claseId: string; panel: Panel }) {
   const [datos, setDatos] = useState<DatosEditor | null>(null);
@@ -145,7 +163,7 @@ export function EditorClase({ claseId, panel }: { claseId: string; panel: Panel 
 
       <div className="pestanas" ref={refPestanas} role="tablist" aria-label="Partes de la clase">
         {(Object.entries(PESTANAS) as [Pestana, (typeof PESTANAS)[Pestana]][]).map(([k, p]) => (
-          <button key={k} type="button" role="tab" aria-selected={k === pestana} className={`${k === pestana ? "si" : ""}${k === "generar" ? " no-hecha" : ""}`} onClick={() => setPestana(k)}>
+          <button key={k} type="button" role="tab" aria-selected={k === pestana} className={k === pestana ? "si" : ""} onClick={() => setPestana(k)}>
             {p.t}{(p.campos as Campo[]).some((x) => sucios.includes(x)) && <i className="punto" aria-label="sin guardar" />}
           </button>
         ))}
@@ -160,8 +178,14 @@ export function EditorClase({ claseId, panel }: { claseId: string; panel: Panel 
             <PestanaTexto etiqueta="Rúbrica del entregable" ayuda="Un criterio por línea. Solo la ve el programa completo. Vacía = la rúbrica genérica." valor={form.rubrica} filas={6} alCambiar={(v) => poner("rubrica", v)} />
           </>
         )}
-        {pestana === "transcripcion" && <PestanaTexto etiqueta="Transcripción" ayuda="Pega aquí el texto de Whisper. El script scripts/transcribir.mjs y el botón «Transcribir con Bunny» llegan en la entrega 3." valor={form.transcripcion} filas={16} mono alCambiar={(v) => poner("transcripcion", v)} />}
-        {pestana === "generar" && <p className="ayuda-ed">«Generar con IA» (elegir bloques → ver diferencias → aceptar) llega en la entrega 3.</p>}
+        {pestana === "transcripcion" && (
+          <PestanaTranscripcion valor={form.transcripcion} duracion={datos.clase.duracion} alCambiar={(v) => poner("transcripcion", v)}
+            alUsarParaGenerar={() => { guardarTodo(); setPestana("generar"); }} />
+        )}
+        {pestana === "generar" && (
+          <GenerarIA claseId={claseId} actual={actualParaIA(form)} transcripcionSinGuardar={sucios.includes("transcripcion")} recarga={vistaN}
+            alAceptar={(b, v) => setForm((f) => (f ? { ...f, ...deIA(b, v) } : f))} />
+        )}
         {pestana === "resumen" && <PestanaTexto etiqueta="Resumen («En corto»)" ayuda="Dos o tres frases: qué aprende y qué se lleva." valor={form.resumen} filas={5} alCambiar={(v) => poner("resumen", v)} />}
         {pestana === "checklist" && <PestanaTexto etiqueta="Pasos de la clase" ayuda="Un paso por línea (como mucho 30). El alumno los marca uno a uno." valor={form.checklist} filas={10} alCambiar={(v) => poner("checklist", v)} />}
         {pestana === "diagrama" && <EditorDiagrama valor={form.diagrama} alCambiar={(v) => poner("diagrama", v)} />}

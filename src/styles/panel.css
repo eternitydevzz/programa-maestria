@@ -109,7 +109,6 @@
 .pcont .pestanas button { border: 0; background: none; padding: 9px 12px; font: 600 13px var(--font-inter), sans-serif; color: var(--muted); white-space: nowrap; border-bottom: 2px solid transparent; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
 .pcont .pestanas button:hover { color: var(--ink); }
 .pcont .pestanas button.si { color: var(--glow); border-color: var(--sky); }
-.pcont .pestanas button.no-hecha { opacity: .5; }
 .pcont .pestanas .punto { width: 7px; height: 7px; border-radius: 50%; background: #ff9a3c; flex: none; }
 .pcont .ed-panel, .pcont .ed-campos { display: grid; gap: 14px; min-width: 0; }
 .pcont .ed-campos > .btn-sec, .pcont .ed-campos > .btn, .pcont .ed-panel > .seg { justify-self: start; }
@@ -145,3 +144,21 @@
 .pcont .pie-ed .btn:disabled { opacity: .5; cursor: default; transform: none; box-shadow: none; }
 @media (max-width: 720px) { .pcont .vista-previa { height: 520px; } .pcont .editor { padding: 16px; } .pcont .ed-campos .dos-c { grid-template-columns: minmax(0, 1fr); } }
 .pcont .grupo-campos > .leyenda-ed { font-size: 14px; }
+
+/* «Generar con IA» y Transcripción (Fase 3 · entrega 3), copiado de maquetas/panel-contenido.html. Todo con .pcont delante. */
+.pcont .generar { border-radius: 18px; padding: 16px; border: 1px dashed rgba(77, 163, 255, .5); display: grid; gap: 12px; min-width: 0; }
+.pcont .generar .chips .chip { padding: 6px 10px; font-size: 12px; }
+.pcont .generar .btn:disabled, .pcont .generar .btn-sec:disabled, .pcont .ed-campos .btn:disabled { opacity: .5; cursor: default; transform: none; box-shadow: none; }
+.pcont .bloque-g { border: 1px solid var(--line); border-radius: 16px; padding: 14px; display: grid; gap: 10px; background: var(--glass); min-width: 0; }
+.pcont .bloque-g header { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.pcont .dif { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+.pcont .dif > div { border-radius: 14px; padding: 12px; font-size: 13.5px; border: 1px solid var(--line); display: grid; gap: 6px; align-content: start; min-width: 0; overflow-wrap: anywhere; }
+.pcont .dif .antes { background: rgba(255, 59, 92, .05); color: var(--muted); }
+.pcont .dif .nuevo-b { background: rgba(32, 201, 151, .07); }
+.pcont .dif-texto { white-space: pre-wrap; }
+.pcont .dif-lineas { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+.pcont .dif-vacio { color: var(--muted); font-style: italic; }
+.pcont .dif mark { color: inherit; border-radius: 4px; padding: 0 2px; }
+.pcont .dif .dif-menos { background: rgba(255, 59, 92, .18); text-decoration: line-through; }
+.pcont .dif .dif-mas { background: rgba(32, 201, 151, .22); }
+@media (max-width: 720px) { .pcont .dif { grid-template-columns: minmax(0, 1fr); } }
