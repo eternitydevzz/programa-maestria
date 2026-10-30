@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { FotoPerfil } from "@/components/perfil/FotoPerfil";
+import { AvisosEmail, MisDatos } from "@/components/perfil/MisDatos";
 import { GestionarPago } from "@/components/planes/GestionarPago";
 import { exigirSesion } from "@/lib/dal";
 import { clienteAdmin } from "@/lib/supabase/admin";
@@ -49,6 +50,22 @@ async function MiPlan() {
   );
 }
 
+// Fase 5: avisos por email y «Mis datos» (§16)
+async function DatosYAvisos() {
+  const yo = await exigirSesion("/perfil");
+  const supabase = await clienteServidor();
+  const [{ data: p }, { data: b }] = await Promise.all([
+    supabase.from("perfiles").select("avisos_email").eq("id", yo.id).maybeSingle(),
+    supabase.from("borrados_pedidos").select("pedido_en").eq("alumno_id", yo.id).eq("estado", "pendiente").maybeSingle(),
+  ]);
+  return (
+    <>
+      <AvisosEmail activo={p?.avisos_email ?? true} />
+      {yo.rol === "alumno" && <MisDatos pedido={b ? fecha(b.pedido_en as string) : null} />}
+    </>
+  );
+}
+
 export default function Perfil() {
   return (
     <>
@@ -61,6 +78,7 @@ export default function Perfil() {
       <Suspense fallback={<p className="cargando">Cargando…</p>}>
         <Foto />
         <MiPlan />
+        <DatosYAvisos />
       </Suspense>
     </>
   );

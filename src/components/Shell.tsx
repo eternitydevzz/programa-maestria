@@ -23,9 +23,14 @@ const HERRAMIENTAS: Item[] = [{ href: "/maestro", label: "Maestro", icono: "maes
 // Menú propio del Panel (§8, maqueta marca.js): solo las secciones que ya existen, cada una para sus roles
 type Rol = "alumno" | "editor" | "revisor" | "admin";
 const PANEL: (Item & { roles: Rol[] })[] = [
+  { href: "/admin/resumen", label: "Resumen", icono: "inicio", roles: ["admin"] },
+  { href: "/admin/alumnos", label: "Alumnos", icono: "usuario", roles: ["admin", "revisor"] },
   { href: "/admin/solicitudes", label: "Solicitudes", icono: "usuario", roles: ["admin"] },
   { href: "/admin/contenido", label: "Contenido", icono: "libro", roles: ["editor", "admin"] },
   { href: "/admin/entregables", label: "Entregables", icono: "check", roles: ["revisor", "admin"] },
+  { href: "/admin/equipo", label: "Equipo", icono: "escudo", roles: ["admin"] },
+  { href: "/admin/anuncios", label: "Anuncios", icono: "megafono", roles: ["admin"] },
+  { href: "/admin/ajustes", label: "Ajustes", icono: "herramienta", roles: ["admin"] },
 ];
 const TODOS = [...PRINCIPAL, ...HERRAMIENTAS, ...PANEL];
 

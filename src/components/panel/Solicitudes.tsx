@@ -1,8 +1,10 @@
 "use client";
 // Panel → Solicitudes: tabla con casillas (aprobar en lote eligiendo plan y fecha de fin), rechazar y alta a mano.
-// El rol no se elige aquí: solo en Equipo (plan principal §8.2).
+// El rol no se elige aquí: solo en Equipo (plan principal §8.2). Mismo HTML que maquetas/panel-alumnos.html?ver=solicitudes.
+// Los formularios de alta a mano y acceso gratis se abren desde Alumnos (como la maqueta).
 import { useActionState, useState, useTransition } from "react";
 import { altaManual, aprobarSolicitudes, darAccesoGratis, rechazarSolicitud } from "@/lib/acciones/panel";
+import { Mini } from "./Alumnos";
 
 export type FilaSolicitud = { id: string; nombre: string; email: string; whatsapp: string | null; creado_en: string; email_verificado_en: string | null };
 
@@ -28,17 +30,15 @@ export function TablaSolicitudes({ filas }: { filas: FilaSolicitud[] }) {
 
   return (
     <form action={accion} className="panel-form">
+      <div className="barra-acc">
+        <button type="submit" className="btn" disabled={aprobando || !marcadas.length}>
+          {aprobando ? "Aprobando…" : `Aprobar seleccionados (${marcadas.length})`}
+        </button>
+      </div>
       <div className="envoltura-tabla glass">
         <table className="tabla">
           <thead>
-            <tr>
-              <th />
-              <th>Nombre</th>
-              <th>Email</th>
-              <th>WhatsApp</th>
-              <th>Enviada</th>
-              <th />
-            </tr>
+            <tr><th /><th>Nombre</th><th className="oc">Email</th><th className="oc">WhatsApp</th><th>Enviada</th><th>Email verificado</th><th /></tr>
           </thead>
           <tbody>
             {filas.map((s) => (
@@ -46,40 +46,40 @@ export function TablaSolicitudes({ filas }: { filas: FilaSolicitud[] }) {
                 <td>
                   <input type="checkbox" name="ids" value={s.id} checked={marcadas.includes(s.id)} onChange={() => alternar(s.id)} aria-label={`Seleccionar a ${s.nombre}`} />
                 </td>
-                <td>{s.nombre}</td>
-                <td>{s.email}</td>
-                <td>{s.whatsapp ?? "—"}</td>
-                <td>{fecha(s.creado_en)}</td>
+                <td><span className="nombre-av"><Mini f={s} />{s.nombre}</span></td>
+                <td className="oc">{s.email}</td>
+                <td className="oc">{s.whatsapp ?? "—"}</td>
+                <td suppressHydrationWarning>{fecha(s.creado_en)}</td>
+                <td>{s.email_verificado_en ? <span className="tipo verde">Sí ✓</span> : <span className="tipo gris">No</span>}</td>
                 <td>
-                  <button type="button" className="btn-sec peque" onClick={() => rechazar(s.id, s.nombre)} disabled={rechazando}>
-                    Rechazar
-                  </button>
+                  <button type="button" className="enlace-rojo" onClick={() => rechazar(s.id, s.nombre)} disabled={rechazando}>Rechazar</button>
                 </td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-      <div className="panel-aprobar glass">
-        <label>
-          <span>Plan</span>
+      <div className="aprobar glass">
+        <label className="campo">
+          Plan
           <select name="plan" defaultValue="membresia">
             <option value="membresia">Club Código Maestria</option>
             <option value="completo">Programa completo</option>
           </select>
         </label>
-        <label>
-          <span>Fecha de fin (vacío = Club mientras pague; completo, 6 meses)</span>
+        <label className="campo">
+          <span>Fecha de fin <small>(vacío = Club mientras pague; completo, 6 meses)</small></span>
           <input type="date" name="acceso_hasta" />
         </label>
         <button type="submit" className="btn" disabled={aprobando || !marcadas.length}>
-          {aprobando ? "Aprobando…" : `Aprobar seleccionados (${marcadas.length})`}
+          {aprobando ? "Aprobando…" : "Aprobar y enviar el acceso →"}
         </button>
       </div>
       <p className="panel-aviso" role="status">
         {r && (r.ok ? `${r.datos.aprobadas} aprobadas. Les llega el email para crear su contraseña.${r.datos.errores.length ? ` Errores: ${r.datos.errores.join(" ")}` : ""}` : r.error.mensaje)}
         {aviso && ` ${aviso}`}
       </p>
+      <p className="vacio-nota">Al aprobar: se crea la cuenta, le llega el email para crear su contraseña y el evento a GHL queda en la cola.</p>
     </form>
   );
 }
