@@ -24,7 +24,7 @@
 
 .inicio .camino .barra i { background: linear-gradient(90deg, rgb(106, 43, 217), rgb(164, 107, 255)); }
 
-section.sec { margin-top: 64px; }
+.inicio section.sec { margin-top: 64px; }
 .inicio .tit { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 22px; }
 .inicio .tit h2 { font-size: clamp(26px, 3.4vw, 38px); letter-spacing: -.025em; }
 .inicio .tit .mono { display: block; margin-bottom: 8px; }
@@ -118,7 +118,7 @@ body:not(.captura) .inicio .nuevo { bottom: 64px; }   /* deja sitio a los botone
   .inicio .b-video h3 { font-size: 17px; }
   .inicio .b-video .txt small { display: none; }
   .inicio .b-video .play { width: 52px; height: 52px; }
-  section.sec { margin-top: 48px; }
+  .inicio section.sec { margin-top: 48px; }
   .inicio .tit h2 { font-size: 26px; font-weight: 600; }
   /* Carrusel, como el Classroom en móvil */
   .inicio .clases { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: -16px; padding-inline: 16px; }

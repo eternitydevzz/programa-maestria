@@ -5,18 +5,18 @@
 .con-popup { overflow: hidden; }
 .pop { position: relative; width: min(760px, 100%); max-height: calc(100dvh - 32px); overflow: auto; background: var(--navy-2); border: 1px solid var(--line); border-radius: 28px; padding: 14px; box-shadow: 0 40px 90px -30px rgba(0, 0, 0, .6); }
 .pop-cerrar { position: absolute; top: 24px; right: 24px; z-index: 2; width: 36px; height: 36px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .25); background: rgba(3, 10, 34, .55); color: #fff; font-size: 16px; cursor: pointer; }
-.pieza { aspect-ratio: 16/9; border-radius: 20px; overflow: hidden; position: relative; color: #fff; container-type: inline-size; display: grid; grid-template-columns: 1.15fr 1fr; gap: 4%; padding: 6% 6.5%;
+.pop .pieza { aspect-ratio: 16/9; border-radius: 20px; overflow: hidden; position: relative; color: #fff; container-type: inline-size; display: grid; grid-template-columns: 1.15fr 1fr; gap: 4%; padding: 6% 6.5%;
   background: radial-gradient(60% 70% at 85% 20%, rgba(0, 112, 248, .55), transparent 70%), radial-gradient(50% 60% at 10% 110%, rgba(77, 163, 255, .35), transparent 70%), #040c2a; }
-.pieza .mono { color: #8cc6ff; font-size: max(9px, 1.5cqw); }
-.pieza h2 { font-size: 5.4cqw; line-height: 1.03; letter-spacing: -.035em; margin: 2.2cqw 0 1.8cqw; }
-.pieza h2 b { color: #4da3ff; }
-.pieza p { font-size: max(10px, 2cqw); color: #c9d6ea; line-height: 1.45; }
-.pieza .firma { position: absolute; left: 6.5%; bottom: 6%; display: flex; align-items: center; gap: 1.2cqw; font-size: max(9px, 1.6cqw); font-weight: 600; color: #c9d6ea; }
-.pieza .firma .placa { width: max(20px, 3.6cqw); height: max(20px, 3.6cqw); }
-.extras { align-self: center; display: grid; gap: 1.4cqw; }
-.extra { display: flex; align-items: center; gap: 1.6cqw; padding: 1.5cqw 1.8cqw; border-radius: 1.8cqw; background: rgba(255, 255, 255, .06); border: 1px solid rgba(140, 198, 255, .22); font-size: max(10px, 1.85cqw); font-weight: 600; }
-.extra svg { width: max(14px, 2.6cqw); height: max(14px, 2.6cqw); flex: none; color: #8cc6ff; }
-.extra small { display: block; font-weight: 400; color: #8ea3c4; font-size: max(9px, 1.45cqw); }
+.pop .pieza .mono { color: #8cc6ff; font-size: max(9px, 1.5cqw); }
+.pop .pieza h2 { font-size: 5.4cqw; line-height: 1.03; letter-spacing: -.035em; margin: 2.2cqw 0 1.8cqw; }
+.pop .pieza h2 b { color: #4da3ff; }
+.pop .pieza p { font-size: max(10px, 2cqw); color: #c9d6ea; line-height: 1.45; }
+.pop .pieza .firma { position: absolute; left: 6.5%; bottom: 6%; display: flex; align-items: center; gap: 1.2cqw; font-size: max(9px, 1.6cqw); font-weight: 600; color: #c9d6ea; }
+.pop .pieza .firma .placa { width: max(20px, 3.6cqw); height: max(20px, 3.6cqw); }
+.pop .extras { align-self: center; display: grid; gap: 1.4cqw; }
+.pop .extra { display: flex; align-items: center; gap: 1.6cqw; padding: 1.5cqw 1.8cqw; border-radius: 1.8cqw; background: rgba(255, 255, 255, .06); border: 1px solid rgba(140, 198, 255, .22); font-size: max(10px, 1.85cqw); font-weight: 600; }
+.pop .extra svg { width: max(14px, 2.6cqw); height: max(14px, 2.6cqw); flex: none; color: #8cc6ff; }
+.pop .extra small { display: block; font-weight: 400; color: #8ea3c4; font-size: max(9px, 1.45cqw); }
 .pop-texto { padding: 18px 10px 4px; text-align: center; }
 .pop-texto h3 { font-size: 19px; letter-spacing: -.01em; }
 .pop-texto h3 b { color: var(--sky); }
@@ -28,22 +28,22 @@
 .pop-agenda { position: relative; width: 100%; height: min(78dvh, 720px); border-radius: 20px; background: #fff; overflow: hidden; }
 .pop-agenda iframe { position: relative; z-index: 1; display: block; width: 100%; height: 100%; border: 0; background: transparent; }
 .pop-agenda-cargando { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; color: #55667f; font-size: 14px; }
-.placa { display: inline-grid; place-items: center; background: #fff; border-radius: 9px; padding: 3px; }
-.placa img { width: 100%; height: 100%; object-fit: contain; }
+.pop .placa { display: inline-grid; place-items: center; background: #fff; border-radius: 9px; padding: 3px; }
+.pop .placa img { width: 100%; height: 100%; object-fit: contain; }
 @media (max-width: 720px) {
   /* Popup en hoja desde abajo */
   .velo-pop { place-items: end center; padding: 0; }
   .pop { width: 100%; border-radius: 24px 24px 0 0; max-height: 94dvh; padding: 10px 10px calc(10px + env(safe-area-inset-bottom)); }
   .pop::before { content: ""; display: block; width: 40px; height: 5px; border-radius: 999px; background: var(--line); margin: 2px auto 10px; }
   .pop-cerrar { top: 30px; right: 20px; width: 32px; height: 32px; }
-  .pieza { grid-template-columns: 1fr; aspect-ratio: auto; padding: 22px 20px 56px; gap: 16px; }
-  .pieza .mono { font-size: 10px; }
-  .pieza h2 { font-size: 26px; margin: 10px 0 8px; }
-  .pieza p { font-size: 14px; }
-  .extras { gap: 8px; }
-  .extra { font-size: 14px; padding: 10px 12px; border-radius: 14px; gap: 10px; }
-  .extra small { font-size: 12px; }
-  .extra svg { width: 18px; height: 18px; }
-  .pieza .firma { font-size: 12px; left: 20px; bottom: 18px; gap: 8px; }
+  .pop .pieza { grid-template-columns: 1fr; aspect-ratio: auto; padding: 22px 20px 56px; gap: 16px; }
+  .pop .pieza .mono { font-size: 10px; }
+  .pop .pieza h2 { font-size: 26px; margin: 10px 0 8px; }
+  .pop .pieza p { font-size: 14px; }
+  .pop .extras { gap: 8px; }
+  .pop .extra { font-size: 14px; padding: 10px 12px; border-radius: 14px; gap: 10px; }
+  .pop .extra small { font-size: 12px; }
+  .pop .extra svg { width: 18px; height: 18px; }
+  .pop .pieza .firma { font-size: 12px; left: 20px; bottom: 18px; gap: 8px; }
   .pop-botones { grid-template-columns: 1fr; }
 }
