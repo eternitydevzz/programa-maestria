@@ -1,6 +1,7 @@
 // Lecturas del programa para el alumno, con su sesión (RLS decide qué ve). Lo de cada alumno no se cachea
 // en el servidor (plan técnico §6): depende de su plan, su drip y su progreso.
 import "server-only";
+import { leerContenidoSeguro } from "@/lib/clase/contenido";
 import type { Perfil } from "@/lib/dal";
 import { clienteServidor } from "@/lib/supabase/servidor";
 
@@ -96,11 +97,33 @@ export async function leerModulo(yo: Perfil, slug: string): Promise<{ modulo: Mo
   };
 }
 
-// Contenido protegido de una clase: RLS solo lo devuelve si clase_visible() (si no, null)
-export async function leerContenido(claseId: string) {
+export type SkillClase = { id: string; nombre: string; descripcion: string | null; formato: "skill_md" | "texto" | "ambos"; skill_md: string | null; texto_pegar: string | null };
+export type ArchivoClase = { id: string; nombre: string; tipo: string; tamano: number };
+export type RecursoRel = { slug: string; titulo: string; tipo: string; tema: string | null };
+
+// Todo lo de una clase abierta: contenido protegido (RLS solo lo da si clase_visible), skills, archivos (sin su ruta
+// interna), relacionados, pasos marcados y su nota. Lo de cada alumno no se cachea.
+export async function leerClaseCompleta(yo: Perfil, claseId: string) {
   const supabase = await clienteServidor();
-  const { data } = await supabase.from("clases_contenido").select("bunny_video_id, resumen, checklist, prompts, tu_tarea").eq("clase_id", claseId).maybeSingle();
-  return data;
+  const [contenido, clase, skills, archivos, rel, pasos, nota] = await Promise.all([
+    supabase.from("clases_contenido").select("bunny_video_id, resumen, transcripcion, checklist, diagrama, prompts, tu_tarea, rubrica").eq("clase_id", claseId).maybeSingle(),
+    supabase.from("clases").select("activo, duracion_min").eq("id", claseId).single(),
+    supabase.from("skills").select("id, nombre, descripcion, formato, skill_md, texto_pegar").eq("clase_id", claseId).order("orden"),
+    supabase.from("archivos").select("id, nombre, tipo, tamano").eq("clase_id", claseId).order("orden"),
+    supabase.from("clase_recursos").select("orden, recursos(slug, titulo, tipo, tema)").eq("clase_id", claseId).order("orden"),
+    supabase.from("pasos_hechos").select("indice").eq("alumno_id", yo.id).eq("clase_id", claseId),
+    supabase.from("notas").select("texto").eq("alumno_id", yo.id).eq("clase_id", claseId).maybeSingle(),
+  ]);
+  return {
+    contenido: leerContenidoSeguro(contenido.data),
+    activo: (clase.data?.activo as string | null) ?? null,
+    duracion: (clase.data?.duracion_min as number | null) ?? null,
+    skills: (skills.data ?? []) as SkillClase[],
+    archivos: (archivos.data ?? []) as ArchivoClase[],
+    relacionados: ((rel.data ?? []) as unknown as { recursos: RecursoRel | null }[]).map((r) => r.recursos).filter((r): r is RecursoRel => Boolean(r)),
+    pasos: (pasos.data ?? []).map((p) => p.indice as number),
+    nota: (nota.data?.texto as string | undefined) ?? "",
+  };
 }
 
 export type Avance = { hechas: number; total: number; proximo: { codigo: string; dias: number } | null };
@@ -118,4 +141,27 @@ export async function leerAvance(yo: Perfil): Promise<Avance> {
     ? { codigo: siguiente.codigo, dias: Math.max(1, Math.round((new Date(`${siguiente.abre}T00:00:00`).getTime() - hoy.getTime()) / 86_400_000)) }
     : null;
   return { hechas, total, proximo };
+}
+
+export type ClaseInicio = { modulo: string; slug: string; codigo: string; num: string; titulo: string; portada: string | null };
+
+// Inicio (§7.3): «Continuar», clase destacada (la elige el admin en ajustes.clase_destacada; si no hay, la de
+// «Continuar»), «Empieza por aquí» (la primera clase de los 4 primeros módulos abiertos) y «Tu ruta» (las 3 siguientes)
+export async function leerInicio(yo: Perfil) {
+  const supabase = await clienteServidor();
+  const [mods, { data: clases }, hechas, { data: ajuste }] = await Promise.all([
+    leerClassroom(yo),
+    supabase.from("clases").select("id, modulo_id, num, titulo, orden, solo_completo").order("orden"),
+    hechasDe(yo),
+    supabase.from("ajustes").select("valor").eq("clave", "clase_destacada").maybeSingle(),
+  ]);
+  const club = yo.plan === "membresia";
+  const abiertos = mods.filter((m) => m.abierto && !m.esBonus && m.clasesTotal > 0).sort((a, b) => a.orden - b.orden);
+  const deModulo = (m: ModuloTarjeta) =>
+    (clases ?? []).filter((c) => c.modulo_id === m.id && !(club && c.solo_completo)).map((c) => ({ id: c.id as string, modulo: m.titulo, slug: m.slug, codigo: m.codigo, num: c.num as string, titulo: c.titulo as string, portada: m.portada }));
+  const pendientes = abiertos.flatMap((m) => deModulo(m)).filter((c) => !hechas.has(c.id));
+  const empieza = abiertos.slice(0, 4).map((m) => deModulo(m)[0]).filter(Boolean).map((c) => ({ ...c, hecha: hechas.has(c.id) }));
+  const destacadaAjuste = ajuste?.valor as { slug?: string; num?: string } | undefined;
+  const destacada = (destacadaAjuste && abiertos.flatMap((m) => deModulo(m)).find((c) => c.slug === destacadaAjuste.slug && c.num === destacadaAjuste.num)) ?? pendientes[0] ?? empieza[0] ?? null;
+  return { continuar: pendientes[0] ?? null, destacada, empieza, ruta: pendientes.slice(0, 3), club };
 }

@@ -21,9 +21,10 @@ export type Perfil = {
   acceso_hasta: string | null;
   zona_horaria: string;
   tratamiento: "masculino" | "femenino" | null;
+  foto_url: string | null;
 };
 
-const COLUMNAS = "id, nombre, email, rol, plan, estado, fecha_alta, acceso_hasta, zona_horaria, tratamiento";
+const COLUMNAS = "id, nombre, email, rol, plan, estado, fecha_alta, acceso_hasta, zona_horaria, tratamiento, foto_url";
 
 // Una vez por petición (cache de React): el layout y la página no consultan dos veces
 export const usuarioActual = cache(async (): Promise<Perfil | null> => {

@@ -87,7 +87,7 @@
 .lectura ul, .lectura ol { margin: 10px 0 10px 22px; display: flex; flex-direction: column; gap: 6px; }
 .lectura li::marker { color: var(--sky); font-weight: 700; }
 .lectura strong { color: var(--ink); }
-.lectura a { color: var(--sky); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.lectura a:not([class]) { color: var(--sky); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .lectura code { font: 500 .86em var(--mono); padding: 2px 6px; border-radius: 6px; background: var(--hundido); border: 1px solid var(--line); }
 /* Avisos en recuadro */
 .lectura div:has(> p:only-child) { margin: 16px 0; padding: 14px 18px; border-radius: 14px; background: rgba(0, 112, 248, .07); border: 1px solid rgba(0, 112, 248, .25); border-left: 4px solid var(--blue); }

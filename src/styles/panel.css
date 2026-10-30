@@ -19,3 +19,11 @@
 .btn-sec.peque { padding: 6px 12px; font-size: 12.5px; }
 @media (max-width: 900px) { .panel-aprobar, .panel-campos { grid-template-columns: 1fr; } }
 .fila-botones { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+
+/* Foto de perfil */
+.foto-perfil { display: flex; align-items: center; gap: 18px; margin-top: 12px; }
+.foto-perfil .foto-grande { width: 88px; height: 88px; flex: none; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: var(--blue); color: #fff; font-weight: 700; font-size: 28px; }
+.foto-perfil .foto-grande img { width: 100%; height: 100%; object-fit: cover; }
+.foto-perfil small { display: block; margin-top: 6px; color: var(--muted); font-size: 12px; }
+.foto-perfil .error { color: #d33; font-size: 13px; margin-top: 6px; }
+.foto-perfil .ok { color: #1aa486; font-size: 13px; margin-top: 6px; }

@@ -2,18 +2,20 @@
 // Marco de la plataforma: menú lateral, cabecera y botón flotante de Maestro.
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Suspense, useState, useSyncExternalStore, type ReactNode } from "react";
+import { Suspense, useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import { Icon, type NombreIcono } from "@/components/Icon";
+import { ProveedorSubirPlan, useSubirPlan } from "@/components/planes/PopupSubirPlan";
 import { salir } from "@/lib/acciones/acceso";
 
-type Item = { href: string; label: string; icono: NombreIcono; vivo?: boolean };
+// soloCompleto: en el Club sale con candado y abre el popup de subir de plan (§7.17)
+type Item = { href: string; label: string; icono: NombreIcono; vivo?: boolean; soloCompleto?: boolean };
 
 const PRINCIPAL: Item[] = [
   { href: "/inicio", label: "Inicio", icono: "inicio" },
   { href: "/classroom", label: "Classroom", icono: "classroom" },
   { href: "/comunidad", label: "Comunidad", icono: "comunidad" },
-  { href: "/calendario", label: "Calendario", icono: "calendario", vivo: true },
-  { href: "/sistemas", label: "Sistemas", icono: "sistemas" },
+  { href: "/calendario", label: "Calendario", icono: "calendario", vivo: true, soloCompleto: true },
+  { href: "/sistemas", label: "Sistemas", icono: "sistemas", soloCompleto: true },
 ];
 const HERRAMIENTAS: Item[] = [{ href: "/maestro", label: "Maestro", icono: "maestro" }];
 const TODOS = [...PRINCIPAL, ...HERRAMIENTAS];
@@ -36,9 +38,19 @@ function cambiarTema() {
   }
 }
 
-function MenuItem({ item, activo, onClick }: { item: Item; activo: boolean; onClick: () => void }) {
+function MenuItem({ item, activo, club, onClick }: { item: Item; activo: boolean; club: boolean; onClick: () => void }) {
+  const { abrir } = useSubirPlan();
+  if (club && item.soloCompleto) {
+    return (
+      <button type="button" className="m-item" onClick={() => { onClick(); abrir(item.label); }}>
+        <Icon nombre={item.icono} />
+        <span>{item.label}</span>
+        <span className="cand" aria-label="Incluido en el programa completo"><Icon nombre="candado" /></span>
+      </button>
+    );
+  }
   return (
-    <Link href={item.href} className={`m-item${activo ? " activo" : ""}`} onClick={onClick}>
+    <Link href={item.href} className={`m-item${activo ? " activo" : ""}`} onClick={onClick} title={item.label}>
       <Icon nombre={item.icono} />
       <span>{item.label}</span>
       {item.vivo && <i className="vivo" aria-label="Sesiones en directo" />}
@@ -52,28 +64,28 @@ const useActual = () => {
   return { ruta, actual: TODOS.find((i) => ruta.startsWith(i.href)) };
 };
 
-function Navegacion({ onNavegar, activa }: { onNavegar: () => void; activa?: string }) {
+function Navegacion({ onNavegar, activa, club }: { onNavegar: () => void; activa?: string; club: boolean }) {
   return (
     <>
       {PRINCIPAL.map((item) => (
-        <MenuItem key={item.href} item={item} activo={activa === item.href} onClick={onNavegar} />
+        <MenuItem key={item.href} item={item} activo={activa === item.href} club={club} onClick={onNavegar} />
       ))}
       <div className="m-etq">Herramientas IA</div>
       {HERRAMIENTAS.map((item) => (
-        <MenuItem key={item.href} item={item} activo={activa === item.href} onClick={onNavegar} />
+        <MenuItem key={item.href} item={item} activo={activa === item.href} club={club} onClick={onNavegar} />
       ))}
     </>
   );
 }
 
-function NavegacionActiva({ onNavegar }: { onNavegar: () => void }) {
+function NavegacionActiva({ onNavegar, club }: { onNavegar: () => void; club: boolean }) {
   const { actual } = useActual();
-  return <Navegacion onNavegar={onNavegar} activa={actual?.href} />;
+  return <Navegacion onNavegar={onNavegar} activa={actual?.href} club={club} />;
 }
 
 function TituloPagina() {
   const { actual } = useActual();
-  return <>{actual?.label ?? "Código MaestrIA"}</>;
+  return <>{actual?.label ?? "Código Maestria"}</>;
 }
 
 function BotonMaestro() {
@@ -88,28 +100,79 @@ function BotonMaestro() {
 }
 
 // usuario: nombre y avatar, pintados en el servidor dentro de Suspense (vienen de la sesión)
+// Menú plegado (72 px) recordado en el navegador, como la Biblioteca
+function suscribirPlegado(aviso: () => void) {
+  addEventListener("cm-menu", aviso);
+  return () => removeEventListener("cm-menu", aviso);
+}
+const leerPlegado = () => {
+  try {
+    return localStorage.getItem("cm-menu") === "plegado";
+  } catch {
+    return false;
+  }
+};
+function alternarPlegado() {
+  try {
+    localStorage.setItem("cm-menu", leerPlegado() ? "abierto" : "plegado");
+  } catch {
+    // Sin almacenamiento: no se recuerda
+  }
+  dispatchEvent(new Event("cm-menu"));
+}
+
+// ¿Es del Club? Lo fija el servidor dentro de Suspense (<FijarPlan>), porque la sesión no se lee fuera de él.
+// Con él, Calendario y Sistemas salen con candado y abren el popup de subir de plan.
+let clubActual = false;
+const avisosPlan = new Set<() => void>();
+const suscribirPlan = (aviso: () => void) => {
+  avisosPlan.add(aviso);
+  return () => avisosPlan.delete(aviso);
+};
+export function FijarPlan({ club }: { club: boolean }) {
+  useEffect(() => {
+    clubActual = club;
+    avisosPlan.forEach((a) => a());
+  }, [club]);
+  return null;
+}
+
 export function Shell({ children, avance, usuario }: { children: ReactNode; avance: ReactNode; usuario: ReactNode }) {
+  return (
+    <ProveedorSubirPlan>
+      <Marco avance={avance} usuario={usuario}>
+        {children}
+      </Marco>
+    </ProveedorSubirPlan>
+  );
+}
+
+function Marco({ children, avance, usuario }: { children: ReactNode; avance: ReactNode; usuario: ReactNode }) {
+  const club = useSyncExternalStore(suscribirPlan, () => clubActual, () => false);
   const [abierto, setAbierto] = useState(false);
   const tema = useSyncExternalStore(suscribirTema, leerTema, () => "claro");
+  const plegado = useSyncExternalStore(suscribirPlegado, leerPlegado, () => false);
   const cerrar = () => setAbierto(false);
 
   return (
-    <div className={abierto ? "menu-abierto" : undefined}>
+    <div className={[abierto && "menu-abierto", plegado && "plegado"].filter(Boolean).join(" ") || undefined}>
       <div className="fondo" />
       <aside className="menu" aria-label="Menú principal">
         <Link href="/inicio" className="marca" onClick={cerrar}>
           <i>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/marca/maestria-marca.png" alt="" />
+            <img src="/marca/logo.png" alt="" />
           </i>
           <span>
             Código Maestr<b>IA</b>
-            <small>ACADEMIA · 2X</small>
           </span>
         </Link>
+        <button type="button" className="plegar" aria-label={plegado ? "Abrir el menú" : "Plegar el menú"} onClick={alternarPlegado}>
+          <Icon nombre="izquierda" />
+        </button>
         <nav>
-          <Suspense fallback={<Navegacion onNavegar={cerrar} />}>
-            <NavegacionActiva onNavegar={cerrar} />
+          <Suspense fallback={<Navegacion onNavegar={cerrar} club={club} />}>
+            <NavegacionActiva onNavegar={cerrar} club={club} />
           </Suspense>
         </nav>
         {avance}
@@ -117,6 +180,10 @@ export function Shell({ children, avance, usuario }: { children: ReactNode; avan
       <div className="menu-velo" onClick={cerrar} />
 
       <div className="contenido">
+        <div className="bandera" aria-hidden="true">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/marca/bandera.png" alt="" />
+        </div>
         <header className="cab glass">
           <button type="button" className="redondo menu-boton" aria-label="Abrir menú" onClick={() => setAbierto(true)}>
             <Icon nombre="menu" />

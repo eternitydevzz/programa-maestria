@@ -1,15 +1,32 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { FotoPerfil } from "@/components/perfil/FotoPerfil";
 import { GestionarPago } from "@/components/planes/GestionarPago";
 import { exigirSesion } from "@/lib/dal";
+import { clienteAdmin } from "@/lib/supabase/admin";
 import { clienteServidor } from "@/lib/supabase/servidor";
 
 export const metadata: Metadata = { title: "Perfil" };
 
 const fecha = (iso: string) => new Date(iso).toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric", timeZone: "America/New_York" });
 
-// Fase 1B: «Mi plan» con el portal de Stripe. El resto del Perfil (foto, Mago/Maga, certificados…) llega en la Fase 8.
+// Foto (Fase 2, §16): el bucket es privado; se enseña con una URL firmada de 1 hora
+async function Foto() {
+  const yo = await exigirSesion("/perfil");
+  // Solo su carpeta: foto_url lo puede escribir el alumno, así no puede apuntar a la foto de otro
+  const propia = yo.foto_url?.startsWith(`${yo.id}/`) ? yo.foto_url : null;
+  const { data } = propia ? await clienteAdmin().storage.from("fotos-perfil").createSignedUrl(propia, 3600) : { data: null };
+  const iniciales = yo.nombre.split(" ").map((p) => p[0]).slice(0, 2).join("").toUpperCase();
+  return (
+    <section className="panel-alta glass">
+      <span className="mono">Tu foto</span>
+      <FotoPerfil url={data?.signedUrl ?? null} iniciales={iniciales} />
+    </section>
+  );
+}
+
+// Fase 1B: «Mi plan» con el portal de Stripe. El resto del Perfil (Mago/Maga, GitHub, certificados…) llega en la Fase 8.
 async function MiPlan() {
   const yo = await exigirSesion("/perfil");
   const supabase = await clienteServidor();
@@ -42,6 +59,7 @@ export default function Perfil() {
         </div>
       </div>
       <Suspense fallback={<p className="cargando">Cargando…</p>}>
+        <Foto />
         <MiPlan />
       </Suspense>
     </>

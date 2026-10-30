@@ -17,6 +17,21 @@ export const email = z.string().trim().toLowerCase().pipe(z.email("Escribe un em
 export const codigo6 = z.string().trim().regex(/^\d{6}$/, "El código tiene 6 cifras");
 export const clave = z.string().min(10, "La contraseña necesita al menos 10 caracteres").max(200);
 
+// Enlaces que pega el alumno (entregables, §16): solo https://, para que nada como javascript: se ejecute al
+// abrirlo el revisor. Se usa en la Fase 4.
+export const enlaceHttps = z
+  .string()
+  .trim()
+  .max(2000, "El enlace es demasiado largo")
+  .refine((v) => {
+    try {
+      const u = new URL(v);
+      return u.protocol === "https:" && u.hostname.includes(".");
+    } catch {
+      return false;
+    }
+  }, "Pega un enlace que empiece por https://");
+
 // Cuentas de prueba: el email lleva @test (test.dev, test.com…). Se borran todas antes del lanzamiento (Fase 9)
 export const esCorreoDePrueba = (correo: string): boolean => /@test\b/i.test(correo);
 

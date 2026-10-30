@@ -3,10 +3,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { Icon } from "@/components/Icon";
-import { Leccion } from "@/components/classroom/Leccion";
+import { VistaClase } from "@/components/clase/VistaClase";
+import { CandadoPlan } from "@/components/planes/PopupSubirPlan";
 import { exigirSesion } from "@/lib/dal";
-import { leerContenido, leerModulo } from "@/lib/datos/programa";
-import { clienteServidor } from "@/lib/supabase/servidor";
+import { leerClaseCompleta, leerModulo } from "@/lib/datos/programa";
 
 type Params = Promise<{ modulo: string; clase: string }>;
 
@@ -21,9 +21,11 @@ function Cerrada({ motivo, abre }: { motivo: "plan" | "tiempo"; abre?: string })
       </span>
       <h2>{motivo === "plan" ? "Esta clase está en el programa completo" : `Esta clase se abre el ${fecha}`}</h2>
       <p>{motivo === "plan" ? "Tu progreso se mantiene si pasas al programa completo." : "Cada semana se abre un módulo nuevo. Mientras tanto, sigue con lo que ya tienes abierto."}</p>
-      <Link href="/classroom" className="btn">
-        Volver al Classroom
-      </Link>
+      {motivo === "plan" ? (
+        <CandadoPlan que="Esta clase" className="btn">Ver el programa completo</CandadoPlan>
+      ) : (
+        <Link href="/classroom" className="btn">Volver al Classroom</Link>
+      )}
     </section>
   );
 }
@@ -36,19 +38,18 @@ async function Contenido({ params }: { params: Params }) {
   const actual = datos.clases.find((c) => c.num === clase);
   if (!actual) notFound();
   const m = datos.modulo;
-  const fase = m.fase === null ? null : `Fase ${m.fase}`;
 
   const cabecera = (
-    <section className="clase-cab aparece">
+    <section className="cabeza aparece">
       {m.portada && (
         // eslint-disable-next-line @next/next/no-img-element
         <img src={m.portada} alt="" />
       )}
-      <Link href="/classroom" className="volver">
+      <Link href="/classroom">
         <Icon nombre="izquierda" /> Volver al Classroom
       </Link>
-      <span className="mono">{[m.codigo, fase].filter(Boolean).join(" · ")}</span>
-      <h2>{m.titulo}</h2>
+      <span className="mono">{[m.codigo, m.fase === null ? null : `Fase ${m.fase}`, `Clase ${actual.num} de ${datos.clases.length}`].filter(Boolean).join(" · ")}</span>
+      <h1>{m.titulo}</h1>
     </section>
   );
 
@@ -61,15 +62,11 @@ async function Contenido({ params }: { params: Params }) {
       </>
     );
   }
-  const supabase = await clienteServidor();
-  const [contenido, { data: fila }] = await Promise.all([
-    leerContenido(actual.id),
-    supabase.from("clases").select("activo").eq("id", actual.id).single(),
-  ]);
+  const todo = await leerClaseCompleta(yo, actual.id);
   return (
     <>
       {cabecera}
-      <Leccion modulo={m} clases={datos.clases} actual={actual} activo={fila?.activo ?? null} resumen={contenido?.resumen ?? null} club={yo.plan === "membresia"} />
+      <VistaClase modulo={m} clases={datos.clases} actual={actual} club={yo.plan === "membresia"} {...todo} />
     </>
   );
 }

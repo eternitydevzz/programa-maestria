@@ -3,14 +3,19 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { AvanceTarjeta } from "@/components/Progreso";
-import { Shell } from "@/components/Shell";
+import { FijarPlan, Shell } from "@/components/Shell";
 import { exigirSesion, tieneAcceso, usuarioActual } from "@/lib/dal";
 import { leerAvance } from "@/lib/datos/programa";
 
 async function Avance() {
   const yo = await usuarioActual();
   if (!yo || yo.rol !== "alumno" || !tieneAcceso(yo)) return null;
-  return <AvanceTarjeta {...await leerAvance(yo)} />;
+  return (
+    <>
+      <FijarPlan club={yo.plan === "membresia"} />
+      <AvanceTarjeta {...await leerAvance(yo)} />
+    </>
+  );
 }
 
 async function Usuario() {
