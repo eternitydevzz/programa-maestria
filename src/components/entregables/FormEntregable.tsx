@@ -19,7 +19,7 @@ function Envio({ e }: { e: MiEntregable }) {
     <div className="ent-envio">
       <div className="ent-cab">
         <span className={`tipo ${ESTADO[e.estado].clase}`}>{ESTADO[e.estado].texto}</span>
-        <small>Enviado el {fecha(e.creado_en)}</small>
+        <small suppressHydrationWarning>Enviado el {fecha(e.creado_en)}</small>
       </div>
       {e.texto && <p className="ent-texto">{e.texto}</p>}
       {e.enlace && (

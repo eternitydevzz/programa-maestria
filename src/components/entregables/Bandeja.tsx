@@ -7,7 +7,7 @@ import { useState, useTransition } from "react";
 import { Chip, Chips } from "@/components/ui/Chips";
 import { revisarEntregable } from "@/lib/acciones/entregables";
 import type { EntregableRevisor, FilaBandeja } from "@/lib/datos/entregables";
-import { ETIQUETA_VALORACION, rubricaDe, type EstadoEntregable } from "@/lib/entregables/reglas";
+import { ETIQUETA_VALORACION, rubricaDe, type EstadoEntregable, type Prerevision } from "@/lib/entregables/reglas";
 
 const ESTADOS: { clave: EstadoEntregable; texto: string; tipo: string }[] = [
   { clave: "enviado", texto: "Pendientes", tipo: "naranja" },
@@ -21,11 +21,17 @@ const ETIQUETA_ESTADO: Record<EstadoEntregable, { texto: string; tipo: string }>
 };
 
 const hace = (iso: string) => {
-  const horas = Math.round((Date.now() - new Date(iso).getTime()) / 3_600_000);
-  if (horas < 1) return "hace un momento";
+  const min = Math.round((Date.now() - new Date(iso).getTime()) / 60_000);
+  if (min < 1) return "hace un momento";
+  if (min < 60) return `hace ${min} min`;
+  const horas = Math.round(min / 60);
   if (horas < 24) return `hace ${horas} h`;
   const dias = Math.round(horas / 24);
   return dias === 1 ? "ayer" : `hace ${dias} días`;
+};
+// Color de la etiqueta de cada criterio de la pre-revisión
+const TIPO_VALORACION: Record<Prerevision["criterios"][number]["valoracion"], string> = {
+  cumple: "verde", a_medias: "naranja", no_cumple: "rojo", sin_evaluar: "gris",
 };
 const fecha = (iso: string) => new Date(iso).toLocaleDateString("es-ES", { day: "numeric", month: "short" });
 
@@ -49,7 +55,7 @@ function Ficha({ e, puntosAprobar }: { e: EntregableRevisor; puntosAprobar: numb
     <section className="pent-ficha glass" aria-labelledby="pent-titulo">
       <span className="mono">{e.alumno} · {e.clase.split(" · ").slice(0, 2).join(" · ")}</span>
       <h3 id="pent-titulo">{e.clase.split(" · ").slice(2).join(" · ")}</h3>
-      <p className="pent-meta">
+      <p className="pent-meta" suppressHydrationWarning>
         <span className={`tipo ${ETIQUETA_ESTADO[e.estado].tipo}`}>{ETIQUETA_ESTADO[e.estado].texto}</span> Enviado {hace(e.creado_en)}
       </p>
 
@@ -75,14 +81,16 @@ function Ficha({ e, puntosAprobar }: { e: EntregableRevisor; puntosAprobar: numb
           <>
             <div className="pent-criterios">
               {e.prerevision.resultado.criterios.map((c, i) => (
-                <div key={i} className={`pent-criterio v-${c.valoracion}`}>
-                  <span>{c.criterio}{c.nota && <small>{c.nota}</small>}</span>
-                  <b>{ETIQUETA_VALORACION[c.valoracion]}</b>
+                <div key={i} className="pent-criterio">
+                  <div className="pent-criterio-txt">
+                    <span>{c.criterio}</span>
+                    {c.nota && <small>{c.nota}</small>}
+                  </div>
+                  <span className={`tipo ${TIPO_VALORACION[c.valoracion]}`}>{ETIQUETA_VALORACION[c.valoracion]}</span>
                 </div>
               ))}
             </div>
             {e.prerevision.resultado.resumen && <p className="pent-nota">{e.prerevision.resultado.resumen}</p>}
-            {e.prerevision.modelo === "simulador" && <p className="pent-nota">Hecha con el simulador (sin clave de IA en este entorno).</p>}
           </>
         ) : (
           <>
@@ -94,12 +102,16 @@ function Ficha({ e, puntosAprobar }: { e: EntregableRevisor; puntosAprobar: numb
 
       {!!e.anteriores.length && (
         <div className="pent-bloque">
-          <span className="mono">Envíos anteriores de esta clase</span>
-          <ul className="pent-rubrica">
+          <span className="mono">Otros envíos de esta clase</span>
+          <div className="pent-otros">
             {e.anteriores.map((a, i) => (
-              <li key={i}>{fecha(a.creado_en)} · {ETIQUETA_ESTADO[a.estado].texto}{a.feedback ? ` · «${a.feedback}»` : ""}</li>
+              <div key={i} className="pent-otro">
+                <span className={`tipo ${ETIQUETA_ESTADO[a.estado].tipo}`}>{ETIQUETA_ESTADO[a.estado].texto}</span>
+                <small suppressHydrationWarning>{fecha(a.creado_en)}</small>
+                {a.feedback && <p>{a.feedback}</p>}
+              </div>
             ))}
-          </ul>
+          </div>
         </div>
       )}
 
@@ -154,14 +166,14 @@ export function Bandeja({ estado, filas, cuenta, abierto, puntosAprobar }: Props
           <div className="envoltura-tabla glass">
             <table className="tabla">
               <thead>
-                <tr><th>Alumno</th><th>Clase</th><th>Enviado</th><th>Estado</th></tr>
+                <tr><th>Alumno</th><th>Clase</th><th className="oc">Enviado</th><th>Estado</th></tr>
               </thead>
               <tbody>
                 {filas.map((f) => (
                   <tr key={f.id} className={abierto?.id === f.id ? "abierta" : undefined}>
                     <td><Link href={`/admin/entregables?estado=${estado}&id=${f.id}`}>{f.alumno}</Link></td>
                     <td>{f.clase.split(" · ").slice(0, 2).join(" · ")}</td>
-                    <td>{hace(f.creado_en)}</td>
+                    <td className="oc" suppressHydrationWarning>{hace(f.creado_en)}</td>
                     <td><span className={`tipo ${ETIQUETA_ESTADO[f.estado].tipo}`}>{ETIQUETA_ESTADO[f.estado].texto}</span></td>
                   </tr>
                 ))}

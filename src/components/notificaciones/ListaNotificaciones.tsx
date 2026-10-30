@@ -46,7 +46,7 @@ export function ListaNotificaciones({ lista, alAbrir, alMarcar }: Props) {
           const contenido = (
             <>
               <span className="notif-texto">{n.texto}</span>
-              <small>{cuando(n.fecha)}</small>
+              <small suppressHydrationWarning>{cuando(n.fecha)}</small>
             </>
           );
           return (
