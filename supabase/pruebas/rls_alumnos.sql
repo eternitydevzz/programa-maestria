@@ -153,5 +153,79 @@ select pg_temp.ok(not exists (select 1 from public.notificaciones where tipo = '
 select pg_temp.ok(public.avisar_modulos_abiertos() = 0, 'el aviso de un módulo no se repite');
 select pg_temp.ok(not has_function_privilege('authenticated', 'public.avisar_modulos_abiertos()', 'execute'), 'solo el servidor lanza el aviso del drip');
 
+
+-- ================================== Fase 5 (B2) ==================================
+select pg_temp.yo_mismo();
+insert into auth.users (id, email) values ('00000000-0000-0000-0000-000000000022', 'admin-b2@test.dev');
+insert into public.perfiles (id, nombre, email, rol, plan, estado, origen, es_prueba, fecha_alta) values
+  ('00000000-0000-0000-0000-000000000022', 'Admin B2', 'admin-b2@test.dev', 'admin', null, 'activo', 'manual', true, now());
+insert into public.anuncios (titulo, texto, desde, hasta, activo) values
+  ('Activo', 'Se ve ahora', now() - interval '1 day', null, true),
+  ('Futuro', 'Todavía no', now() + interval '2 days', null, true),
+  ('Apagado', 'No se ve', now() - interval '1 day', null, false);
+
+-- Anuncios ---------------------------------------------------------------------------------------
+select pg_temp.como('00000000-0000-0000-0000-00000000000a');
+select pg_temp.ok((select count(*) from public.anuncios) = 1 and (select titulo from public.anuncios) = 'Activo', 'el alumno ve solo el anuncio activo y en fecha');
+select pg_temp.falla($$insert into public.anuncios (titulo, texto) values ('Mío', 'No debería')$$, 'el alumno NO crea anuncios');
+select pg_temp.como('00000000-0000-0000-0000-00000000000c');
+select pg_temp.ok(not exists (select 1 from public.anuncios), 'el pausado NO ve anuncios');
+select pg_temp.como('00000000-0000-0000-0000-00000000000d');
+select pg_temp.falla($$insert into public.anuncios (titulo, texto) values ('Del editor', 'No debería')$$, 'el editor NO crea anuncios');
+select pg_temp.como('00000000-0000-0000-0000-000000000022');
+select pg_temp.ok((select count(*) from public.anuncios where titulo in ('Activo','Futuro','Apagado')) = 3, 'el admin ve todos los anuncios');
+insert into public.anuncios (titulo, texto) values ('Del admin', 'Programado por el admin');
+select pg_temp.ok(exists (select 1 from public.anuncios where titulo = 'Del admin'), 'el admin crea anuncios');
+select pg_temp.falla($$insert into public.anuncios (titulo, texto, enlace) values ('Malo', 'Enlace raro', 'javascript:alert(1)')$$, 'un enlace que no es https:// ni /ruta se rechaza');
+
+-- Funciones del panel ---------------------------------------------------------------------------------
+select pg_temp.ok((public.panel_resumen() ->> 'con_acceso') is not null and (public.panel_resumen() ? 'borrados'), 'el admin lee el resumen');
+select pg_temp.ok(exists (select 1 from public.panel_avance_modulos()), 'el admin lee el avance por módulo');
+select pg_temp.como('00000000-0000-0000-0000-000000000020');
+select pg_temp.falla($$select public.panel_resumen()$$, 'el revisor NO lee el resumen (solo admin)');
+select pg_temp.falla($$select * from public.panel_avance_modulos()$$, 'el revisor NO lee el avance por módulo');
+select pg_temp.ok(exists (select 1 from public.panel_alumnos() where email = 'completo@test.dev' and avance is not null and semana = 1),
+  'el revisor lee la lista de alumnos (solo lectura)');
+select pg_temp.ok(not exists (select 1 from public.panel_alumnos() where email = 'real-rls@ejemplo.com'), 'la lista de prueba NO mezcla cuentas reales');
+select pg_temp.como('00000000-0000-0000-0000-00000000000d');
+select pg_temp.falla($$select * from public.panel_alumnos()$$, 'el editor NO lee la lista de alumnos (sin emails ni WhatsApp)');
+select pg_temp.como('00000000-0000-0000-0000-00000000000a');
+select pg_temp.falla($$select * from public.panel_alumnos()$$, 'un alumno NO lee la lista de alumnos');
+select pg_temp.ok(not has_function_privilege('authenticated', 'public.avance_alumno(uuid)', 'execute'), 'nadie lee el avance de otro por su id');
+select pg_temp.ok(not exists (select 1 from public.auditoria), 'un alumno NO lee la auditoría (registro de seguridad)');
+
+-- Cola de GHL: «módulo terminado» solo de cuentas reales ------------------------------------------------
+select pg_temp.yo_mismo();
+insert into public.puntos (alumno_id, motivo, referencia, puntos)
+values ('00000000-0000-0000-0000-000000000021', 'modulo', (select id from public.modulos where codigo = 'M01'), 50);
+select pg_temp.ok(exists (select 1 from public.eventos_ghl where tipo = 'modulo_terminado' and datos ->> 'email' = 'real-rls@ejemplo.com' and datos ->> 'modulo' = 'M01'),
+  'terminar un módulo encola «modulo_terminado» para GHL');
+select pg_temp.ok(not exists (select 1 from public.eventos_ghl where tipo = 'modulo_terminado' and datos ->> 'email' = 'club@test.dev'),
+  'una cuenta de prueba NO encola eventos de GHL');
+
+-- Pedir que se borren mis datos -----------------------------------------------------------------------------
+select pg_temp.como('00000000-0000-0000-0000-00000000000a');
+insert into public.borrados_pedidos (alumno_id, motivo) values ('00000000-0000-0000-0000-00000000000a', 'Ya no lo uso');
+select pg_temp.ok((select count(*) from public.borrados_pedidos) = 1, 'el alumno pide que se borren sus datos y ve su petición');
+select pg_temp.falla($$insert into public.borrados_pedidos (alumno_id) values ('00000000-0000-0000-0000-00000000000a')$$, 'NO hay dos peticiones pendientes');
+select pg_temp.falla($$insert into public.borrados_pedidos (alumno_id) values ('00000000-0000-0000-0000-00000000000b')$$, 'NO se pide el borrado de otro');
+update public.borrados_pedidos set estado = 'rechazado';
+select pg_temp.ok((select estado from public.borrados_pedidos) = 'pendiente', 'el alumno NO aprueba ni rechaza su petición');
+select pg_temp.como('00000000-0000-0000-0000-00000000000b');
+select pg_temp.ok(not exists (select 1 from public.borrados_pedidos), 'un alumno NO ve la petición de otro');
+select pg_temp.como('00000000-0000-0000-0000-000000000022');
+select pg_temp.ok((select count(*) from public.borrados_pedidos where alumno_id = '00000000-0000-0000-0000-00000000000a') = 1, 'el admin ve las peticiones de borrado');
+select pg_temp.ok((public.panel_resumen() ->> 'borrados')::int >= 1, 'el resumen cuenta las peticiones de borrado');
+
+-- «Hecho cuando» de la Fase 5: el revisor no edita contenido (y el editor no ve entregables: arriba) ---------------
+select pg_temp.como('00000000-0000-0000-0000-000000000020');
+update public.modulos set titulo = 'cambiado por el revisor' where codigo = 'M01';
+update public.clases set titulo = 'cambiado por el revisor' where id = (select m01_01 from ids);
+update public.clases_contenido set resumen = 'cambiado por el revisor' where clase_id = (select m01_01 from ids);
+select pg_temp.yo_mismo();
+select pg_temp.ok(not exists (select 1 from public.modulos where titulo = 'cambiado por el revisor')
+  and not exists (select 1 from public.clases where titulo = 'cambiado por el revisor')
+  and not exists (select 1 from public.clases_contenido where resumen = 'cambiado por el revisor'), 'el revisor NO edita módulos, clases ni su contenido');
+
 select 'RLS alumnos: ' || count(*) || ' comprobaciones OK' from resultados;
 rollback;

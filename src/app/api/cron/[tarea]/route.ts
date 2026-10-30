@@ -1,9 +1,11 @@
 // Crons de Vercel (plan técnico §8.2), protegidos con CRON_SECRET (Vercel lo manda en «Authorization: Bearer …»).
-// Fase 1B: «emails» (cola) y «accesos» (impagos y fechas de fin). Fase 4: «drip» (módulo nuevo abierto).
+// Fase 1B: «emails» (cola) y «accesos» (impagos y fechas de fin). Fase 4: «drip» (módulo nuevo abierto). Fase 5:
+// avisos de fin de acceso (14, 15, 18 y 23) dentro de «accesos», e «inactivos» (13).
 // Cada uno guarda su última ejecución en ajustes.crons.
 import { timingSafeEqual } from "node:crypto";
 import { enviarPendientes } from "@/lib/correo/enviar";
 import { encolarEmail } from "@/lib/correo/enviar";
+import { avisosAntesDelFin, avisosDelCorte, inactivos } from "@/lib/correo/avisos";
 import { entorno } from "@/lib/entorno";
 import { clienteAdmin } from "@/lib/supabase/admin";
 
@@ -33,7 +35,7 @@ async function accesos() {
     await encolarEmail(5, s.perfiles.email, `5:${s.alumno_id}:${s.impago_desde}`, { nombre: s.perfiles.nombre });
     pausados++;
   }
-  // Fin del completo, de una cancelación al final del periodo o de un acceso gratis (emails 15 y 23: Fase 5)
+  // Fin del completo, de una cancelación al final del periodo o de un acceso gratis → pausado + email 15 o 23
   const { data: vencidos } = await admin
     .from("perfiles")
     .update({ estado: "pausado" })
@@ -41,7 +43,10 @@ async function accesos() {
     .eq("rol", "alumno")
     .lt("acceso_hasta", new Date().toISOString())
     .select("id");
-  return { pausados_por_impago: pausados, pausados_por_fecha: vencidos?.length ?? 0 };
+  const emailsCorte = await avisosDelCorte((vencidos ?? []).map((v) => v.id as string));
+  // Antes del fin: email 14 (15 y 7 días, también en la plataforma) y 18 (acceso gratis, 7 días)
+  const antes = await avisosAntesDelFin();
+  return { pausados_por_impago: pausados, pausados_por_fecha: vencidos?.length ?? 0, emails_corte: emailsCorte, ...antes };
 }
 
 // Cada hora: módulos que el drip acaba de abrir a cada alumno (en su zona) → notificación + email 9 en la cola.
@@ -52,7 +57,9 @@ async function drip() {
   return { avisados: data as number };
 }
 
-const TAREAS: Record<string, () => Promise<unknown>> = { emails: enviarPendientes, accesos, drip };
+// Diario: 7 días sin entrar → email 13 (una vez por racha) y evento «inactivo» en la cola de GHL. Sin entrada en
+// vercel.json hasta la Fase C (Cristian, 31 oct): se lanza a mano en local
+const TAREAS: Record<string, () => Promise<unknown>> = { emails: enviarPendientes, accesos, drip, inactivos: () => inactivos() };
 
 export async function GET(req: Request, ctx: RouteContext<"/api/cron/[tarea]">): Promise<Response> {
   if (!autorizado(req)) return new Response("No autorizado", { status: 401 });

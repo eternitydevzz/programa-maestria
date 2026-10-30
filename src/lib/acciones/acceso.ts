@@ -1,6 +1,7 @@
 "use server";
 // Acciones públicas de acceso (plan técnico §7 y §8.5): entrar, solicitar acceso con código, reenviar el código,
 // crear contraseña y recuperarla. Todas validan con Zod y devuelven { ok, datos } | { ok: false, error }.
+import { createHash } from "node:crypto";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod";
@@ -28,6 +29,9 @@ export async function entrar(_: unknown, form: FormData): Promise<Resultado> {
   const supabase = await clienteServidor();
   const { error } = await supabase.auth.signInWithPassword({ email: datos.data.email, password: datos.data.clave });
   if (error) {
+    // Registro de seguridad (§16, Panel → Equipo): sin email en claro ni contraseña; solo un resumen del email
+    const huella = createHash("sha256").update(datos.data.email).digest("hex").slice(0, 12);
+    await clienteAdmin().from("auditoria").insert({ accion: "entrada_fallida", objeto: `email:${huella}` });
     await esperar(ESPERA_FALLO_MS);
     return fallo("credenciales", "Email o contraseña incorrectos.");
   }

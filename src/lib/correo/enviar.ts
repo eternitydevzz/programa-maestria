@@ -4,7 +4,7 @@
 import "server-only";
 import { entorno } from "@/lib/entorno";
 import { clienteAdmin } from "@/lib/supabase/admin";
-import { PLANTILLAS, type TipoEmail } from "./plantillas";
+import { componer, PLANTILLAS, type Textos, type TipoEmail } from "./plantillas";
 
 const TIMEOUT_MS = 5000;
 const MAX_INTENTOS = 2;
@@ -30,13 +30,14 @@ export async function enviarUno(id: string, secretos?: Datos): Promise<boolean> 
   const { data: fila } = await admin.from("emails_salida").select("id, para, tipo, datos, intentos, estado").eq("id", id).single();
   if (!fila || fila.estado !== "pendiente") return false;
   const { SITE_URL, RESEND_API_KEY, RESEND_FROM } = entorno();
-  const plantilla = PLANTILLAS[fila.tipo as TipoEmail];
-  if (!plantilla) {
+  if (!PLANTILLAS[fila.tipo as TipoEmail]) {
     await admin.from("emails_salida").update({ estado: "error", error: `plantilla ${fila.tipo} no existe` }).eq("id", id);
     return false;
   }
-  // @ts-expect-error cada plantilla recibe sus propios datos; se guardaron con la forma correcta al encolar
-  const email = plantilla(SITE_URL, { ...(fila.datos as Datos), ...secretos });
+  // Con los textos editados en Panel → Ajustes → Emails, si los hay
+  const { data: ajuste } = await admin.from("ajustes").select("valor").eq("clave", "textos_emails").maybeSingle();
+  const textos = ((ajuste?.valor ?? {}) as Record<string, Textos>)[String(fila.tipo)] ?? null;
+  const email = componer(fila.tipo as TipoEmail, SITE_URL, { ...(fila.datos as Datos), ...secretos }, textos);
 
   if (!RESEND_API_KEY) {
     if (process.env.NODE_ENV === "production") throw new Error("Falta RESEND_API_KEY en producción");

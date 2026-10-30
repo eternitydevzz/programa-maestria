@@ -1,12 +1,21 @@
 // Plantillas de los emails (plan principal §5.7): base con la marca y CSS en línea para Gmail, Outlook y Apple Mail.
-// Español neutro, tuteo, «IA», sin cursiva. Los textos se podrán editar en Panel → Ajustes → Emails (Fase 5).
+// Español neutro, tuteo, «IA», sin cursiva. Los textos se editan en Panel → Ajustes → Emails (Fase 5): asunto, título,
+// texto y botón; el enlace del botón y los bloques propios (el código, el feedback…) se quedan. Ver componer().
 import "server-only";
 
 export type Email = { asunto: string; html: string; texto: string };
+// Lo que se edita en Ajustes. {nombre} y el resto de datos del email se sustituyen al enviar
+export type Textos = { asunto?: string; titulo?: string; texto?: string; boton?: string };
+
+// Textos editados del email que se está componiendo (componer() los pone y los quita en la misma llamada, síncrona)
+let editado: Textos | null = null;
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
-function base(sitio: string, titulo: string, parrafos: string[], boton?: { texto: string; url: string }, extra = ""): string {
+function base(sitio: string, tituloPorDefecto: string, parrafosPorDefecto: string[], botonPorDefecto?: { texto: string; url: string }, extra = ""): string {
+  const titulo = editado?.titulo ? esc(editado.titulo) : tituloPorDefecto;
+  const parrafos = editado?.texto ? editado.texto.split(/\n\s*\n/).map((p) => esc(p.trim()).replace(/\r?\n/g, "<br>")).filter(Boolean) : parrafosPorDefecto;
+  const boton = botonPorDefecto && editado?.boton ? { ...botonPorDefecto, texto: editado.boton } : botonPorDefecto;
   const cuerpo = parrafos.map((p) => `<p style="margin:0 0 14px;font-size:15px;line-height:1.6;color:#2a3a53">${p}</p>`).join("");
   const btn = boton
     ? `<a href="${esc(boton.url)}" style="display:inline-block;background:#0070f8;color:#ffffff;text-decoration:none;font-weight:700;font-size:15px;padding:13px 22px;border-radius:999px">${esc(boton.texto)} →</a>`
@@ -170,5 +179,94 @@ export function email12(sitio: string, d: { nombre: string; alumno: string; clas
   };
 }
 
-export const PLANTILLAS = { 4: email4, 5: email5, 6: email6, 7: email7, 8: email8, 9: email9, 11: email11, 12: email12, 17: email17, 19: email19, 20: email20, 21: email21 } as const;
+// 3 · Invitación al equipo (texto propio, distinto del 1; Cristian 31 oct). El enlace es de un solo uso: no se guarda
+export function email3(sitio: string, d: { nombre: string; rol: string; enlace?: string }): Email {
+  const url = d.enlace ?? `${sitio}/login`;
+  return {
+    asunto: "Te han invitado al equipo de Código Maestria",
+    html: base(sitio, `Hola, ${esc(d.nombre)}: ya eres del equipo`, [`Te damos acceso al panel de Código Maestria como <b>${esc(d.rol)}</b>.`, "Crea tu contraseña con el botón. El enlace caduca en 24 horas y solo sirve una vez."],
+      { texto: "Crear mi contraseña", url }),
+    texto: `Hola, ${d.nombre}. Te damos acceso al panel de Código Maestria como ${d.rol}. Crea tu contraseña: ${url}`,
+  };
+}
+
+// 13 · Te echamos de menos (7 días sin entrar; una vez por racha)
+export function email13(sitio: string, d: { nombre: string }): Email {
+  return {
+    asunto: "Te echamos de menos en Código Maestria",
+    html: base(sitio, `Hola, ${esc(d.nombre)}: ¿seguimos?`, ["Hace una semana que no entras. Tu avance te espera donde lo dejaste: con una clase al día se nota.", "Si te has atascado en algo, pregúntale a Maestro."],
+      { texto: "Seguir donde lo dejé", url: `${sitio}/inicio` }, dejarDeRecibir(sitio)),
+    texto: `Hola, ${d.nombre}. Hace una semana que no entras. Tu avance te espera: ${sitio}/inicio`,
+  };
+}
+
+// 14 · Tu programa termina pronto (15 y 7 días antes), con las 3 ofertas
+export function email14(sitio: string, d: { nombre: string; dias: number; accesoHasta: string; agenda: string }): Email {
+  const otros = `<p style="margin:14px 0 16px;font-size:14px;line-height:1.7"><a href="${esc(sitio)}/pagar/completo" style="color:#0062d6;font-weight:700">Renovar el programa completo →</a><br>`
+    + `<a href="${esc(d.agenda)}" style="color:#0062d6;font-weight:700">Agendar una llamada →</a></p>`;
+  return {
+    asunto: `Tu programa completo termina en ${d.dias} días`,
+    html: base(sitio, `Hola, ${esc(d.nombre)}: te quedan ${d.dias} días`, [`Tu acceso al programa completo termina el <b>${fechaLarga(d.accesoHasta)}</b>. Tu progreso se guarda.`, "Puedes seguir con todo pasando al Club, renovar el completo otros 6 meses al mismo precio o hablarlo con nosotros."],
+      { texto: "Pasar al Club", url: `${sitio}/pagar/membresia` }, otros + dejarDeRecibir(sitio)),
+    texto: `Hola, ${d.nombre}. Tu programa completo termina el ${fechaLarga(d.accesoHasta)}. Pasar al Club: ${sitio}/pagar/membresia · Renovar: ${sitio}/pagar/completo · Llamada: ${d.agenda}`,
+  };
+}
+
+// 15 · Tu programa terminó (obligatorio)
+export function email15(sitio: string, d: { nombre: string }): Email {
+  return {
+    asunto: "Tu programa completo ha terminado",
+    html: base(sitio, `Hola, ${esc(d.nombre)}: tu programa ha terminado`, ["Hoy termina tu acceso al programa completo. Tu progreso, tus notas y tus puntos quedan guardados.", "Si quieres seguir, pasa al Club o renueva el completo y vuelves a entrar donde lo dejaste."],
+      { texto: "Ver cómo seguir", url: `${sitio}/planes` }),
+    texto: `Hola, ${d.nombre}. Hoy termina tu programa completo. Tu progreso queda guardado. Cómo seguir: ${sitio}/planes`,
+  };
+}
+
+// 18 · Tu acceso gratis termina pronto (7 días antes)
+export function email18(sitio: string, d: { nombre: string; accesoHasta: string }): Email {
+  return {
+    asunto: "Tu acceso gratis a Código Maestria termina en 7 días",
+    html: base(sitio, `Hola, ${esc(d.nombre)}`, [`Tu acceso gratis termina el <b>${fechaLarga(d.accesoHasta)}</b>. Si quieres seguir después, mira los planes.`],
+      { texto: "Ver los planes", url: `${sitio}/planes` }, dejarDeRecibir(sitio)),
+    texto: `Hola, ${d.nombre}. Tu acceso gratis termina el ${fechaLarga(d.accesoHasta)}. Planes: ${sitio}/planes`,
+  };
+}
+
+// 23 · Tu acceso gratis terminó (obligatorio)
+export function email23(sitio: string, d: { nombre: string }): Email {
+  return {
+    asunto: "Tu acceso gratis a Código Maestria ha terminado",
+    html: base(sitio, `Hola, ${esc(d.nombre)}: tu acceso gratis ha terminado`, ["Tu progreso queda guardado. Si quieres seguir, elige un plan y vuelves a entrar donde lo dejaste."],
+      { texto: "Ver los planes", url: `${sitio}/planes` }),
+    texto: `Hola, ${d.nombre}. Tu acceso gratis ha terminado; tu progreso queda guardado. Planes: ${sitio}/planes`,
+  };
+}
+
+export const PLANTILLAS = {
+  3: email3, 4: email4, 5: email5, 6: email6, 7: email7, 8: email8, 9: email9, 11: email11, 12: email12, 13: email13, 14: email14,
+  15: email15, 17: email17, 18: email18, 19: email19, 20: email20, 21: email21, 23: email23,
+} as const;
 export type TipoEmail = keyof typeof PLANTILLAS;
+
+// {nombre}, {clase}… → el dato del email (los textos editados son texto plano: base() los escapa)
+export function sustituir(t: Textos, datos: Record<string, unknown>): Textos {
+  const poner = (v?: string) => v?.replace(/\{(\w+)\}/g, (todo, k: string) => (datos[k] === undefined || datos[k] === null ? todo : String(datos[k])));
+  return { asunto: poner(t.asunto), titulo: poner(t.titulo), texto: poner(t.texto), boton: poner(t.boton) };
+}
+
+const textoPlano = (html: string) =>
+  html.replace(/<br>/g, "\n").replace(/<\/p>/g, "\n\n").replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/[ \t]+/g, " ").trim();
+
+// Compone un email con los textos editados en Ajustes (si los hay). Lo usan la cola y la vista previa
+export function componer(tipo: TipoEmail, sitio: string, datos: Record<string, unknown>, textos?: Textos | null): Email {
+  const t = textos && Object.values(textos).some((v) => v && v.trim()) ? sustituir(textos, datos) : null;
+  editado = t;
+  try {
+    // @ts-expect-error cada plantilla recibe sus propios datos (se guardaron con la forma correcta al encolar)
+    const e: Email = PLANTILLAS[tipo](sitio, datos);
+    if (!t) return e;
+    return { asunto: t.asunto?.trim() || e.asunto, html: e.html, texto: t.titulo || t.texto || t.boton ? textoPlano(e.html) : e.texto };
+  } finally {
+    editado = null;
+  }
+}
