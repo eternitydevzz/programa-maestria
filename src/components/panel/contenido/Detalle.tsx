@@ -29,6 +29,38 @@ export function CampoSemana({ valor, etiqueta, alGuardar }: { valor: number; eti
   );
 }
 
+// «Publicar módulo completo» (entrega 4; Cristian, 30 oct): el módulo y todas sus clases en borrador, con
+// confirmación («Se publican N clases») y «Deshacer» arriba. Mismo patrón que «Sí, borrar» de Archivos.
+function PublicarModulo({ m, panel }: { m: ModuloArbol; panel: Panel }) {
+  const [confirmar, setConfirmar] = useState(false);
+  const enBorrador = m.grupos.reduce((n, g) => n + g.clases.filter((c) => c.estado === "borrador").length, 0);
+  const moduloBorrador = m.estado === "borrador";
+  if (!enBorrador && !moduloBorrador)
+    return <div className="campo-ed">Publicación<span className="fila-botones"><span className="tipo verde">Todo publicado</span></span></div>;
+  const clases = `${enBorrador} ${enBorrador === 1 ? "clase" : "clases"}`;
+  const aviso = !enBorrador ? "Se publica el módulo." : `Se ${enBorrador === 1 && !moduloBorrador ? "publica" : "publican"} ${clases}${moduloBorrador ? " y el módulo" : ""}.`;
+  return (
+    <div className="campo-ed">Publicación
+      <span className="fila-botones">
+        {moduloBorrador && <span className="tipo naranja">Módulo en borrador</span>}
+        {enBorrador > 0 && <span className="tipo naranja">{clases} en borrador</span>}
+      </span>
+      {confirmar ? (
+        <span className="fila-botones">
+          <span className="ayuda-ed">{aviso} Se puede deshacer.</span>
+          <button type="button" className="btn peque" onClick={() => { panel.publicarModulo(m.id); setConfirmar(false); }}>Sí, publicar</button>
+          <button type="button" className="btn-sec peque" onClick={() => setConfirmar(false)}>No</button>
+        </span>
+      ) : (
+        <span className="fila-botones">
+          <button type="button" className="btn peque" onClick={() => setConfirmar(true)}>Publicar módulo completo</button>
+          <span className="ayuda-ed">Los alumnos lo ven cuando se les abre el módulo.</span>
+        </span>
+      )}
+    </div>
+  );
+}
+
 function DetalleModulo({ m, panel }: { m: ModuloArbol; panel: Panel }) {
   const nClases = m.grupos.reduce((n, g) => n + g.clases.length, 0);
   const porFecha = m.desbloqueoFecha !== null;
@@ -70,6 +102,8 @@ function DetalleModulo({ m, panel }: { m: ModuloArbol; panel: Panel }) {
         )}
         <p className="ayuda-ed">La semana 1 es la del alta del alumno: se abre ese mismo día. La semana 2, a los 7 días.</p>
       </fieldset>
+
+      {!m.esBonus && <PublicarModulo m={m} panel={panel} />}
 
       {!m.esBonus && <Link className="btn-sec peque" href={`/classroom/${m.slug}`}>Ver en el Classroom →</Link>}
     </section>

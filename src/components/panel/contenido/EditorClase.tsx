@@ -121,7 +121,10 @@ export function EditorClase({ claseId, panel }: { claseId: string; panel: Panel 
       p.guardar(
         () => guardarContenido(claseId, versionContenido.current, aCambios(f, contenido)),
         () => {},
-        (d) => { versionContenido.current = d.version; hecho(contenido); setVistaN((n) => n + 1); },
+        (d) => {
+          versionContenido.current = d.version; hecho(contenido); setVistaN((n) => n + 1);
+          if (contenido.includes("bunny_video_id")) p.marcarVideo(claseId, Boolean(f.bunny_video_id.trim()));
+        },
       );
     if (s.includes("skills"))
       p.guardar(() => guardarSkills(claseId, f.skills), () => {}, (ids) => {
@@ -170,7 +173,8 @@ export function EditorClase({ claseId, panel }: { claseId: string; panel: Panel 
       </div>
 
       <div role="tabpanel" className="ed-panel">
-        {pestana === "datos" && <PestanaDatos claseId={claseId} panel={panel} datos={datos} alCambiarDatos={(d) => setDatos({ ...datos, clase: { ...datos.clase, ...d } })} />}
+        {pestana === "datos" && <PestanaDatos claseId={claseId} panel={panel} datos={datos} alCambiarDatos={(d) => setDatos({ ...datos, clase: { ...datos.clase, ...d } })}
+          alDestacar={(esta) => setDatos((x) => (x ? { ...x, destacada: { ...x.destacada, esta } } : x))} />}
         {pestana === "video" && <PestanaVideo valor={form.bunny_video_id} alCambiar={(v) => poner("bunny_video_id", v)} />}
         {pestana === "rubrica" && (
           <>

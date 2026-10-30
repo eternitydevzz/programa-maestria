@@ -130,3 +130,50 @@ export async function guardarEstructura(estructura: EstructuraModulo[]): Promise
   await auditar(yo, "guardar_estructura", `modulos:${modulos.join(",")}`, antes, datos.data);
   return { ok: true, datos: (despues ?? []).map((c) => ({ id: c.id as string, num: c.num as string, version: c.actualizado_en as string })) };
 }
+
+// ---------------------------------------------------------------------------------------------------------
+// «Publicar módulo completo» (entrega 4; Cristian, 30 oct): el módulo y TODAS sus clases en borrador pasan a publicados,
+// en una transacción (publicar_modulo). Devuelve lo que hace falta para «Deshacer» y las versiones nuevas.
+export type ModuloPublicado = {
+  clases: { id: string; version: string }[];   // las que cambiaron (publicadas, o vueltas a borrador al deshacer)
+  moduloVersion: string;
+  moduloEstabaEnBorrador: boolean;
+};
+
+async function versionesTras(moduloId: string, ids: string[], estabaEnBorrador: boolean): Promise<ModuloPublicado> {
+  const supabase = await clienteServidor();
+  const [{ data: m }, { data: cs }] = await Promise.all([
+    supabase.from("modulos").select("actualizado_en").eq("id", moduloId).maybeSingle(),
+    ids.length ? supabase.from("clases").select("id, actualizado_en").in("id", ids) : Promise.resolve({ data: [] as { id: string; actualizado_en: string }[] }),
+  ]);
+  return {
+    clases: (cs ?? []).map((c) => ({ id: c.id as string, version: c.actualizado_en as string })),
+    moduloVersion: (m?.actualizado_en as string | undefined) ?? "",
+    moduloEstabaEnBorrador: estabaEnBorrador,
+  };
+}
+
+export async function publicarModuloCompleto(moduloId: string): Promise<Resultado<ModuloPublicado>> {
+  const yo = await perfilParaAccion("editor", "admin");
+  if (!yo) return fallo("sin_permiso", SIN_PERMISO);
+  if (!uuid.safeParse(moduloId).success) return fallo("datos", NO_GUARDADO);
+  const supabase = await clienteServidor();
+  const { data, error } = await supabase.rpc("publicar_modulo", { p_modulo: moduloId });
+  if (error) return error.message.includes("no_existe") ? fallo("no_existe", "Ese módulo ya no existe.") : fallo("error", NO_GUARDADO);
+  const r = z.object({ clases: z.array(uuid), modulo_estaba_en_borrador: z.boolean() }).parse(data);
+  await auditar(yo, "publicar_modulo", `modulo:${moduloId}`, { clases_en_borrador: r.clases, modulo_en_borrador: r.modulo_estaba_en_borrador }, { estado: "publicada" });
+  return { ok: true, datos: await versionesTras(moduloId, r.clases, r.modulo_estaba_en_borrador) };
+}
+
+// «Deshacer»: vuelven a borrador solo esas clases (y el módulo, si estaba en borrador)
+export async function deshacerPublicarModulo(moduloId: string, claseIds: string[], moduloABorrador: boolean): Promise<Resultado<ModuloPublicado>> {
+  const yo = await perfilParaAccion("editor", "admin");
+  if (!yo) return fallo("sin_permiso", SIN_PERMISO);
+  const datos = z.object({ moduloId: uuid, ids: z.array(uuid).max(300), aBorrador: z.boolean() }).safeParse({ moduloId, ids: claseIds, aBorrador: moduloABorrador });
+  if (!datos.success) return fallo("datos", NO_GUARDADO);
+  const supabase = await clienteServidor();
+  const { error } = await supabase.rpc("deshacer_publicar_modulo", { p_modulo: moduloId, p_clases: datos.data.ids, p_modulo_a_borrador: datos.data.aBorrador });
+  if (error) return fallo("error", NO_GUARDADO);
+  await auditar(yo, "deshacer_publicar_modulo", `modulo:${moduloId}`, { estado: "publicada" }, { clases_a_borrador: datos.data.ids, modulo_a_borrador: datos.data.aBorrador });
+  return { ok: true, datos: await versionesTras(moduloId, datos.data.ids, datos.data.aBorrador) };
+}

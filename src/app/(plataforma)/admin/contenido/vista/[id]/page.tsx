@@ -28,13 +28,14 @@ async function Contenido({ params, searchParams }: { params: Params; searchParam
   // Las clases que vería el alumno en la lista (publicadas) y esta, aunque esté en borrador
   const lista: ClaseLista[] = cat.clases.filter((c) => c.modulo_id === mod.id && (c.estado === "publicada" || c.id === id)).map((c) => ({
     id: c.id, num: c.num, titulo: c.titulo, tipo: c.tipo, soloCompleto: c.solo_completo, grupo: c.grupo, hecha: false,
-    candado: club && c.solo_completo ? { motivo: "plan" } : null,
+    candado: club && c.solo_completo ? { motivo: "plan" } : null, borrador: false, // como la ve el alumno: el aviso de arriba ya dice si está en borrador
   }));
   const actual = lista.find((c) => c.id === id)!;
   const delPlan = lista.filter((c) => !(club && c.soloCompleto));
   const modulo: ModuloTarjeta = {
     id: mod.id, slug: mod.slug, codigo: mod.codigo, titulo: mod.titulo, fase: mod.fase, portada: mod.portada, orden: mod.orden,
     esBonus: mod.es_bonus, enlace: mod.enlace, abierto: true, abre: null, clasesPlan: delPlan.length, clasesTotal: lista.length, hechas: 0,
+    borrador: false, desbloqueo: null,
   };
   const avisos = [
     clase.estado !== "publicada" && "Esta clase está en borrador: los alumnos todavía no la ven.",

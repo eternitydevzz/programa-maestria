@@ -7,7 +7,7 @@ import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
 import { z } from "zod";
 import { clienteAdmin } from "@/lib/supabase/admin";
 import { apuntarGeneracion } from "./apunte";
-import { esquemaDeBloques, NOMBRE_BLOQUE, soloBloques, validarBloques, type Bloque, type Propuesta } from "./esquemas";
+import { esquemaDeBloques, limpiarPropuesta, NOMBRE_BLOQUE, soloBloques, validarBloques, type Bloque, type Propuesta } from "./esquemas";
 import { esModeloConocido, type Modelo } from "./precios";
 import { simularGeneracion } from "./simulador";
 
@@ -48,7 +48,10 @@ export async function generarContenidoClase(p: PeticionGenerar): Promise<Resulta
   if (!p.bloques.length) throw new AvisoIA("Elige al menos un bloque.");
 
   if (!process.env.ANTHROPIC_API_KEY) {
-    const contenido = soloBloques(simularGeneracion(p.titulo, transcripcion), p.bloques);
+    // §16: sin HTML (el simulador copia frases de la transcripción, que la pega el equipo)
+    const limpio = validarBloques(p.bloques).safeParse(limpiarPropuesta(soloBloques(simularGeneracion(p.titulo, transcripcion), p.bloques)));
+    if (!limpio.success) throw new AvisoIA("La transcripción no da para generar estos bloques (¿solo lleva etiquetas HTML?). Revísala y prueba de nuevo.");
+    const contenido = limpio.data as Propuesta;
     const coste = await apuntarGeneracion({ herramienta: "generar", modelo: "simulador", uso: { tokensIn: 0, tokensOut: 0 }, claseId: p.claseId, por: p.por });
     return { contenido, modelo: "simulador", coste };
   }
@@ -78,7 +81,8 @@ export async function generarContenidoClase(p: PeticionGenerar): Promise<Resulta
 
   if (respuesta.stop_reason === "refusal") throw new AvisoIA("La IA no quiso generar este contenido. Revisa la transcripción y prueba de nuevo.");
   if (respuesta.stop_reason === "max_tokens") throw new AvisoIA("La respuesta de la IA se cortó (demasiado larga). Prueba con una transcripción más corta.");
-  const contenido = validarBloques(p.bloques).safeParse(respuesta.parsed_output);
+  // §16: se quitan las etiquetas HTML antes de validar y guardar (React ya escapa al pintar; así tampoco quedan en la base)
+  const contenido = validarBloques(p.bloques).safeParse(limpiarPropuesta(respuesta.parsed_output));
   if (!contenido.success) throw new AvisoIA("La IA devolvió un contenido que no encaja con el editor. Prueba de nuevo.");
   return { contenido: contenido.data as Propuesta, modelo: servido, coste };
 }

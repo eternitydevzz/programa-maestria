@@ -2,15 +2,15 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Modulos } from "@/components/classroom/Modulos";
 import { exigirSesion } from "@/lib/dal";
-import { leerClassroom } from "@/lib/datos/programa";
+import { leerClassroom, vistaDe } from "@/lib/datos/programa";
 
 export const metadata: Metadata = { title: "Classroom" };
 
 async function Contenido() {
   const yo = await exigirSesion("/classroom");
-  const modulos = await leerClassroom(yo);
-  const hoy = new Date().toLocaleDateString("en-CA", { timeZone: yo.zona_horaria });
-  return <Modulos modulos={modulos} club={yo.plan === "membresia"} hoy={hoy} />;
+  // El plan y el día del alumno; si el equipo simula una semana, los simulados
+  const [modulos, v] = await Promise.all([leerClassroom(yo), vistaDe(yo)]);
+  return <Modulos modulos={modulos} club={v.plan === "membresia"} hoy={v.hoy} />;
 }
 
 export default function Classroom() {

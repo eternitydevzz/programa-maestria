@@ -1,11 +1,32 @@
 // Lecturas del programa para el alumno (plan técnico §6). Los módulos y las clases (sin contenido protegido) salen
 // del catálogo con caché (datos/comun.ts), filtrado por su plan con la regla de RLS. Lo de cada alumno (drip,
 // progreso, contenido protegido, notas) se lee con su sesión en cada petición: RLS decide qué ve.
+// El equipo puede «Ver como alumno» (entrega 4): con la cookie de simulación ve el plan y la semana elegidos, sin
+// tocar datos (src/lib/contenido/simular.ts); sin ella, lo ve todo como antes.
 import "server-only";
+import { cookies } from "next/headers";
+import { cache } from "react";
 import { leerContenidoSeguro } from "@/lib/clase/contenido";
+import { elegirDestacada } from "@/lib/contenido/inicio";
+import { aperturaSimulada, catalogoSimulado, COOKIE_SIMULAR, hoySimulado, leerSimulacion, type Simulacion } from "@/lib/contenido/simular";
 import type { Perfil } from "@/lib/dal";
 import { catalogoDe } from "@/lib/datos/comun";
 import { clienteServidor } from "@/lib/supabase/servidor";
+
+// Lo que ve esta persona: el alumno, su plan y su día; el equipo, si simula, el plan y la semana elegidos.
+export type Vista = { plan: Perfil["plan"]; sim: Simulacion | null; hoy: string; hoyReal: string; equipo: boolean };
+
+export const vistaDe = cache(async (yo: Perfil): Promise<Vista> => {
+  const equipo = yo.rol === "editor" || yo.rol === "admin";
+  const sim = equipo ? leerSimulacion((await cookies()).get(COOKIE_SIMULAR)?.value) : null;
+  const hoyReal = new Date().toLocaleDateString("en-CA", { timeZone: yo.zona_horaria });
+  return { plan: sim ? sim.plan : yo.plan, sim, hoy: sim ? hoySimulado(hoyReal, sim) : hoyReal, hoyReal, equipo };
+});
+
+async function catalogoVista(yo: Perfil, v: Vista) {
+  const cat = await catalogoDe(yo);
+  return v.sim ? catalogoSimulado(cat, v.sim) : cat;
+}
 
 export type Candado = null | { motivo: "plan" } | { motivo: "tiempo"; abre: string };
 
@@ -24,18 +45,38 @@ export type ModuloTarjeta = {
   clasesPlan: number;           // clases que cuenta su plan (sin las «solo completo» en el Club)
   clasesTotal: number;
   hechas: number;
+  borrador: boolean;            // solo lo ve el equipo («Ver borradores»)
+  desbloqueo: Desbloqueo | null; // engranaje del equipo; null para el alumno
 };
+export type Desbloqueo = { club: number; completo: number; fecha: string | null; oculto: boolean };
 
-export type ClaseLista = { id: string; num: string; titulo: string; tipo: string; soloCompleto: boolean; grupo: string; hecha: boolean; candado: Candado };
+export type ClaseLista = { id: string; num: string; titulo: string; tipo: string; soloCompleto: boolean; grupo: string; hecha: boolean; candado: Candado; borrador: boolean };
 
 
 type Apertura = { modulo_id: string; abierto: boolean; abre: string | null };
+type Drip = { id: string; es_bonus: boolean; drip_membresia_semana: number; drip_completo_semana: number; desbloqueo_fecha: string | null; oculto: boolean };
 
-async function aperturas(): Promise<Map<string, Apertura>> {
+// El drip de cada módulo, solo para el equipo (engranaje y simulación): RLS le deja leer todos
+async function dripEquipo(v: Vista): Promise<Map<string, Drip>> {
+  if (!v.equipo) return new Map();
+  const supabase = await clienteServidor();
+  const { data } = await supabase.from("modulos").select("id, es_bonus, drip_membresia_semana, drip_completo_semana, desbloqueo_fecha, oculto");
+  return new Map(((data ?? []) as Drip[]).map((d) => [d.id, d]));
+}
+
+// Abierto o no, y cuándo abre: el de la base de datos (apertura_modulos) o, si el equipo simula, el simulado
+async function aperturas(v: Vista, drip: Map<string, Drip>): Promise<Map<string, Apertura>> {
+  if (v.sim) {
+    const s = v.sim;
+    return new Map([...drip.values()].map((d) => [d.id, { modulo_id: d.id, ...aperturaSimulada(d, s, v.hoyReal) }]));
+  }
   const supabase = await clienteServidor();
   const { data } = await supabase.rpc("apertura_modulos");
   return new Map(((data ?? []) as Apertura[]).map((a) => [a.modulo_id, a]));
 }
+
+const desbloqueoDe = (d: Drip | undefined): Desbloqueo | null =>
+  d ? { club: d.drip_membresia_semana, completo: d.drip_completo_semana, fecha: d.desbloqueo_fecha, oculto: d.oculto } : null;
 
 async function hechasDe(yo: Perfil): Promise<Set<string>> {
   const supabase = await clienteServidor();
@@ -44,8 +85,10 @@ async function hechasDe(yo: Perfil): Promise<Set<string>> {
 }
 
 export async function leerClassroom(yo: Perfil): Promise<ModuloTarjeta[]> {
-  const [{ modulos, clases }, aps, hechas] = await Promise.all([catalogoDe(yo), aperturas(), hechasDe(yo)]);
-  const club = yo.plan === "membresia";
+  const v = await vistaDe(yo);
+  const drip = await dripEquipo(v);
+  const [{ modulos, clases }, aps, hechas] = await Promise.all([catalogoVista(yo, v), aperturas(v, drip), hechasDe(yo)]);
+  const club = v.plan === "membresia";
   return modulos.map((m) => {
     const suyas = clases.filter((c) => c.modulo_id === m.id);
     const delPlan = suyas.filter((c) => !(club && c.solo_completo));
@@ -57,15 +100,19 @@ export async function leerClassroom(yo: Perfil): Promise<ModuloTarjeta[]> {
       abre: m.es_bonus ? null : (ap?.abre ?? null),
       clasesPlan: delPlan.length, clasesTotal: suyas.length,
       hechas: delPlan.filter((c) => hechas.has(c.id)).length,
+      borrador: m.estado === "borrador",
+      desbloqueo: desbloqueoDe(drip.get(m.id)),
     };
   });
 }
 
 export async function leerModulo(yo: Perfil, slug: string): Promise<{ modulo: ModuloTarjeta; clases: ClaseLista[] } | null> {
-  const [cat, aps, hechas] = await Promise.all([catalogoDe(yo), aperturas(), hechasDe(yo)]);
+  const v = await vistaDe(yo);
+  const drip = await dripEquipo(v);
+  const [cat, aps, hechas] = await Promise.all([catalogoVista(yo, v), aperturas(v, drip), hechasDe(yo)]);
   const m = cat.modulos.find((x) => x.slug === slug);
   if (!m) return null;
-  const club = yo.plan === "membresia";
+  const club = v.plan === "membresia";
   const ap = aps.get(m.id);
   const abierto = Boolean(ap?.abierto);
   const lista: ClaseLista[] = cat.clases.filter((c) => c.modulo_id === m.id).map((c) => ({
@@ -73,6 +120,7 @@ export async function leerModulo(yo: Perfil, slug: string): Promise<{ modulo: Mo
     hecha: hechas.has(c.id),
     // Misma regla que motivo_candado() en la base de datos: plan primero, después el tiempo
     candado: club && c.solo_completo ? { motivo: "plan" } : !abierto && ap?.abre ? { motivo: "tiempo", abre: ap.abre } : null,
+    borrador: c.estado === "borrador",
   }));
   const delPlan = lista.filter((c) => !(club && c.soloCompleto));
   return {
@@ -80,6 +128,7 @@ export async function leerModulo(yo: Perfil, slug: string): Promise<{ modulo: Mo
       id: m.id, slug: m.slug, codigo: m.codigo, titulo: m.titulo, fase: m.fase, portada: m.portada, orden: m.orden,
       esBonus: m.es_bonus, enlace: m.enlace, abierto, abre: ap?.abre ?? null,
       clasesPlan: delPlan.length, clasesTotal: lista.length, hechas: delPlan.filter((c) => c.hecha).length,
+      borrador: m.estado === "borrador", desbloqueo: desbloqueoDe(drip.get(m.id)),
     },
     clases: lista,
   };
@@ -95,7 +144,7 @@ export async function leerClaseCompleta(yo: Perfil, claseId: string) {
   const supabase = await clienteServidor();
   const [contenido, cat, skills, archivos, rel, pasos, nota] = await Promise.all([
     supabase.from("clases_contenido").select("bunny_video_id, resumen, transcripcion, checklist, diagrama, prompts, tu_tarea, rubrica").eq("clase_id", claseId).maybeSingle(),
-    catalogoDe(yo),
+    catalogoDe(yo), // solo para activo y duración (sin filtrar: es la clase que ya se abrió)
     supabase.from("skills").select("id, nombre, descripcion, formato, skill_md, texto_pegar").eq("clase_id", claseId).order("orden"),
     supabase.from("archivos").select("id, nombre, tipo, tamano").eq("clase_id", claseId).order("orden"),
     supabase.from("clase_recursos").select("orden, recursos(slug, titulo, tipo, tema)").eq("clase_id", claseId).order("orden"),
@@ -119,12 +168,11 @@ export type Avance = { hechas: number; total: number; proximo: { codigo: string;
 
 // Tarjeta «Tu avance» del menú: clases de su plan completadas y próximo módulo que se abre
 export async function leerAvance(yo: Perfil): Promise<Avance> {
-  const mods = await leerClassroom(yo);
+  const [mods, v] = await Promise.all([leerClassroom(yo), vistaDe(yo)]);
   const normales = mods.filter((m) => !m.esBonus);
   const total = normales.reduce((n, m) => n + m.clasesPlan, 0);
   const hechas = normales.reduce((n, m) => n + m.hechas, 0);
-  const hoy = new Date(new Date().toLocaleString("en-US", { timeZone: yo.zona_horaria }));
-  hoy.setHours(0, 0, 0, 0);
+  const hoy = new Date(`${v.hoy}T00:00:00`);   // el día del alumno (o el simulado)
   const siguiente = normales.filter((m) => !m.abierto && m.abre).sort((a, b) => a.abre!.localeCompare(b.abre!))[0];
   const proximo = siguiente
     ? { codigo: siguiente.codigo, dias: Math.max(1, Math.round((new Date(`${siguiente.abre}T00:00:00`).getTime() - hoy.getTime()) / 86_400_000)) }
@@ -134,28 +182,33 @@ export async function leerAvance(yo: Perfil): Promise<Avance> {
 
 export type ClaseInicio = { modulo: string; slug: string; codigo: string; num: string; titulo: string; portada: string | null };
 
-// Inicio (§7.3): «Continuar» (la primera clase abierta sin ver), clase destacada (la elige el admin en
-// ajustes.clase_destacada; si no hay, M01 · Clase 01, Cristian 30 oct), «Empieza por aquí» (la primera clase de los
-// 4 primeros módulos abiertos) y «Tu ruta» (las 3 que van después de «Continuar», sin repetirla)
+// Inicio (§7.3): «Continuar» (la primera clase abierta sin ver), clase destacada (la elige el admin con «Destacar en
+// Inicio»; el alumno la lee con clase_destacada(), entrega 4; si no le toca o no hay, M01 · Clase 01, Cristian 30 oct),
+// «Empieza por aquí» (la primera clase de los 4 primeros módulos abiertos) y «Tu ruta» (las 3 que van después de
+// «Continuar», sin repetirla)
 export async function leerInicio(yo: Perfil) {
   const supabase = await clienteServidor();
-  const [mods, { clases }, hechas, { data: ajuste }] = await Promise.all([
+  const v = await vistaDe(yo);
+  const [mods, { clases }, hechas, { data: destacadaId }] = await Promise.all([
     leerClassroom(yo),
-    catalogoDe(yo),
+    catalogoVista(yo, v),
     hechasDe(yo),
-    supabase.from("ajustes").select("valor").eq("clave", "clase_destacada").maybeSingle(),
+    supabase.rpc("clase_destacada"),
   ]);
-  const club = yo.plan === "membresia";
+  const club = v.plan === "membresia";
   const abiertos = mods.filter((m) => m.abierto && !m.esBonus && m.clasesTotal > 0).sort((a, b) => a.orden - b.orden);
   const deModulo = (m: ModuloTarjeta) =>
     clases.filter((c) => c.modulo_id === m.id && !(club && c.solo_completo)).map((c) => ({ id: c.id, modulo: m.titulo, slug: m.slug, codigo: m.codigo, num: c.num, titulo: c.titulo, portada: m.portada }));
   const pendientes = abiertos.flatMap((m) => deModulo(m)).filter((c) => !hechas.has(c.id));
   const empieza = abiertos.map((m) => deModulo(m)[0]).filter(Boolean).slice(0, 4).map((c) => ({ ...c, hecha: hechas.has(c.id) }));
-  const destacadaAjuste = ajuste?.valor as { slug?: string; num?: string } | undefined;
-  const elegida = destacadaAjuste ?? { slug: "m01", num: "01" };
   const continuar = pendientes[0] ?? null;
-  const elegidaClase = abiertos.flatMap((m) => deModulo(m)).find((c) => c.slug === elegida.slug && c.num === elegida.num) ?? empieza[0] ?? null;
-  // Si la destacada es la misma que «Continuar» (alumno nuevo), se enseña otra para no repetir (Cristian, 30 oct).
-  const destacada = elegidaClase && continuar && elegidaClase.id === continuar.id ? (empieza.find((c) => c.id !== continuar.id) ?? elegidaClase) : elegidaClase;
+  const disponibles = abiertos.flatMap((m) => deModulo(m));
+  const destacada = elegirDestacada({
+    elegidaId: (destacadaId as string | null) ?? null,
+    porDefectoId: disponibles.find((c) => c.slug === "m01" && c.num === "01")?.id ?? null,
+    continuarId: continuar?.id ?? null,
+    disponibles,
+    empieza,
+  });
   return { continuar, destacada, empieza, ruta: pendientes.slice(1, 4), club };
 }

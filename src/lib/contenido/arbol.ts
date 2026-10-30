@@ -1,10 +1,10 @@
 // Árbol del panel de contenido (§8.4): mover módulos y clases sin tocar la lista original (cada cambio
 // devuelve una nueva), y sacar de ahí lo que se guarda. Sin base de datos: se prueba con Vitest.
 
-export type ClaseArbol = { id: string; num: string; titulo: string; estado: string; estadoProduccion: string; soloCompleto: boolean; version: string };
+export type ClaseArbol = { id: string; num: string; titulo: string; estado: string; estadoProduccion: string; soloCompleto: boolean; version: string; conVideo?: boolean };
 export type GrupoArbol = { id: string; nombre: string; clases: ClaseArbol[] };
 export type ModuloArbol = {
-  id: string; slug: string; codigo: string; titulo: string; version: string; esBonus: boolean;
+  id: string; slug: string; codigo: string; titulo: string; version: string; esBonus: boolean; estado?: string;
   oculto: boolean; enMembresia: boolean; enCompleto: boolean;
   dripMembresia: number; dripCompleto: number; desbloqueoFecha: string | null;
   grupos: GrupoArbol[];
@@ -63,4 +63,24 @@ export function estructuraDe(lista: ModuloArbol[], modulos: string[]): Estructur
   return lista
     .filter((m) => modulos.includes(m.id))
     .map((m) => ({ modulo: m.id, grupos: m.grupos.map((g) => ({ grupo: g.id, clases: g.clases.map((c) => c.id) })) }));
+}
+
+// Filtros del árbol (entrega 4, maqueta panel-contenido.html): «Todo», «Sin vídeo» y «Borradores». Con un filtro solo
+// quedan los módulos con alguna clase que encaje, y de ellos solo esas clases (con filtro no se arrastra ni se mueve).
+export type FiltroArbol = "todo" | "sin_video" | "borradores";
+const encaja: Record<Exclude<FiltroArbol, "todo">, (c: ClaseArbol) => boolean> = {
+  sin_video: (c) => c.conVideo === false,
+  borradores: (c) => c.estado === "borrador",
+};
+
+export function filtrarArbol(lista: ModuloArbol[], filtro: FiltroArbol): ModuloArbol[] {
+  if (filtro === "todo") return lista;
+  return lista
+    .map((m) => ({ ...m, grupos: m.grupos.map((g) => ({ ...g, clases: g.clases.filter(encaja[filtro]) })).filter((g) => g.clases.length) }))
+    .filter((m) => m.grupos.length);
+}
+
+export function contarFiltros(lista: ModuloArbol[]): { sinVideo: number; borradores: number } {
+  const clases = lista.flatMap((m) => m.grupos.flatMap((g) => g.clases));
+  return { sinVideo: clases.filter(encaja.sin_video).length, borradores: clases.filter(encaja.borradores).length };
 }

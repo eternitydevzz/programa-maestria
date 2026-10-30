@@ -10,6 +10,7 @@ import { useSubirPlan } from "@/components/planes/PopupSubirPlan";
 import { BarraProgreso } from "@/components/ui/BarraProgreso";
 import { BuscadorSeccion, coincide } from "@/components/ui/BuscadorSeccion";
 import { Candado } from "@/components/ui/Candado";
+import { Engranaje } from "./Engranaje";
 import { Chip, Chips } from "@/components/ui/Chips";
 import { Etiqueta } from "@/components/ui/Etiqueta";
 import { TituloSeccion } from "@/components/ui/TituloSeccion";
@@ -43,6 +44,7 @@ function Tarjeta({ m, club, hoy, indice }: { m: ModuloTarjeta; club: boolean; ho
         )}
         {nuevo && <Etiqueta className="nuevo">Nuevo</Etiqueta>}
         {proximamente && <Etiqueta>Próximamente</Etiqueta>}
+        {m.borrador && <Etiqueta className="borrador">Borrador</Etiqueta>}
         {pct === 100 && (
           <span className="hecho" aria-label="Módulo completado">
             <Icon nombre="check" />
@@ -71,20 +73,25 @@ function Tarjeta({ m, club, hoy, indice }: { m: ModuloTarjeta; club: boolean; ho
   );
   const clase = `mod glass aparece${candadoTiempo ? " bloq" : ""}`;
   const estilo = { animationDelay: `${indice * 35}ms` };
-  if (candadoPlan) {
-    return (
-      <button type="button" className={clase} style={estilo} onClick={() => abrir(m.titulo)}>
-        {contenido}
-      </button>
-    );
-  }
-  return href ? (
+  const tarjeta = candadoPlan ? (
+    <button type="button" className={clase} style={estilo} onClick={() => abrir(m.titulo)}>
+      {contenido}
+    </button>
+  ) : href ? (
     <Link href={href} className={clase} style={estilo}>
       {contenido}
     </Link>
   ) : (
     <div className={clase} style={estilo}>
       {contenido}
+    </div>
+  );
+  // El equipo ve además el engranaje (fuera del enlace: un botón no puede ir dentro de otro enlace)
+  if (!m.desbloqueo || m.esBonus) return tarjeta;
+  return (
+    <div className="mod-caja">
+      {tarjeta}
+      <Engranaje moduloId={m.id} titulo={m.titulo} d={m.desbloqueo} borrador={m.borrador} />
     </div>
   );
 }
