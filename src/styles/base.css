@@ -1,8 +1,8 @@
 /* Marca Código MaestrIA, copiada de la biblioteca (web/base.css + web/tema.css).
    Aquí el claro es el modo por defecto (pedido de Jose); el oscuro va con data-tema="oscuro". */
 :root {
-  --bg: #eef3fb;
-  --bg-2: #ffffff;
+  --navy: #eef3fb;
+  --navy-2: #ffffff;
   --blue: #0070f8;
   --sky: #0062d6;
   --glow: #0058c4;
@@ -21,8 +21,8 @@
   color-scheme: light;
 }
 [data-tema="oscuro"] {
-  --bg: #030a22;
-  --bg-2: #071338;
+  --navy: #030a22;
+  --navy-2: #071338;
   --sky: #4da3ff;
   --glow: #8cc6ff;
   --ink: #dce7f7;
@@ -41,7 +41,7 @@
 html { scroll-behavior: smooth; }
 body {
   font-family: var(--sans);
-  background: var(--bg);
+  background: var(--navy);
   color: var(--ink);
   -webkit-font-smoothing: antialiased;
   min-height: 100vh;

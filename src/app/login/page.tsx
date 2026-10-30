@@ -1,27 +1,24 @@
 import type { Metadata } from "next";
-import { FormLogin } from "@/components/login/FormLogin";
+import { Suspense } from "react";
+import { CajaAcceso } from "@/components/acceso/Caja";
+import { FormEntrar } from "@/components/acceso/Formularios";
 
 export const metadata: Metadata = { title: "Entrar" };
 
-export default function PaginaLogin() {
+type Props = { searchParams: Promise<{ desde?: string }> };
+
+// Lee ?desde= (a dónde volver tras entrar) dentro de Suspense: con Cache Components es un dato de la petición
+async function Formulario({ searchParams }: Props) {
+  const { desde } = await searchParams;
+  return <FormEntrar desde={desde} />;
+}
+
+export default function PaginaLogin({ searchParams }: Props) {
   return (
-    <main className="login">
-      <div className="fondo" />
-      <section className="login-caja glass aparece">
-        <div className="login-marca">
-          <i>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/marca/maestria-marca.png" alt="" />
-          </i>
-          <span>
-            Código Maestr<b>IA</b>
-            <small>ACADEMIA · 2X</small>
-          </span>
-        </div>
-        <h1>Entra a tu programa</h1>
-        <p>Accede con el email y la contraseña de tu cuenta del Sistema MaestrIA 2X.</p>
-        <FormLogin />
-      </section>
-    </main>
+    <CajaAcceso titulo="Entra en Código Maestria" texto="Tus clases, tu nivel y tus Sistemas, donde los dejaste.">
+      <Suspense fallback={<FormEntrar />}>
+        <Formulario searchParams={searchParams} />
+      </Suspense>
+    </CajaAcceso>
   );
 }

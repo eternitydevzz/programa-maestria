@@ -1,0 +1,29 @@
+// Esquemas Zod y utilidades comunes (sin dependencias de servidor: se prueban con Vitest).
+import { z } from "zod";
+
+export type Resultado<T = undefined> = { ok: true; datos: T } | { ok: false; error: { codigo: string; mensaje: string } };
+export const fallo = (codigo: string, mensaje: string): Resultado<never> => ({ ok: false, error: { codigo, mensaje } });
+
+// WhatsApp opcional en formato internacional (+34 600 000 000 → +34600000000)
+export const whatsapp = z
+  .string()
+  .trim()
+  .transform((v) => v.replace(/[\s().-]/g, ""))
+  .refine((v) => v === "" || /^\+[1-9]\d{6,14}$/.test(v), "Escribe el WhatsApp con el prefijo del país, por ejemplo +34 600 000 000")
+  .transform((v) => (v === "" ? null : v));
+
+export const nombre = z.string().trim().min(2, "Escribe tu nombre y apellido").max(80, "El nombre es demasiado largo");
+export const email = z.string().trim().toLowerCase().pipe(z.email("Escribe un email válido")).pipe(z.string().max(200));
+export const codigo6 = z.string().trim().regex(/^\d{6}$/, "El código tiene 6 cifras");
+export const clave = z.string().min(10, "La contraseña necesita al menos 10 caracteres").max(200);
+
+// Cuentas de prueba: el email lleva @test (test.dev, test.com…). Se borran todas antes del lanzamiento (Fase 9)
+export const esCorreoDePrueba = (correo: string): boolean => /@test\b/i.test(correo);
+
+// Antibots copiados de la Biblioteca: campo trampa vacío y un tiempo mínimo rellenando el formulario
+export const TIEMPO_MINIMO_MS = 3000;
+export function pareceBot(trampa: unknown, abiertoEn: unknown, ahora = Date.now()): boolean {
+  if (typeof trampa === "string" && trampa.length > 0) return true;
+  const t = Number(abiertoEn);
+  return !Number.isFinite(t) || ahora - t < TIEMPO_MINIMO_MS || ahora - t > 1000 * 60 * 60 * 24;
+}

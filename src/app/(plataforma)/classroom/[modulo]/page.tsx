@@ -1,17 +1,18 @@
 import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
-import { buscarModulo } from "@/lib/datos";
-import { clasesDe } from "@/lib/tipos";
+import { exigirSesion } from "@/lib/dal";
+import { leerModulo } from "@/lib/datos/programa";
 
 type Params = Promise<{ modulo: string }>;
 
-// /classroom/m01 -> primera clase del módulo
+// /classroom/m01 → primera clase abierta del módulo (o la primera, que enseñará su candado)
 async function IrAPrimeraClase({ params }: { params: Params }): Promise<null> {
   const { modulo } = await params;
-  const m = await buscarModulo(modulo);
-  const primera = m && clasesDe(m)[0];
-  if (!m || !primera) notFound();
-  redirect(`/classroom/${m.slug}/${primera.num}`);
+  const yo = await exigirSesion(`/classroom/${modulo}`);
+  const datos = await leerModulo(yo, modulo);
+  const primera = datos && (datos.clases.find((c) => !c.candado) ?? datos.clases[0]);
+  if (!datos || !primera) notFound();
+  redirect(`/classroom/${datos.modulo.slug}/${primera.num}`);
 }
 
 export default function PaginaModulo({ params }: { params: Params }) {

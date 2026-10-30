@@ -3,9 +3,9 @@
 .com-lado { position: sticky; top: 96px; display: flex; flex-direction: column; gap: 16px; }
 
 /* Avatar con nivel (como Skool) */
-.av { position: relative; flex: none; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; font: 700 13px var(--sans); color: #fff; background: var(--av); box-shadow: 0 0 0 2px var(--bg-2); }
+.av { position: relative; flex: none; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; font: 700 13px var(--sans); color: #fff; background: var(--av); box-shadow: 0 0 0 2px var(--navy-2); }
 .av.chico { width: 28px; height: 28px; font-size: 10px; }
-.av .nv { position: absolute; right: -4px; bottom: -4px; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 999px; display: grid; place-items: center; font: 700 10px var(--mono); color: #fff; background: #0070f8; border: 2px solid var(--bg-2); }
+.av .nv { position: absolute; right: -4px; bottom: -4px; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 999px; display: grid; place-items: center; font: 700 10px var(--mono); color: #fff; background: #0070f8; border: 2px solid var(--navy-2); }
 
 /* Caja para escribir */
 .composer { border-radius: 20px; padding: 14px 16px; display: flex; flex-direction: column; gap: 12px; }
@@ -111,7 +111,7 @@
 [data-tema="oscuro"] .evento { color: #fff; background: rgba(var(--c), .3); }
 
 .modal-fondo { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 16px; background: rgba(3, 10, 34, .5); backdrop-filter: blur(4px); }
-.modal { width: min(460px, 100%); border-radius: 24px; overflow: hidden; background: var(--bg-2); box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .5); }
+.modal { width: min(460px, 100%); border-radius: 24px; overflow: hidden; background: var(--navy-2); box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .5); }
 .modal .prox { border-radius: 0; }
 .modal-cuerpo { padding: 18px 22px 22px; display: flex; flex-direction: column; gap: 12px; }
 .modal-cuerpo .fila { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); }

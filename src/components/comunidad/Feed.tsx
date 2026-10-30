@@ -106,7 +106,7 @@ export function Feed({ iniciales }: { iniciales: Publicacion[] }) {
         </div>
         {abierto && (
           <>
-            <textarea name="texto" placeholder="Contá tu avance, tu duda o tu victoria" />
+            <textarea name="texto" placeholder="Cuenta tu avance, tu duda o tu victoria" />
             <div className="composer-pie">
               <select name="categoria" defaultValue="General" aria-label="Categoría">
                 {CATEGORIAS.map((c) => (

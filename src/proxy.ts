@@ -1,19 +1,48 @@
-// Puerta de la plataforma: sin sesión válida, las páginas llevan a /login y la API responde 401.
+// Puerta de la plataforma (corre en Node.js en Next 16): refresca la sesión de Supabase en cada petición y
+// decide rutas. Es una comprobación rápida: los permisos de verdad los deciden dal.ts (primera puerta) y RLS (segunda).
+import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
-import { COOKIE_SESION, verificarToken } from "@/lib/sesion";
+import { entorno } from "@/lib/entorno";
+import { opcionesCookie } from "@/lib/supabase/cookies";
+import { ROLES_EQUIPO, esPublica } from "@/lib/rutas";
 
-const PUBLICAS = ["/login", "/api/login"];
+export async function proxy(request: NextRequest) {
+  let respuesta = NextResponse.next({ request });
+  const { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } = entorno();
 
-export function proxy(request: NextRequest) {
+  const supabase = createServerClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+    cookieOptions: opcionesCookie,
+    cookies: {
+      getAll: () => request.cookies.getAll(),
+      setAll: (lista) => {
+        lista.forEach(({ name, value }) => request.cookies.set(name, value));
+        respuesta = NextResponse.next({ request });
+        lista.forEach(({ name, value, options }) => respuesta.cookies.set(name, value, { ...options, ...opcionesCookie }));
+      },
+    },
+  });
+
+  // getClaims() verifica el JWT (y lo refresca si hace falta): no se fía de la cookie sin comprobarla
+  const { data } = await supabase.auth.getClaims();
+  const claims = data?.claims as { sub?: string; user_role?: string } | undefined;
+  const conSesion = Boolean(claims?.sub);
   const { pathname, search } = request.nextUrl;
-  const email = verificarToken(request.cookies.get(COOKIE_SESION)?.value);
-  const publica = PUBLICAS.includes(pathname);
 
-  if (email && pathname === "/login") return NextResponse.redirect(new URL("/inicio", request.url));
-  if (email || publica) return NextResponse.next();
+  // El panel no existe para quien no es del equipo: 404, no 403, para no confirmar que existe
+  if (pathname === "/admin" || pathname.startsWith("/admin/") || pathname.startsWith("/api/admin/")) {
+    if (!conSesion || !ROLES_EQUIPO.includes(claims?.user_role as (typeof ROLES_EQUIPO)[number])) {
+      return new NextResponse("No encontrado", { status: 404 });
+    }
+    return respuesta;
+  }
+
+  if (conSesion && (pathname === "/login" || pathname === "/solicitar-acceso")) {
+    return NextResponse.redirect(new URL("/inicio", request.url));
+  }
+  if (conSesion || esPublica(pathname)) return respuesta;
 
   if (pathname.startsWith("/api/")) {
-    return NextResponse.json({ error: "Inicia sesión para continuar." }, { status: 401 });
+    return NextResponse.json({ ok: false, error: { codigo: "sin_sesion", mensaje: "Inicia sesión para continuar." } }, { status: 401 });
   }
   const login = new URL("/login", request.url);
   if (pathname !== "/") login.searchParams.set("desde", `${pathname}${search}`);
@@ -21,6 +50,6 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Todo menos los archivos estáticos (JS/CSS de Next, portadas, logo e iconos)
+  // Todo menos los archivos estáticos (JS/CSS de Next, portadas, marca e iconos)
   matcher: ["/((?!_next/static|_next/image|portadas/|marca/|icon\\.png|favicon\\.ico).*)"],
 };

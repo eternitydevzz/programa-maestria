@@ -1,0 +1,134 @@
+"use server";
+// Acciones del panel de la Fase 1 (plan técnico §7): aprobar o rechazar solicitudes y alta a mano.
+// Usan la clave secreta (se saltan RLS): por eso exigen admin en su primera línea (plan técnico §9).
+import { revalidatePath } from "next/cache";
+import { z } from "zod";
+import { encolarEmail } from "@/lib/correo/enviar";
+import { perfilParaAccion } from "@/lib/dal";
+import { entorno } from "@/lib/entorno";
+import { finDelDiaNY, inicioDelDiaNY } from "@/lib/horario";
+import { clienteAdmin } from "@/lib/supabase/admin";
+import * as v from "@/lib/validacion";
+import { fallo, type Resultado } from "@/lib/validacion";
+
+const plan = z.enum(["membresia", "completo"]);
+const fechaOpcional = z
+  .string()
+  .trim()
+  .transform((f) => (f === "" ? null : f))
+  .refine((f) => f === null || /^\d{4}-\d{2}-\d{2}$/.test(f), "Fecha no válida");
+
+// Fin de acceso: la fecha elegida (a las 23:59 de Nueva York) o, en el completo, 6 meses (Ajustes) desde el alta
+async function finDeAcceso(p: "membresia" | "completo", fecha: string | null, desde: Date): Promise<string | null> {
+  if (fecha) return finDelDiaNY(fecha).toISOString();
+  if (p !== "completo") return null;
+  const { data } = await clienteAdmin().from("ajustes").select("valor").eq("clave", "duracion_completo_meses").maybeSingle();
+  const meses = Number(data?.valor ?? 6);
+  const fin = new Date(desde);
+  fin.setMonth(fin.getMonth() + meses);
+  return fin.toISOString();
+}
+
+// Crea el usuario de Auth (con o sin el email 1) y su perfil
+async function crearAlumno(d: {
+  nombre: string; email: string; whatsapp: string | null; plan: "membresia" | "completo"; origen: "solicitud" | "manual";
+  fechaAlta: Date; accesoHasta: string | null; enviarEmail: boolean;
+}): Promise<Resultado<{ id: string }>> {
+  const admin = clienteAdmin();
+  const { SITE_URL } = entorno();
+  const creado = d.enviarEmail
+    ? await admin.auth.admin.inviteUserByEmail(d.email, { data: { nombre: d.nombre }, redirectTo: `${SITE_URL}/crear-clave` })
+    : await admin.auth.admin.createUser({ email: d.email, email_confirm: true, user_metadata: { nombre: d.nombre } });
+  if (creado.error || !creado.data.user) {
+    const ya = /already|registered|exists/i.test(creado.error?.message ?? "");
+    return fallo(ya ? "ya_existe" : "error", ya ? `Ya hay una cuenta con ${d.email}.` : `No se pudo crear la cuenta de ${d.email}.`);
+  }
+  const id = creado.data.user.id;
+  const { error } = await admin.from("perfiles").insert({
+    id, nombre: d.nombre, email: d.email, whatsapp: d.whatsapp, rol: "alumno", plan: d.plan, origen: d.origen,
+    fecha_alta: d.fechaAlta.toISOString(), acceso_hasta: d.accesoHasta, es_prueba: v.esCorreoDePrueba(d.email),
+  });
+  if (error) {
+    await admin.auth.admin.deleteUser(id); // sin perfil la cuenta no sirve: se deshace
+    return fallo("error", `No se pudo crear el perfil de ${d.email}.`);
+  }
+  if (!v.esCorreoDePrueba(d.email)) {
+    await admin.from("eventos_ghl").insert({ tipo: "alta", datos: { email: d.email, nombre: d.nombre, plan: d.plan, origen: d.origen } });
+  }
+  return { ok: true, datos: { id } };
+}
+
+const esquemaAprobar = z.object({ ids: z.array(z.uuid()).min(1).max(50), plan, acceso_hasta: fechaOpcional });
+
+export async function aprobarSolicitudes(_: unknown, form: FormData): Promise<Resultado<{ aprobadas: number; errores: string[] }>> {
+  const yo = await perfilParaAccion("admin");
+  if (!yo) return fallo("sin_permiso", "Solo el admin puede aprobar solicitudes.");
+  const datos = esquemaAprobar.safeParse({ ids: form.getAll("ids"), plan: form.get("plan"), acceso_hasta: form.get("acceso_hasta") ?? "" });
+  if (!datos.success) return fallo("datos", datos.error.issues[0]?.message ?? "Elige al menos una solicitud y el plan.");
+  const admin = clienteAdmin();
+  const { data: solicitudes } = await admin.from("solicitudes").select("id, nombre, email, whatsapp, estado").in("id", datos.data.ids).eq("estado", "pendiente");
+  let aprobadas = 0;
+  const errores: string[] = [];
+  for (const s of solicitudes ?? []) {
+    const ahora = new Date();
+    const r = await crearAlumno({
+      nombre: s.nombre, email: s.email, whatsapp: s.whatsapp, plan: datos.data.plan, origen: "solicitud",
+      fechaAlta: ahora, accesoHasta: await finDeAcceso(datos.data.plan, datos.data.acceso_hasta, ahora), enviarEmail: true,
+    });
+    if (!r.ok) {
+      errores.push(r.error.mensaje);
+      continue;
+    }
+    await admin.from("solicitudes").update({ estado: "aprobada", plan_asignado: datos.data.plan, revisada_por: yo.id, revisada_en: ahora.toISOString() }).eq("id", s.id);
+    await admin.from("auditoria").insert({ quien: yo.id, accion: "aprobar_solicitud", objeto: `solicitud:${s.id}`, despues: { plan: datos.data.plan, alumno: r.datos.id } });
+    aprobadas++;
+  }
+  revalidatePath("/admin/solicitudes");
+  return { ok: true, datos: { aprobadas, errores } };
+}
+
+export async function rechazarSolicitud(id: string, motivo: string): Promise<Resultado> {
+  const yo = await perfilParaAccion("admin");
+  if (!yo) return fallo("sin_permiso", "Solo el admin puede rechazar solicitudes.");
+  const datos = z.object({ id: z.uuid(), motivo: z.string().trim().max(300) }).safeParse({ id, motivo });
+  if (!datos.success) return fallo("datos", "Solicitud no válida.");
+  const admin = clienteAdmin();
+  const { data: s } = await admin
+    .from("solicitudes")
+    .update({ estado: "rechazada", motivo_rechazo: datos.data.motivo || null, revisada_por: yo.id, revisada_en: new Date().toISOString() })
+    .eq("id", datos.data.id)
+    .eq("estado", "pendiente")
+    .select("nombre, email")
+    .maybeSingle();
+  if (!s) return fallo("no_valida", "Esa solicitud ya no está pendiente.");
+  await encolarEmail(20, s.email, `20:${datos.data.id}`, { nombre: s.nombre, motivo: datos.data.motivo || null }, true);
+  await admin.from("auditoria").insert({ quien: yo.id, accion: "rechazar_solicitud", objeto: `solicitud:${datos.data.id}`, despues: { motivo: datos.data.motivo } });
+  revalidatePath("/admin/solicitudes");
+  return { ok: true, datos: undefined };
+}
+
+const esquemaAlta = z.object({
+  nombre: v.nombre, email: v.email, whatsapp: v.whatsapp, plan,
+  fecha_inicio: fechaOpcional, acceso_hasta: fechaOpcional, enviar_email: z.boolean(),
+});
+
+export async function altaManual(_: unknown, form: FormData): Promise<Resultado<{ id: string }>> {
+  const yo = await perfilParaAccion("admin");
+  if (!yo) return fallo("sin_permiso", "Solo el admin puede dar altas.");
+  const datos = esquemaAlta.safeParse({
+    nombre: form.get("nombre"), email: form.get("email"), whatsapp: form.get("whatsapp") ?? "", plan: form.get("plan"),
+    fecha_inicio: form.get("fecha_inicio") ?? "", acceso_hasta: form.get("acceso_hasta") ?? "", enviar_email: form.get("enviar_email") === "on",
+  });
+  if (!datos.success) return fallo("datos", datos.error.issues[0]?.message ?? "Revisa los datos del alta.");
+  const d = datos.data;
+  const fechaAlta = d.fecha_inicio ? inicioDelDiaNY(d.fecha_inicio) : new Date();
+  const r = await crearAlumno({
+    nombre: d.nombre, email: d.email, whatsapp: d.whatsapp, plan: d.plan, origen: "manual", fechaAlta,
+    accesoHasta: await finDeAcceso(d.plan, d.acceso_hasta, fechaAlta), enviarEmail: d.enviar_email,
+  });
+  if (r.ok) {
+    await clienteAdmin().from("auditoria").insert({ quien: yo.id, accion: "alta_manual", objeto: `perfil:${r.datos.id}`, despues: { plan: d.plan, email: d.email } });
+    revalidatePath("/admin/solicitudes");
+  }
+  return r;
+}

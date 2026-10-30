@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense, useState, useSyncExternalStore, type ReactNode } from "react";
 import { Icon, type NombreIcono } from "@/components/Icon";
-import { SEMANA_ACTUAL, TOTAL_SEMANAS } from "@/lib/tipos";
+import { salir } from "@/lib/acciones/acceso";
 
 type Item = { href: string; label: string; icono: NombreIcono; vivo?: boolean };
 
@@ -87,7 +87,8 @@ function BotonMaestro() {
   );
 }
 
-export function Shell({ children, avance }: { children: ReactNode; avance: ReactNode }) {
+// usuario: nombre y avatar, pintados en el servidor dentro de Suspense (vienen de la sesión)
+export function Shell({ children, avance, usuario }: { children: ReactNode; avance: ReactNode; usuario: ReactNode }) {
   const [abierto, setAbierto] = useState(false);
   const tema = useSyncExternalStore(suscribirTema, leerTema, () => "claro");
   const cerrar = () => setAbierto(false);
@@ -126,9 +127,6 @@ export function Shell({ children, avance }: { children: ReactNode; avance: React
             </Suspense>
           </h1>
           <div className="der">
-            <span className="pildora">
-              SEMANA {SEMANA_ACTUAL} / {TOTAL_SEMANAS}
-            </span>
             <button
               type="button"
               className="redondo"
@@ -137,11 +135,8 @@ export function Shell({ children, avance }: { children: ReactNode; avance: React
             >
               <Icon nombre={tema === "oscuro" ? "sol" : "luna"} />
             </button>
-            <div className="usuario">
-              <i className="avatar">JG</i>
-              <span>Jose Gomez</span>
-            </div>
-            <form action="/api/logout" method="post">
+            {usuario}
+            <form action={salir}>
               <button type="submit" className="btn-sec salir">
                 Cerrar sesión
               </button>

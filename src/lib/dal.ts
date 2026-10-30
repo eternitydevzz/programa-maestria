@@ -1,0 +1,65 @@
+// La única puerta de datos de la sesión (plan técnico §4–§5). Cada página y cada acción pasa por aquí;
+// RLS es la segunda puerta. Lee el perfil de la tabla en cada petición: un corte de acceso vale al momento.
+import "server-only";
+import { cache } from "react";
+import { notFound, redirect } from "next/navigation";
+import { connection } from "next/server";
+import { clienteServidor } from "@/lib/supabase/servidor";
+
+export type Rol = "alumno" | "editor" | "revisor" | "admin";
+export type Plan = "membresia" | "completo";
+export type EstadoAcceso = "activo" | "aviso_impago" | "cancela_al_final" | "pausado" | "baja";
+
+export type Perfil = {
+  id: string;
+  nombre: string;
+  email: string;
+  rol: Rol;
+  plan: Plan | null;
+  estado: EstadoAcceso;
+  fecha_alta: string;
+  acceso_hasta: string | null;
+  zona_horaria: string;
+  tratamiento: "masculino" | "femenino" | null;
+};
+
+const COLUMNAS = "id, nombre, email, rol, plan, estado, fecha_alta, acceso_hasta, zona_horaria, tratamiento";
+
+// Una vez por petición (cache de React): el layout y la página no consultan dos veces
+export const usuarioActual = cache(async (): Promise<Perfil | null> => {
+  await connection(); // la sesión es de cada petición: nada de esto se prerenderiza (Cache Components)
+  const supabase = await clienteServidor();
+  const { data: auth } = await supabase.auth.getUser();
+  if (!auth.user) return null;
+  const { data } = await supabase.from("perfiles").select(COLUMNAS).eq("id", auth.user.id).maybeSingle();
+  return (data as Perfil | null) ?? null;
+});
+
+// ¿Puede ver contenido ahora? (la misma regla que tiene_acceso() en la base de datos)
+export function tieneAcceso(p: Perfil): boolean {
+  if (p.rol !== "alumno") return true;
+  const estadoOk = p.estado === "activo" || p.estado === "aviso_impago" || p.estado === "cancela_al_final";
+  return estadoOk && (!p.acceso_hasta || new Date(p.acceso_hasta) > new Date());
+}
+
+// Páginas de la plataforma: sin sesión → login. Sin perfil (cuenta sin alta) → login con aviso.
+export async function exigirSesion(desde?: string): Promise<Perfil> {
+  const yo = await usuarioActual();
+  if (!yo) redirect(desde ? `/login?desde=${encodeURIComponent(desde)}` : "/login");
+  return yo;
+}
+
+// Panel y acciones del equipo: si no tiene el rol, 404 (no confirma que exista)
+export async function exigirRol(...roles: Rol[]): Promise<Perfil> {
+  const yo = await usuarioActual();
+  if (!yo || !roles.includes(yo.rol)) notFound();
+  return yo;
+}
+
+// Para Server Actions: devuelve el perfil o null, sin redirigir (la acción responde con su error)
+export async function perfilParaAccion(...roles: Rol[]): Promise<Perfil | null> {
+  const yo = await usuarioActual();
+  if (!yo) return null;
+  if (roles.length && !roles.includes(yo.rol)) return null;
+  return yo;
+}

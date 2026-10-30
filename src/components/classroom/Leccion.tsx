@@ -1,33 +1,29 @@
 "use client";
-// Vista de una clase: reproductor, acciones, activo, entregable y lista de clases del módulo.
+// Vista de una clase: reproductor, «Marcar completada» guardado en la base de datos, activo y lista del módulo.
+// En el Club, los episodios «solo programa completo» salen con 🔒 y no se abren (su contenido no sale de la base de datos).
+// El vídeo de Bunny con token firmado llega en esta misma fase cuando haya un vídeo de prueba (plan, Fase 1).
 import Link from "next/link";
-import { useState, type FormEvent } from "react";
+import { useOptimistic, useState, useTransition } from "react";
 import { Icon } from "@/components/Icon";
-import { alternarCompletada, porcentaje, useCompletadas } from "@/components/Progreso";
-import { clasesDe, type Clase, type Modulo } from "@/lib/tipos";
+import { marcarClase } from "@/lib/acciones/progreso";
+import type { ClaseLista, ModuloTarjeta } from "@/lib/datos/programa";
 
-// Convierte un enlace de YouTube o Vimeo en su versión para incrustar
-function urlEmbebida(url: string): string | null {
-  const yt = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([\w-]{11})/);
-  if (yt) return `https://www.youtube.com/embed/${yt[1]}`;
-  const vimeo = url.match(/vimeo\.com\/(?:video\/)?(\d+)/);
-  if (vimeo) return `https://player.vimeo.com/video/${vimeo[1]}`;
-  return null;
-}
+type Props = {
+  modulo: ModuloTarjeta;
+  clases: ClaseLista[];
+  actual: ClaseLista;
+  activo: string | null;
+  resumen: string | null;
+  club: boolean;
+};
 
-function Reproductor({ clase, portada }: { clase: Clase; portada: string }) {
-  const embed = clase.video ? urlEmbebida(clase.video) : null;
-  if (embed) {
-    return (
-      <div className="reproductor">
-        <iframe src={embed} title={clase.titulo} allow="autoplay; fullscreen; picture-in-picture" allowFullScreen />
-      </div>
-    );
-  }
+function Reproductor({ clase, portada }: { clase: ClaseLista; portada: string | null }) {
   return (
     <div className="reproductor">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={portada} alt="" />
+      {portada && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={portada} alt="" />
+      )}
       <span className="play">
         <Icon nombre={clase.tipo === "recurso" ? "descarga" : "play"} />
       </span>
@@ -39,58 +35,45 @@ function Reproductor({ clase, portada }: { clase: Clase; portada: string }) {
   );
 }
 
-function Entregable({ id }: { id: string }) {
-  const [enviado, setEnviado] = useState(false);
-  const enviar = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setEnviado(true);
-  };
-  if (enviado) {
-    return (
-      <div className="enviado">
-        <Icon nombre="check" /> Entregable enviado. El equipo lo revisa y te deja feedback aquí mismo.
-      </div>
-    );
-  }
-  return (
-    <form className="entregable" onSubmit={enviar}>
-      <label htmlFor={`entregable-${id}`}>Tu entregable</label>
-      <textarea id={`entregable-${id}`} required placeholder="Pegá un link, un texto o describí lo que hiciste" />
-      <div className="entregable-pie">
-        <span>El equipo lo revisa y te deja feedback aquí mismo.</span>
-        <button type="submit" className="btn">
-          <Icon nombre="enviar" /> Enviar entregable
-        </button>
-      </div>
-    </form>
-  );
-}
+export function Leccion({ modulo, clases, actual, activo, resumen, club }: Props) {
+  const [hecha, setHecha] = useState(actual.hecha);
+  const [hechaVista, ponerHecha] = useOptimistic(hecha);
+  const [guardando, empezar] = useTransition();
+  const [error, setError] = useState("");
+  const delPlan = clases.filter((c) => !(club && c.soloCompleto));
+  const indice = delPlan.findIndex((c) => c.id === actual.id);
+  const siguiente = delPlan.slice(indice + 1).find((c) => !c.candado);
+  const hechas = delPlan.filter((c) => (c.id === actual.id ? hechaVista : c.hecha)).length;
+  const pct = delPlan.length ? Math.round((hechas / delPlan.length) * 100) : 0;
 
-export function Leccion({ modulo, indice }: { modulo: Modulo; indice: number }) {
-  const completadas = useCompletadas();
-  const clases = clasesDe(modulo);
-  const clase = clases[indice];
-  const siguiente = clases[indice + 1];
-  const id = `${modulo.slug}/${clase.num}`;
-  const hecha = completadas.includes(id);
-  const pct = porcentaje(completadas, modulo.slug, clases.length);
+  const alternar = () =>
+    empezar(async () => {
+      const nuevo = !hecha;
+      ponerHecha(nuevo);
+      setError("");
+      const r = await marcarClase(actual.id, nuevo);
+      if (r.ok) setHecha(r.datos.hecha);
+      else setError(r.error.mensaje);
+    });
+
+  const grupos = [...new Set(clases.map((c) => c.grupo))];
 
   return (
     <div className="clase-grid">
       <div>
-        <Reproductor key={id} clase={clase} portada={modulo.portada} />
+        <Reproductor clase={actual} portada={modulo.portada} />
 
         <section className="clase-info glass">
           <div className="clase-info-cab">
             <div>
               <span className="tipo">
-                Clase {indice + 1} de {clases.length} · {clase.tipo === "recurso" ? "Recurso" : "Grabada"}
+                Clase {indice + 1} de {delPlan.length} · {actual.tipo === "recurso" ? "Recurso" : "Grabada"}
               </span>
-              <h3>{clase.titulo}</h3>
+              <h3>{actual.titulo}</h3>
             </div>
             <div className="clase-botones">
-              <button type="button" className={`btn-sec${hecha ? " hecha" : ""}`} onClick={() => alternarCompletada(id)}>
-                <Icon nombre="check" /> {hecha ? "Completada" : "Marcar como completada"}
+              <button type="button" className={`btn-sec${hechaVista ? " hecha" : ""}`} onClick={alternar} disabled={guardando} aria-pressed={hechaVista}>
+                <Icon nombre="check" /> {hechaVista ? "Completada" : "Marcar como completada"}
               </button>
               {siguiente && (
                 <Link href={`/classroom/${modulo.slug}/${siguiente.num}`} className="btn">
@@ -99,20 +82,22 @@ export function Leccion({ modulo, indice }: { modulo: Modulo; indice: number }) 
               )}
             </div>
           </div>
-
-          {clase.activo && (
-            <>
-              <div className="activo">
-                <i>
-                  <Icon nombre="estrella" />
-                </i>
-                <div>
-                  <span className="mono">Activo que te llevas</span>
-                  <strong>{clase.activo}</strong>
-                </div>
+          {error && (
+            <p className="login-error" role="alert">
+              {error}
+            </p>
+          )}
+          {resumen && <p className="clase-resumen">{resumen}</p>}
+          {activo && (
+            <div className="activo">
+              <i>
+                <Icon nombre="estrella" />
+              </i>
+              <div>
+                <span className="mono">Activo que te llevas</span>
+                <strong>{activo}</strong>
               </div>
-              <Entregable key={id} id={id} />
-            </>
+            </div>
           )}
         </section>
       </div>
@@ -120,32 +105,45 @@ export function Leccion({ modulo, indice }: { modulo: Modulo; indice: number }) 
       <aside className="lista-clases glass" aria-label="Clases del módulo">
         <div className="lista-cab">
           <strong>Contenido del módulo</strong>
-          <span>{pct}% completo</span>
+          <span>
+            {hechas} de {delPlan.length} · {pct}%
+          </span>
         </div>
         <div className="barra">
           <div style={{ width: `${pct}%` }} />
         </div>
-        {modulo.grupos.map((g) => (
-          <div key={g.nombre}>
-            <div className="lista-grupo">{g.nombre}</div>
-            {g.clases.map((c) => {
-              const ok = completadas.includes(`${modulo.slug}/${c.num}`);
-              const actual = c.num === clase.num;
-              return (
-                <Link
-                  key={c.num}
-                  href={`/classroom/${modulo.slug}/${c.num}`}
-                  className={`lista-item${actual ? " actual" : ""}`}
-                  aria-current={actual ? "page" : undefined}
-                >
-                  <i className={`circulo${ok ? " ok" : ""}`}>{ok ? <Icon nombre="check" /> : c.num}</i>
-                  <span>
-                    {c.titulo}
-                    <small>{c.tipo === "recurso" ? "Recurso" : "Grabada"}</small>
+        {grupos.map((g) => (
+          <div key={g}>
+            <div className="lista-grupo">{g}</div>
+            {clases
+              .filter((c) => c.grupo === g)
+              .map((c) => {
+                const ok = c.id === actual.id ? hechaVista : c.hecha;
+                const esActual = c.id === actual.id;
+                const contenido = (
+                  <>
+                    <i className={`circulo${ok ? " ok" : ""}`}>{ok ? <Icon nombre="check" /> : c.num}</i>
+                    <span>
+                      {c.titulo}
+                      <small>{c.candado?.motivo === "plan" ? "Incluido en el programa completo" : c.tipo === "recurso" ? "Recurso" : "Grabada"}</small>
+                    </span>
+                    {c.candado && (
+                      <span className="cand" aria-label={c.candado.motivo === "plan" ? "Incluido en el programa completo" : "Todavía cerrada"}>
+                        <Icon nombre="candado" />
+                      </span>
+                    )}
+                  </>
+                );
+                return c.candado ? (
+                  <span key={c.id} className="lista-item bloq" title={c.candado.motivo === "plan" ? "Incluido en el programa completo" : undefined}>
+                    {contenido}
                   </span>
-                </Link>
-              );
-            })}
+                ) : (
+                  <Link key={c.id} href={`/classroom/${modulo.slug}/${c.num}`} className={`lista-item${esActual ? " actual" : ""}`} aria-current={esActual ? "page" : undefined}>
+                    {contenido}
+                  </Link>
+                );
+              })}
           </div>
         ))}
       </aside>

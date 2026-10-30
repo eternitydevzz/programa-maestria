@@ -21,7 +21,7 @@ function Enlinea({ texto }: { texto: string }) {
     <>
       {partes.map((p, i) => {
         if (p.length > 4 && p.startsWith("**") && p.endsWith("**")) return <strong key={i}><Enlinea texto={p.slice(2, -2)} /></strong>;
-        if (p.length > 2 && p.startsWith("*") && p.endsWith("*")) return <em key={i}><Enlinea texto={p.slice(1, -1)} /></em>;
+        if (p.length > 2 && p.startsWith("*") && p.endsWith("*")) return <span key={i} className="enfasis"><Enlinea texto={p.slice(1, -1)} /></span>; // sin cursiva: énfasis en color
         if (/^[MB]\d{2}$/.test(p)) {
           const href = p.startsWith("B") ? "/calendario" : `/classroom/${p.toLowerCase()}`;
           return (

@@ -8,13 +8,14 @@ import "@/styles/guia-visual.css";
 import "@/styles/comunidad.css";
 import "@/styles/maestro.css";
 import "@/styles/login.css";
+import "@/styles/panel.css";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 const mono = JetBrains_Mono({ variable: "--font-mono", subsets: ["latin"], weight: ["500", "600", "700"] });
 
 export const metadata: Metadata = {
-  title: { default: "Código MaestrIA", template: "%s · Código MaestrIA" },
-  description: "Plataforma de alumnos del Sistema MaestrIA 2X.",
+  title: { default: "Código Maestria", template: "%s · Código Maestria" },
+  description: "Plataforma de alumnos de Código Maestria.",
   robots: { index: false, follow: false },
 };
 

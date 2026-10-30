@@ -50,21 +50,23 @@ const guias = listaGuardada("cm-guias");
 export const useHechos = guias.useLista;
 export const alternarHecho = guias.alternar;
 
-export function AvanceTarjeta({ total, semana, semanas }: { total: number; semana: number; semanas: number }) {
-  const completadas = useCompletadas();
-  const pct = total ? Math.round((completadas.length / total) * 100) : 0;
+// Tarjeta «Tu avance» del menú (sin la semana, decisión 18): clases de su plan y próximo desbloqueo
+export function AvanceTarjeta({ hechas, total, proximo }: { hechas: number; total: number; proximo: { codigo: string; dias: number } | null }) {
+  const pct = total ? Math.round((hechas / total) * 100) : 0;
   return (
     <div className="avance glass">
       <span className="mono">Tu avance</span>
       <strong>
-        Semana {semana} <small>de {semanas}</small>
+        {hechas} de {total} clases completadas
       </strong>
       <div className="barra">
         <div style={{ width: `${Math.max(pct, 2)}%` }} />
       </div>
-      <p>
-        {completadas.length} de {total} clases completadas
-      </p>
+      {proximo && (
+        <p>
+          Próximo desbloqueo: <b>{proximo.codigo}</b> · en {proximo.dias} {proximo.dias === 1 ? "día" : "días"}
+        </p>
+      )}
     </div>
   );
 }

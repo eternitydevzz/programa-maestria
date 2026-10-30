@@ -1,0 +1,88 @@
+// Cola de emails (plan principal §5.7): cada email se guarda primero en emails_salida con una clave única
+// (nunca se envía dos veces) y se envía por la API de Resend con 5 s de timeout. Los urgentes (código) se envían
+// al momento; el cron /api/cron/emails reintenta los pendientes. Sin RESEND_API_KEY (local), se escribe en la consola.
+import "server-only";
+import { entorno } from "@/lib/entorno";
+import { clienteAdmin } from "@/lib/supabase/admin";
+import { PLANTILLAS, type TipoEmail } from "./plantillas";
+
+const TIMEOUT_MS = 5000;
+const MAX_INTENTOS = 2;
+
+type Datos = Record<string, unknown>;
+
+// secretos: datos que se usan para enviar pero NO se guardan (el código de verificación nunca se guarda en claro).
+// Un email con secretos solo se puede enviar al momento: si falla, el alumno pide otro código.
+export async function encolarEmail(tipo: TipoEmail, para: string, claveUnica: string, datos: Datos, alMomento = false, secretos?: Datos) {
+  const admin = clienteAdmin();
+  const { data, error } = await admin
+    .from("emails_salida")
+    .upsert({ para, tipo, clave_unica: claveUnica, datos }, { onConflict: "clave_unica", ignoreDuplicates: true })
+    .select("id")
+    .maybeSingle();
+  if (error) throw new Error(`No se pudo encolar el email ${tipo}: ${error.message}`);
+  if (alMomento && data?.id) await enviarUno(data.id, secretos);
+}
+
+// Envía un email de la cola y deja su estado (enviado / error) con el número de intentos
+export async function enviarUno(id: string, secretos?: Datos): Promise<boolean> {
+  const admin = clienteAdmin();
+  const { data: fila } = await admin.from("emails_salida").select("id, para, tipo, datos, intentos, estado").eq("id", id).single();
+  if (!fila || fila.estado !== "pendiente") return false;
+  const { SITE_URL, RESEND_API_KEY, RESEND_FROM } = entorno();
+  const plantilla = PLANTILLAS[fila.tipo as TipoEmail];
+  if (!plantilla) {
+    await admin.from("emails_salida").update({ estado: "error", error: `plantilla ${fila.tipo} no existe` }).eq("id", id);
+    return false;
+  }
+  // @ts-expect-error cada plantilla recibe sus propios datos; se guardaron con la forma correcta al encolar
+  const email = plantilla(SITE_URL, { ...(fila.datos as Datos), ...secretos });
+
+  if (!RESEND_API_KEY) {
+    if (process.env.NODE_ENV === "production") throw new Error("Falta RESEND_API_KEY en producción");
+    console.info(`[email ${fila.tipo} → ${fila.para}] ${email.asunto}\n${email.texto}`);
+    await admin.from("emails_salida").update({ estado: "enviado", intentos: fila.intentos + 1, resend_id: "local" }).eq("id", id);
+    return true;
+  }
+
+  try {
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${RESEND_API_KEY}`, "Content-Type": "application/json", "Idempotency-Key": id },
+      body: JSON.stringify({ from: RESEND_FROM, to: [fila.para], subject: email.asunto, html: email.html, text: email.texto }),
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+    });
+    const cuerpo = (await res.json().catch(() => ({}))) as { id?: string; message?: string };
+    if (!res.ok) throw new Error(cuerpo.message ?? `Resend respondió ${res.status}`);
+    await admin.from("emails_salida").update({ estado: "enviado", intentos: fila.intentos + 1, resend_id: cuerpo.id ?? null, error: null }).eq("id", id);
+    return true;
+  } catch (e) {
+    // Sin los secretos (código) no se puede reintentar desde la cola: queda en error
+    const intentos = secretos ? MAX_INTENTOS : fila.intentos + 1;
+    await admin
+      .from("emails_salida")
+      .update({ intentos, estado: intentos >= MAX_INTENTOS ? "error" : "pendiente", error: String((e as Error).message).slice(0, 500) })
+      .eq("id", id);
+    return false;
+  }
+}
+
+// Para el cron: hasta 50 pendientes por vuelta
+export async function enviarPendientes(): Promise<{ enviados: number; fallidos: number }> {
+  const admin = clienteAdmin();
+  const { data } = await admin
+    .from("emails_salida")
+    .select("id")
+    .eq("estado", "pendiente")
+    .neq("tipo", 19) // el código solo se envía al momento: la cola no lo tiene
+    .lte("enviar_desde", new Date().toISOString())
+    .order("fecha")
+    .limit(50);
+  let enviados = 0;
+  let fallidos = 0;
+  for (const { id } of data ?? []) {
+    if (await enviarUno(id)) enviados++;
+    else fallidos++;
+  }
+  return { enviados, fallidos };
+}

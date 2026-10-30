@@ -1,0 +1,20 @@
+/* Panel (Fase 1: Solicitudes y alta a mano). Mismo cristal y radios de la marca (§4.3 del plan). */
+.envoltura-tabla { border-radius: 22px; overflow-x: auto; }
+.tabla { width: 100%; border-collapse: collapse; font-size: 14px; }
+.tabla th { text-align: left; font: 600 10.5px var(--font-mono), monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding: 10px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.tabla td { padding: 11px 12px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.tabla tr:last-child td { border-bottom: 0; }
+.tabla input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--blue); }
+.panel-form { display: grid; gap: 14px; }
+.panel-aprobar, .panel-alta { border-radius: 22px; padding: 18px; display: grid; gap: 14px; }
+.panel-aprobar { grid-template-columns: 220px 1fr auto; align-items: end; }
+.panel-campos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.panel-aprobar label, .panel-alta label { display: grid; gap: 6px; font-size: 13px; font-weight: 600; }
+.panel-aprobar input, .panel-aprobar select, .panel-alta input, .panel-alta select { font: 400 16px var(--font-inter), sans-serif; color: var(--ink); background: var(--glass-2); border: 1px solid var(--line); border-radius: 14px; padding: 11px 14px; }
+.panel-alta .casilla { display: flex; gap: 10px; align-items: center; font-weight: 500; color: var(--muted); }
+.panel-alta { margin-top: 22px; }
+.panel-alta h3 { font-size: 18px; }
+.panel-aviso { font-size: 14px; color: var(--muted); min-height: 1em; }
+.panel-vacio { color: var(--muted); padding: 18px 0; }
+.btn-sec.peque { padding: 6px 12px; font-size: 12.5px; }
+@media (max-width: 900px) { .panel-aprobar, .panel-campos { grid-template-columns: 1fr; } }

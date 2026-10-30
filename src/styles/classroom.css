@@ -89,3 +89,21 @@
   .clase-grid { grid-template-columns: 1fr; }
   .lista-clases { position: static; max-height: none; }
 }
+
+/* Fase 1: candados del Classroom (tiempo: solo el candado; plan: candado + texto pequeño), clase cerrada e impago */
+.mod-img.con-candado img, .mod-img.con-candado .portada-texto { filter: blur(6px) grayscale(.4); transform: scale(1.06); }
+.mod-img .candado { position: absolute; inset: 0; z-index: 2; display: grid; place-content: center; justify-items: center; gap: 8px; color: #fff; text-align: center; background: rgba(3, 10, 34, .42); }
+.mod-img .candado svg { width: 34px; height: 34px; }
+.mod-img .candado small { font-size: 11.5px; font-weight: 500; color: #dce7f7; }
+.mod.bloq h3, .mod.bloq .meta { color: var(--muted); }
+.portada-texto { position: absolute; inset: 0; display: flex; align-items: flex-end; padding: 18px; color: #fff; font-weight: 800; font-size: 24px; letter-spacing: -.03em; line-height: 1.05; background: radial-gradient(80% 90% at 85% 10%, rgba(0, 112, 248, .6), transparent 70%), #040c2a; }
+.lista-item.bloq { opacity: .6; cursor: not-allowed; }
+.lista-item .cand { margin-left: auto; display: grid; color: var(--muted); }
+.lista-item .cand svg { width: 15px; height: 15px; }
+.clase-cerrada { border-radius: 22px; padding: 40px 28px; text-align: center; display: grid; justify-items: center; gap: 12px; margin-top: 18px; }
+.clase-cerrada .cand-gr { width: 64px; height: 64px; border-radius: 20px; display: grid; place-items: center; background: rgba(0, 112, 248, .14); color: var(--glow); }
+.clase-cerrada .cand-gr svg { width: 28px; height: 28px; }
+.clase-cerrada h2 { font-size: clamp(22px, 2.6vw, 30px); letter-spacing: -.02em; }
+.clase-cerrada p { color: var(--muted); max-width: 520px; }
+.clase-resumen { margin-top: 12px; font-size: 16.5px; line-height: 1.7; color: var(--lectura, inherit); }
+.franja-impago { display: block; text-align: center; padding: 10px 16px; margin-bottom: 14px; border-radius: 14px; font-size: 14px; color: #fff; background: linear-gradient(90deg, #c62828, #ff3b5c); }

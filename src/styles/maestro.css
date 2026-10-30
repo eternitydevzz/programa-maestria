@@ -65,3 +65,6 @@
   .sugerencias { grid-template-columns: 1fr; }
   .burbuja.yo, .respuesta { max-width: 100%; }
 }
+
+/* Énfasis sin cursiva (regla 5 de branding.md): en color */
+.enfasis { font-style: normal; color: var(--sky); }
