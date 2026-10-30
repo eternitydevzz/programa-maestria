@@ -159,5 +159,29 @@ select public.valorar_respuesta('00000000-0000-0000-0000-0000000000a1', false);
 select pg_temp.yo_mismo();
 select pg_temp.ok((select util_si = 0 and util_no = 1 from public.respuestas_guardadas where respuesta = 'R abierta'), 'Maestro: cambiar a 👎 resta el 👍 y suma el 👎');
 
+-- =============================================================================================
+-- A3b (Fase 6 · buscador global): buscar() respeta clase_visible, el acceso y los Sistemas del completo
+select pg_temp.yo_mismo();
+update public.clases_contenido set transcripcion = 'Hoy hablamos del zorroabierto en la clase.' where clase_id = (select m01_01 from ids);
+update public.clases_contenido set transcripcion = 'El secreto del zorrocompleto solo para el completo.' where clase_id = (select m01_08 from ids);
+update public.clases_contenido set transcripcion = 'El zorrosemana llega en la semana dos.' where clase_id = (select m02_01 from ids);
+insert into public.recursos (tipo, slug, titulo, tema, datos) values ('Guía rápida', 'prueba-zorrobiblioteca', 'Guía zorrobiblioteca de prueba', 'Prueba', '{}');
+
+select pg_temp.como('00000000-0000-0000-0000-00000000000a');
+select pg_temp.ok((select count(*) from public.buscar('zorroabierto') where tipo = 'clase') = 1, 'buscar: el Club encuentra una palabra de la transcripción de una clase abierta');
+select pg_temp.ok((select fragmento from public.buscar('zorroabierto') where tipo = 'clase') like '%«zorroabierto»%', 'buscar: con su fragmento y la palabra marcada');
+select pg_temp.ok(not exists (select 1 from public.buscar('zorrocompleto')), 'buscar: al Club NO le sale (ni su fragmento) una clase «solo completo»');
+select pg_temp.ok(not exists (select 1 from public.buscar('zorrosemana')), 'buscar: al Club NO le sale una clase de un módulo aún cerrado');
+select pg_temp.ok((select count(*) from public.buscar('zorrobiblioteca') where tipo = 'recurso') = 1, 'buscar: el Club encuentra los recursos de la Biblioteca');
+select pg_temp.ok(not exists (select 1 from public.buscar('Jarvis OS') where tipo = 'sistema'), 'buscar: al Club NO le salen los Sistemas');
+
+select pg_temp.como('00000000-0000-0000-0000-00000000000b');
+select pg_temp.ok((select count(*) from public.buscar('zorrocompleto') where tipo = 'clase') = 1, 'buscar: al completo sí le sale la clase «solo completo»');
+select pg_temp.ok((select count(*) from public.buscar('Jarvis OS') where tipo = 'sistema') = 1, 'buscar: al completo le salen los Sistemas');
+
+select pg_temp.como('00000000-0000-0000-0000-00000000000c');
+select pg_temp.ok(not exists (select 1 from public.buscar('zorroabierto')) and not exists (select 1 from public.buscar('zorrobiblioteca')), 'buscar: un alumno pausado no encuentra nada');
+select pg_temp.yo_mismo();
+
 select 'RLS contenido: ' || count(*) || ' comprobaciones OK' from resultados;
 rollback;

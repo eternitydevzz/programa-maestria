@@ -1,0 +1,22 @@
+/* Buscador global de la cabecera (Fase 6 · A3b, src/components/buscar/Buscador.tsx). La cabecera no es de ninguna
+   sección: todo dentro de .buscador-global. La píldora es la .buscar de maquetas/marca.css (cabecera); el popup, el de
+   la marca (popup.css) y el campo, el .buscar de ui.css. La importa el director (contrato 6). */
+.buscador-global { display: contents; }
+.buscador-global .bg-pildora { flex: 1; max-width: 420px; display: flex; align-items: center; gap: 10px; padding: 9px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--glass-2); color: var(--muted); font: 400 14px var(--font-inter), sans-serif; cursor: pointer; text-align: left; }
+.buscador-global .bg-pildora:hover { border-color: rgba(77, 163, 255, .5); }
+.buscador-global .bg-pildora svg { width: 17px; height: 17px; color: var(--glow); flex: none; }
+.buscador-global .bg-pildora span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.buscador-global .bg-pildora kbd { margin-left: auto; font: 11px var(--mono); border: 1px solid var(--line); padding: 2px 7px; border-radius: 6px; }
+.buscador-global .bg-lupa { display: none; }
+.buscador-global .pop { width: min(640px, 100%); }
+.buscador-global .bg-pop { display: grid; gap: 14px; padding: 10px 6px 6px; }
+.buscador-global .bg-pop h3 { font-size: 19px; letter-spacing: -.01em; padding-right: 48px; }
+.buscador-global .bg-pop h3 b { color: var(--sky); }
+.buscador-global .bg-nota { color: var(--muted); font-size: 14px; }
+.buscador-global .bg-grupo { display: grid; gap: 8px; }
+.buscador-global .bg-grupo .mono { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--glow); }
+.buscador-global .bg-res { display: grid; gap: 4px; border-radius: 14px; padding: 12px 14px; color: var(--ink); min-width: 0; }
+.buscador-global .bg-res:hover { border-color: rgba(77, 163, 255, .5); }
+.buscador-global .bg-res b { font-size: 15px; }
+.buscador-global .bg-res span { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+@media (max-width: 720px) { .buscador-global .bg-pildora { display: none; } .buscador-global .bg-lupa { display: grid; } }
