@@ -12,7 +12,7 @@
 
 /* Clase destacada: la portada entera (1280×720, trae su título dibujado) y el texto debajo, sobre oscuro (Cristian, 30 oct) */
 .inicio .b-video { grid-column: span 2; grid-row: span 2; padding: 0; display: flex; flex-direction: column; color: #fff; background: #040c2a; border: 1px solid rgba(140, 198, 255, .22); }
-.inicio .b-video .portada { position: relative; }
+.inicio .b-video .portada { position: relative; aspect-ratio: 16/9; }
 .inicio .b-video img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; }
 .inicio .b-video .txt { padding: 14px 20px 18px; }
 .inicio .b-video h3 { font-size: 20px; letter-spacing: -.02em; margin-top: 8px; }
@@ -33,9 +33,11 @@ section.sec { margin-top: 64px; }
 /* 01 · Empieza por aquí: portadas grandes, como las clases en vídeo de la Biblioteca */
 .inicio .clases { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
 .inicio .clase { border-radius: 22px; overflow: hidden; display: block; }
-.inicio .clase .img { position: relative; background: #0b1a33; }
+.inicio .clase .img { position: relative; aspect-ratio: 16/9; background: #0b1a33; }
 .inicio .clase img { aspect-ratio: 16/9; object-fit: cover; width: 100%; display: block; }
 .inicio .clase .img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 40%, rgba(3, 10, 34, .9)); }
+/* Módulo sin portada: el nombre arriba, donde el degradado es transparente y no lo tapa el play */
+.inicio .clase .portada-texto { align-items: flex-start; padding: 16px; font-size: 20px; }
 .inicio .clase .play { position: absolute; left: 14px; bottom: 12px; z-index: 1; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--blue); color: #fff; box-shadow: 0 0 20px var(--blue); }
 .inicio .clase .play svg { width: 16px; }
 .inicio .clase .hecha { position: absolute; right: 12px; bottom: 14px; z-index: 1; color: #4be38a; background: rgba(3, 10, 34, .8); }
@@ -90,7 +92,7 @@ section.sec { margin-top: 64px; }
   display: grid; grid-template-columns: 96px 1fr; gap: 12px; align-items: center; translate: 0 140%; transition: translate .6s cubic-bezier(.2, .9, .2, 1); }
 .inicio .nuevo.ver { translate: 0 0; }
 .inicio .sin-animar .nuevo { transition: none; }
-body:not(.captura) .nuevo { bottom: 64px; }   /* deja sitio a los botones de la maqueta */
+body:not(.captura) .inicio .nuevo { bottom: 64px; }   /* deja sitio a los botones de la maqueta */
 .inicio .nuevo img { width: 96px; aspect-ratio: 16/9; object-fit: cover; border-radius: 10px; }
 .inicio .nuevo strong { display: block; font-size: 13px; margin: 4px 0 2px; line-height: 1.3; }
 .inicio .nuevo small { color: var(--muted); font-size: 12px; }
@@ -124,7 +126,7 @@ body:not(.captura) .nuevo { bottom: 64px; }   /* deja sitio a los botones de la 
   .inicio .niveles figcaption { font-size: 8.5px; letter-spacing: .02em; }
   .inicio .camino, .inicio .t { padding: 18px; border-radius: 18px; }
   .inicio .nuevo { left: 16px; right: 16px; width: auto; bottom: 12px; grid-template-columns: 72px 1fr; padding: 10px; gap: 10px; border-radius: 16px; }
-  body:not(.captura) .nuevo { bottom: 96px; }
+  body:not(.captura) .inicio .nuevo { bottom: 96px; }
   .inicio .nuevo img { width: 72px; }
   .inicio .nuevo strong { font-size: 12.5px; margin: 2px 0 0; }
   .inicio .nuevo small { display: none; }

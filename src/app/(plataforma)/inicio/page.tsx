@@ -33,9 +33,11 @@ async function Contenido() {
         {d.destacada && (
           <Link className="b b-video" href={enlace(d.destacada)}>
             <div className="portada">
-              {d.destacada.portada && (
+              {d.destacada.portada ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={d.destacada.portada} alt="" />
+              ) : (
+                <div className="portada-texto">{d.destacada.modulo}</div>
               )}
               <span className="play"><Icon nombre="play" /></span>
             </div>
@@ -55,9 +57,11 @@ async function Contenido() {
             {d.empieza.map((c) => (
               <Link key={`${c.slug}-${c.num}`} className="clase glass tarjeta" href={enlace(c)}>
                 <div className="img">
-                  {c.portada && (
+                  {c.portada ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={c.portada} alt="" />
+                  ) : (
+                    <div className="portada-texto">{c.modulo}</div>
                   )}
                   <span className="play"><Icon nombre="play" /></span>
                   {c.hecha && <span className="tipo verde hecha">Vista</span>}

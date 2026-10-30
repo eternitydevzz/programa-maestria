@@ -3,7 +3,7 @@
   position: fixed; z-index: 50; top: 0; bottom: 0; left: 0; width: 224px; transition: width .2s;
   display: flex; flex-direction: column; gap: 14px; padding: 18px 12px 14px;
   background: var(--glass-2); border-right: 1px solid var(--line);
-  backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
 }
 .marca { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 14.5px; padding: 0 6px 14px; border-bottom: 1px solid var(--line); white-space: nowrap; }
 .marca i { flex: none; width: 30px; height: 30px; border-radius: 9px; background: #fff; padding: 3px; display: grid; place-items: center; box-shadow: 0 0 0 1px rgba(0, 70, 160, .18), 0 0 14px rgba(0, 112, 248, .3); }

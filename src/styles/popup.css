@@ -1,6 +1,6 @@
 /* Popup de subir de plan (§7.17), copiado de maquetas/marca.css */
 /* Popup de subir de plan (copiado de la maqueta beta de §7.17) */
-.velo-pop { position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; padding: 16px; background: rgba(11, 26, 51, .45); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.velo-pop { position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; padding: 16px; background: rgba(11, 26, 51, .45); backdrop-filter: blur(6px); }
 [data-tema="oscuro"] .velo-pop { background: rgba(3, 10, 34, .62); }
 .con-popup { overflow: hidden; }
 .pop { position: relative; width: min(760px, 100%); max-height: calc(100dvh - 32px); overflow: auto; background: var(--navy-2); border: 1px solid var(--line); border-radius: 28px; padding: 14px; box-shadow: 0 40px 90px -30px rgba(0, 0, 0, .6); }

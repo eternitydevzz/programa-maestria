@@ -73,43 +73,43 @@
 .censura { filter: blur(5px); user-select: none; transition: filter .2s; }
 
 .guia-grid { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 24px; margin-top: 24px; align-items: start; }
-.indice { position: sticky; top: 100px; border-radius: 18px; padding: 14px; }
-.indice .mono { display: block; color: var(--muted); padding: 4px 8px 10px; font-size: 10px; }
-.indice a { display: block; padding: 8px 10px; border-radius: 10px; font-size: 13px; font-weight: 600; color: var(--muted); line-height: 1.35; transition: background .2s, color .2s; }
-.indice a:hover { background: var(--glass); color: var(--sky); }
+.guia-grid .indice { position: sticky; top: 100px; border-radius: 18px; padding: 14px; }
+.guia-grid .indice .mono { display: block; color: var(--muted); padding: 4px 8px 10px; font-size: 10px; }
+.guia-grid .indice a { display: block; padding: 8px 10px; border-radius: 10px; font-size: 13px; font-weight: 600; color: var(--muted); line-height: 1.35; transition: background .2s, color .2s; }
+.guia-grid .indice a:hover { background: var(--glass); color: var(--sky); }
 
 /* El HTML de las guías viene tal cual del original: se le da estilo desde aquí */
-.lectura { border-radius: 22px; padding: clamp(22px, 3vw, 36px); font-size: 15.5px; line-height: 1.7; }
-.lectura h2 { font-size: 24px; letter-spacing: -.02em; margin: 34px 0 12px; scroll-margin-top: 100px; padding-top: 22px; border-top: 1px solid var(--line); }
-.lectura h2:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
-.lectura h3 { font-size: 18px; margin: 22px 0 8px; }
-.lectura p { margin: 10px 0; color: var(--ink); opacity: .88; }
-.lectura ul, .lectura ol { margin: 10px 0 10px 22px; display: flex; flex-direction: column; gap: 6px; }
-.lectura li::marker { color: var(--sky); font-weight: 700; }
-.lectura strong { color: var(--ink); }
-.lectura a:not([class]) { color: var(--sky); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
-.lectura code { font: 500 .86em var(--mono); padding: 2px 6px; border-radius: 6px; background: var(--hundido); border: 1px solid var(--line); }
+.guia-grid .lectura { border-radius: 22px; padding: clamp(22px, 3vw, 36px); font-size: 15.5px; line-height: 1.7; }
+.guia-grid .lectura h2 { font-size: 24px; letter-spacing: -.02em; margin: 34px 0 12px; scroll-margin-top: 100px; padding-top: 22px; border-top: 1px solid var(--line); }
+.guia-grid .lectura h2:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.guia-grid .lectura h3 { font-size: 18px; margin: 22px 0 8px; }
+.guia-grid .lectura p { margin: 10px 0; color: var(--ink); opacity: .88; }
+.guia-grid .lectura ul, .guia-grid .lectura ol { margin: 10px 0 10px 22px; display: flex; flex-direction: column; gap: 6px; }
+.guia-grid .lectura li::marker { color: var(--sky); font-weight: 700; }
+.guia-grid .lectura strong { color: var(--ink); }
+.guia-grid .lectura a:not([class]) { color: var(--sky); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.guia-grid .lectura code { font: 500 .86em var(--mono); padding: 2px 6px; border-radius: 6px; background: var(--hundido); border: 1px solid var(--line); }
 /* Avisos en recuadro */
-.lectura div:has(> p:only-child) { margin: 16px 0; padding: 14px 18px; border-radius: 14px; background: rgba(0, 112, 248, .07); border: 1px solid rgba(0, 112, 248, .25); border-left: 4px solid var(--blue); }
-.lectura div:has(> p:only-child) p { margin: 0; }
+.guia-grid .lectura div:has(> p:only-child) { margin: 16px 0; padding: 14px 18px; border-radius: 14px; background: rgba(0, 112, 248, .07); border: 1px solid rgba(0, 112, 248, .25); border-left: 4px solid var(--blue); }
+.guia-grid .lectura div:has(> p:only-child) p { margin: 0; }
 /* Tablas */
-.lectura div:has(> table) { overflow-x: auto; margin: 14px 0; border-radius: 14px; border: 1px solid var(--line); }
-.lectura table { width: 100%; border-collapse: collapse; font-size: 14px; }
-.lectura th { text-align: left; font: 600 10.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); background: var(--hundido); padding: 10px 14px; }
-.lectura td { padding: 10px 14px; border-top: 1px solid var(--line); vertical-align: top; }
-.lectura td code { white-space: nowrap; }
+.guia-grid .lectura div:has(> table) { overflow-x: auto; margin: 14px 0; border-radius: 14px; border: 1px solid var(--line); }
+.guia-grid .lectura table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.guia-grid .lectura th { text-align: left; font: 600 10.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); background: var(--hundido); padding: 10px 14px; }
+.guia-grid .lectura td { padding: 10px 14px; border-top: 1px solid var(--line); vertical-align: top; }
+.guia-grid .lectura td code { white-space: nowrap; }
 /* Bloques de código estilo terminal */
-.lectura div:has(> pre) { margin: 14px 0; border-radius: 14px; overflow: hidden; background: #0d1117; border: 1px solid #30363d; }
-.lectura div:has(> pre) > div { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: #161b22; border-bottom: 1px solid #30363d; }
-.lectura div:has(> pre) > div > span { font: 600 10.5px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #8b949e; }
-.lectura div:has(> pre) button { padding: 5px 10px; border-radius: 8px; border: 1px solid #30363d; background: #21262d; color: #c9d1d9; font: 600 10.5px var(--mono); letter-spacing: .08em; cursor: pointer; }
-.lectura div:has(> pre) button:hover { background: #30363d; }
-.lectura pre { margin: 0; padding: 14px 16px; overflow-x: auto; }
-.lectura pre code { padding: 0; border: 0; background: none; color: #e6edf3; font-size: 13px; line-height: 1.6; }
+.guia-grid .lectura div:has(> pre) { margin: 14px 0; border-radius: 14px; overflow: hidden; background: #0d1117; border: 1px solid #30363d; }
+.guia-grid .lectura div:has(> pre) > div { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: #161b22; border-bottom: 1px solid #30363d; }
+.guia-grid .lectura div:has(> pre) > div > span { font: 600 10.5px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #8b949e; }
+.guia-grid .lectura div:has(> pre) button { padding: 5px 10px; border-radius: 8px; border: 1px solid #30363d; background: #21262d; color: #c9d1d9; font: 600 10.5px var(--mono); letter-spacing: .08em; cursor: pointer; }
+.guia-grid .lectura div:has(> pre) button:hover { background: #30363d; }
+.guia-grid .lectura pre { margin: 0; padding: 14px 16px; overflow-x: auto; }
+.guia-grid .lectura pre code { padding: 0; border: 0; background: none; color: #e6edf3; font-size: 13px; line-height: 1.6; }
 
 @media (max-width: 1023px) {
   .guia-grid { grid-template-columns: 1fr; }
-  .indice { position: static; }
+  .guia-grid .indice { position: static; }
   .repo { grid-template-columns: auto 1fr; }
   .repo-botones { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; }
 }

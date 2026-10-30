@@ -11,8 +11,8 @@
 .cabeza h1 { font-size: clamp(26px, 3.4vw, 38px); letter-spacing: -.025em; line-height: 1.1; }
 
 .zona { display: grid; grid-template-columns: minmax(0, 820px); justify-content: center; gap: 24px; margin-top: 20px; }
-.lectura { min-width: 0; display: grid; gap: 22px; }
-.lectura > * { min-width: 0; }   /* sin esto, el diagrama (560 px mínimo) ensanchaba la columna en móvil */
+.zona .lectura { min-width: 0; display: grid; gap: 22px; }
+.zona .lectura > * { min-width: 0; }   /* sin esto, el diagrama (560 px mínimo) ensanchaba la columna en móvil */
 /* Lista de clases: desplegable por debajo de 1.440 px; al lado desde 1.440 px */
 .lista { border-radius: 22px; }
 .lista summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px; padding: 16px 18px; font-weight: 700; }
@@ -39,12 +39,12 @@
 }
 /* Entre 721 y 1.439 px: el desplegable va encima del vídeo */
 @media (min-width: 721px) and (max-width: 1439px) { .lista { order: -1; } }
-.indice { display: none; }
+.zona .indice { display: none; }
 @media (min-width: 1680px) {
   .zona { grid-template-columns: 200px minmax(0, 820px) 360px; }
-  .indice { display: block; position: sticky; top: 88px; align-self: start; font-size: 13px; }
-  .indice a { display: block; padding: 5px 10px; border-left: 2px solid var(--line); color: var(--muted); }
-  .indice a.activo { border-color: var(--sky); color: var(--sky); font-weight: 600; }
+  .zona .indice { display: block; position: sticky; top: 88px; align-self: start; font-size: 13px; }
+  .zona .indice a { display: block; padding: 5px 10px; border-left: 2px solid var(--line); color: var(--muted); }
+  .zona .indice a.activo { border-color: var(--sky); color: var(--sky); font-weight: 600; }
 }
 
 .video { position: relative; aspect-ratio: 16/9; border-radius: 22px; overflow: hidden; background: #040c2a; }
@@ -53,8 +53,8 @@
 .video .play svg { width: 30px; height: 30px; color: #071338; margin-left: 4px; }
 .video .pie { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 18px; display: flex; justify-content: space-between; color: #c9d6ea; font-size: 13px; background: linear-gradient(transparent, rgba(3, 10, 34, .85)); }
 
-.acciones { position: sticky; top: 76px; z-index: 20; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 10px; border-radius: 999px; }
-.acciones .sp { flex: 1; }
+.zona .acciones { position: sticky; top: 76px; z-index: 20; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 10px; border-radius: 999px; }
+.zona .acciones .sp { flex: 1; }
 .marcar { display: inline-flex; align-items: center; gap: 8px; }
 .marcar i { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--line); }
 
@@ -119,9 +119,9 @@
 
 @media (max-width: 720px) {
   .cabeza { padding: 20px; border-radius: 18px; }
-  .acciones { top: 58px; border-radius: 18px; }
-  .acciones .btn { flex: 1; padding: 10px 12px; font-size: 13px; }
-  .acciones .sp { display: none; }
+  .zona .acciones { top: 58px; border-radius: 18px; }
+  .zona .acciones .btn { flex: 1; padding: 10px 12px; font-size: 13px; }
+  .zona .acciones .sp { display: none; }
   .bloque { padding: 18px; border-radius: 18px; }
   .ir { display: grid; counter-reset: ir; }
   .ir a { border-radius: 12px; }
@@ -140,7 +140,7 @@
 .ep.actual { border: 1px solid var(--sky); }
 .ep .cand { display: grid; }
 .ep .cand svg, .ep .n svg { width: 13px; height: 13px; }
-.indice a:hover { color: var(--ink); }
+.zona .indice a:hover { color: var(--ink); }
 .pasos li button { background: none; border: 0; padding: 0; cursor: pointer; }
 .pasos li button i { position: relative; z-index: 1; width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--line); background: var(--navy-2); display: grid; place-items: center; color: #fff; }
 .pasos li.hecho button i { background: #1aa486; border-color: #1aa486; }

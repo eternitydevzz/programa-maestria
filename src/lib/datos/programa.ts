@@ -161,9 +161,12 @@ export async function leerInicio(yo: Perfil) {
   const deModulo = (m: ModuloTarjeta) =>
     (clases ?? []).filter((c) => c.modulo_id === m.id && !(club && c.solo_completo)).map((c) => ({ id: c.id as string, modulo: m.titulo, slug: m.slug, codigo: m.codigo, num: c.num as string, titulo: c.titulo as string, portada: m.portada }));
   const pendientes = abiertos.flatMap((m) => deModulo(m)).filter((c) => !hechas.has(c.id));
-  const empieza = abiertos.slice(0, 4).map((m) => deModulo(m)[0]).filter(Boolean).map((c) => ({ ...c, hecha: hechas.has(c.id) }));
+  const empieza = abiertos.map((m) => deModulo(m)[0]).filter(Boolean).slice(0, 4).map((c) => ({ ...c, hecha: hechas.has(c.id) }));
   const destacadaAjuste = ajuste?.valor as { slug?: string; num?: string } | undefined;
   const elegida = destacadaAjuste ?? { slug: "m01", num: "01" };
-  const destacada = abiertos.flatMap((m) => deModulo(m)).find((c) => c.slug === elegida.slug && c.num === elegida.num) ?? empieza[0] ?? null;
-  return { continuar: pendientes[0] ?? null, destacada, empieza, ruta: pendientes.slice(1, 4), club };
+  const continuar = pendientes[0] ?? null;
+  const elegidaClase = abiertos.flatMap((m) => deModulo(m)).find((c) => c.slug === elegida.slug && c.num === elegida.num) ?? empieza[0] ?? null;
+  // Si la destacada es la misma que «Continuar» (alumno nuevo), se enseña otra para no repetir (Cristian, 30 oct).
+  const destacada = elegidaClase && continuar && elegidaClase.id === continuar.id ? (empieza.find((c) => c.id !== continuar.id) ?? elegidaClase) : elegidaClase;
+  return { continuar, destacada, empieza, ruta: pendientes.slice(1, 4), club };
 }
