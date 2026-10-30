@@ -3,7 +3,7 @@
 // Anchos: lectura fluida (máx. 820 px); lista al lado desde 1.440 px y desplegable por debajo; índice desde 1.680 px.
 // En móvil la clase va primero y la lista después.
 import Link from "next/link";
-import { useEffect, useMemo, useOptimistic, useRef, useState, useTransition } from "react";
+import { useEffect, useMemo, useOptimistic, useRef, useState, useTransition, type ReactNode } from "react";
 import { Icon } from "@/components/Icon";
 import { useSubirPlan } from "@/components/planes/PopupSubirPlan";
 import { guardarNota, marcarClase, marcarPaso } from "@/lib/acciones/progreso";
@@ -32,6 +32,7 @@ type Props = {
   pasos: number[];
   nota: string;
   vistaPrevia?: boolean;   // panel: se ve igual, pero marcar, los pasos y las notas no se guardan
+  entregable?: ReactNode;  // formulario del entregable (Fase 4, de servidor: llega de la página; null en el Club y el equipo)
 };
 
 const tamano = (b: number) => (b < 1024 * 1024 ? `${Math.max(1, Math.round(b / 1024))} KB` : `${(b / 1024 / 1024).toFixed(1).replace(".", ",")} MB`);
@@ -343,6 +344,7 @@ export function VistaClase(p: Props) {
             {!p.club && !!c?.rubrica.length && (
               <div className="rubrica"><span className="mono">Lo que miramos al revisar</span><ul>{c.rubrica.map((r, i) => <li key={i}>{r}</li>)}</ul></div>
             )}
+            {p.entregable}
           </section>
         )}
 

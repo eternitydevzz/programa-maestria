@@ -129,5 +129,46 @@ export function email17(sitio: string, d: { nombre: string; accesoHasta: string 
   };
 }
 
-export const PLANTILLAS = { 4: email4, 5: email5, 6: email6, 7: email7, 8: email8, 17: email17, 19: email19, 20: email20, 21: email21 } as const;
+// Avisos que no son obligatorios (§5.7): se envían solo con avisos_email (lo mira la base de datos al encolar) y
+// llevan el enlace para dejar de recibirlos
+const dejarDeRecibir = (sitio: string) =>
+  `<p style="margin:0 0 16px;font-size:12px;color:#55667f"><a href="${esc(sitio)}/perfil" style="color:#55667f">Dejar de recibir estos avisos</a></p>`;
+const parrafosDe = (texto: string) => esc(texto).replace(/\r?\n/g, "<br>");
+
+// 9 · Módulo nuevo abierto (cron del drip)
+export function email9(sitio: string, d: { nombre: string; modulo: string; enlace: string }): Email {
+  return {
+    asunto: `Se abrió un módulo nuevo: ${d.modulo}`,
+    html: base(sitio, `Hola, ${esc(d.nombre)}: tienes un módulo nuevo`, [`Ya puedes ver <b>${esc(d.modulo)}</b>. Sigue a tu ritmo: cada semana se abre uno más.`],
+      { texto: "Ver el módulo", url: `${sitio}${d.enlace}` }, dejarDeRecibir(sitio)),
+    texto: `Hola, ${d.nombre}. Ya puedes ver ${d.modulo}: ${sitio}${d.enlace}`,
+  };
+}
+
+// 11 · Entregable revisado (aprobado o a corregir, con el feedback)
+export function email11(sitio: string, d: { nombre: string; clase: string; aprobado: boolean; feedback: string | null; enlace: string }): Email {
+  const titulo = d.aprobado ? `¡Entregable aprobado, ${esc(d.nombre)}!` : `Hola, ${esc(d.nombre)}: tu entregable necesita cambios`;
+  const parrafos = [
+    d.aprobado ? `El equipo ha aprobado tu entregable de <b>${esc(d.clase)}</b>.` : `El equipo ha revisado tu entregable de <b>${esc(d.clase)}</b> y te pide algunos cambios.`,
+    ...(d.feedback ? [`<span style="display:block;padding:12px 14px;border-left:4px solid #0070f8;background:#eef3fb;border-radius:0 12px 12px 0">${parrafosDe(d.feedback)}</span>`] : []),
+  ];
+  return {
+    asunto: d.aprobado ? `Entregable aprobado: ${d.clase}` : `Tu entregable de ${d.clase} necesita cambios`,
+    html: base(sitio, titulo, parrafos, { texto: d.aprobado ? "Ver la clase" : "Corregir mi entregable", url: `${sitio}${d.enlace}` }, dejarDeRecibir(sitio)),
+    texto: `Hola, ${d.nombre}. ${d.aprobado ? "Tu entregable está aprobado" : "Tu entregable necesita cambios"} (${d.clase}).${d.feedback ? ` Feedback: ${d.feedback}` : ""} ${sitio}${d.enlace}`,
+  };
+}
+
+// 12 · Entregable nuevo (a cada revisor y al admin)
+export function email12(sitio: string, d: { nombre: string; alumno: string; clase: string; entregable: string }): Email {
+  const url = `${sitio}/admin/entregables?id=${encodeURIComponent(d.entregable)}`;
+  return {
+    asunto: `Entregable nuevo: ${d.alumno} · ${d.clase}`,
+    html: base(sitio, "Entregable nuevo para revisar", [`<b>${esc(d.alumno)}</b> ha enviado su entregable de <b>${esc(d.clase)}</b>.`],
+      { texto: "Revisarlo", url }, dejarDeRecibir(sitio)),
+    texto: `${d.alumno} ha enviado su entregable de ${d.clase}: ${url}`,
+  };
+}
+
+export const PLANTILLAS = { 4: email4, 5: email5, 6: email6, 7: email7, 8: email8, 9: email9, 11: email11, 12: email12, 17: email17, 19: email19, 20: email20, 21: email21 } as const;
 export type TipoEmail = keyof typeof PLANTILLAS;

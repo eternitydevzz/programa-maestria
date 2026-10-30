@@ -1,0 +1,157 @@
+-- Pruebas de RLS de la Fase 4 (B1): entregables, pre-revisión, puntos, notificaciones, ranking y aviso del drip.
+-- Si una comprobación falla lanza un error con su nombre; si termina con «… comprobaciones OK», todo pasó.
+\ir _comun.sql
+
+-- Más personas: un revisor y un alumno real (sin es_prueba), para ver que el ranking no mezcla prueba y real ---------
+insert into auth.users (id, email) values
+  ('00000000-0000-0000-0000-000000000020', 'revisor-rls@test.dev'),
+  ('00000000-0000-0000-0000-000000000021', 'real-rls@ejemplo.com');
+insert into public.perfiles (id, nombre, email, rol, plan, estado, origen, es_prueba, fecha_alta) values
+  ('00000000-0000-0000-0000-000000000020', 'Revisor RLS', 'revisor-rls@test.dev', 'revisor', null, 'activo', 'manual', true, now()),
+  ('00000000-0000-0000-0000-000000000021', 'Real Ranking', 'real-rls@ejemplo.com', 'alumno', 'completo', 'activo', 'manual', false, now());
+-- Puntos del pausado y del real (escritos como el servidor): ninguno debe salir en el ranking del completo de prueba
+insert into public.puntos (alumno_id, motivo, referencia, puntos) values
+  ('00000000-0000-0000-0000-00000000000c', 'ajuste_admin', gen_random_uuid(), 9000),
+  ('00000000-0000-0000-0000-000000000021', 'ajuste_admin', gen_random_uuid(), 8000);
+
+create temp table e (id uuid, nombre text);
+grant all on e to authenticated, anon;
+
+-- Enviar: solo el completo, en una clase que ve --------------------------------------------------
+select pg_temp.como('00000000-0000-0000-0000-00000000000a');
+select pg_temp.falla($$insert into public.entregables (alumno_id, clase_id, texto) values ('00000000-0000-0000-0000-00000000000a', (select m01_01 from ids), 'hola')$$,
+  'el Club NO puede enviar entregables');
+
+select pg_temp.como('00000000-0000-0000-0000-00000000000c');
+select pg_temp.falla($$insert into public.entregables (alumno_id, clase_id, texto) values ('00000000-0000-0000-0000-00000000000c', (select m01_01 from ids), 'hola')$$,
+  'el pausado NO puede enviar entregables');
+
+select pg_temp.como('00000000-0000-0000-0000-00000000000b');
+with x as (insert into public.entregables (alumno_id, clase_id, texto) values ('00000000-0000-0000-0000-00000000000b', (select m01_01 from ids), 'Mi entregable') returning id)
+insert into e select id, 'primero' from x;
+select pg_temp.ok((select count(*) from public.entregables) = 1, 'el completo envía un entregable en una clase que ve');
+select pg_temp.ok((select sum(puntos) from public.puntos where motivo = 'entregable_enviado') = 20, 'enviar suma +20');
+select pg_temp.falla($$insert into public.entregables (alumno_id, clase_id, texto) values ('00000000-0000-0000-0000-00000000000b', (select m01_01 from ids), 'otro')$$,
+  'NO se envía otro mientras uno espera revisión');
+select pg_temp.falla($$insert into public.entregables (alumno_id, clase_id, texto) values ('00000000-0000-0000-0000-00000000000b', (select m02_01 from ids), 'x')$$,
+  'NO se envía en una clase que aún no se abre (drip)');
+select pg_temp.falla($$insert into public.entregables (alumno_id, clase_id, texto) values ('00000000-0000-0000-0000-00000000000a', (select m01_01 from ids), 'x')$$,
+  'NO se envía a nombre de otro alumno');
+select pg_temp.falla($$insert into public.entregables (alumno_id, clase_id, texto, estado) values ('00000000-0000-0000-0000-00000000000b', (select m01_08 from ids), 'x', 'aprobado')$$,
+  'el alumno NO puede enviarse un entregable ya aprobado');
+select pg_temp.falla($$insert into public.entregables (alumno_id, clase_id, enlace) values ('00000000-0000-0000-0000-00000000000b', (select m01_08 from ids), 'javascript:alert(1)')$$,
+  'un enlace que no es https:// se rechaza');
+select pg_temp.falla($$update public.entregables set texto = 'cambiado'$$, 'el alumno NO puede editar su entregable');
+select pg_temp.falla($$insert into public.puntos (alumno_id, motivo, referencia, puntos) values ('00000000-0000-0000-0000-00000000000b', 'ajuste_admin', gen_random_uuid(), 999)$$,
+  'el alumno NO puede darse puntos');
+select pg_temp.ok(not has_function_privilege('authenticated', 'public.sumar_puntos(uuid, public.motivo_puntos, uuid)', 'execute'),
+  'el alumno NO puede llamar a sumar_puntos()');
+
+select pg_temp.como('00000000-0000-0000-0000-00000000000a');
+select pg_temp.ok(not exists (select 1 from public.entregables), 'un alumno NO ve los entregables de otro');
+select pg_temp.ok(not exists (select 1 from public.puntos), 'un alumno NO ve los puntos de otro');
+
+select pg_temp.como('00000000-0000-0000-0000-00000000000d');
+select pg_temp.ok(not exists (select 1 from public.entregables), 'el editor NO ve entregables');
+
+-- Pre-revisión (la escribe el servidor): solo revisor y admin -------------------------------------
+select pg_temp.yo_mismo();
+insert into public.entregables_prerevision (entregable_id, resultado, modelo) values ((select id from e), '{"criterios":[]}', 'simulador');
+select pg_temp.como('00000000-0000-0000-0000-00000000000b');
+select pg_temp.ok(not exists (select 1 from public.entregables_prerevision), 'el alumno NO lee la pre-revisión de la IA');
+select pg_temp.como('00000000-0000-0000-0000-00000000000d');
+select pg_temp.ok(not exists (select 1 from public.entregables_prerevision), 'el editor NO lee la pre-revisión');
+
+-- Revisar --------------------------------------------------------------------------------------------
+select pg_temp.como('00000000-0000-0000-0000-000000000020');
+select pg_temp.ok(exists (select 1 from public.entregables where id = (select id from e)), 'el revisor lee los entregables');
+select pg_temp.ok(exists (select 1 from public.entregables_prerevision), 'el revisor lee la pre-revisión');
+select pg_temp.falla($$update public.entregables set texto = 'otro texto' where id = (select id from e)$$, 'el revisor NO cambia el texto del alumno');
+select pg_temp.falla($$update public.entregables set alumno_id = '00000000-0000-0000-0000-00000000000a' where id = (select id from e)$$, 'el revisor NO cambia el alumno');
+select pg_temp.falla($$update public.entregables set estado = 'a_corregir' where id = (select id from e)$$, 'pedir cambios sin feedback se rechaza');
+update public.entregables set estado = 'a_corregir', feedback = 'Concreta el sistema' where id = (select id from e);
+select pg_temp.ok((select revisado_por from public.entregables where id = (select id from e)) = '00000000-0000-0000-0000-000000000020',
+  'revisado_por lo pone la base de datos (quien revisa)');
+select pg_temp.falla($$update public.entregables set estado = 'aprobado' where id = (select id from e)$$, 'un entregable ya revisado NO se vuelve a revisar');
+
+select pg_temp.yo_mismo();
+select pg_temp.ok((select count(*) from public.notificaciones where alumno_id = '00000000-0000-0000-0000-00000000000b' and tipo = 'entregable') = 1,
+  'pedir cambios crea la notificación del alumno');
+select pg_temp.ok(exists (select 1 from public.emails_salida where clave_unica = '11:' || (select id from e) and tipo = 11 and datos ->> 'feedback' = 'Concreta el sistema'),
+  'pedir cambios encola el email 11 con el feedback');
+select pg_temp.ok(exists (select 1 from public.emails_salida where clave_unica = '12:' || (select id from e) || ':00000000-0000-0000-0000-000000000020'),
+  'enviar encola el email 12 para el revisor');
+select pg_temp.ok(not exists (select 1 from public.puntos where alumno_id = '00000000-0000-0000-0000-00000000000b' and motivo = 'entregable_aprobado'),
+  'pedir cambios NO suma +30');
+
+-- Reenviar tras «A corregir» y aprobar --------------------------------------------------------------
+select pg_temp.como('00000000-0000-0000-0000-00000000000b');
+insert into public.entregables (alumno_id, clase_id, texto) values ('00000000-0000-0000-0000-00000000000b', (select m01_01 from ids), 'Corregido');
+select pg_temp.ok((select count(*) from public.entregables) = 2, 'tras «A corregir» se reenvía y queda el historial');
+select pg_temp.ok((select count(*) from public.puntos where motivo = 'entregable_enviado') = 1, 'reenviar NO vuelve a sumar +20');
+
+select pg_temp.como('00000000-0000-0000-0000-000000000020');
+update public.entregables set estado = 'aprobado', feedback = 'Muy bien' where alumno_id = '00000000-0000-0000-0000-00000000000b' and estado = 'enviado';
+
+select pg_temp.como('00000000-0000-0000-0000-00000000000b');
+select pg_temp.ok((select sum(puntos) from public.puntos where motivo = 'entregable_aprobado') = 30, 'aprobar suma +30');
+select pg_temp.falla($$insert into public.entregables (alumno_id, clase_id, texto) values ('00000000-0000-0000-0000-00000000000b', (select m01_01 from ids), 'otra vez')$$,
+  'tras «Aprobado» NO se envía otra vez');
+select pg_temp.ok((select count(*) from public.notificaciones) = 2, 'el alumno ve sus 2 notificaciones');
+update public.notificaciones set leida = true;
+select pg_temp.ok(not exists (select 1 from public.notificaciones where not leida), 'el alumno marca sus notificaciones como leídas');
+select pg_temp.falla($$update public.notificaciones set texto = 'otro'$$, 'el alumno NO cambia el texto de una notificación');
+select pg_temp.como('00000000-0000-0000-0000-00000000000a');
+select pg_temp.ok(not exists (select 1 from public.notificaciones), 'un alumno NO ve las notificaciones de otro');
+
+-- Puntos por clase y por módulo (trigger en progreso) -------------------------------------------------
+select pg_temp.como('00000000-0000-0000-0000-00000000000a');
+insert into public.progreso (alumno_id, clase_id) values ('00000000-0000-0000-0000-00000000000a', (select m01_01 from ids));
+delete from public.progreso where clase_id = (select m01_01 from ids);
+insert into public.progreso (alumno_id, clase_id) values ('00000000-0000-0000-0000-00000000000a', (select m01_01 from ids));
+select pg_temp.ok((select count(*) from public.puntos where motivo = 'clase') = 1 and (select sum(puntos) from public.puntos) = 10,
+  'clase completada suma +10 una sola vez (desmarcar y volver a marcar no suma)');
+-- El Club termina M01: cuentan solo las clases de su plan (sin las «solo completo»)
+insert into public.progreso (alumno_id, clase_id)
+select '00000000-0000-0000-0000-00000000000a', c.id from public.clases c join public.modulos m on m.id = c.modulo_id
+where m.codigo = 'M01' and c.estado = 'publicada' and not c.solo_completo and c.id <> (select m01_01 from ids);
+select pg_temp.ok((select puntos from public.puntos where motivo = 'modulo') = 50, 'el Club que termina las clases de su plan en M01 suma +50 de módulo');
+
+-- Ranking ---------------------------------------------------------------------------------------------------
+select pg_temp.como('00000000-0000-0000-0000-00000000000b');
+select pg_temp.ok(exists (select 1 from public.ranking('siempre') where soy_yo and puntos = 50), 'el ranking incluye mi fila con mis puntos');
+-- 10 por cada clase del Club en M01 + 50 del módulo (contado aquí, no escrito a mano: el contenido de M01 puede cambiar)
+select pg_temp.ok(exists (select 1 from public.ranking('7d') where nombre = 'Club H.' and puntos = 50 + 10 * (
+    select count(*) from public.clases c join public.modulos m on m.id = c.modulo_id where m.codigo = 'M01' and c.estado = 'publicada' and not c.solo_completo)),
+  'el ranking de 7 días suma los puntos de la semana (nombre corto)');
+select pg_temp.ok(not exists (select 1 from public.ranking('siempre') where nombre in ('Pausado', 'Real R.')), 'el ranking de prueba NO enseña al pausado ni a las cuentas reales');
+select pg_temp.ok((select array_to_string(proargnames[2:], ',') from pg_proc where proname = 'ranking' and pronamespace = 'public'::regnamespace)
+  = 'puesto,nombre,foto_url,nivel,nivel_nombre,puntos,soy_yo', 'ranking() NO devuelve ids ni emails');
+select pg_temp.falla($$select * from public.ranking('1 año')$$, 'un periodo no válido da error');
+select pg_temp.ok((public.mi_nivel() ->> 'puntos')::int = 50 and public.mi_nivel() ->> 'nivel' is null and (public.mi_nivel() ->> 'faltan_puntos')::int = 250,
+  'mi_nivel(): 50 puntos, sin nivel, faltan 250 para Aprendiz');
+select pg_temp.ok(not has_function_privilege('authenticated', 'public.nivel_alumno(uuid)', 'execute'), 'nadie lee el nivel de otro por su id');
+select pg_temp.ok((select count(*) from public.ranking_niveles()) = 5 and (select f from public.ranking_niveles() where nivel = 'mago') = 'Maga', 'ranking_niveles(): los 5 niveles con su nombre y su cuenta');
+select pg_temp.ok((public.reglas_puntos() ->> 'entregable_aprobado')::int = 30, 'el alumno lee cómo se ganan los puntos (reglas_puntos)');
+
+select pg_temp.como('00000000-0000-0000-0000-000000000021');
+select pg_temp.ok(exists (select 1 from public.ranking('siempre') where soy_yo and puntos = 8000)
+  and not exists (select 1 from public.ranking('siempre') where nombre = 'Completo H.'), 'una cuenta real ve el ranking real, sin las de prueba');
+select pg_temp.yo_mismo();
+select pg_temp.ok(not has_function_privilege('anon', 'public.ranking(text)', 'execute'), 'sin sesión no se llama al ranking');
+
+-- Aviso del drip ----------------------------------------------------------------------------------------------
+-- «Club Semana 2» se dio de alta hace 8 días: M02 se le abrió ayer → notificación + email 9, una sola vez.
+-- Lo abierto el primer día (M01…) no se avisa.
+select pg_temp.ok(public.avisar_modulos_abiertos() >= 1, 'el cron del drip avisa de los módulos recién abiertos');
+select pg_temp.ok(exists (select 1 from public.notificaciones where alumno_id = '00000000-0000-0000-0000-00000000000e' and tipo = 'modulo' and texto like '%M02%')
+  and exists (select 1 from public.emails_salida where clave_unica like '9:00000000-0000-0000-0000-00000000000e:%'),
+  'M02 abierto en la semana 2: notificación y email 9');
+select pg_temp.ok(not exists (select 1 from public.notificaciones where tipo = 'modulo'
+    and alumno_id in ('00000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-00000000000b', '00000000-0000-0000-0000-00000000000e')
+    and texto like '%M01 %'), 'lo abierto el día del alta NO se avisa');
+select pg_temp.ok(public.avisar_modulos_abiertos() = 0, 'el aviso de un módulo no se repite');
+select pg_temp.ok(not has_function_privilege('authenticated', 'public.avisar_modulos_abiertos()', 'execute'), 'solo el servidor lanza el aviso del drip');
+
+select 'RLS alumnos: ' || count(*) || ' comprobaciones OK' from resultados;
+rollback;

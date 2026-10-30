@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { CabeceraClase, ClaseCerrada } from "@/components/clase/PartesClase";
 import { VistaClase } from "@/components/clase/VistaClase";
+import { Entregable } from "@/components/entregables/Entregable";
 import { exigirSesion } from "@/lib/dal";
 import { leerClaseCompleta, leerModulo } from "@/lib/datos/programa";
 
@@ -34,7 +35,8 @@ async function Contenido({ params }: { params: Params }) {
   return (
     <>
       {cabecera}
-      <VistaClase modulo={m} clases={datos.clases} actual={actual} club={yo.plan === "membresia"} {...todo} />
+      <VistaClase modulo={m} clases={datos.clases} actual={actual} club={yo.plan === "membresia"} {...todo}
+        entregable={<Suspense fallback={null}><Entregable claseId={actual.id} /></Suspense>} />
     </>
   );
 }

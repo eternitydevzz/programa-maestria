@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense, useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import { Icon, type NombreIcono } from "@/components/Icon";
+import { Campanita } from "@/components/notificaciones/Campanita";
 import { ProveedorSubirPlan, useSubirPlan } from "@/components/planes/PopupSubirPlan";
 import { salir } from "@/lib/acciones/acceso";
 
@@ -14,6 +15,7 @@ const PRINCIPAL: Item[] = [
   { href: "/inicio", label: "Inicio", icono: "inicio" },
   { href: "/classroom", label: "Classroom", icono: "classroom" },
   { href: "/comunidad", label: "Comunidad", icono: "comunidad" },
+  { href: "/ranking", label: "Ranking", icono: "trofeo" },
   { href: "/calendario", label: "Calendario", icono: "calendario", vivo: true, soloCompleto: true },
   { href: "/sistemas", label: "Sistemas", icono: "sistemas", soloCompleto: true },
 ];
@@ -23,6 +25,7 @@ type Rol = "alumno" | "editor" | "revisor" | "admin";
 const PANEL: (Item & { roles: Rol[] })[] = [
   { href: "/admin/solicitudes", label: "Solicitudes", icono: "usuario", roles: ["admin"] },
   { href: "/admin/contenido", label: "Contenido", icono: "libro", roles: ["editor", "admin"] },
+  { href: "/admin/entregables", label: "Entregables", icono: "check", roles: ["revisor", "admin"] },
 ];
 const TODOS = [...PRINCIPAL, ...HERRAMIENTAS, ...PANEL];
 
@@ -236,6 +239,7 @@ function Marco({ children, avance, usuario }: { children: ReactNode; avance: Rea
             </Suspense>
           </h1>
           <div className="der">
+            <Campanita />
             <button
               type="button"
               className="redondo"

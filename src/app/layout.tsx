@@ -14,6 +14,9 @@ import "@/styles/popup.css";
 import "@/styles/clase.css";
 import "@/styles/ui.css";
 import "@/styles/inicio.css";
+import "@/styles/ranking.css";
+import "@/styles/notificaciones.css";
+import "@/styles/entregables.css";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 const mono = JetBrains_Mono({ variable: "--font-mono", subsets: ["latin"], weight: ["500", "600", "700"] });
