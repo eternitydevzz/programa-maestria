@@ -1,8 +1,10 @@
-// Lecturas del programa para el alumno, con su sesión (RLS decide qué ve). Lo de cada alumno no se cachea
-// en el servidor (plan técnico §6): depende de su plan, su drip y su progreso.
+// Lecturas del programa para el alumno (plan técnico §6). Los módulos y las clases (sin contenido protegido) salen
+// del catálogo con caché (datos/comun.ts), filtrado por su plan con la regla de RLS. Lo de cada alumno (drip,
+// progreso, contenido protegido, notas) se lee con su sesión en cada petición: RLS decide qué ve.
 import "server-only";
 import { leerContenidoSeguro } from "@/lib/clase/contenido";
 import type { Perfil } from "@/lib/dal";
+import { catalogoDe } from "@/lib/datos/comun";
 import { clienteServidor } from "@/lib/supabase/servidor";
 
 export type Candado = null | { motivo: "plan" } | { motivo: "tiempo"; abre: string };
@@ -26,8 +28,6 @@ export type ModuloTarjeta = {
 
 export type ClaseLista = { id: string; num: string; titulo: string; tipo: string; soloCompleto: boolean; grupo: string; hecha: boolean; candado: Candado };
 
-type FilaModulo = { id: string; slug: string; codigo: string; titulo: string; fase: number | null; portada: string | null; orden: number; es_bonus: boolean; enlace: string | null };
-type FilaClase = { id: string; modulo_id: string; num: string; titulo: string; tipo: string; solo_completo: boolean; orden: number; grupos: { nombre: string; orden: number } | null };
 
 type Apertura = { modulo_id: string; abierto: boolean; abre: string | null };
 
@@ -44,16 +44,10 @@ async function hechasDe(yo: Perfil): Promise<Set<string>> {
 }
 
 export async function leerClassroom(yo: Perfil): Promise<ModuloTarjeta[]> {
-  const supabase = await clienteServidor();
-  const [{ data: modulos }, { data: clases }, aps, hechas] = await Promise.all([
-    supabase.from("modulos").select("id, slug, codigo, titulo, fase, portada, orden, es_bonus, enlace").order("orden"),
-    supabase.from("clases").select("id, modulo_id, solo_completo"),
-    aperturas(),
-    hechasDe(yo),
-  ]);
+  const [{ modulos, clases }, aps, hechas] = await Promise.all([catalogoDe(yo), aperturas(), hechasDe(yo)]);
   const club = yo.plan === "membresia";
-  return ((modulos ?? []) as FilaModulo[]).map((m) => {
-    const suyas = (clases ?? []).filter((c) => c.modulo_id === m.id);
+  return modulos.map((m) => {
+    const suyas = clases.filter((c) => c.modulo_id === m.id);
     const delPlan = suyas.filter((c) => !(club && c.solo_completo));
     const ap = aps.get(m.id);
     return {
@@ -62,35 +56,29 @@ export async function leerClassroom(yo: Perfil): Promise<ModuloTarjeta[]> {
       abierto: m.es_bonus ? true : Boolean(ap?.abierto),
       abre: m.es_bonus ? null : (ap?.abre ?? null),
       clasesPlan: delPlan.length, clasesTotal: suyas.length,
-      hechas: delPlan.filter((c) => hechas.has(c.id as string)).length,
+      hechas: delPlan.filter((c) => hechas.has(c.id)).length,
     };
   });
 }
 
 export async function leerModulo(yo: Perfil, slug: string): Promise<{ modulo: ModuloTarjeta; clases: ClaseLista[] } | null> {
-  const supabase = await clienteServidor();
-  const { data: m } = await supabase.from("modulos").select("id, slug, codigo, titulo, fase, portada, orden, es_bonus, enlace").eq("slug", slug).maybeSingle();
+  const [cat, aps, hechas] = await Promise.all([catalogoDe(yo), aperturas(), hechasDe(yo)]);
+  const m = cat.modulos.find((x) => x.slug === slug);
   if (!m) return null;
-  const [{ data: clases }, aps, hechas] = await Promise.all([
-    supabase.from("clases").select("id, modulo_id, num, titulo, tipo, solo_completo, orden, grupos(nombre, orden)").eq("modulo_id", m.id).order("orden"),
-    aperturas(),
-    hechasDe(yo),
-  ]);
   const club = yo.plan === "membresia";
   const ap = aps.get(m.id);
   const abierto = Boolean(ap?.abierto);
-  const lista: ClaseLista[] = ((clases ?? []) as unknown as FilaClase[]).map((c) => ({
-    id: c.id, num: c.num, titulo: c.titulo, tipo: c.tipo, soloCompleto: c.solo_completo, grupo: c.grupos?.nombre ?? "",
+  const lista: ClaseLista[] = cat.clases.filter((c) => c.modulo_id === m.id).map((c) => ({
+    id: c.id, num: c.num, titulo: c.titulo, tipo: c.tipo, soloCompleto: c.solo_completo, grupo: c.grupo,
     hecha: hechas.has(c.id),
     // Misma regla que motivo_candado() en la base de datos: plan primero, después el tiempo
     candado: club && c.solo_completo ? { motivo: "plan" } : !abierto && ap?.abre ? { motivo: "tiempo", abre: ap.abre } : null,
   }));
   const delPlan = lista.filter((c) => !(club && c.soloCompleto));
-  const fila = m as FilaModulo;
   return {
     modulo: {
-      id: fila.id, slug: fila.slug, codigo: fila.codigo, titulo: fila.titulo, fase: fila.fase, portada: fila.portada, orden: fila.orden,
-      esBonus: fila.es_bonus, enlace: fila.enlace, abierto, abre: ap?.abre ?? null,
+      id: m.id, slug: m.slug, codigo: m.codigo, titulo: m.titulo, fase: m.fase, portada: m.portada, orden: m.orden,
+      esBonus: m.es_bonus, enlace: m.enlace, abierto, abre: ap?.abre ?? null,
       clasesPlan: delPlan.length, clasesTotal: lista.length, hechas: delPlan.filter((c) => c.hecha).length,
     },
     clases: lista,
@@ -105,19 +93,20 @@ export type RecursoRel = { slug: string; titulo: string; tipo: string; tema: str
 // interna), relacionados, pasos marcados y su nota. Lo de cada alumno no se cachea.
 export async function leerClaseCompleta(yo: Perfil, claseId: string) {
   const supabase = await clienteServidor();
-  const [contenido, clase, skills, archivos, rel, pasos, nota] = await Promise.all([
+  const [contenido, cat, skills, archivos, rel, pasos, nota] = await Promise.all([
     supabase.from("clases_contenido").select("bunny_video_id, resumen, transcripcion, checklist, diagrama, prompts, tu_tarea, rubrica").eq("clase_id", claseId).maybeSingle(),
-    supabase.from("clases").select("activo, duracion_min").eq("id", claseId).single(),
+    catalogoDe(yo),
     supabase.from("skills").select("id, nombre, descripcion, formato, skill_md, texto_pegar").eq("clase_id", claseId).order("orden"),
     supabase.from("archivos").select("id, nombre, tipo, tamano").eq("clase_id", claseId).order("orden"),
     supabase.from("clase_recursos").select("orden, recursos(slug, titulo, tipo, tema)").eq("clase_id", claseId).order("orden"),
     supabase.from("pasos_hechos").select("indice").eq("alumno_id", yo.id).eq("clase_id", claseId),
     supabase.from("notas").select("texto").eq("alumno_id", yo.id).eq("clase_id", claseId).maybeSingle(),
   ]);
+  const clase = cat.clases.find((c) => c.id === claseId);
   return {
     contenido: leerContenidoSeguro(contenido.data),
-    activo: (clase.data?.activo as string | null) ?? null,
-    duracion: (clase.data?.duracion_min as number | null) ?? null,
+    activo: clase?.activo ?? null,
+    duracion: clase?.duracion_min ?? null,
     skills: (skills.data ?? []) as SkillClase[],
     archivos: (archivos.data ?? []) as ArchivoClase[],
     relacionados: ((rel.data ?? []) as unknown as { recursos: RecursoRel | null }[]).map((r) => r.recursos).filter((r): r is RecursoRel => Boolean(r)),
@@ -150,16 +139,16 @@ export type ClaseInicio = { modulo: string; slug: string; codigo: string; num: s
 // 4 primeros módulos abiertos) y «Tu ruta» (las 3 que van después de «Continuar», sin repetirla)
 export async function leerInicio(yo: Perfil) {
   const supabase = await clienteServidor();
-  const [mods, { data: clases }, hechas, { data: ajuste }] = await Promise.all([
+  const [mods, { clases }, hechas, { data: ajuste }] = await Promise.all([
     leerClassroom(yo),
-    supabase.from("clases").select("id, modulo_id, num, titulo, orden, solo_completo").order("orden"),
+    catalogoDe(yo),
     hechasDe(yo),
     supabase.from("ajustes").select("valor").eq("clave", "clase_destacada").maybeSingle(),
   ]);
   const club = yo.plan === "membresia";
   const abiertos = mods.filter((m) => m.abierto && !m.esBonus && m.clasesTotal > 0).sort((a, b) => a.orden - b.orden);
   const deModulo = (m: ModuloTarjeta) =>
-    (clases ?? []).filter((c) => c.modulo_id === m.id && !(club && c.solo_completo)).map((c) => ({ id: c.id as string, modulo: m.titulo, slug: m.slug, codigo: m.codigo, num: c.num as string, titulo: c.titulo as string, portada: m.portada }));
+    clases.filter((c) => c.modulo_id === m.id && !(club && c.solo_completo)).map((c) => ({ id: c.id, modulo: m.titulo, slug: m.slug, codigo: m.codigo, num: c.num, titulo: c.titulo, portada: m.portada }));
   const pendientes = abiertos.flatMap((m) => deModulo(m)).filter((c) => !hechas.has(c.id));
   const empieza = abiertos.map((m) => deModulo(m)[0]).filter(Boolean).slice(0, 4).map((c) => ({ ...c, hecha: hechas.has(c.id) }));
   const destacadaAjuste = ajuste?.valor as { slug?: string; num?: string } | undefined;

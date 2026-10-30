@@ -31,12 +31,13 @@ type Props = {
   relacionados: RecursoRel[];
   pasos: number[];
   nota: string;
+  vistaPrevia?: boolean;   // panel: se ve igual, pero marcar, los pasos y las notas no se guardan
 };
 
 const tamano = (b: number) => (b < 1024 * 1024 ? `${Math.max(1, Math.round(b / 1024))} KB` : `${(b / 1024 / 1024).toFixed(1).replace(".", ",")} MB`);
 
 // Diagrama interactivo en SVG propio: clic en un recuadro → su detalle. Horizontal en escritorio, vertical en móvil.
-function DiagramaClase({ d }: { d: Diagrama }) {
+export function DiagramaClase({ d }: { d: Diagrama }) {
   const [elegido, setElegido] = useState<string | null>(d.nodos[0]?.id ?? null);
   const filas = useMemo(() => nivelesDiagrama(d), [d]);
   const nodo = d.nodos.find((n) => n.id === elegido);
@@ -64,7 +65,7 @@ function DiagramaClase({ d }: { d: Diagrama }) {
 
 // Se guarda 800 ms después de dejar de escribir. Si sale antes (siguiente clase, atrás, cerrar la pestaña, o Next
 // esconde la página al navegar), lo pendiente se guarda en ese momento: nunca se descarta.
-function Notas({ claseId, inicial }: { claseId: string; inicial: string }) {
+function Notas({ claseId, inicial, vistaPrevia }: { claseId: string; inicial: string; vistaPrevia?: boolean }) {
   const [texto, setTexto] = useState(inicial);
   const [estado, setEstado] = useState<"" | "guardando" | "guardado" | "error">("");
   const espera = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -73,6 +74,7 @@ function Notas({ claseId, inicial }: { claseId: string; inicial: string }) {
 
   const guardar = async (v: string) => {
     pendiente.current = null;
+    if (vistaPrevia) return;
     const n = ++ultimo.current;
     setEstado("guardando");
     const r = await guardarNota(claseId, v);
@@ -90,14 +92,14 @@ function Notas({ claseId, inicial }: { claseId: string; inicial: string }) {
       if (espera.current) clearTimeout(espera.current);
       const v = pendiente.current;
       pendiente.current = null;
-      if (v !== null) void guardarNota(claseId, v);
+      if (v !== null && !vistaPrevia) void guardarNota(claseId, v);
     };
     addEventListener("pagehide", alSalir);
     return () => {
       removeEventListener("pagehide", alSalir);
       alSalir(); // al desmontar o al esconderse la página: se guarda lo pendiente
     };
-  }, [claseId]);
+  }, [claseId, vistaPrevia]);
   return (
     <div className="notas">
       <textarea value={texto} onChange={(e) => cambiar(e.target.value)} maxLength={20000} placeholder="Escribe aquí lo que quieras recordar de esta clase. Se guarda solo." aria-label="Mis notas" />
@@ -166,6 +168,7 @@ export function VistaClase(p: Props) {
       const nuevo = !hecha;
       ponerHecha(nuevo);
       setAviso("");
+      if (p.vistaPrevia) return setHecha(nuevo);
       const r = await marcarClase(p.actual.id, nuevo);
       if (r.ok) setHecha(r.datos.hecha);
       else setAviso(r.error.mensaje);
@@ -177,6 +180,7 @@ export function VistaClase(p: Props) {
     if (hecho) nuevo.add(i);
     else nuevo.delete(i);
     setPasos(nuevo);
+    if (p.vistaPrevia) return;
     empezar(async () => {
       const r = await marcarPaso(p.actual.id, i, hecho);
       if (!r.ok) setAviso(r.error.mensaje);
@@ -363,7 +367,7 @@ export function VistaClase(p: Props) {
 
         <section className="bloque glass" id="notas">
           <span className="mono">{num("notas")} · Mis notas</span>
-          <Notas claseId={p.actual.id} inicial={p.nota} />
+          <Notas claseId={p.actual.id} inicial={p.nota} vistaPrevia={p.vistaPrevia} />
         </section>
 
         {siguiente && (

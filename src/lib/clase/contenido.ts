@@ -2,18 +2,21 @@
 // (Fase 3, «Generar con IA» produce exactamente esto). Sin dependencias de servidor: se prueba con Vitest.
 import { z } from "zod";
 
-export const esquemaPaso = z.string().trim().min(1).max(300);
+export const esquemaPaso = z.string().trim().min(1, "Hay un paso vacío.").max(300, "Cada paso: como mucho 300 caracteres.");
 export const esquemaNodo = z.object({
   id: z.string().min(1).max(40),
-  titulo: z.string().min(1).max(80),
+  titulo: z.string().trim().min(1, "Cada recuadro del diagrama necesita un título.").max(80),
   detalle: z.string().max(400).optional(),
   tipo: z.enum(["inicio", "paso", "decision", "fin"]).optional(),
 });
 export const esquemaDiagrama = z.object({
-  nodos: z.array(esquemaNodo).min(2).max(12),
-  flechas: z.array(z.object({ de: z.string(), a: z.string() })).max(20),
+  nodos: z.array(esquemaNodo).min(2, "El diagrama necesita al menos 2 recuadros.").max(12, "Como mucho 12 recuadros."),
+  flechas: z.array(z.object({ de: z.string(), a: z.string() })).max(20, "Como mucho 20 flechas."),
 });
-export const esquemaPrompt = z.object({ titulo: z.string().min(1).max(100), texto: z.string().min(1).max(8000) });
+export const esquemaPrompt = z.object({
+  titulo: z.string().trim().min(1, "Cada prompt necesita un título.").max(100),
+  texto: z.string().trim().min(1, "Hay un prompt sin texto.").max(8000, "Cada prompt: como mucho 8.000 caracteres."),
+});
 
 export const esquemaContenido = z.object({
   resumen: z.string().nullable(),

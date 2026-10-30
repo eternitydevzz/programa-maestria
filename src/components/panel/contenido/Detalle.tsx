@@ -1,10 +1,10 @@
 "use client";
-// Panel de la derecha del árbol (§8.4): ajustes del módulo elegido o datos básicos de la clase elegida.
-// El editor de la clase por pestañas llega en la entrega 2 de la Fase 3.
+// Panel de la derecha del árbol (§8.4): ajustes del módulo elegido o el editor de la clase elegida (pestañas).
 import Link from "next/link";
 import { useState } from "react";
-import { buscarClase, moverClase, moverClasePaso, type ModuloArbol } from "@/lib/contenido/arbol";
+import type { ModuloArbol } from "@/lib/contenido/arbol";
 import { textoDesbloqueo, type Seleccion } from "./Arbol";
+import { EditorClase } from "./EditorClase";
 import { TextoEditable } from "./TextoEditable";
 import type { usePanel } from "./usePanel";
 
@@ -76,55 +76,12 @@ function DetalleModulo({ m, panel }: { m: ModuloArbol; panel: Panel }) {
   );
 }
 
-function DetalleClase({ claseId, panel }: { claseId: string; panel: Panel }) {
-  const { lista } = panel;
-  const o = buscarClase(lista, claseId);
-  const [destino, setDestino] = useState("");
-  if (!o) return null;
-  const { modulo: m, clase: c } = o;
-  const mover = () => {
-    const destinoMod = lista.find((x) => x.grupos.some((g) => g.id === destino));
-    const grupo = destinoMod?.grupos.find((g) => g.id === destino);
-    if (!destinoMod || !grupo) return;
-    panel.aplicarEstructura(moverClase(lista, c.id, { grupo: destino, indice: grupo.clases.length }), [...new Set([m.id, destinoMod.id])], "Mover clase");
-    setDestino("");
-  };
-  return (
-    <section className="editor glass" aria-label={`Datos de ${c.titulo}`}>
-      <div>
-        <span className="mono">{m.codigo} · {m.titulo} · Clase {c.num}</span>
-        <TextoEditable como="h2" className="titulo-ed" etiqueta="Título de la clase" valor={c.titulo} alGuardar={(t) => panel.cambiarTituloClase(c.id, t)} />
-      </div>
-      <div className="fila-botones">
-        <button type="button" className="btn-sec peque" onClick={() => panel.aplicarEstructura(moverClasePaso(lista, c.id, -1), [m.id], "Mover clase")}>↑ Subir</button>
-        <button type="button" className="btn-sec peque" onClick={() => panel.aplicarEstructura(moverClasePaso(lista, c.id, 1), [m.id], "Mover clase")}>↓ Bajar</button>
-      </div>
-      <label className="campo-ed">Mover a…
-        <span className="fila-botones">
-          <select value={destino} onChange={(e) => setDestino(e.target.value)}>
-            <option value="">Elige módulo y grupo</option>
-            {lista.filter((x) => x.grupos.length).map((x) => (
-              <optgroup key={x.id} label={`${x.codigo} · ${x.titulo}`}>
-                {x.grupos.map((g) => <option key={g.id} value={g.id} disabled={g.id === o.grupo.id}>{g.nombre}</option>)}
-              </optgroup>
-            ))}
-          </select>
-          <button type="button" className="btn peque" disabled={!destino} onClick={mover}>Mover</button>
-        </span>
-      </label>
-      <p className="ayuda-ed">Al moverla, las clases se vuelven a numerar (01, 02…) y su dirección cambia. El progreso de los alumnos no se pierde.</p>
-      <Link className="btn-sec peque" href={`/classroom/${m.slug}/${c.num}`}>Ver la clase →</Link>
-      <p className="ayuda-ed">El editor de la clase por pestañas (vídeo, transcripción, Generar con IA…) llega en la entrega 2.</p>
-    </section>
-  );
-}
-
 export function Detalle({ seleccion, panel }: { seleccion: Seleccion; panel: Panel }) {
   if (seleccion?.tipo === "modulo") {
     const m = panel.lista.find((x) => x.id === seleccion.id);
     if (m) return <DetalleModulo key={m.id} m={m} panel={panel} />;
   }
-  if (seleccion?.tipo === "clase") return <DetalleClase key={seleccion.id} claseId={seleccion.id} panel={panel} />;
+  if (seleccion?.tipo === "clase") return <EditorClase key={seleccion.id} claseId={seleccion.id} panel={panel} />;
   return (
     <section className="editor glass vacio-ed">
       <h2>Elige un módulo o una clase</h2>

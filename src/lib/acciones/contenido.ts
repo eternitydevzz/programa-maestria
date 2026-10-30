@@ -2,6 +2,8 @@
 // Acciones del panel de contenido (Fase 3 · entrega 1, plan técnico §7): solo editor y admin.
 // Escriben con la sesión del usuario, así que RLS («editor y admin escriben») es la segunda puerta. Cada cambio
 // queda en auditoria con el antes y el después. Si otra persona cambió lo mismo antes, «conflicto» (actualizado_en).
+// Todas caducan la caché del catálogo (updateTag('contenido'), plan técnico §6) para que el alumno vea el cambio ya.
+import { updateTag } from "next/cache";
 import { z } from "zod";
 import { perfilParaAccion, type Perfil } from "@/lib/dal";
 import type { EstructuraModulo } from "@/lib/contenido/arbol";
@@ -18,7 +20,9 @@ const version = z.string().min(10).max(40);
 const titulo = z.string().trim().min(2, "El título necesita al menos 2 letras.").max(120, "El título es demasiado largo (máx. 120).");
 const semana = z.number().int().min(1, "La semana empieza en 1.").max(104, "Como mucho, semana 104.");
 
+// Después de cada cambio guardado: auditoría y caché del catálogo caducada
 async function auditar(yo: Perfil, accion: string, objeto: string, antes: unknown, despues: unknown) {
+  updateTag("contenido");
   await clienteAdmin().from("auditoria").insert({ quien: yo.id, accion, objeto, antes, despues });
 }
 

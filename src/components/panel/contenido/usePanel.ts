@@ -4,7 +4,9 @@
 // Cada cambio deja en la pila cómo deshacerlo («↶ Deshacer»).
 import { useCallback, useRef, useState } from "react";
 import { guardarEstructura, guardarModulo, ordenarModulos, renombrarClase, renombrarGrupo, type CambiosModulo } from "@/lib/acciones/contenido";
-import { buscarClase, estructuraDe, moverModulo, type ModuloArbol } from "@/lib/contenido/arbol";
+import { guardarClase } from "@/lib/acciones/editor-clase";
+import { buscarClase, estructuraDe, moverModulo, type ClaseArbol, type ModuloArbol } from "@/lib/contenido/arbol";
+import type { CambiosDatosClase } from "@/lib/contenido/editor";
 import type { Resultado } from "@/lib/validacion";
 
 export type EstadoGuardado = { tipo: "listo" | "guardando" | "guardado" | "error"; mensaje?: string };
@@ -76,18 +78,43 @@ export function usePanel(inicial: ModuloArbol[]) {
     guardar(() => guardarModulo(id, versionModulo(id), cambios), () => ponerModulo(id, antes), (d) => ponerModulo(id, { version: d.version }));
   }
 
+  const ponerClase = (claseId: string, c: Partial<ClaseArbol>) =>
+    poner((l) => l.map((m) => ({ ...m, grupos: m.grupos.map((g) => ({ ...g, clases: g.clases.map((x) => (x.id === claseId ? { ...x, ...c } : x)) })) })));
+
+  // Datos de la clase (editor: «Solo programa completo», estado de producción, publicar, tipo, activo, duración).
+  // Lo que sale en el árbol se ve al momento y se puede deshacer; tipo, activo y duración solo se guardan.
+  function cambiarClase(claseId: string, cambios: CambiosDatosClase, etiqueta: string, apilable = true, alAcabar?: () => void) {
+    const o = buscarClase(actual.current, claseId);
+    if (!o) return;
+    const enArbol = (c: CambiosDatosClase): Partial<ClaseArbol> => ({
+      ...(c.soloCompleto !== undefined && { soloCompleto: c.soloCompleto }),
+      ...(c.estadoProduccion !== undefined && { estadoProduccion: c.estadoProduccion }),
+      ...(c.publicada !== undefined && { estado: c.publicada ? "publicada" : "borrador" }),
+    });
+    const antes: CambiosDatosClase = {
+      ...(cambios.soloCompleto !== undefined && { soloCompleto: o.clase.soloCompleto }),
+      ...(cambios.estadoProduccion !== undefined && { estadoProduccion: o.clase.estadoProduccion as CambiosDatosClase["estadoProduccion"] }),
+      ...(cambios.publicada !== undefined && { publicada: o.clase.estado === "publicada" }),
+    };
+    ponerClase(claseId, enArbol(cambios));
+    if (apilable && Object.keys(antes).length) apilar({ etiqueta, deshacer: () => cambiarClase(claseId, antes, etiqueta, false) });
+    guardar(
+      () => guardarClase(claseId, buscarClase(actual.current, claseId)?.clase.version ?? "", cambios),
+      () => ponerClase(claseId, enArbol(antes)),
+      (d) => { ponerClase(claseId, { version: d.version }); alAcabar?.(); },
+    );
+  }
+
   function cambiarTituloClase(claseId: string, titulo: string, apilable = true) {
     const o = buscarClase(actual.current, claseId);
     if (!o || o.clase.titulo === titulo) return;
     const antes = o.clase.titulo;
-    const ponerClase = (c: Partial<typeof o.clase>) =>
-      poner((l) => l.map((m) => ({ ...m, grupos: m.grupos.map((g) => ({ ...g, clases: g.clases.map((x) => (x.id === claseId ? { ...x, ...c } : x)) })) })));
-    ponerClase({ titulo });
+    ponerClase(claseId, { titulo });
     if (apilable) apilar({ etiqueta: "Renombrar clase", deshacer: () => cambiarTituloClase(claseId, antes, false) });
     guardar(
       () => renombrarClase(claseId, buscarClase(actual.current, claseId)?.clase.version ?? "", titulo),
-      () => ponerClase({ titulo: antes }),
-      (d) => ponerClase({ version: d.version }),
+      () => ponerClase(claseId, { titulo: antes }),
+      (d) => ponerClase(claseId, { version: d.version }),
     );
   }
 
@@ -137,5 +164,5 @@ export function usePanel(inicial: ModuloArbol[]) {
     );
   }
 
-  return { lista, estado, pila, deshacer, cambiarModulo, cambiarTituloClase, cambiarNombreGrupo, reordenarModulo, aplicarEstructura };
+  return { lista, estado, pila, deshacer, guardar, cambiarModulo, cambiarClase, cambiarTituloClase, cambiarNombreGrupo, reordenarModulo, aplicarEstructura };
 }

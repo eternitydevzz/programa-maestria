@@ -193,3 +193,6 @@
   .z-clase .diagrama-flecha { transform: rotate(90deg); align-self: center; }
   .z-clase .nodo { width: 100%; }
 }
+
+/* Vista previa del panel (Fase 3 · entrega 2): aviso arriba de la clase */
+.z-clase .aviso-vista { border: 1px solid rgba(255, 154, 60, .45); background: rgba(255, 154, 60, .12); color: var(--ink); border-radius: 14px; padding: 10px 14px; font-size: 13.5px; margin-bottom: 14px; }

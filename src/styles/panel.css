@@ -80,7 +80,7 @@
 .pcont .editor > .btn-sec, .pcont .editor > .btn { justify-self: start; }   /* la rejilla los estiraba a todo el ancho */
 .pcont .titulo-ed { font-size: 22px; letter-spacing: -.02em; margin-top: 6px; line-height: 1.2; }
 .pcont input.titulo-ed { font-size: 20px; font-weight: 700; }
-.pcont .grupo-campos { border: 0; padding: 0; margin: 0; display: grid; gap: 10px; }
+.pcont .grupo-campos { border: 0; padding: 0; margin: 0; display: grid; gap: 10px; min-width: 0; }   /* un fieldset no encoge solo (min-content) */
 .pcont .grupo-campos legend { font-weight: 700; font-size: 14px; margin-bottom: 8px; }
 .pcont .casilla { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; }
 .pcont .casilla input { width: 18px; height: 18px; accent-color: var(--blue); margin-top: 1px; flex: none; }
@@ -103,3 +103,45 @@
   .pcont .pc-mod .sem, .pcont .asa, .pcont .drip .oc { display: none; }
   .pcont .mover { display: flex; }
 }
+
+/* Editor de clase por pestañas (Fase 3 · entrega 2), copiado de maquetas/panel-contenido.html. Todo con .pcont delante. */
+.pcont .pestanas { position: relative; display: flex; gap: 4px; overflow-x: auto; border-bottom: 1px solid var(--line); scrollbar-width: none; }
+.pcont .pestanas button { border: 0; background: none; padding: 9px 12px; font: 600 13px var(--font-inter), sans-serif; color: var(--muted); white-space: nowrap; border-bottom: 2px solid transparent; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.pcont .pestanas button:hover { color: var(--ink); }
+.pcont .pestanas button.si { color: var(--glow); border-color: var(--sky); }
+.pcont .pestanas button.no-hecha { opacity: .5; }
+.pcont .pestanas .punto { width: 7px; height: 7px; border-radius: 50%; background: #ff9a3c; flex: none; }
+.pcont .ed-panel, .pcont .ed-campos { display: grid; gap: 14px; min-width: 0; }
+.pcont .ed-campos > .btn-sec, .pcont .ed-campos > .btn, .pcont .ed-panel > .seg { justify-self: start; }
+.pcont .campo-ed textarea { font: 400 15px/1.55 var(--font-inter), sans-serif; color: var(--ink); background: var(--glass-2); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; resize: vertical; width: 100%; }
+.pcont .campo-ed textarea.mono-ed { font: 13px/1.6 var(--mono); }
+.pcont .campo-ed input:focus, .pcont .campo-ed select:focus, .pcont .campo-ed textarea:focus { outline: 2px solid var(--sky); outline-offset: 1px; }
+.pcont .campo-ed .ayuda-ed { font-weight: 400; }
+.pcont .prod { display: flex; gap: 4px; flex-wrap: wrap; }
+.pcont .prod button { font: 600 11.5px var(--font-inter), sans-serif; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); background: none; cursor: pointer; }
+.pcont .prod button.si { background: #1aa486; color: #fff; border-color: #1aa486; }
+.pcont .prod button.ahora { background: var(--blue); color: #fff; border-color: var(--blue); }
+.pcont .ed-campos .dos-c { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }   /* «1fr» no deja encoger los campos y la tarjeta se salía */
+.pcont .ed-campos .campo-ed input, .pcont .ed-campos .campo-ed select { min-width: 0; width: 100%; }
+.pcont .ed-tarjeta { border: 1px solid var(--line); border-radius: 16px; padding: 14px; display: grid; gap: 10px; background: var(--glass); min-width: 0; }
+.pcont .ed-tarjeta > .btn-sec { justify-self: start; }
+.pcont .ed-tarjeta-cab, .pcont .ed-archivo { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.pcont .ed-archivo { border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; background: var(--glass); font-size: 14px; }
+.pcont .ed-archivo > div { min-width: 0; overflow-wrap: anywhere; }
+.pcont .ed-archivo small { color: var(--muted); }
+.pcont .ed-flecha { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.pcont .ed-flecha select { font: 400 15px var(--font-inter), sans-serif; color: var(--ink); background: var(--glass-2); border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; min-width: 0; max-width: 100%; }
+.pcont .ed-vista-diagrama { border: 1px solid var(--line); border-radius: 16px; padding: 12px; background: var(--glass); font-weight: 400; min-width: 0; overflow-x: auto; }
+.pcont .ed-campos .campo-ed > * { min-width: 0; }   /* el diagrama ancho ensanchaba toda la columna */
+.pcont .subida { border: 2px dashed rgba(77, 163, 255, .45); border-radius: 18px; padding: 18px; display: grid; gap: 8px; text-align: center; color: var(--muted); font-size: 14px; cursor: pointer; }
+.pcont .subida b { color: var(--ink); }
+.pcont .subida input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.pcont .subida:focus-within { border-color: var(--sky); }
+.pcont .subida.activa { cursor: default; }
+.pcont .barra-ed { height: 8px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.pcont .barra-ed i { display: block; height: 100%; background: linear-gradient(90deg, var(--blue), var(--glow)); transition: width .2s; }
+.pcont .vista-previa { width: 100%; height: 620px; border: 1px solid var(--line); border-radius: 18px; background: var(--navy); }
+.pcont .pie-ed { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 14px; }
+.pcont .pie-ed .btn:disabled { opacity: .5; cursor: default; transform: none; box-shadow: none; }
+@media (max-width: 720px) { .pcont .vista-previa { height: 520px; } .pcont .editor { padding: 16px; } .pcont .ed-campos .dos-c { grid-template-columns: minmax(0, 1fr); } }
+.pcont .grupo-campos > .leyenda-ed { font-size: 14px; }
