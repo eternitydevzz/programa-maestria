@@ -26,7 +26,7 @@ select pg_temp.falla($$insert into public.respuestas_guardadas (pregunta, respue
 -- Editor -------------------------------------------------------------------------------------
 select pg_temp.como('00000000-0000-0000-0000-00000000000d');
 insert into public.respuestas_guardadas (pregunta, variantes, respuesta, origen, estado) values ('¿Cómo Instalo Claude?', '{"Configuración inicial"}', 'Así.', 'equipo', 'publicada');
-select pg_temp.ok((select busqueda from public.respuestas_guardadas) = '?como instalo claude? configuracion inicial', 'el editor crea una respuesta guardada (búsqueda sin tildes ni mayúsculas; unaccent cambia ¿ por ?)');
+select pg_temp.ok((select busqueda from public.respuestas_guardadas where pregunta = '¿Cómo Instalo Claude?') = '?como instalo claude? configuracion inicial', 'el editor crea una respuesta guardada (búsqueda sin tildes ni mayúsculas; unaccent cambia ¿ por ?)');
 select pg_temp.ok(not exists (select 1 from public.generaciones_ia), 'el editor NO lee generaciones_ia (solo el admin)');
 select pg_temp.ok(not exists (select 1 from public.preguntas_maestro), 'el editor NO lee las preguntas de los alumnos');
 
