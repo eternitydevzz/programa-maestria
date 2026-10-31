@@ -10,6 +10,8 @@ import { SimularSemana } from "@/components/equipo/SimularSemana";
 import { Bienvenida } from "@/components/niveles/Bienvenida";
 import { Celebracion } from "@/components/niveles/Celebracion";
 import { FijarZona } from "@/components/perfil/FijarZona";
+import { FijarPopupSubirPlan } from "@/components/planes/PopupSubirPlan";
+import { leerPopupSubirPlan } from "@/lib/datos/ajustes-panel";
 import { leerAvance, vistaDe } from "@/lib/datos/programa";
 import { urlFoto } from "@/lib/foto-perfil";
 
@@ -19,6 +21,7 @@ async function Avance() {
   return (
     <>
       <FijarPlan club={yo.plan === "membresia"} />
+      {yo.plan === "membresia" && <FijarPopupSubirPlan textos={await leerPopupSubirPlan()} />}
       <FijarZona actual={yo.zona_horaria} />
       <AvanceTarjeta {...await leerAvance(yo)} />
     </>

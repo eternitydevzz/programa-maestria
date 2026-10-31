@@ -346,10 +346,8 @@ select pg_temp.ok((select aperturas from public.sistemas where id = (select id f
 
 -- Ranking: foto_url solo si es de la carpeta del propio alumno (el servidor la firma) ------------------------------------
 select pg_temp.yo_mismo();
-update public.perfiles set foto_url = '00000000-0000-0000-0000-00000000000a/foto.webp' where id = '00000000-0000-0000-0000-00000000000b';
-select pg_temp.como('00000000-0000-0000-0000-00000000000b');
-select pg_temp.ok((select foto_url from public.ranking('siempre') where soy_yo) is null, 'el ranking NO da una foto de la carpeta de otro');
-select pg_temp.yo_mismo();
+-- Desde la 1301 la foto de otra carpeta ya no se puede guardar (perfiles_foto_propia); el filtro del ranking queda de segunda barrera
+select pg_temp.falla($$update public.perfiles set foto_url = '00000000-0000-0000-0000-00000000000a/foto.webp' where id = '00000000-0000-0000-0000-00000000000b'$$, 'una foto de la carpeta de otro NO se guarda (y el ranking no la daría)');
 update public.perfiles set foto_url = '00000000-0000-0000-0000-00000000000b/foto.webp' where id = '00000000-0000-0000-0000-00000000000b';
 select pg_temp.como('00000000-0000-0000-0000-00000000000b');
 select pg_temp.ok((select foto_url from public.ranking('siempre') where soy_yo) = '00000000-0000-0000-0000-00000000000b/foto.webp', 'el ranking da la ruta de la foto propia');

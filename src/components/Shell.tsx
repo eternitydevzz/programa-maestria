@@ -19,6 +19,7 @@ const PRINCIPAL: Item[] = [
   { href: "/ranking", label: "Ranking", icono: "trofeo" },
   { href: "/calendario", label: "Calendario", icono: "calendario", vivo: true, soloCompleto: true },
   { href: "/sistemas", label: "Sistemas", icono: "sistemas", soloCompleto: true },
+  { href: "/notas", label: "Mis notas", icono: "libro" },
 ];
 const HERRAMIENTAS: Item[] = [
   { href: "/maestro", label: "Maestro", icono: "maestro" },
