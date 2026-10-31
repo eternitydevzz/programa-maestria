@@ -69,7 +69,7 @@ export async function emitirCertificado(alumno: string, nivel: string): Promise<
   const { data, error } = await supabase.rpc("emitir_certificado", { p_alumno: alumno, p_nivel: nivel });
   if (error) return fallo("error", "No se ha podido emitir el certificado.");
   if (data) await clienteAdmin().from("auditoria").insert({ quien: yo.id, accion: "emitir_certificado", objeto: `alumno:${alumno}`, antes: null, despues: { nivel } });
-  revalidatePath(`/admin/alumnos/${alumno}`);
+  revalidatePath("/admin/alumnos");
   return { ok: true, datos: { nuevo: Boolean(data) } };
 }
 
