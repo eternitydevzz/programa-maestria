@@ -158,3 +158,16 @@
    el campo vecino se estiraba y no quedaban alineados. Etiqueta arriba y campo abajo, con su alto natural. */
 .z-perfil .campo, .niv-fila .campo { display: grid; gap: 6px; align-content: end; }
 .z-perfil .campo small { font-weight: 400; color: var(--muted); }
+
+/* Panel → Ajustes (§8.8): planes y pagos, puntos, directos y popup. Campos de texto anchos, días y pares de extras */
+.z-panel .aj-ia .fila-aj input.ancho, .z-panel .aj-ia .fila-aj textarea.ancho { width: min(440px, 62%); }
+.z-panel .aj-ia .fila-aj textarea { flex: none; padding: 7px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--glass-2); font: 400 16px var(--sans); color: var(--ink); resize: vertical; }
+.z-panel .aj-ia .fila-aj input[type="time"] { width: 120px; }
+.z-panel .aj-ia .aj-id { font: 12.5px var(--mono, monospace); color: var(--muted); overflow-wrap: anywhere; text-align: right; }
+.z-panel .aj-ia .aj-dias { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+.z-panel .aj-ia .aj-dias label { padding: 5px 10px; border-radius: 99px; border: 1px solid var(--line); font-size: 13px; cursor: pointer; }
+.z-panel .aj-ia .aj-dias label.on { border-color: var(--sky); background: rgba(0, 112, 248, .12); color: var(--sky); }
+.z-panel .aj-ia .aj-dias input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.z-panel .aj-ia .aj-par { display: flex; gap: 6px; width: min(440px, 62%); }
+.z-panel .aj-ia .aj-par input { flex: 1 1 0; width: auto; min-width: 0; }
+@media (max-width: 560px) { .z-panel .aj-ia .fila-aj input.ancho, .z-panel .aj-ia .fila-aj textarea.ancho, .z-panel .aj-ia .aj-par { width: 100%; } .z-panel .aj-ia .aj-dias { justify-content: flex-start; } }

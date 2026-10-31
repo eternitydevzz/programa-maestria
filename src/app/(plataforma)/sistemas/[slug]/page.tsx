@@ -49,7 +49,7 @@ async function Guia({ params }: { params: Params }) {
         <div className="stack">{s.stack.map((t) => <span key={t}>{t}</span>)}</div>
       </section>
 
-      <Repo url={s.repo} nombre={s.nombre} />
+      <Repo url={s.repo} nombre={s.nombre} slug={s.slug} />
 
       <div className="guia-grid">
         <nav className="indice glass" aria-label="Índice de la guía">

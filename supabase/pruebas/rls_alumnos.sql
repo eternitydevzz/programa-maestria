@@ -326,5 +326,33 @@ select pg_temp.falla($$select public.panel_ia()$$, 'el revisor NO ve el gasto de
 select pg_temp.como('00000000-0000-0000-0000-00000000000b');
 select pg_temp.falla($$select public.panel_ia()$$, 'un alumno NO ve el gasto de IA');
 
+-- Panel → Sistemas: aperturas del repo (contar_apertura_sistema solo suma 1, y solo al completo con acceso) ----------
+select pg_temp.yo_mismo();
+create temp table ap as select id, slug, aperturas from public.sistemas where estado = 'publicada' order by orden limit 1;
+grant select on ap to authenticated;
+select pg_temp.ok(not has_function_privilege('anon', 'public.contar_apertura_sistema(text)', 'execute'), 'anon NO puede contar aperturas');
+select pg_temp.como('00000000-0000-0000-0000-00000000000b');
+select public.contar_apertura_sistema((select slug from ap));
+select pg_temp.como('00000000-0000-0000-0000-00000000000a');
+select public.contar_apertura_sistema((select slug from ap));
+select pg_temp.como('00000000-0000-0000-0000-00000000000d');
+select public.contar_apertura_sistema((select slug from ap));
+select pg_temp.yo_mismo();
+select pg_temp.ok((select aperturas from public.sistemas where id = (select id from ap)) = (select aperturas from ap) + 1, 'el completo suma 1 apertura; el Club y el equipo no suman');
+select pg_temp.como('00000000-0000-0000-0000-00000000000b');
+update public.sistemas set aperturas = 999 where id = (select id from ap);
+select pg_temp.yo_mismo();
+select pg_temp.ok((select aperturas from public.sistemas where id = (select id from ap)) = (select aperturas from ap) + 1, 'el alumno NO escribe aperturas a mano');
+
+-- Ranking: foto_url solo si es de la carpeta del propio alumno (el servidor la firma) ------------------------------------
+select pg_temp.yo_mismo();
+update public.perfiles set foto_url = '00000000-0000-0000-0000-00000000000a/foto.webp' where id = '00000000-0000-0000-0000-00000000000b';
+select pg_temp.como('00000000-0000-0000-0000-00000000000b');
+select pg_temp.ok((select foto_url from public.ranking('siempre') where soy_yo) is null, 'el ranking NO da una foto de la carpeta de otro');
+select pg_temp.yo_mismo();
+update public.perfiles set foto_url = '00000000-0000-0000-0000-00000000000b/foto.webp' where id = '00000000-0000-0000-0000-00000000000b';
+select pg_temp.como('00000000-0000-0000-0000-00000000000b');
+select pg_temp.ok((select foto_url from public.ranking('siempre') where soy_yo) = '00000000-0000-0000-0000-00000000000b/foto.webp', 'el ranking da la ruta de la foto propia');
+
 select 'RLS alumnos: ' || count(*) || ' comprobaciones OK' from resultados;
 rollback;

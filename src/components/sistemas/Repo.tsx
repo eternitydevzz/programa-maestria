@@ -2,6 +2,7 @@
 // Panel de GitHub de cada sistema (clonar / ir al repo) y la guía con sus botones «COPIAR» activos.
 import { useState, type MouseEvent } from "react";
 import { Icon } from "@/components/Icon";
+import { contarApertura } from "@/lib/acciones/sistemas";
 
 // Portapapeles moderno y, si el navegador lo bloquea, el método clásico con un textarea temporal
 export async function copiar(texto: string): Promise<boolean> {
@@ -21,7 +22,7 @@ export async function copiar(texto: string): Promise<boolean> {
   }
 }
 
-export function Repo({ url, nombre }: { url: string; nombre: string }) {
+export function Repo({ url, nombre, slug }: { url: string; nombre: string; slug: string }) {
   const [copiado, setCopiado] = useState(false);
   const comando = `git clone ${url}.git`;
   const alCopiar = async () => {
@@ -29,7 +30,11 @@ export function Repo({ url, nombre }: { url: string; nombre: string }) {
     setTimeout(() => setCopiado(false), 1800);
   };
   // Botón en vez de <a href> para que la URL no aparezca abajo del navegador al pasar el ratón
-  const irAlRepo = () => window.open(url, "_blank", "noopener,noreferrer");
+  // y cuenta la apertura para Panel → Sistemas (sin esperar: si falla, el repo se abre igual)
+  const irAlRepo = () => {
+    window.open(url, "_blank", "noopener,noreferrer");
+    contarApertura(slug).catch(() => {});
+  };
 
   return (
     <section className="repo glass">

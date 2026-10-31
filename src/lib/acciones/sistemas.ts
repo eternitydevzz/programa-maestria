@@ -70,3 +70,13 @@ export async function publicarSistema(id: string, publicar: boolean): Promise<Re
   refrescar();
   return { ok: true, datos: undefined };
 }
+
+// «Ir al repo» (plan §8.6e): suma 1 a sistemas.aperturas. La función solo cuenta al completo con acceso y en
+// sistemas publicados (el equipo no cuenta); el alumno no escribe en sistemas.
+export async function contarApertura(slug: string): Promise<void> {
+  if (typeof slug !== "string" || !/^[a-z0-9-]{1,80}$/.test(slug)) return;
+  const yo = await perfilParaAccion("alumno");
+  if (!yo) return;
+  const supabase = await clienteServidor();
+  await supabase.rpc("contar_apertura_sistema", { p_slug: slug });
+}

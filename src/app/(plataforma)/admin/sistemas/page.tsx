@@ -11,7 +11,7 @@ async function Contenido() {
   await exigirRol("editor", "admin");
   const supabase = await clienteServidor();
   const { data } = await supabase.from("sistemas")
-    .select("id, slug, titulo, resumen, nivel, plataforma, tiempo_instalacion, stack, repo_nombre, guia, estado, orden").order("orden");
+    .select("id, slug, titulo, resumen, nivel, plataforma, tiempo_instalacion, stack, repo_nombre, guia, estado, orden, aperturas").order("orden");
   return <Sistemas lista={(data ?? []) as FilaSistemaPanel[]} />;
 }
 
