@@ -27,7 +27,7 @@
 5. **Admin en academy:** pide a Cristian que te invite desde Panel → Equipo (rol admin) para revisar los alumnos de tus pruebas, o usa su cuenta con él delante.
 
 ## 3. Cómo entrar en academy (está protegida)
-Abre una vez en tu navegador (cambia `SECRETO` por el del punto 2.3):
+Abre una vez en tu navegador (cambia `SECRETO` por el del punto 2.4):
 `https://academy.codigomaestria.com/?x-vercel-set-bypass-cookie=true&x-vercel-protection-bypass=SECRETO`
 Deja una cookie y ya puedes navegar. ⚠️ Comprueba que funciona; si no, avisa a Cristian.
 
