@@ -6,10 +6,14 @@ import "server-only";
 import { avisoFinCompleto, avisoFinGratis, rachaInactiva } from "@/lib/correo/reglas-avisos";
 import { enZona, zonaValida } from "@/lib/directos/horario";
 import { encolarEmail } from "@/lib/correo/enviar";
+import { popupConDefecto } from "@/lib/panel/ajustes-panel";
 import { clienteAdmin } from "@/lib/supabase/admin";
 
-// La agenda de la Biblioteca (la misma del popup de subir de plan, con el utm de Programa)
-const AGENDA = "https://api.leadconnectorhq.com/widget/booking/X7qpsbS2ChORZkwO4O3f?utm_source=agenda-biblioteca-programa";
+// La agenda del popup de subir de plan (Panel → Ajustes → popup_subir_plan; si falta, la de siempre)
+async function agenda(): Promise<string> {
+  const { data } = await clienteAdmin().from("ajustes").select("valor").eq("clave", "popup_subir_plan").maybeSingle();
+  return popupConDefecto(data?.valor).agenda;
+}
 
 // true si el aviso es nuevo (y queda apuntado); false si ya se hizo
 async function primeraVez(clave: string): Promise<boolean> {
@@ -28,6 +32,7 @@ export async function avisosAntesDelFin(ahora = Date.now()): Promise<{ email14: 
     .eq("rol", "alumno").in("estado", ["activo", "aviso_impago", "cancela_al_final"])
     .gt("acceso_hasta", new Date(ahora).toISOString()).lte("acceso_hasta", new Date(ahora + 15 * 86_400_000).toISOString());
   let email14 = 0, email18 = 0;
+  let enlaceAgenda: string | null = null;   // se lee una vez, solo si hay algún email 14
   for (const a of (data ?? []) as Alumno[]) {
     if (a.acceso_gratis) {
       if (avisoFinGratis(a.acceso_hasta!, ahora) && (await primeraVez(`18:${a.id}:${a.acceso_hasta}`)) && a.avisos_email) {
@@ -43,7 +48,7 @@ export async function avisosAntesDelFin(ahora = Date.now()): Promise<{ email14: 
     if (!(await primeraVez(clave))) continue;
     // El mismo aviso en la plataforma (plan §5.7), salga el email o no
     await admin.from("notificaciones").insert({ alumno_id: a.id, tipo: "fin_programa", texto: `Tu programa completo termina en ${aviso.dias} días. Mira cómo seguir`, enlace: "/planes" });
-    if (a.avisos_email) { await encolarEmail(14, a.email, clave, { nombre: a.nombre, dias: aviso.dias, accesoHasta: a.acceso_hasta, agenda: AGENDA }); email14++; }
+    if (a.avisos_email) { await encolarEmail(14, a.email, clave, { nombre: a.nombre, dias: aviso.dias, accesoHasta: a.acceso_hasta, agenda: (enlaceAgenda ??= await agenda()) }); email14++; }
   }
   return { email14, email18 };
 }
