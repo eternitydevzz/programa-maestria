@@ -309,5 +309,19 @@ update public.simulador_escenarios set revisado = true where id = (select id fro
 select pg_temp.yo_mismo();
 select pg_temp.ok((select revisado from public.simulador_escenarios where id = (select id from esc)), 'el admin marca un escenario como revisado');
 
+-- Panel → IA (solo admin) -----------------------------------------------------------------------------
+select pg_temp.yo_mismo();
+insert into public.generaciones_ia (herramienta, alumno_id, modelo, tokens_in, tokens_out, coste)
+values ('simulador_personaje', '00000000-0000-0000-0000-00000000000b', 'claude-sonnet-5-5', 1000, 200, 0.004),
+       ('simulador_evaluacion', '00000000-0000-0000-0000-00000000000b', 'claude-sonnet-5-5', 3000, 500, 0.011);
+select pg_temp.como('00000000-0000-0000-0000-000000000022');
+select pg_temp.ok((select (x ->> 'llamadas')::int from jsonb_array_elements(public.panel_ia() -> 'por_herramienta') x where x ->> 'herramienta' = 'simulador_evaluacion') >= 1
+  and exists (select 1 from jsonb_array_elements(public.panel_ia() -> 'por_alumno') x where x ->> 'nombre' = 'Completo Hoy')
+  and (public.panel_ia() ->> 'gasto_30')::numeric >= 0.015, 'el admin ve el gasto de IA por herramienta y por alumno');
+select pg_temp.como('00000000-0000-0000-0000-000000000020');
+select pg_temp.falla($$select public.panel_ia()$$, 'el revisor NO ve el gasto de IA');
+select pg_temp.como('00000000-0000-0000-0000-00000000000b');
+select pg_temp.falla($$select public.panel_ia()$$, 'un alumno NO ve el gasto de IA');
+
 select 'RLS alumnos: ' || count(*) || ' comprobaciones OK' from resultados;
 rollback;
