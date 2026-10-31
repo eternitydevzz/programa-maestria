@@ -29,10 +29,10 @@ export const EMAILS: FichaEmail[] = [
   { tipo: 19, nombre: "Tu código de verificación", obligatorio: true, editable: true, ejemplo: { nombre: "Ana", codigo: "482915" }, variables: ["nombre", "codigo"] },
   { tipo: 20, nombre: "Tu solicitud no fue aprobada", obligatorio: true, editable: true, ejemplo: { nombre: "Ana", motivo: null }, variables: ["nombre"] },
   { tipo: 21, nombre: "Nueva solicitud de acceso (al admin)", obligatorio: false, editable: true, ejemplo: { nombre: "Ana García", email: "ana@ejemplo.com" }, variables: ["nombre", "email"] },
-  { tipo: 22, nombre: "¡Subiste de nivel!", obligatorio: false, editable: false, ejemplo: {}, variables: [] },
+  { tipo: 22, nombre: "¡Subiste de nivel!", obligatorio: false, editable: true, ejemplo: { nombre: "Ana", nivel: "Maga", codigo: "A1B2C3D4E5" }, variables: ["nombre", "nivel", "codigo"] },
   { tipo: 23, nombre: "Tu acceso gratis terminó", obligatorio: true, editable: true, ejemplo: { nombre: "Ana" }, variables: ["nombre"] },
 ];
-// 10, 16 y 22 llegan con sus fases (7, 7 y 8): hasta entonces no tienen plantilla que editar
+// 10 y 16 llegan con su fase (7): hasta entonces no tienen plantilla que editar
 
 const campo = (max: number) => z.string().trim().max(max).optional().transform((v) => v || undefined);
 export const esquemaTextos = z.object({ asunto: campo(160), titulo: campo(160), texto: campo(3000), boton: campo(40) });

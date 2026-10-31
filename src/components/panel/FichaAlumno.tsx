@@ -15,7 +15,7 @@ const OPCION: Record<string, string> = {
 };
 const ESTADO_ENT: Record<string, [string, string]> = { enviado: ["Pendiente", "naranja"], a_corregir: ["A corregir", "gris"], aprobado: ["Aprobado", "verde"] };
 
-export function FichaAlumno({ f, esAdmin }: { f: Ficha; esAdmin: boolean }) {
+export function FichaAlumno({ f, esAdmin, certificados }: { f: Ficha; esAdmin: boolean; certificados?: React.ReactNode }) {
   const a = f.alumno;
   const router = useRouter();
   const [aviso, setAviso] = useState("");
@@ -124,7 +124,8 @@ export function FichaAlumno({ f, esAdmin }: { f: Ficha; esAdmin: boolean }) {
               <button type="button" className="btn-sec" onClick={() => setAbierta("")}>Cancelar</button>
             </form>
           )}
-          <p className="nota">Cambiar el plan aquí no toca Stripe: si tiene suscripción activa, te avisa «Cancélala en Stripe». Emitir certificado llega con los niveles (Fase 8).</p>
+          {certificados}
+          <p className="nota">Cambiar el plan aquí no toca Stripe: si tiene suscripción activa, te avisa «Cancélala en Stripe».</p>
         </>
       )}
       {aviso && <p className="panel-aviso" role="status">{aviso}</p>}

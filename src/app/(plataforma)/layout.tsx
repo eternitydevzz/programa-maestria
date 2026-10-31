@@ -7,6 +7,8 @@ import { AvanceTarjeta } from "@/components/Progreso";
 import { FijarPlan, FijarRol, Shell } from "@/components/Shell";
 import { exigirSesion, tieneAcceso, usuarioActual, type Perfil } from "@/lib/dal";
 import { SimularSemana } from "@/components/equipo/SimularSemana";
+import { Bienvenida } from "@/components/niveles/Bienvenida";
+import { Celebracion } from "@/components/niveles/Celebracion";
 import { leerAvance, vistaDe } from "@/lib/datos/programa";
 import { clienteServidor } from "@/lib/supabase/servidor";
 
@@ -83,6 +85,11 @@ async function Puerta({ children }: { children: React.ReactNode }) {
         </Link>
       )}
       {children}
+      {/* Fase 8: bienvenida (solo la primera vez) y celebración al subir de nivel (espera a la bienvenida) */}
+      <Suspense fallback={null}>
+        <Bienvenida />
+        <Celebracion />
+      </Suspense>
     </>
   );
 }

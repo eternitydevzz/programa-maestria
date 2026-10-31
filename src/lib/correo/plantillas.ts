@@ -242,9 +242,20 @@ export function email23(sitio: string, d: { nombre: string }): Email {
   };
 }
 
+// 22 · ¡Subiste de nivel! (lo encola revisar_nivel(), migración 1001, con el nombre, el nivel en su forma y el código)
+export function email22(sitio: string, d: { nombre: string; nivel: string; codigo: string }): Email {
+  return {
+    asunto: `¡Subiste de nivel! Ya eres ${d.nivel}`,
+    html: base(sitio, `¡Enhorabuena, ${esc(d.nombre)}! Ya eres ${esc(d.nivel)}`,
+      [`Has subido de nivel en Código Maestria, crack. Tu certificado de ${esc(d.nivel)} ya está listo para descargar.`, `Cualquiera puede comprobarlo con su código: <b>${esc(d.codigo)}</b>.`],
+      { texto: "Ver mi certificado", url: `${sitio}/perfil#certificados` }),
+    texto: `¡Enhorabuena, ${d.nombre}! Ya eres ${d.nivel}. Tu certificado está en ${sitio}/perfil#certificados (código ${d.codigo}).`,
+  };
+}
+
 export const PLANTILLAS = {
   3: email3, 4: email4, 5: email5, 6: email6, 7: email7, 8: email8, 9: email9, 11: email11, 12: email12, 13: email13, 14: email14,
-  15: email15, 17: email17, 18: email18, 19: email19, 20: email20, 21: email21, 23: email23,
+  15: email15, 17: email17, 18: email18, 19: email19, 20: email20, 21: email21, 22: email22, 23: email23,
 } as const;
 export type TipoEmail = keyof typeof PLANTILLAS;
 

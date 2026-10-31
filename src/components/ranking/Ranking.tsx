@@ -1,6 +1,9 @@
 // Ranking en formato juego (plan §7.10): el mismo HTML y las mismas clases que maquetas/ranking.html (seg, niveles-cnt
 // con nv glass, dos-col, envoltura-tabla glass + tabla, nombre-av con mini, t glass con tu-barra y como). Sin JavaScript
-// en el navegador: el periodo va en la URL. Las insignias de cada nivel llegan en la Fase 8.
+// en el navegador: el periodo va en la URL.
+import { Insignia } from "@/components/niveles/Insignia";
+import { CreditosInsignias } from "@/components/niveles/CreditosInsignias";
+import type { ClaveNivel } from "@/lib/niveles/insignias";
 import Link from "next/link";
 import { BarraProgreso } from "@/components/ui/BarraProgreso";
 import { comoSeGanan, cifra, PERIODOS, textoFalta, type FilaRanking, type MiNivel, type NivelRanking, type Periodo, type ReglasPuntos } from "@/lib/ranking";
@@ -32,6 +35,7 @@ export function Ranking({ periodo, filas, niveles, yo, reglas, completo, femenin
       <section className="niveles-cnt" aria-label="Niveles">
         {niveles.map((n) => (
           <div key={n.nivel} className={`nv glass${yo?.nivel === n.nivel ? " tu" : ""}`}>
+            <Insignia clave={n.nivel as ClaveNivel} tam={40} />
             <b>{femenino ? n.f : n.m}</b>
             <span>{n.alumnos} {n.alumnos === 1 ? "alumno" : "alumnos"} · {cifra(n.puntos)}</span>
           </div>
@@ -56,7 +60,7 @@ export function Ranking({ periodo, filas, niveles, yo, reglas, completo, femenin
                         <span>{f.soy_yo ? "Tú" : f.nombre}</span>
                       </span>
                     </td>
-                    <td className="oc">{f.nivel_nombre ?? "—"}</td>
+                    <td className="oc">{f.nivel && <Insignia clave={f.nivel as ClaveNivel} tam={22} />} {f.nivel_nombre ?? "—"}</td>
                     <td className="pts">{cifra(f.puntos)}</td>
                   </tr>
                 ))}
@@ -97,6 +101,7 @@ export function Ranking({ periodo, filas, niveles, yo, reglas, completo, femenin
           </article>
         </div>
       </div>
+      <CreditosInsignias />
     </>
   );
 }

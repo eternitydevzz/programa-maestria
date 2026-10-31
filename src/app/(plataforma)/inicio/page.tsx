@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { AnuncioActivo } from "@/components/anuncios/AnuncioActivo";
+import { NuevaClase } from "@/components/inicio/NuevaClase";
+import { SaludoNivel, TuNivel } from "@/components/niveles/TuNivel";
 import { Icon } from "@/components/Icon";
 import { CandadoPlan } from "@/components/planes/PopupSubirPlan";
 import { exigirSesion } from "@/lib/dal";
@@ -21,7 +23,7 @@ async function Contenido() {
       <section className="bento" aria-label="Inicio">
         <div className="b b-hero glass">
           <div>
-            <span className="mono">Hola, {nombre}</span>
+            <Suspense fallback={<span className="mono">Hola, {nombre}</span>}><SaludoNivel /></Suspense>
             <h1>Te damos la bienvenida a Código Maestria: aquí tienes todo lo que necesitas para <em>Vender Sistemas IA en USA</em>.</h1>
             <p>No veas 1.000 horas de vídeo: dale 1.000 horas de trabajo a la IA.</p>
           </div>
@@ -56,9 +58,14 @@ async function Contenido() {
         <AnuncioActivo />
       </Suspense>
 
+      {/* Fase 8: tu nivel y la barra de experiencia */}
+      <Suspense fallback={null}>
+        <TuNivel numero="01" />
+      </Suspense>
+
       {d.empieza.length > 0 && (
         <section className="sec">
-          <div className="tit"><div><span className="mono">01 · Clases en vídeo</span><h2>Empieza por aquí</h2></div><Link className="ver" href="/classroom">Ver el Classroom →</Link></div>
+          <div className="tit"><div><span className="mono">02 · Clases en vídeo</span><h2>Empieza por aquí</h2></div><Link className="ver" href="/classroom">Ver el Classroom →</Link></div>
           <div className="clases">
             {d.empieza.map((c) => (
               <Link key={`${c.slug}-${c.num}`} className="clase glass tarjeta" href={enlace(c)}>
@@ -80,7 +87,7 @@ async function Contenido() {
       )}
 
       <section className="sec">
-        <div className="tit"><div><span className="mono">02 · Tu ruta</span><h2>Lo siguiente para ti</h2></div></div>
+        <div className="tit"><div><span className="mono">03 · Tu ruta</span><h2>Lo siguiente para ti</h2></div></div>
         {d.ruta.length ? (
           <div className="ruta">
             {d.ruta.map((c, i) => (
@@ -108,6 +115,10 @@ async function Contenido() {
           </div>
         </section>
       )}
+      {/* Aviso «Nueva clase» (C2): clases publicadas en los últimos 7 días que el alumno tiene abiertas */}
+      <Suspense fallback={null}>
+        <NuevaClase />
+      </Suspense>
     </div>
   );
 }

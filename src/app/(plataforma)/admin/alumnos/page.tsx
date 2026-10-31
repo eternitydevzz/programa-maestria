@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { Alumnos } from "@/components/panel/Alumnos";
 import { BotonesAlta } from "@/components/panel/BotonesAlta";
 import { FichaAlumno } from "@/components/panel/FichaAlumno";
+import { EmitirCertificadoPanel } from "@/components/niveles/PanelNiveles";
 import { exigirRol } from "@/lib/dal";
 import { leerAlumnos, leerFicha } from "@/lib/datos/panel";
 import { esquemaFiltro } from "@/lib/panel/filtros";
@@ -26,7 +27,7 @@ async function Contenido({ searchParams }: Props) {
       abierto={elegido?.id ?? null}
       esAdmin={esAdmin}
       acciones={esAdmin ? <BotonesAlta /> : null}
-      ficha={ficha ? <FichaAlumno key={ficha.alumno.id} f={ficha} esAdmin={esAdmin} /> : null}
+      ficha={ficha ? <FichaAlumno key={ficha.alumno.id} f={ficha} esAdmin={esAdmin} certificados={esAdmin ? <Suspense fallback={null}><EmitirCertificadoPanel alumno={ficha.alumno.id} /></Suspense> : null} /> : null}
     />
   );
 }
