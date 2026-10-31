@@ -31,6 +31,10 @@ describe("de la Biblioteca a «recursos»", () => {
     expect(Object.fromEntries(["Ruta", "Clase", "Guía", "Guía rápida", "Post", "Prompts", "Skill", "MCP", "Herramienta", "Repo"].map((t) => [t, de(t).length])))
       .toEqual({ Ruta: 1, Clase: 1, Guía: 1, "Guía rápida": 1, Post: 1, Prompts: 2, Skill: 1, MCP: 1, Herramienta: 1, Repo: 2 });
   });
+  it("cada recurso guarda su sitio dentro de su sección (las rutas van de fácil a difícil)", () => {
+    expect(de("Prompts").map((f) => f.datos.orden)).toEqual([0, 1]);
+    expect(de("Ruta")[0].datos.orden).toBe(0);
+  });
   it("todos los slugs son distintos (dos packs con el mismo título no chocan)", () => {
     expect(new Set(filas.map((f) => f.slug)).size).toBe(filas.length);
     expect(de("Prompts").map((f) => f.slug)).toEqual(["encuentra-el-dinero", "encuentra-el-dinero-2"]);

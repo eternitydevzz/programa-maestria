@@ -46,8 +46,13 @@ export function convertirBiblioteca(f: FuenteBiblioteca): FilaRecurso[] {
     return s;
   };
   const filas: FilaRecurso[] = [];
-  const poner = (tipo: TipoRecurso, base: string, titulo: string, tema: Texto, datos: Record<string, unknown>) =>
-    filas.push({ tipo, slug: unico(slugDe(base)), titulo: titulo.trim(), tema: nulo(tema), datos });
+  // «orden»: el sitio que tiene en su sección de la Biblioteca (las rutas van de fácil a difícil, no por título)
+  const enSeccion: Partial<Record<TipoRecurso, number>> = {};
+  const poner = (tipo: TipoRecurso, base: string, titulo: string, tema: Texto, datos: Record<string, unknown>) => {
+    const orden = enSeccion[tipo] ?? 0;
+    enSeccion[tipo] = orden + 1;
+    filas.push({ tipo, slug: unico(slugDe(base)), titulo: titulo.trim(), tema: nulo(tema), datos: { ...datos, orden } });
+  };
 
   for (const r of f.RUTAS) poner("Ruta", `ruta-${r.id}`, r.t, null as unknown as Texto, { d: nulo(r.d), color: r.color ?? "azul", pasos: r.pasos });
   for (const c of f.CLASES) poner("Clase", `clase-${c.id}`, c.t, undefined, { youtube: c.id, url: c.url, img: c.img });

@@ -6,6 +6,7 @@
 // .seg de los planes; los estilos que faltan están en src/styles/equipo.css (todo dentro de .ver-como).
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
+import { createPortal } from "react-dom";
 import { Icon } from "@/components/Icon";
 import { Modal } from "@/components/ui/Modal";
 import { simularSemana } from "@/lib/acciones/simular";
@@ -39,6 +40,8 @@ export function SimularSemana({ actual }: { actual: Simulacion | null }) {
         <span className="vc-largo" aria-hidden="true">{texto}</span>
         <span className="vc-corto" aria-hidden="true"><Icon nombre="usuario" /></span>
       </button>
+      {/* Al body: la cabecera tiene backdrop-filter y encerraba el popup (position: fixed) en su caja */}
+      {abierto && createPortal(<div className="ver-como">
       <Modal abierto={abierto} onCerrar={() => setAbierto(false)} etiquetadoPor="ver-como-titulo">
         <div className="ver-como-pop">
           <div className="pop-texto">
@@ -72,6 +75,7 @@ export function SimularSemana({ actual }: { actual: Simulacion | null }) {
           </div>
         </div>
       </Modal>
+      </div>, document.body)}
     </div>
   );
 }

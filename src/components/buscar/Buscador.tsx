@@ -4,6 +4,7 @@
 // popup de la marca (Modal de ui/) con los resultados por grupos. buscar() ya oculta lo que el alumno no tiene abierto.
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Icon } from "@/components/Icon";
 import { Modal } from "@/components/ui/Modal";
 import { buscarTodo, type Encontrado } from "@/lib/acciones/buscar";
@@ -54,6 +55,8 @@ export function Buscador() {
         <Icon nombre="buscar" /><span>Buscar clases, recursos y sistemas</span><kbd>/</kbd>
       </button>
       <button type="button" className="redondo bg-lupa" aria-label="Buscar" onClick={() => setAbierto(true)}><Icon nombre="buscar" /></button>
+      {/* Al body: la cabecera tiene backdrop-filter y encerraba el popup (position: fixed) en su caja (medido a 390 px: 60 px de alto) */}
+      {abierto && createPortal(<div className="buscador-global">
       <Modal abierto={abierto} onCerrar={cerrar} etiquetadoPor="bg-titulo">
         <div className="bg-pop">
           <h3 id="bg-titulo">Buscar en <b>Código Maestria</b></h3>
@@ -81,6 +84,7 @@ export function Buscador() {
           })}
         </div>
       </Modal>
+      </div>, document.body)}
     </div>
   );
 }

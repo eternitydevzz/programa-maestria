@@ -12,7 +12,7 @@ import type { TipoRecurso } from "./biblioteca";
 export type RecursoTarjeta = {
   tipo: TipoRecurso; slug: string; titulo: string; tema: string | null; d: string | null;
   pasos: string[] | null; youtube: string | null; img: string | null; color: string | null; prompts: { t: string; c: string }[] | null;
-  portada: string | null;
+  portada: string | null; orden: number | null;
 };
 
 export async function leerBiblioteca(): Promise<RecursoTarjeta[]> {
@@ -20,11 +20,12 @@ export async function leerBiblioteca(): Promise<RecursoTarjeta[]> {
   cacheLife("max");
   cacheTag("contenido");
   const { data, error } = await clienteAdmin().from("recursos")
-    .select("tipo, slug, titulo, tema, d:datos->>d, pasos:datos->pasos, youtube:datos->>youtube, img:datos->>img, color:datos->>color, prompts:datos->prompts, portada:datos->>portada")
+    .select("tipo, slug, titulo, tema, d:datos->>d, pasos:datos->pasos, youtube:datos->>youtube, img:datos->>img, color:datos->>color, prompts:datos->prompts, portada:datos->>portada, orden:datos->orden")
     .order("titulo").limit(2000);
   // Un fallo no se guarda en la caché: mejor un error ahora que una Biblioteca vacía para siempre
   if (error) throw new Error(`No se pudo leer la Biblioteca: ${error.message}`);
-  return data as RecursoTarjeta[];
+  // En el orden de la Biblioteca dentro de cada sección (la fila sin orden, al final)
+  return (data as RecursoTarjeta[]).sort((a, b) => (a.orden ?? 1e9) - (b.orden ?? 1e9));
 }
 
 export type Recurso = { tipo: TipoRecurso; slug: string; titulo: string; tema: string | null; datos: Record<string, unknown> };
