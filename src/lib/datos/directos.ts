@@ -1,7 +1,7 @@
 // Directos (Fase 7): lo que ve el alumno del completo (sin el enlace de la sala: permiso por columna, migración 0901) y lo
 // que ve el equipo en Panel → Directos (con el enlace y quién entró, por directos_equipo()). Con la sesión.
 import "server-only";
-import { CONFIG_POR_DEFECTO, type ConfigDirectos } from "@/lib/directos/horario";
+import { CONFIG_POR_DEFECTO, ventana, type ConfigDirectos } from "@/lib/directos/horario";
 import { clienteServidor } from "@/lib/supabase/servidor";
 
 export type DirectoAlumno = {
@@ -29,6 +29,17 @@ export async function leerDirectosAlumno(alumnoId: string): Promise<{ directos: 
     })),
     config: { ...CONFIG_POR_DEFECTO, ...((cfg.data ?? {}) as Partial<ConfigDirectos>) },
   };
+}
+
+// El próximo directo (o el que está en vivo) para Inicio y Comunidad: sin el enlace de la sala. El Club no lee
+// directos (RLS), así que le sale null.
+export type DirectoProximo = Pick<DirectoAlumno, "id" | "titulo" | "tipo" | "inicio" | "duracion_min">;
+export async function leerProximoDirecto(): Promise<DirectoProximo | null> {
+  const supabase = await clienteServidor();
+  const desde = new Date(Date.now() - 6 * 3_600_000).toISOString();
+  const { data, error } = await supabase.from("directos").select("id, titulo, tipo, inicio, duracion_min").gt("inicio", desde).order("inicio").limit(6);
+  if (error) throw new Error(`No se pudo leer el próximo directo: ${error.message}`);
+  return ((data ?? []) as DirectoProximo[]).find((d) => ventana(d.inicio, d.duracion_min) !== "terminado") ?? null;
 }
 
 export type DirectoEquipo = {

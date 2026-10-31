@@ -2,7 +2,7 @@
 // árbol, clase destacada de Inicio, limpieza de HTML de la IA y los arreglos de las diferencias de A1.
 import { describe, expect, it } from "vitest";
 import { contarFiltros, filtrarArbol, type ModuloArbol } from "../contenido/arbol";
-import { elegirDestacada } from "../contenido/inicio";
+import { bienvenida, elegirDestacada, ESTADO_ENTREGABLE, faltan, miniRanking } from "../contenido/inicio";
 import { aperturaSimulada, catalogoSimulado, hoySimulado, leerSimulacion } from "../contenido/simular";
 import type { Catalogo } from "../contenido/catalogo";
 import { diferenciasTexto, ladoDe } from "../ia/diferencias";
@@ -143,5 +143,29 @@ describe("diferencias de A1: resaltado seguido", () => {
   it("lo igual sigue sin marcar", () => {
     const nuevo = ladoDe(diferenciasTexto("Abre la terminal.", "Abre la terminal ahora."), "nuevo");
     expect(nuevo.map((t) => [t.tipo, t.texto])).toEqual([["igual", "Abre la terminal"], ["mas", " ahora"], ["igual", "."]]);
+  });
+});
+
+describe("Inicio · Esta semana (cierre del alumno)", () => {
+  it("saludo según «Mago / Maga»; neutro si no eligió", () => {
+    expect(bienvenida("femenino")).toBe("Bienvenida a");
+    expect(bienvenida("masculino")).toBe("Bienvenido a");
+    expect(bienvenida(null)).toBe("Te damos la bienvenida a");
+  });
+  it("mini ranking: top 5 y, si no está, su fila al final", () => {
+    const filas = Array.from({ length: 8 }, (_, i) => ({ puesto: i + 1, soy_yo: i === 6 }));
+    expect(miniRanking(filas).map((f) => f.puesto)).toEqual([1, 2, 3, 4, 5, 7]);
+    const dentro = filas.map((f) => ({ ...f, soy_yo: f.puesto === 2 }));
+    expect(miniRanking(dentro).map((f) => f.puesto)).toEqual([1, 2, 3, 4, 5]);
+    expect(miniRanking([])).toEqual([]);
+  });
+  it("cuenta atrás: días, horas y minutos, nunca negativa", () => {
+    const ahora = new Date("2026-11-02T10:00:00Z");
+    expect(faltan(new Date("2026-11-03T13:27:30Z"), ahora)).toEqual({ dias: 1, horas: 3, min: 27 });
+    expect(faltan(new Date("2026-11-01T10:00:00Z"), ahora)).toEqual({ dias: 0, horas: 0, min: 0 });
+  });
+  it("cada estado del entregable tiene texto y color", () => {
+    expect(ESTADO_ENTREGABLE.aprobado).toEqual({ texto: "Aprobado", color: "verde" });
+    expect(ESTADO_ENTREGABLE.a_corregir.color).toBe("rojo");
   });
 });

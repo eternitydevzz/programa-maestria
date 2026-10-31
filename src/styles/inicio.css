@@ -87,6 +87,7 @@
 .inicio .ranking li small { margin-left: auto; color: var(--muted); font-size: 12px; }
 .inicio .ranking li.yo { background: rgba(0, 112, 248, .12); border: 1px solid rgba(77, 163, 255, .4); }
 .inicio .estado { display: flex; align-items: center; gap: 8px; }
+.inicio .estado .fecha-ent { color: var(--muted); font-size: 13px; }
 
 /* Aviso «Nueva clase» abajo a la derecha, como el «New video» de la Biblioteca (base.css .nuevo) */
 .inicio .nuevo { position: fixed; right: 20px; bottom: 20px; z-index: 45; width: 300px; border-radius: 20px; padding: 12px;

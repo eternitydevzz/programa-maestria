@@ -19,6 +19,25 @@ export async function leerMisEntregables(alumnoId: string, claseId: string): Pro
   return (data ?? []) as MiEntregable[];
 }
 
+// Su último entregable para Inicio (§7.3): estado y clase, con el enlace a la clase
+export type UltimoEntregable = { estado: EstadoEntregable; creado_en: string; clase: { num: string; titulo: string; codigo: string; slug: string } | null };
+export async function leerUltimoEntregable(alumnoId: string): Promise<UltimoEntregable | null> {
+  const supabase = await clienteServidor();
+  const { data, error } = await supabase
+    .from("entregables")
+    .select("estado, creado_en, clases(num, titulo, modulos(codigo, slug))")
+    .eq("alumno_id", alumnoId)
+    .order("creado_en", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  if (error) throw new Error(`No se pudo leer tu último entregable: ${error.message}`);
+  if (!data) return null;
+  type F = { estado: EstadoEntregable; creado_en: string; clases: { num: string; titulo: string; modulos: { codigo: string; slug: string } | null } | null };
+  const f = data as unknown as F;
+  const c = f.clases;
+  return { estado: f.estado, creado_en: f.creado_en, clase: c && c.modulos ? { num: c.num, titulo: c.titulo, codigo: c.modulos.codigo, slug: c.modulos.slug } : null };
+}
+
 export type FilaBandeja = {
   id: string;
   estado: EstadoEntregable;
