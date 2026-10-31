@@ -25,8 +25,8 @@ export async function leerResumen(): Promise<{
   if (cifras.error) throw new Error(`No se pudo leer el resumen: ${cifras.error.message}`);
   const c = cifras.data as Record<string, number | string | null>;
   // El mismo «mundo» que las cifras: el admin de prueba ve las suscripciones de prueba
-  const { data: yo } = await supabase.auth.getUser();
-  const { data: miPerfil } = await supabase.from("perfiles").select("es_prueba").eq("id", yo.user?.id ?? "").maybeSingle();
+  const { data: yo } = await supabase.auth.getClaims(); // JWT verificado en local (ver usuarioActual)
+  const { data: miPerfil } = await supabase.from("perfiles").select("es_prueba").eq("id", yo?.claims?.sub ?? "").maybeSingle();
   const filas = ((subs.data ?? []) as unknown as (Omit<FilaSuscripcion, "cancela_al_final"> & { perfiles: { estado: string; es_prueba: boolean } })[])
     .filter((s) => s.perfiles.es_prueba === Boolean(miPerfil?.es_prueba))
     .map((s) => ({ ...s, cancela_al_final: s.perfiles.estado === "cancela_al_final" }));

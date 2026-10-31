@@ -32,9 +32,12 @@ const COLUMNAS = "id, nombre, email, rol, plan, estado, fecha_alta, acceso_hasta
 export const usuarioActual = cache(async (): Promise<Perfil | null> => {
   await connection(); // la sesión es de cada petición: nada de esto se prerenderiza (Cache Components)
   const supabase = await clienteServidor();
-  const { data: auth } = await supabase.auth.getUser();
-  if (!auth.user) return null;
-  const { data } = await supabase.from("perfiles").select(COLUMNAS).eq("id", auth.user.id).maybeSingle();
+  // getClaims() verifica la firma del JWT en local (claves ES256 del proyecto, JWKS en caché): ahorra la llamada de red
+  // de getUser() en cada página (1 nov, velocidad del menú). Si la cuenta se borra o se pausa lo dice la fila de perfiles.
+  const { data: auth } = await supabase.auth.getClaims();
+  const id = auth?.claims?.sub;
+  if (!id) return null;
+  const { data } = await supabase.from("perfiles").select(COLUMNAS).eq("id", id).maybeSingle();
   return (data as Perfil | null) ?? null;
 });
 
