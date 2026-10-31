@@ -50,7 +50,11 @@ export async function salir(): Promise<void> {
 // Solicitar acceso: crea la solicitud sin verificar y manda el código (email 19) al momento --------
 const esquemaSolicitud = z.object({ nombre: v.nombre, email: v.email, whatsapp: v.whatsapp });
 
-export async function solicitarAcceso(_: unknown, form: FormData): Promise<Resultado<{ solicitudId: string; email: string }>> {
+// Si el email ya tiene cuenta no se dice (L4, Cristian 31 oct: «como todos los SaaS»): le llega el enlace de acceso
+// (el de recuperar la contraseña) y la pantalla responde «Si tienes una cuenta, te llegará el acceso por email».
+export type RespuestaSolicitud = { solicitudId: string; email: string } | { revisaEmail: true };
+
+export async function solicitarAcceso(_: unknown, form: FormData): Promise<Resultado<RespuestaSolicitud>> {
   if (v.pareceBot(form.get("web"), form.get("t"))) return fallo("bot", "No hemos podido enviar tu solicitud. Espera unos segundos y vuelve a intentarlo.");
   const datos = esquemaSolicitud.safeParse({ nombre: form.get("nombre"), email: form.get("email"), whatsapp: form.get("whatsapp") ?? "" });
   if (!datos.success) return fallo("datos", datos.error.issues[0]?.message ?? "Revisa los datos.");
@@ -61,7 +65,12 @@ export async function solicitarAcceso(_: unknown, form: FormData): Promise<Resul
 
   const { nombre, email, whatsapp } = datos.data;
   const { data: cuenta } = await admin.from("perfiles").select("id").eq("email", email).maybeSingle();
-  if (cuenta) return fallo("ya_tienes_cuenta", "Ya tienes una cuenta con este email. Entra o recupera tu contraseña.");
+  if (cuenta) {
+    const supabase = await clienteServidor();
+    const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: `${entorno().SITE_URL}/crear-clave` });
+    if (error) console.error(JSON.stringify({ accion: "solicitarAcceso", paso: "enlace_cuenta", error: error.message }));
+    return { ok: true, datos: { revisaEmail: true } };
+  }
 
   const { data: abierta } = await admin.from("solicitudes").select("id, estado").eq("email", email).in("estado", ["sin_verificar", "pendiente"]).maybeSingle();
   if (abierta?.estado === "pendiente") return fallo("ya_pedida", "Tu solicitud ya está en revisión. Te escribimos al email cuando esté aprobada.");

@@ -42,10 +42,10 @@
 .z-planes .publica-pie { margin-top: 40px; display: flex; gap: 18px; justify-content: center; color: var(--muted); font-size: 13px; }
 @media (max-width: 820px) { .z-planes .planes-rejilla { grid-template-columns: 1fr; } .z-planes .plan { padding: 22px 18px; border-radius: 24px; } }
 
-/* Acceso pausado o vencido (layout de la plataforma): copiado de maquetas/pausado.html (§7.1) */
+/* Acceso pausado o vencido (/pausado, página aparte): copiado de maquetas/pausado.html (§7.1) */
 .pausado { max-width: 539px; margin: 12px auto 0; }
 .pausado .caja { border-radius: 28px; padding: 28px 26px; display: grid; gap: 14px; }
-.pausado h2 { font-size: 26px; letter-spacing: -.025em; line-height: 1.15; }
+.pausado h1, .pausado h2 { font-size: 26px; letter-spacing: -.025em; line-height: 1.15; }
 .pausado p { color: var(--muted); }
 .pausado .btn, .pausado .btn-sec { width: 100%; padding: 13px; font-size: 15px; }
 .pausado .panel-aviso { width: auto; }

@@ -59,7 +59,17 @@ export function FormSolicitar() {
   useEffect(() => {
     if (abiertoEn.current) abiertoEn.current.value = String(Date.now());
   }, []);
-  if (r?.ok) return <FormCodigo solicitudId={r.datos.solicitudId} email={r.datos.email} />;
+  if (r?.ok && "revisaEmail" in r.datos) {
+    // El email ya tiene cuenta: no se dice (L4); le llega el enlace de acceso
+    return (
+      <div className="login-ok" role="status">
+        <strong>Revisa tu email</strong>
+        <p>Si tienes una cuenta, te llegará el acceso por email.</p>
+        <Link href="/login">← Volver a entrar</Link>
+      </div>
+    );
+  }
+  if (r?.ok && "solicitudId" in r.datos) return <FormCodigo solicitudId={r.datos.solicitudId} email={r.datos.email} />;
   return (
     <form className="login-form" action={accion}>
       <input type="hidden" name="t" ref={abiertoEn} defaultValue="" />
