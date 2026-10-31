@@ -17,7 +17,7 @@ import type { ArchivoClase, ClaseLista, ModuloTarjeta, RecursoRel, SkillClase } 
 
 // «Sigue leyendo» abre /recursos/[slug], que llega en la Fase 6 (Biblioteca). Hasta entonces el bloque no sale,
 // como cualquier bloque vacío, para no llevar a nadie a una página que no existe (Cristian, 30 oct).
-const RECURSOS_LISTOS = false;
+const RECURSOS_LISTOS = true; // Fase 6 · A3b: /recursos/[slug] ya existe
 
 type Props = {
   modulo: ModuloTarjeta;

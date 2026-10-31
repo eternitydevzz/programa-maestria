@@ -1,35 +1,29 @@
 "use client";
-// Chat de Maestro: portada con sugerencias, conversación en streaming y caja para escribir.
+// Chat de Maestro (Fase 6 · A3a), como maquetas/maestro.html: contador de usos de IA del día, saludo con las cifras
+// reales del plan, respuestas con su origen («Respuesta rápida · no gasta tus usos» o «IA · usó 1 de tus usos de hoy»),
+// 👍 / 👎, «No me sirve, pregúntale a la IA» y el aviso de límite (en el Club, con el popup de subir de plan).
 import Link from "next/link";
-import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
-import { Icon, type NombreIcono } from "@/components/Icon";
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { Icon } from "@/components/Icon";
+import { useSubirPlan } from "@/components/planes/PopupSubirPlan";
+import { BarraProgreso } from "@/components/ui/BarraProgreso";
+import { valorarRespuesta } from "@/lib/acciones/maestro";
 
-type Turno = { role: "user" | "assistant"; content: string; error?: boolean };
+type Fuente = "guardada" | "ia" | "limite" | "sin_ia";
+type Turno = { role: "user" | "assistant"; content: string; error?: boolean; fuente?: Fuente; pregunta?: string; voto?: boolean };
+type Props = { nombre: string; club: boolean; modulos: number; clases: number; usos: { quedan: number; limite: number } };
 
-const SUGERENCIAS: { icono: NombreIcono; texto: string }[] = [
-  { icono: "classroom", texto: "¿Qué tengo que entregar esta semana?" },
-  { icono: "sistemas", texto: "¿Cuándo veo n8n y qué me llevo de ese módulo?" },
-  { icono: "buscar", texto: "Resúmeme M04 en 5 puntos" },
-  { icono: "trofeo", texto: "¿Qué sistema me sirve para vender webs a negocios?" },
-];
+const SUGERENCIAS = ["¿Qué tengo que hacer esta semana?", "Resúmeme M04 en 5 puntos", "¿Qué stack elijo en M13?"];
 
-// Negritas (**texto**), cursivas (*texto*) y códigos de módulo (M04, B01) convertidos en enlaces,
-// también dentro de negritas y cursivas
+// Negritas (**texto**), énfasis (*texto*, en color: sin cursiva) y códigos de módulo (M04, B01) convertidos en enlaces
 function Enlinea({ texto }: { texto: string }) {
   const partes = texto.split(/(\*\*[^*]+\*\*|\*[^*\s][^*]*\*|\b[MB]\d{2}\b)/g);
   return (
     <>
       {partes.map((p, i) => {
         if (p.length > 4 && p.startsWith("**") && p.endsWith("**")) return <strong key={i}><Enlinea texto={p.slice(2, -2)} /></strong>;
-        if (p.length > 2 && p.startsWith("*") && p.endsWith("*")) return <span key={i} className="enfasis"><Enlinea texto={p.slice(1, -1)} /></span>; // sin cursiva: énfasis en color
-        if (/^[MB]\d{2}$/.test(p)) {
-          const href = p.startsWith("B") ? "/calendario" : `/classroom/${p.toLowerCase()}`;
-          return (
-            <Link key={i} href={href} className="ref-modulo">
-              {p}
-            </Link>
-          );
-        }
+        if (p.length > 2 && p.startsWith("*") && p.endsWith("*")) return <span key={i} className="enfasis"><Enlinea texto={p.slice(1, -1)} /></span>;
+        if (/^[MB]\d{2}$/.test(p)) return <Link key={i} href={p.startsWith("B") ? "/calendario" : `/classroom/${p.toLowerCase()}`} className="ref-modulo">{p}</Link>;
         return p;
       })}
     </>
@@ -46,10 +40,7 @@ function Respuesta({ texto }: { texto: string }) {
   };
   for (const linea of texto.split("\n")) {
     const item = linea.match(/^\s*(?:[-*•]|\d+[.)])\s+(.*)/);
-    if (item) {
-      lista.push(item[1]);
-      continue;
-    }
+    if (item) { lista.push(item[1]); continue; }
     cerrarLista();
     const limpia = linea.replace(/^#+\s*/, "").trim();
     if (limpia) bloques.push(<p key={`p${bloques.length}`}><Enlinea texto={limpia} /></p>);
@@ -58,45 +49,41 @@ function Respuesta({ texto }: { texto: string }) {
   return <>{bloques}</>;
 }
 
-function Orbe({ chico }: { chico?: boolean }) {
-  return (
-    <span className={`orbe${chico ? " chico" : ""}`} aria-hidden="true">
-      <i />
-    </span>
-  );
-}
+const Avatar = () => <span className="m-av" aria-hidden="true"><Icon nombre="maestro" /></span>;
 
-export function Maestro() {
+export function Maestro({ nombre, club, modulos, clases, usos: inicial }: Props) {
   const [turnos, setTurnos] = useState<Turno[]>([]);
   const [texto, setTexto] = useState("");
   const [pensando, setPensando] = useState(false);
+  const [usos, setUsos] = useState(inicial);
   const finRef = useRef<HTMLDivElement>(null);
+  const { abrir } = useSubirPlan();
 
   useEffect(() => {
-    finRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+    if (turnos.length) finRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
   }, [turnos]);
 
-  const preguntar = async (pregunta: string) => {
+  const preguntar = async (pregunta: string, forzarIA = false) => {
     const limpia = pregunta.trim();
     if (!limpia || pensando) return;
-    const historial: Turno[] = [...turnos.filter((t) => !t.error), { role: "user", content: limpia }];
+    // «No me sirve…»: repite la última pregunta sin su respuesta guardada
+    const previos = turnos.filter((t) => !t.error && t.fuente !== "limite" && t.fuente !== "sin_ia");
+    const historial: Turno[] = forzarIA ? previos.slice(0, -1) : [...previos, { role: "user", content: limpia }];
     setTurnos([...historial, { role: "assistant", content: "" }]);
     setTexto("");
     setPensando(true);
-
-    const escribir = (contenido: string, error = false) =>
-      setTurnos((actual) => [...actual.slice(0, -1), { role: "assistant", content: contenido, error }]);
-
+    const escribir = (t: Partial<Turno>) => setTurnos((a) => [...a.slice(0, -1), { ...a[a.length - 1], role: "assistant", ...t }]);
     try {
       const res = await fetch("/api/maestro", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: historial.map(({ role, content }) => ({ role, content })) }),
+        body: JSON.stringify({ messages: historial.map(({ role, content }) => ({ role, content })), forzarIA }),
       });
-      if (!res.ok || !res.body) {
-        escribir(await res.text().catch(() => "Maestro no pudo responder."), true);
-        return;
-      }
+      if (!res.ok || !res.body) return escribir({ content: await res.text().catch(() => "Maestro no pudo responder."), error: true });
+      const fuente = (res.headers.get("X-Fuente") ?? "ia") as Fuente;
+      const preguntaId = res.headers.get("X-Pregunta") ?? undefined;
+      const restantes = res.headers.get("X-Usos-Restantes");
+      if (restantes !== null) setUsos((u) => ({ ...u, quedan: Math.max(0, Number(restantes) || 0) }));
       const lector = res.body.getReader();
       const decodificador = new TextDecoder();
       let acumulado = "";
@@ -104,92 +91,84 @@ export function Maestro() {
         const { done, value } = await lector.read();
         if (done) break;
         acumulado += decodificador.decode(value, { stream: true });
-        escribir(acumulado);
+        escribir({ content: acumulado, fuente, pregunta: preguntaId });
       }
-      if (!acumulado.trim()) escribir("Maestro no devolvió respuesta. Prueba de nuevo.", true);
+      if (!acumulado.trim()) escribir({ content: "Maestro no devolvió respuesta. Prueba de nuevo.", error: true });
     } catch {
-      escribir("Sin conexión con Maestro. Revisa que el servidor esté encendido.", true);
+      escribir({ content: "Sin conexión con Maestro. Revisa tu internet y prueba de nuevo.", error: true });
     } finally {
       setPensando(false);
     }
   };
 
-  const enviar = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    void preguntar(texto);
+  const votar = async (i: number, util: boolean) => {
+    const t = turnos[i];
+    if (!t.pregunta || t.voto === util) return;
+    setTurnos((a) => a.map((x, j) => (j === i ? { ...x, voto: util } : x)));
+    const r = await valorarRespuesta(t.pregunta, util).catch(() => null);
+    if (!r?.ok) setTurnos((a) => a.map((x, j) => (j === i ? { ...x, voto: t.voto } : x)));
   };
-  const alTeclear = (e: KeyboardEvent<HTMLTextAreaElement>) => {
-    if (e.key === "Enter" && !e.shiftKey) {
-      e.preventDefault();
-      void preguntar(texto);
-    }
-  };
+
+  const enviar = (e: FormEvent<HTMLFormElement>) => { e.preventDefault(); void preguntar(texto); };
+  const ultimaPregunta = [...turnos].reverse().find((t) => t.role === "user")?.content ?? "";
 
   return (
-    <div className="maestro">
-      {turnos.length === 0 ? (
-        <section className="maestro-portada aparece">
-          <Orbe />
-          <span className="mono">Herramientas IA · Tutor del programa</span>
-          <h2>
-            Hola Jose, soy <span className="degradado">Maestro</span>
-          </h2>
-          <p>Conozco los 17 módulos, las 206 clases, los activos y los sistemas. Pregúntame qué te toca, qué entregar o dónde ver algo.</p>
-          <div className="sugerencias">
-            {SUGERENCIAS.map((s, i) => (
-              <button key={s.texto} type="button" className="sugerencia glass aparece" style={{ animationDelay: `${120 + i * 60}ms` }} onClick={() => preguntar(s.texto)}>
-                <i>
-                  <Icon nombre={s.icono} />
-                </i>
-                <span>{s.texto}</span>
-                <Icon nombre="derecha" className="flecha" />
-              </button>
-            ))}
-          </div>
-        </section>
-      ) : (
-        <section className="conversacion" aria-live="polite">
-          <div className="conv-cab">
-            <span>
-              <Orbe chico /> Maestro
-            </span>
-            <button type="button" className="btn-sec" onClick={() => setTurnos([])} disabled={pensando}>
-              Nueva conversación
-            </button>
-          </div>
-          {turnos.map((t, i) =>
-            t.role === "user" ? (
-              <div key={i} className="burbuja yo">
-                {t.content}
-              </div>
-            ) : (
-              <div key={i} className={`respuesta${t.error ? " error" : ""}`}>
-                <Orbe chico />
-                <div className="respuesta-txt">
-                  {t.content ? <Respuesta texto={t.content} /> : <span className="escribiendo" aria-label="Maestro está pensando"><i /><i /><i /></span>}
-                </div>
-              </div>
-            ),
-          )}
-          <div ref={finRef} />
-        </section>
-      )}
+    <div className="chat">
+      <div className="tit"><div><span className="mono">Herramientas IA</span><h1>Maestro</h1></div></div>
+      <div className="contador glass">
+        <span>Te quedan <b>{usos.quedan} de {usos.limite}</b> usos de IA hoy</span>
+        <BarraProgreso valor={usos.limite ? (usos.quedan / usos.limite) * 100 : 0} etiqueta="Usos de IA que te quedan hoy" />
+      </div>
 
-      <form className="maestro-caja glass" onSubmit={enviar}>
-        <textarea
-          value={texto}
-          onChange={(e) => setTexto(e.target.value)}
-          onKeyDown={alTeclear}
-          placeholder="Pregúntale a Maestro…"
-          rows={1}
-          maxLength={4000}
-          aria-label="Tu pregunta"
-        />
-        <button type="submit" className="enviar" disabled={pensando || !texto.trim()} aria-label="Enviar">
-          <Icon nombre="enviar" />
-        </button>
+      <div className="msg">
+        <Avatar />
+        <div className="burbuja glass">
+          <div>Hola, {nombre}. Conozco los {modulos} módulos, las {clases} clases de tu plan y los Sistemas. Pregúntame lo que necesites de las clases.</div>
+          <div className="sugeridas">
+            {SUGERENCIAS.map((s) => <button key={s} type="button" disabled={pensando} onClick={() => preguntar(s)}>{s}</button>)}
+          </div>
+        </div>
+      </div>
+
+      {turnos.map((t, i) => {
+        if (t.role === "user") return <div key={i} className="msg yo"><span className="yo-av" aria-hidden="true">{nombre.slice(0, 1).toUpperCase()}</span><div className="burbuja">{t.content}</div></div>;
+        if (t.fuente === "limite")
+          return (
+            <div key={i} className="limite" role="status">
+              Te quedan 0 de {usos.limite} usos de IA hoy. Maestro sigue respondiendo con respuestas guardadas.{" "}
+              {club && <button type="button" className="enlace" onClick={() => abrir("10 usos de Maestro al día")}>En el programa completo tienes 10 al día →</button>}
+            </div>
+          );
+        const ultima = i === turnos.length - 1;
+        return (
+          <div key={i} className={`msg${t.error ? " error" : ""}`}>
+            <Avatar />
+            <div className="burbuja glass">
+              {t.fuente === "guardada" && <span className="tipo verde rapida">Respuesta rápida · no gasta tus usos</span>}
+              {t.fuente === "ia" && <span className="tipo gris rapida">IA · usó 1 de tus usos de hoy</span>}
+              {t.content ? <div className="respuesta-txt"><Respuesta texto={t.content} /></div> : <span className="escribiendo" aria-label="Maestro está pensando"><i /><i /><i /></span>}
+              {t.pregunta && t.content && !(ultima && pensando) && (
+                <div className="votos">
+                  <button type="button" aria-pressed={t.voto === true} aria-label="Me sirve" onClick={() => votar(i, true)}>👍</button>
+                  <button type="button" aria-pressed={t.voto === false} aria-label="No me sirve" onClick={() => votar(i, false)}>👎</button>
+                  {t.fuente === "guardada" && ultima && (
+                    <button type="button" className="enlace" disabled={pensando} onClick={() => preguntar(ultimaPregunta, true)}>No me sirve, pregúntale a la IA</button>
+                  )}
+                </div>
+              )}
+            </div>
+          </div>
+        );
+      })}
+      <div ref={finRef} />
+
+      <form className="escribir glass" onSubmit={enviar}>
+        <input value={texto} onChange={(e) => setTexto(e.target.value)} maxLength={4000} placeholder="Pregúntale a Maestro sobre tus clases…" aria-label="Tu pregunta" />
+        <button type="submit" className="btn" disabled={pensando || !texto.trim()}>Enviar</button>
       </form>
-      <p className="maestro-nota">Maestro usa IA (Claude) y puede equivocarse. Para dudas de tu caso, llévalas al directo del viernes.</p>
+      <p className="aviso-ia">
+        Maestro usa IA (Claude) y puede equivocarse. Para dudas de tu caso, {club ? "agenda una llamada" : "llévalas al directo"}. Tus preguntas nos ayudan a mejorar las respuestas.
+      </p>
     </div>
   );
 }

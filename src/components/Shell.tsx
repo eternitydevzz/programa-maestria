@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense, useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import { Icon, type NombreIcono } from "@/components/Icon";
+import { Buscador } from "@/components/buscar/Buscador";
 import { Campanita } from "@/components/notificaciones/Campanita";
 import { ProveedorSubirPlan, useSubirPlan } from "@/components/planes/PopupSubirPlan";
 import { salir } from "@/lib/acciones/acceso";
@@ -27,6 +28,7 @@ const PANEL: (Item & { roles: Rol[] })[] = [
   { href: "/admin/alumnos", label: "Alumnos", icono: "usuario", roles: ["admin", "revisor"] },
   { href: "/admin/solicitudes", label: "Solicitudes", icono: "usuario", roles: ["admin"] },
   { href: "/admin/contenido", label: "Contenido", icono: "libro", roles: ["editor", "admin"] },
+  { href: "/admin/respuestas", label: "Respuestas", icono: "maestro", roles: ["editor", "admin"] },
   { href: "/admin/entregables", label: "Entregables", icono: "check", roles: ["revisor", "admin"] },
   { href: "/admin/equipo", label: "Equipo", icono: "escudo", roles: ["admin"] },
   { href: "/admin/anuncios", label: "Anuncios", icono: "megafono", roles: ["admin"] },
@@ -78,6 +80,30 @@ const useActual = () => {
   return { ruta, actual: TODOS.find((i) => ruta.startsWith(i.href)) };
 };
 
+// Biblioteca (maqueta marca.js): grupo plegable con sus 10 secciones; abierto dentro de la Biblioteca y sus fichas
+const SECCIONES_BIBLIOTECA: [string, string][] = [
+  ["rutas", "Rutas"], ["clases", "Clases en vídeo"], ["guias", "Guías PDF"], ["rapidas", "Guías rápidas"], ["prompts", "Prompts"],
+  ["skills", "Skills y plugins"], ["mcp", "MCP"], ["herramientas", "Herramientas"], ["posts", "De mis posts"], ["repos", "Mapa de repos"],
+];
+function MenuBiblioteca({ onNavegar }: { onNavegar: () => void }) {
+  const ruta = usePathname();
+  const dentro = ruta.startsWith("/biblioteca") || ruta.startsWith("/recursos");
+  return (
+    <details className="m-desp" open={dentro || undefined}>
+      <summary className={`m-item${dentro ? " activo" : ""}`}>
+        <Icon nombre="libro" />
+        <span>Biblioteca</span>
+        <span className="flecha"><Icon nombre="abajo" /></span>
+      </summary>
+      <div className="m-sub">
+        {SECCIONES_BIBLIOTECA.map(([id, texto]) => (
+          <Link key={id} href={`/biblioteca#${id}`} onClick={onNavegar}>{texto}</Link>
+        ))}
+      </div>
+    </details>
+  );
+}
+
 function Navegacion({ onNavegar, activa, club, rol, enPanel }: { onNavegar: () => void; activa?: string; club: boolean; rol?: Rol | null; enPanel?: boolean }) {
   const delPanel = PANEL.filter((i) => rol && i.roles.includes(rol));
   if (enPanel)
@@ -96,6 +122,7 @@ function Navegacion({ onNavegar, activa, club, rol, enPanel }: { onNavegar: () =
       {PRINCIPAL.map((item) => (
         <MenuItem key={item.href} item={item} activo={activa === item.href} club={club} onClick={onNavegar} />
       ))}
+      <MenuBiblioteca onNavegar={onNavegar} />
       <div className="m-etq">Herramientas IA</div>
       {HERRAMIENTAS.map((item) => (
         <MenuItem key={item.href} item={item} activo={activa === item.href} club={club} onClick={onNavegar} />
@@ -244,6 +271,9 @@ function Marco({ children, avance, usuario }: { children: ReactNode; avance: Rea
             </Suspense>
           </h1>
           <div className="der">
+            <Suspense fallback={null}>
+              <Buscador />
+            </Suspense>
             <Suspense fallback={null}>
               <Campanita />
             </Suspense>

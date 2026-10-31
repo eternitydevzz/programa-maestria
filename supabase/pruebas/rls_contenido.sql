@@ -112,5 +112,76 @@ select pg_temp.ok(public.deshacer_publicar_modulo((select id from public.modulos
   '«Deshacer» no toca una clase de otro módulo aunque se la pasen');
 select pg_temp.yo_mismo();
 
+-- =============================================================================================
+-- A3a (Fase 6 · Maestro): respuestas guardadas según el plan y el drip, usos del día y 👍 / 👎
+-- (cada llamada que cambia algo en su propia sentencia)
+select pg_temp.yo_mismo();
+insert into public.respuestas_guardadas (pregunta, respuesta, clase_id, origen, estado) values
+  ('¿Cómo creo mi primera app con IA paso a paso?', 'R abierta', (select m01_01 from ids), 'equipo', 'publicada'),
+  ('¿Cuál es el truco secreto del episodio del completo?', 'R solo completo', (select m01_08 from ids), 'equipo', 'publicada'),
+  ('¿Qué reglas tiene el pacto del alumno del programa?', 'R semana 2', (select m02_01 from ids), 'equipo', 'publicada'),
+  ('¿Esta pregunta está todavía en borrador sin publicar?', 'R borrador', (select m01_01 from ids), 'ia_clase', 'borrador');
+
+select pg_temp.como('00000000-0000-0000-0000-00000000000a');
+select pg_temp.ok((select respuesta from public.buscar_respuesta_guardada('como creo mi primera app con ia paso a paso')) = 'R abierta', 'Maestro: el Club encuentra una respuesta guardada de una clase abierta (sin tildes ni signos)');
+select pg_temp.ok(not exists (select 1 from public.buscar_respuesta_guardada('¿Cuál es el truco secreto del episodio del completo?')), 'Maestro: al Club NO le sale una respuesta de un episodio «solo completo»');
+select pg_temp.ok(not exists (select 1 from public.buscar_respuesta_guardada('¿Qué reglas tiene el pacto del alumno del programa?')), 'Maestro: al Club NO le sale una respuesta de un módulo que aún no se le ha abierto');
+select pg_temp.ok(not exists (select 1 from public.buscar_respuesta_guardada('¿Esta pregunta está todavía en borrador sin publicar?')), 'Maestro: un borrador no sale');
+select pg_temp.ok(not exists (select 1 from public.buscar_respuesta_guardada('xyz qwerty zzz')), 'Maestro: una pregunta que no se parece a nada no saca respuesta (umbral)');
+select pg_temp.ok((select limite from public.usos_maestro_hoy()) = 2 and (select usados from public.usos_maestro_hoy()) = 0, 'Maestro: el Club tiene 2 usos de IA al día y lleva 0');
+select pg_temp.ok(public.consumir_mensaje_maestro() = 1, 'Maestro: el 1.º uso del Club deja 1');
+select pg_temp.ok(public.consumir_mensaje_maestro() = 0, 'Maestro: el 2.º deja 0');
+select pg_temp.ok(public.consumir_mensaje_maestro() = -1, 'Maestro: el 3.º del día se rechaza (-1)');
+select pg_temp.ok((select usados from public.usos_maestro_hoy()) = 2, 'Maestro: el rechazado no cuenta (siguen 2 usados)');
+select pg_temp.ok((select respuesta from public.buscar_respuesta_guardada('como creo mi primera app con ia paso a paso')) = 'R abierta', 'Maestro: con los usos gastados, las respuestas guardadas siguen saliendo');
+
+select pg_temp.como('00000000-0000-0000-0000-00000000000b');
+select pg_temp.ok((select respuesta from public.buscar_respuesta_guardada('¿Cuál es el truco secreto del episodio del completo?')) = 'R solo completo', 'Maestro: al completo sí le sale la del episodio «solo completo»');
+select pg_temp.ok(public.consumir_mensaje_maestro() = 9, 'Maestro: el completo tiene 10 al día (el 1.º deja 9)');
+
+select pg_temp.como('00000000-0000-0000-0000-00000000000c');
+select pg_temp.falla($$select public.consumir_mensaje_maestro()$$, 'Maestro: un alumno pausado no puede gastar usos');
+select pg_temp.ok(not exists (select 1 from public.buscar_respuesta_guardada('como creo mi primera app con ia paso a paso')), 'Maestro: un alumno pausado no recibe respuestas guardadas');
+
+-- 👍 / 👎
+select pg_temp.yo_mismo();
+insert into public.preguntas_maestro (id, alumno_id, pregunta, fuente, respuesta_guardada_id) values
+  ('00000000-0000-0000-0000-0000000000a1', '00000000-0000-0000-0000-00000000000a', 'p', 'texto', (select id from public.respuestas_guardadas where respuesta = 'R abierta'));
+select pg_temp.como('00000000-0000-0000-0000-00000000000b');
+select pg_temp.falla($$select public.valorar_respuesta('00000000-0000-0000-0000-0000000000a1', true)$$, 'Maestro: nadie puede votar la pregunta de otro');
+select pg_temp.como('00000000-0000-0000-0000-00000000000a');
+select public.valorar_respuesta('00000000-0000-0000-0000-0000000000a1', true);
+select pg_temp.yo_mismo();
+select pg_temp.ok((select util_si from public.respuestas_guardadas where respuesta = 'R abierta') = 1
+  and (select util from public.preguntas_maestro where id = '00000000-0000-0000-0000-0000000000a1'), 'Maestro: 👍 queda en la pregunta y suma a la respuesta guardada');
+select pg_temp.como('00000000-0000-0000-0000-00000000000a');
+select public.valorar_respuesta('00000000-0000-0000-0000-0000000000a1', false);
+select pg_temp.yo_mismo();
+select pg_temp.ok((select util_si = 0 and util_no = 1 from public.respuestas_guardadas where respuesta = 'R abierta'), 'Maestro: cambiar a 👎 resta el 👍 y suma el 👎');
+
+-- =============================================================================================
+-- A3b (Fase 6 · buscador global): buscar() respeta clase_visible, el acceso y los Sistemas del completo
+select pg_temp.yo_mismo();
+update public.clases_contenido set transcripcion = 'Hoy hablamos del zorroabierto en la clase.' where clase_id = (select m01_01 from ids);
+update public.clases_contenido set transcripcion = 'El secreto del zorrocompleto solo para el completo.' where clase_id = (select m01_08 from ids);
+update public.clases_contenido set transcripcion = 'El zorrosemana llega en la semana dos.' where clase_id = (select m02_01 from ids);
+insert into public.recursos (tipo, slug, titulo, tema, datos) values ('Guía rápida', 'prueba-zorrobiblioteca', 'Guía zorrobiblioteca de prueba', 'Prueba', '{}');
+
+select pg_temp.como('00000000-0000-0000-0000-00000000000a');
+select pg_temp.ok((select count(*) from public.buscar('zorroabierto') where tipo = 'clase') = 1, 'buscar: el Club encuentra una palabra de la transcripción de una clase abierta');
+select pg_temp.ok((select fragmento from public.buscar('zorroabierto') where tipo = 'clase') like '%«zorroabierto»%', 'buscar: con su fragmento y la palabra marcada');
+select pg_temp.ok(not exists (select 1 from public.buscar('zorrocompleto')), 'buscar: al Club NO le sale (ni su fragmento) una clase «solo completo»');
+select pg_temp.ok(not exists (select 1 from public.buscar('zorrosemana')), 'buscar: al Club NO le sale una clase de un módulo aún cerrado');
+select pg_temp.ok((select count(*) from public.buscar('zorrobiblioteca') where tipo = 'recurso') = 1, 'buscar: el Club encuentra los recursos de la Biblioteca');
+select pg_temp.ok(not exists (select 1 from public.buscar('Jarvis OS') where tipo = 'sistema'), 'buscar: al Club NO le salen los Sistemas');
+
+select pg_temp.como('00000000-0000-0000-0000-00000000000b');
+select pg_temp.ok((select count(*) from public.buscar('zorrocompleto') where tipo = 'clase') = 1, 'buscar: al completo sí le sale la clase «solo completo»');
+select pg_temp.ok((select count(*) from public.buscar('Jarvis OS') where tipo = 'sistema') = 1, 'buscar: al completo le salen los Sistemas');
+
+select pg_temp.como('00000000-0000-0000-0000-00000000000c');
+select pg_temp.ok(not exists (select 1 from public.buscar('zorroabierto')) and not exists (select 1 from public.buscar('zorrobiblioteca')), 'buscar: un alumno pausado no encuentra nada');
+select pg_temp.yo_mismo();
+
 select 'RLS contenido: ' || count(*) || ' comprobaciones OK' from resultados;
 rollback;

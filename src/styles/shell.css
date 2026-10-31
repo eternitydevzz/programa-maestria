@@ -91,3 +91,19 @@
 .m-item .cand svg { width: 13px; height: 13px; }
 @media (max-width: 1023px) { .plegar { display: none; } .plegado .contenido { padding-left: 0; } }
 button.m-item { border: 0; background: none; width: 100%; font: inherit; font-size: 13.5px; cursor: pointer; text-align: left; }
+
+/* Biblioteca en el menú: grupo plegable (maqueta marca.css) */
+.m-desp summary { list-style: none; cursor: pointer; }
+.m-desp summary::-webkit-details-marker { display: none; }
+.m-desp .flecha { margin-left: auto; display: grid; }
+.m-desp .flecha svg { width: 14px; height: 14px; transition: transform .2s; }
+.m-desp[open] .flecha svg { transform: rotate(180deg); }
+.m-sub { display: grid; gap: 1px; margin: 2px 0 4px 19px; padding-left: 10px; border-left: 1px solid var(--line); }
+.m-sub a { display: flex; align-items: center; padding: 5px 8px; border-radius: 8px; font-size: 12.5px; color: var(--muted); }
+.m-sub a:hover { background: var(--glass-2); color: var(--ink); }
+.plegado .m-sub, .plegado .m-desp .flecha { display: none; }
+
+/* Cabecera: el título cede sitio a los iconos (buscador, campana, tema…) y se corta con «…» en vez de montarse */
+.cab h1 { flex: 1 1 auto; overflow: hidden; }
+.cab h1, .cab h1 > * { white-space: nowrap; text-overflow: ellipsis; }
+.cab .der { flex: none; }
