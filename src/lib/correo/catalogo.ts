@@ -17,7 +17,7 @@ export const EMAILS: FichaEmail[] = [
   { tipo: 7, nombre: "Bienvenida", obligatorio: false, editable: true, ejemplo: { nombre: "Ana", plan: "membresia" }, variables: ["nombre"] },
   { tipo: 8, nombre: "Bienvenida al programa completo", obligatorio: false, editable: true, ejemplo: { nombre: "Ana", accesoHasta: futuro(180) }, variables: ["nombre"] },
   { tipo: 9, nombre: "Módulo nuevo abierto", obligatorio: false, editable: true, ejemplo: { nombre: "Ana", modulo: "M05 · Ventas con IA", enlace: "/classroom/m05" }, variables: ["nombre", "modulo"] },
-  { tipo: 10, nombre: "Directo en 1 hora", obligatorio: false, editable: false, ejemplo: {}, variables: [] },
+  { tipo: 10, nombre: "Directo en 1 hora", obligatorio: false, editable: true, ejemplo: { nombre: "Ana", titulo: "Preguntas y respuestas", hora: "18:00", zona: "America/Mexico_City" }, variables: ["nombre", "titulo", "hora"] },
   { tipo: 11, nombre: "Entregable revisado", obligatorio: false, editable: true, ejemplo: { nombre: "Ana", clase: "M01 · 06 · Tu primer entregable", aprobado: false, feedback: "Concreta qué sistema le instalarías.", enlace: "/classroom/m01/06#activo" }, variables: ["nombre", "clase"] },
   { tipo: 12, nombre: "Entregable nuevo (al equipo)", obligatorio: false, editable: true, ejemplo: { nombre: "Laura", alumno: "Ana García", clase: "M01 · 06", entregable: "00000000-0000-0000-0000-000000000000" }, variables: ["nombre", "alumno", "clase"] },
   { tipo: 13, nombre: "Te echamos de menos", obligatorio: false, editable: true, ejemplo: { nombre: "Ana" }, variables: ["nombre"] },
@@ -32,7 +32,7 @@ export const EMAILS: FichaEmail[] = [
   { tipo: 22, nombre: "¡Subiste de nivel!", obligatorio: false, editable: true, ejemplo: { nombre: "Ana", nivel: "Maga", codigo: "A1B2C3D4E5" }, variables: ["nombre", "nivel", "codigo"] },
   { tipo: 23, nombre: "Tu acceso gratis terminó", obligatorio: true, editable: true, ejemplo: { nombre: "Ana" }, variables: ["nombre"] },
 ];
-// 10 y 16 llegan con su fase (7): hasta entonces no tienen plantilla que editar
+// 16 llega en la Fase C (con GitHub): hasta entonces no tiene plantilla que editar
 
 const campo = (max: number) => z.string().trim().max(max).optional().transform((v) => v || undefined);
 export const esquemaTextos = z.object({ asunto: campo(160), titulo: campo(160), texto: campo(3000), boton: campo(40) });
