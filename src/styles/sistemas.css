@@ -17,25 +17,13 @@
 @media (min-width: 721px) and (max-width: 1100px) { .z-sistemas .rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 720px) { .z-sistemas .rejilla { grid-template-columns: minmax(0, 1fr); } }
 
-/* Guía de un sistema */
-.z-sistemas .guia-cab { position: relative; overflow: hidden; border-radius: 26px; padding: clamp(24px, 4vw, 40px); color: #fff; isolation: isolate;
-  background: radial-gradient(120% 160% at 100% 0%, rgba(var(--c), .9), rgba(var(--c), .3) 40%, #030a22 80%); }
-.z-sistemas .guia-cab::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: .18;
-  background-image: linear-gradient(rgba(255, 255, 255, .3) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .3) 1px, transparent 1px); background-size: 26px 26px;
-  mask-image: linear-gradient(120deg, transparent 30%, #000); }
-.z-sistemas .guia-cab .volver { margin-bottom: 18px; }
-/* Cabecera con portada: se ve la ilustración (lado derecho de la imagen) fundida con el fondo */
-.z-sistemas .guia-cab.con-portada { background: #030a22; }
-/* La mitad izquierda de la portada es su título: la máscara la oculta y deja solo la ilustración */
-.z-sistemas .guia-portada { position: absolute; top: 0; right: 0; z-index: -1; height: 100%; width: auto; max-width: none;
-  mask-image: linear-gradient(to right, transparent 42%, #000 68%); }
-@media (max-width: 760px) { .z-sistemas .guia-portada { display: none; } }
-.z-sistemas .guia-cab .mono { display: block; color: #c7e0ff; }
-.z-sistemas .guia-cab h2 { font-size: clamp(32px, 4.4vw, 52px); letter-spacing: -.03em; line-height: 1.02; margin: 10px 0 12px; }
-.z-sistemas .guia-cab p { color: #d5e2f5; font-size: 16px; line-height: 1.6; max-width: 640px; }
-.z-sistemas .guia-datos { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
-.z-sistemas .guia-datos span { display: inline-flex; align-items: center; gap: 8px; padding: 8px 13px; border-radius: 999px; font-size: 13px; font-weight: 600; background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .22); backdrop-filter: blur(8px); }
-.z-sistemas .guia-datos svg { width: 15px; height: 15px; }
+/* Guía de un sistema: cabecera copiada de maquetas/sistema.html (.cabeza) */
+.z-sistemas .volver-sis { color: var(--sky); font-weight: 600; font-size: 14px; }
+.z-sistemas .cabeza { border-radius: 22px; padding: 26px; display: grid; gap: 12px; margin-top: 14px; }
+.z-sistemas .cabeza .etiquetas { display: flex; gap: 8px; flex-wrap: wrap; }
+.z-sistemas .cabeza .tipo svg { width: 12px; height: 12px; }
+.z-sistemas .cabeza h1 { font-size: clamp(30px, 3.6vw, 44px); letter-spacing: -.03em; line-height: 1.05; }
+.z-sistemas .cabeza p { color: var(--lectura); font-size: 16.5px; line-height: 1.7; max-width: 760px; }
 
 .z-sistemas .repo { display: grid; grid-template-columns: auto 1fr auto; gap: 18px; align-items: center; border-radius: 22px; padding: 18px 20px; margin-top: 18px; }
 .z-sistemas .repo .gh { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; background: #0d1117; color: #fff; box-shadow: 0 10px 24px -10px rgba(0, 0, 0, .5); }
@@ -51,11 +39,11 @@
 /* URLs de repos privados difuminadas para enseñarlas en directo */
 .z-sistemas .censura { filter: blur(5px); user-select: none; transition: filter .2s; }
 
-.z-sistemas .guia-grid { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 24px; margin-top: 24px; align-items: start; }
-.z-sistemas .guia-grid .indice { position: sticky; top: 100px; border-radius: 18px; padding: 14px; }
+.z-sistemas .guia-grid { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 22px; margin-top: 22px; align-items: start; }
+.z-sistemas .guia-grid .indice { position: sticky; top: 90px; border-radius: 18px; padding: 14px; display: grid; gap: 2px; }
 .z-sistemas .guia-grid .indice .mono { display: block; color: var(--muted); padding: 4px 8px 10px; font-size: 10px; }
-.z-sistemas .guia-grid .indice a { display: block; padding: 8px 10px; border-radius: 10px; font-size: 13px; font-weight: 600; color: var(--muted); line-height: 1.35; transition: background .2s, color .2s; }
-.z-sistemas .guia-grid .indice a:hover { background: var(--glass); color: var(--sky); }
+.z-sistemas .guia-grid .indice a { display: block; padding: 6px 10px; border-radius: 10px; font-size: 13.5px; color: var(--muted); line-height: 1.35; transition: background .2s, color .2s; }
+.z-sistemas .guia-grid .indice a:hover { background: rgba(0, 112, 248, .12); color: var(--glow); }
 
 /* El HTML de las guías viene tal cual del original: se le da estilo desde aquí */
 .z-sistemas .guia-grid .lectura { border-radius: 22px; padding: clamp(22px, 3vw, 36px); font-size: 15.5px; line-height: 1.7; }
@@ -88,7 +76,8 @@
 
 @media (max-width: 1023px) {
   .z-sistemas .guia-grid { grid-template-columns: 1fr; }
-  .z-sistemas .guia-grid .indice { position: static; }
+  .z-sistemas .guia-grid .indice { display: none; }
   .z-sistemas .repo { grid-template-columns: auto 1fr; }
   .z-sistemas .repo-botones { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; }
 }
+@media (max-width: 720px) { .z-sistemas .cabeza { padding: 18px; border-radius: 18px; } }

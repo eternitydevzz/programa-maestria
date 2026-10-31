@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Suspense, type CSSProperties } from "react";
+import { Suspense } from "react";
 import { Icon } from "@/components/Icon";
 import { GuiaVisual } from "@/components/sistemas/GuiaVisual";
 import { GuiaHtml, Repo } from "@/components/sistemas/Repo";
 import { CANDADO_SISTEMAS, SoloCompleto } from "@/components/planes/SoloCompleto";
 import { esClub, exigirSesion } from "@/lib/dal";
 import { leerGuia, leerGuiaComun, leerSistemas } from "@/lib/datos";
-import { colorSistema } from "@/lib/tipos";
 
 type Params = Promise<{ slug: string }>;
 
@@ -18,9 +17,8 @@ async function Guia({ params }: { params: Params }) {
   const { slug } = await params;
   if (esClub(await exigirSesion(`/sistemas/${slug}`))) return <SoloCompleto {...CANDADO_SISTEMAS} />;
   const [{ sistemas }, guia, comun] = await Promise.all([leerSistemas(), leerGuia(slug), leerGuiaComun()]);
-  const i = sistemas.findIndex((s) => s.slug === slug);
-  if (i < 0) notFound();
-  const s = sistemas[i];
+  const s = sistemas.find((x) => x.slug === slug);
+  if (!s) notFound();
   // Con guía visual el índice sale de sus partes y pasos; sin ella, del índice de la guía antigua
   const indice = guia
     ? [
@@ -36,34 +34,19 @@ async function Guia({ params }: { params: Params }) {
   const totalPasos = guia?.pasos.length ?? 0;
 
   return (
-    <div style={{ "--c": colorSistema(i) } as CSSProperties}>
-      <section className={`guia-cab aparece${s.portada ? " con-portada" : ""}`}>
-        {s.portada && (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img className="guia-portada" src={s.portada} alt="" />
-        )}
-        <Link href="/sistemas" className="volver">
-          <Icon nombre="izquierda" /> Todos los sistemas
-        </Link>
-        <span className="mono">Sistema · {s.plataforma}</span>
-        <h2>{s.nombre}</h2>
-        <p>{s.descripcion}</p>
-        <div className="guia-datos">
-          <span>
-            <Icon nombre="trofeo" /> Nivel {s.nivel.toLowerCase()}
-          </span>
-          <span>
-            <Icon nombre="reloj" /> {s.tiempo} de instalación
-          </span>
-          {totalPasos > 0 && (
-            <span>
-              <Icon nombre="maestro" /> {totalPasos} prompts para copiar y pegar
-            </span>
-          )}
-          <span>
-            <Icon nombre="capas" /> {s.stack.join(" · ")}
-          </span>
+    <div>
+      {/* Cabecera copiada de maquetas/sistema.html (.cabeza): etiquetas, nombre, para qué sirve */}
+      <Link href="/sistemas" className="volver-sis">← Volver a Sistemas</Link>
+      <section className="cabeza glass">
+        <div className="etiquetas">
+          <span className={`tipo${s.nivel === "Avanzado" ? " naranja" : ""}`}>{s.nivel}</span>
+          <span className="tipo gris">{s.plataforma}</span>
+          <span className="tipo gris"><Icon nombre="reloj" /> {s.tiempo}</span>
+          {totalPasos > 0 && <span className="tipo gris">{totalPasos} prompts</span>}
         </div>
+        <h1>{s.nombre}</h1>
+        <p>{s.descripcion}</p>
+        <div className="stack">{s.stack.map((t) => <span key={t}>{t}</span>)}</div>
       </section>
 
       <Repo url={s.repo} nombre={s.nombre} />
