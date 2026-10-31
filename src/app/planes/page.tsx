@@ -15,12 +15,16 @@ export default function PaginaPlanes() {
   return (
     <main className="publica">
       <div className="fondo" />
+      <div className="bandera" aria-hidden="true">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/marca/bandera.png" alt="" />
+      </div>
       <div className="publica-cab">
-        <Link href="/" className="login-marca">
-          <i>
+        <Link href="/" className="logo-pub">
+          <span className="placa">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/marca/logo.png" alt="" />
-          </i>
+          </span>
           <span>Código Maestr<b>IA</b></span>
         </Link>
         <Link href="/login" className="btn-sec">Entrar</Link>

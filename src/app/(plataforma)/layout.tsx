@@ -61,10 +61,13 @@ async function AccesoPausado({ yo }: { yo: Perfil }) {
         ? `Tu programa terminó el ${fin}. Puedes renovarlo o pasar al Club.`
         : "Tu acceso está en pausa. Escríbenos y lo revisamos.";
   return (
-    <section className="clase-cerrada glass aparece">
-      <h2>Tu acceso está pausado</h2>
-      <p>{motivo} Tu progreso está guardado.</p>
-      <div className="fila-botones">
+    // Tarjeta de maquetas/pausado.html
+    <section className="pausado">
+      <div className="caja glass aparece">
+        <span className="pausa" aria-hidden="true">⏸</span>
+        <h2>Tu acceso está pausado</h2>
+        <p>{motivo}</p>
+        <div className="guardado">✓ Tu progreso está guardado.</div>
         {reintentando && <GestionarPago principal />}
         <Link href="/planes" className={reintentando ? "btn-sec" : "btn"}>
           Ver los planes

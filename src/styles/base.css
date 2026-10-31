@@ -134,6 +134,12 @@ button { font: inherit; color: inherit; }
 .tarjeta { border-radius: 22px; transition: transform .25s, border-color .25s; }
 a.tarjeta:hover { transform: translateY(-4px); border-color: rgba(77, 163, 255, .5); }
 
+/* Placa blanca del logo y logo de las páginas públicas (maquetas/marca.css y acceso.html) */
+.placa { width: 30px; height: 30px; border-radius: 9px; background: #fff; padding: 3px; flex: none; box-shadow: 0 0 0 1px rgba(0, 70, 160, .18), 0 4px 12px -4px rgba(10, 40, 90, .3); }
+.placa img { width: 100%; height: 100%; object-fit: contain; }
+.logo-pub { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; justify-content: center; margin-bottom: 28px; }
+.logo-pub b { color: var(--sky); }
+
 .cargando { padding: 40px 0; text-align: center; color: var(--muted); font-size: 14px; }
 
 @keyframes aparecer { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
