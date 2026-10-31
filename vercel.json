@@ -1,3 +1,12 @@
 {
-  "$schema": "https://openapi.vercel.sh/vercel.json"
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "crons": [
+    { "path": "/api/cron/emails", "schedule": "*/5 * * * *" },
+    { "path": "/api/cron/accesos", "schedule": "7 * * * *" },
+    { "path": "/api/cron/drip", "schedule": "13 * * * *" },
+    { "path": "/api/cron/directos", "schedule": "*/15 * * * *" },
+    { "path": "/api/cron/niveles", "schedule": "20 9 * * *" },
+    { "path": "/api/cron/inactivos", "schedule": "40 14 * * *" },
+    { "path": "/api/cron/limpieza", "schedule": "50 8 * * *" }
+  ]
 }
