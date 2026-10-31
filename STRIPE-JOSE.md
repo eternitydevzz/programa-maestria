@@ -94,12 +94,20 @@ Anota en cada caso: qué hiciste, qué salió y la captura si algo falla.
 ## Resultado
 *31 oct 2026 · José (con Claude). Sin claves. No se ha cambiado código.*
 
-### ❌ Bloqueo: el alta por Stripe falla con emails `@test.dev`
-- **Qué pasa:** el webhook recibe `checkout.session.completed`, pero `crearAlumno` falla. `inviteUserByEmail` de Supabase devuelve **400 `email_address_invalid`** («Email address "jose-club-mensual@test.dev" is invalid»). Visto en el log de Auth de Supabase (19:18:00 y 19:18:15 UTC) y en el log de Vercel («No se pudo crear la cuenta de …»).
-- **Causa (comprobada):** el dominio **`test.dev` no existe** (DNS de Google: NXDOMAIN). Supabase no manda la invitación a un dominio sin correo. `test.com` existe pero no tiene MX; no lo he probado. El webhook siempre da de alta con invitación (`webhook.ts`, `enviarEmail: true`), así que **ningún email de prueba que reconoce la app (`@test…`) puede pasar el 4.6 tal como está escrito.**
-- **Además:** en `alumnos.ts:21` se pierde el mensaje real de Supabase; solo queda «No se pudo crear la cuenta». Con el mensaje real se habría visto la causa al momento.
-- **Decisión para Cristian:** (a) que las cuentas de prueba se creen sin invitación (pero entonces no pueden poner contraseña para probar Perfil y portal), (b) un subdominio de prueba con correo real (p. ej. `test.codigomaestria.com` con MX, que la app ya marca como prueba), o (c) probar con emails reales y limpiarlos después (`es_prueba=false` y aviso a GHL).
-- **Queda colgando:** en Stripe hay una suscripción Club **activa (prueba)** de `jose-club-mensual@test.dev` (cliente `cus_VXnN8oa6jLDOoG`, sesión `cs_test_a1zQBDjl…`) que la app no tiene. Stripe reintenta el evento `evt_1UWhmsBNRNIy6KElBCxiemum` hasta 3 días: si se arregla antes, la cuenta se crea sola; si no, cada intento queda en «error» en `eventos_stripe`. No he cancelado nada.
+### Resumen
+**Stripe está bien conectado y el flujo de pago funciona de punta a punta.** Del 4.6: 5 pruebas OK y 1 KO por un fallo de código (4.6.5). Hay que limpiar datos de prueba (ver abajo).
+
+### ❌ Fallo de código: la cancelación desde el portal no se refleja en la app (4.6.5)
+- Al cancelar en el portal, Stripe pone **`cancel_at` = fin del periodo** y deja **`cancel_at_period_end: false`** (comprobado en la suscripción y en el evento `evt_1UWiNfBNRNIy6KElHZgC7I3g`). `webhook.ts:157` solo mira `cancel_at_period_end`, así que el alumno sigue «ACTIVO», no ve que se cancela y no se encola el email 17.
+- Stripe sí la cancelará el 30 nov (llegará `customer.subscription.deleted`). Lo que falla es solo lo que se ve en la app mientras tanto.
+- **Arreglo propuesto (no hecho):** en `suscripcionCambiada`, tratar también `sub.cancel_at` (no nulo) como «cancela al final», y quitarlo cuando vuelva a `null`. Con su test.
+
+### ⚠️ Los emails `@test.dev` del plan no sirven para probar compras
+- Con `jose-club-mensual@test.dev`, Supabase rechaza la invitación: **400 `email_address_invalid`** (log de Auth, 19:18 UTC). **`test.dev` no existe** (DNS: NXDOMAIN). Ningún email `@test…` puede recibir la invitación para crear la contraseña.
+- Las pruebas se hicieron con **alias reales de Gmail de José** (`jsegomeez+club/+anual/+unico/+plazos@gmail.com`), decisión de José. Las invitaciones llegan, así que el email por defecto de Supabase sí envía a Gmail.
+- **Consecuencia:** esas 4 cuentas **no están marcadas como prueba** (`es_prueba=false`) y cada alta encoló un aviso en `eventos_ghl` (`alumnos.ts:32`). **Hay que borrarlas (cuentas, perfiles, filas de `eventos_ghl`) antes de que se envíen a GHL.** No he borrado nada.
+- `alumnos.ts:21` esconde el mensaje real de Supabase («No se pudo crear la cuenta»); con el mensaje se habría visto la causa al momento.
+- **Queda colgando:** suscripción Club **activa (prueba)** de `jose-club-mensual@test.dev` (cliente `cus_VXnN8oa6jLDOoG`) que la app no tiene. Stripe reintenta `evt_1UWhmsBNRNIy6KElBCxiemum` hasta 3 días y cada intento queda en «error» en `eventos_stripe`. No la he cancelado.
 
 ### Pasos
 | Paso | Estado | Prueba |
@@ -128,12 +136,12 @@ Anota en cada caso: qué hiciste, qué salió y la captura si algo falla.
 ### 4.6 Pruebas
 | # | Prueba | Resultado | Qué se hizo y qué salió |
 |---|---|---|---|
-| 1 | Club mensual, 4242 | **KO** | `/planes` → «Unirme al Club» → `jose-club-mensual@test.dev` → Checkout de Stripe a $47 → pago OK → vuelve a `/pago-hecho` (OK). Webhook: `invoice.paid` 200 (ignorado, correcto); `checkout.session.completed` **500** dos veces → la cuenta no se crea (ver «Bloqueo»). |
-| 2 | Club anual, pago único, plazo | No probado | Bloqueado por lo mismo (alta de alumno nuevo). |
-| 3 | Pago que falla (0341) y cron | No probado | Bloqueado; además falta `CRON_SECRET` en local. |
-| 4 | Portal desde Perfil | No probado | Necesita un alumno creado por Stripe. |
-| 5 | Cancelación desde el portal | No probado | Ídem. |
-| 6 | Subir del Club al completo | No probado | Ídem. |
+| 1 | Club mensual, 4242 | **OK** | Con `@test.dev`: KO (ver arriba). Con `jsegomeez+club@gmail.com`: `/planes` → Checkout $47 → `/pago-hecho`. Webhook `invoice.paid` «ignorado» (correcto) y `checkout.session.completed` «aplicado». Llega la invitación; se crea la contraseña y se entra. Perfil: **Club Código Maestria, ACTIVO, próximo cobro 30 nov 2026**. No visto en Panel → Alumnos (falta el 2.5). |
+| 2 | Club anual, pago único, plazo | **OK** | `+anual` $470 (suscripción activa), `+unico` $1.997 (sin suscripción), `+plazos` 2 × $1.020: **schedule `sub_sched_1UWiE7…` activo del 31 oct al 31 dic con `end_behavior: cancel`** (2 cobros). Los 3 `checkout.session.completed` «aplicado». Las sesiones se crearon con `POST /api/pago/checkout` sin sesión (como un visitante) y se pagaron en el navegador. |
+| 3 | Pago que falla (0341) | **OK (sin cron)** | En el portal se añadió la 0341 como predeterminada. Como la 0341 solo falla al renovar, se forzó un cobro: factura de $47 ligada a la suscripción del Club (API, modo prueba) → `card_declined`. `invoice.payment_failed` «aplicado» → Perfil con **franja roja «Tu pago falló…»** y estado **PAGO PENDIENTE**. Después, la 4242 de nuevo y factura pagada → `invoice.paid` «aplicado» → **vuelve a ACTIVO** sin franja. **No probado: el paso a «pausado»** (cron `accesos`), porque falta `CRON_SECRET` en local. Efecto secundario: un primer intento con `billing_cycle_anchor` movió el inicio del periodo de 19:37 a 19:52 (sin factura). |
+| 4 | Portal desde Perfil | **OK** | «Gestionar pago» abre `billing.stripe.com` («Código MaestrIA: gestiona tu membresía»): plan, tarjeta, facturas, cancelar; **sin cambiar de plan**. «Volver» lleva a **`/perfil`**. Cambiar la tarjeta funciona. |
+| 5 | Cancelación desde el portal | **KO (app)** | En Stripe: OK («Se cancela el 30 nov», disponible hasta el fin del periodo). En la app: sigue **ACTIVO** (ver «Fallo de código»). |
+| 6 | Subir del Club al completo | **OK** | «Pasar al programa completo» lleva a `/planes#pagar` (**no hay popup** como dice el plan). Checkout: **«Descuento por tu Club» −$47 → $1.950** (`sube_de_plan: true`). `checkout.session.completed` y `customer.subscription.deleted` «aplicado»; **el Club queda cancelado en Stripe**. Perfil: **Programa completo, ACTIVO, acceso hasta el 30 abr 2027**; se desbloquean Calendario y Sistemas. |
 
 ### Otros hallazgos (no tocados)
 - **La cuenta de Stripe es compartida** (PropAI, BRRRR Analyzer, «standard» y otra app `club.codigomaestria.com`, que tiene su propio webhook). Nuestro webhook recibirá también los `checkout.session.completed` de esas apps: no traen `metadata.opcion`, así que `pagoCompletado` lanza un error → 500 y reintentos de Stripe, y cada uno queda como «error» en `eventos_stripe`. Habría que ignorarlos (p. ej. si no hay `opcion`, «ignorado») o usar una cuenta de Stripe aparte.
@@ -142,4 +150,10 @@ Anota en cada caso: qué hiciste, qué salió y la captura si algo falla.
 - **`/terminos` y `/privacidad` dan 404**, y son las páginas que enlaza la casilla obligatoria antes de pagar.
 - Quedó un producto anterior «Código MaestrIA» ($47/mes, 22 oct) en la cuenta. No se ha tocado.
 - `vercel link` creó un `.env.local` que solo lleva `VERCEL_OIDC_TOKEN` (ignorado por git).
+- La versión de API por defecto de la cuenta de Stripe es **`2024-10-28.acacia`**. Fijar el webhook a `2026-10-28.endive` es imprescindible; si se crea otro webhook, hay que fijarla también.
+- Con la versión `2026-10-28.endive`, `subscriptions.update({billing_cycle_anchor: 'now'})` da «Invalid object» (el campo cambió de forma). No lo usa la app; solo afecta a pruebas manuales.
+- El texto del Perfil dice que el portal deja «cambiar a anual»; el portal (como pide el plan) no deja cambiar de plan.
+- Perfil: se queda unos segundos en «Cargando…»; y el bloque «Acceso a los repos» sale sin el estilo de tarjeta.
+- En el pago único, Stripe ofrece también Scalapay, Bancontact y EPS (métodos de la cuenta), no solo tarjeta.
+- Datos de prueba creados en Stripe (modo prueba): 7 productos/precios, el webhook, clientes y suscripciones de `jsegomeez+…@gmail.com` y de `jose-club-mensual@test.dev`, la tarjeta 0341 guardada en el cliente `+club` y una factura extra de $47 («Prueba 4.6.3»).
 - **Secretos:** por error se imprimió en la sesión de trabajo 1 carácter del secreto de bypass y 2 del `whsec_` (no están en el repo), y una captura con el bypass entero (ya borrada). Recomendado: regenerar el secreto de bypass al acabar las pruebas (y poner el nuevo en la URL del webhook) y rotar el `whsec_` del webhook.
