@@ -175,7 +175,7 @@ export function EditorClase({ claseId, panel }: { claseId: string; panel: Panel 
       <div role="tabpanel" className="ed-panel">
         {pestana === "datos" && <PestanaDatos claseId={claseId} panel={panel} datos={datos} alCambiarDatos={(d) => setDatos({ ...datos, clase: { ...datos.clase, ...d } })}
           alDestacar={(esta) => setDatos((x) => (x ? { ...x, destacada: { ...x.destacada, esta } } : x))} />}
-        {pestana === "video" && <PestanaVideo valor={form.bunny_video_id} alCambiar={(v) => poner("bunny_video_id", v)} />}
+        {pestana === "video" && <PestanaVideo valor={form.bunny_video_id} titulo={`${m.codigo} · ${c.num} · ${c.titulo}`} alCambiar={(v) => poner("bunny_video_id", v)} />}
         {pestana === "rubrica" && (
           <>
             <PestanaTexto etiqueta="Tu tarea" ayuda="Lo que hace el alumno al acabar la clase. Lo ven los dos planes." valor={form.tu_tarea} filas={4} alCambiar={(v) => poner("tu_tarea", v)} />

@@ -10,6 +10,7 @@ import { useSubirPlan } from "@/components/planes/PopupSubirPlan";
 import { guardarNota, marcarClase, marcarPaso } from "@/lib/acciones/progreso";
 import { BloquePrompt, BotonCopiar, copiarTexto } from "@/components/ui/BloquePrompt";
 import { IndiceFijo } from "@/components/ui/IndiceFijo";
+import { ReproductorBunny } from "@/components/clase/ReproductorBunny";
 import { IrDirectoA } from "@/components/ui/IrDirectoA";
 import { Pasos } from "@/components/ui/Pasos";
 import { nivelesDiagrama, textoParaClaude, type ContenidoClase, type Diagrama } from "@/lib/clase/contenido";
@@ -232,17 +233,27 @@ export function VistaClase(p: Props) {
       <IndiceFijo atajos={bloques} />
 
       <div className="lectura">
-        <div className="video">
-          {p.modulo.portada && (
+        {c?.bunny_video_id ? (
+          <ReproductorBunny
+            claseId={p.actual.id}
+            titulo={p.actual.titulo}
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={p.modulo.portada} alt="" />
-          )}
-          <span className="play"><Icon nombre={p.actual.tipo === "recurso" ? "descarga" : "play"} /></span>
-          <div className="pie">
-            <span>{p.actual.tipo === "recurso" ? "Recurso" : "Clase grabada"}{p.duracion ? ` · ${p.duracion} min` : ""}</span>
-            <span>{c?.bunny_video_id ? "Bunny Stream" : p.actual.tipo === "recurso" ? "Archivo pendiente de subir" : "Vídeo pendiente de subir"}</span>
+            portada={p.modulo.portada ? <img src={p.modulo.portada} alt="" /> : null}
+            pie={<div className="pie"><span>Clase grabada{p.duracion ? ` · ${p.duracion} min` : ""}</span><span>Pulsa ▶ para verla</span></div>}
+          />
+        ) : (
+          <div className="video">
+            {p.modulo.portada && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={p.modulo.portada} alt="" />
+            )}
+            <span className="play"><Icon nombre={p.actual.tipo === "recurso" ? "descarga" : "play"} /></span>
+            <div className="pie">
+              <span>{p.actual.tipo === "recurso" ? "Recurso" : "Clase grabada"}{p.duracion ? ` · ${p.duracion} min` : ""}</span>
+              <span>{p.actual.tipo === "recurso" ? "Archivo pendiente de subir" : "Vídeo pendiente de subir"}</span>
+            </div>
           </div>
-        </div>
+        )}
 
         {p.actual.borrador && <Etiqueta className="borrador">Borrador · solo lo ve el equipo</Etiqueta>}
         <h1 className="clase-titulo">{p.actual.titulo}</h1>

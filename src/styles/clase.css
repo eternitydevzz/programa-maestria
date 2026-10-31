@@ -55,6 +55,11 @@
 .z-clase .video img { width: 100%; height: 100%; object-fit: cover; opacity: .55; }
 .z-clase .video .play { position: absolute; inset: 0; margin: auto; width: 76px; height: 76px; border-radius: 50%; background: rgba(255, 255, 255, .92); display: grid; place-items: center; box-shadow: 0 10px 40px rgba(0, 112, 248, .5); }
 .z-clase .video .play svg { width: 30px; height: 30px; color: #071338; margin-left: 4px; }
+.z-clase .video button.play { border: 0; padding: 0; cursor: pointer; transition: transform .2s; }
+.z-clase .video button.play:hover { transform: scale(1.06); }
+.z-clase .video button.play:disabled { cursor: wait; opacity: .7; }
+.z-clase .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+@media (prefers-reduced-motion: reduce) { .z-clase .video button.play { transition: none; } .z-clase .video button.play:hover { transform: none; } }
 .z-clase .video .pie { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 18px; display: flex; justify-content: space-between; color: #c9d6ea; font-size: 13px; background: linear-gradient(transparent, rgba(3, 10, 34, .85)); }
 
 .z-clase .zona .acciones { position: sticky; top: 76px; z-index: 20; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 10px; border-radius: 999px; }

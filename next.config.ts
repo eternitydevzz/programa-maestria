@@ -25,7 +25,7 @@ const csp = [
   "style-src 'self' 'unsafe-inline'",
   `img-src 'self' blob: data: ${supabase} https://i.ytimg.com https://*.b-cdn.net`,
   "font-src 'self'",
-  `connect-src 'self' ${supabase}${produccion ? "" : " ws: wss:"}`,
+  `connect-src 'self' ${supabase} https://video.bunnycdn.com${produccion ? "" : " ws: wss:"}`, // Bunny: subida TUS desde el panel
   "media-src 'self' blob:",
   "frame-src 'self' https://iframe.mediadelivery.net https://api.leadconnectorhq.com",
   "object-src 'none'",

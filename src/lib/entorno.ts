@@ -16,6 +16,11 @@ const esquema = z.object({
   STRIPE_WEBHOOK_SECRET: z.string().startsWith("whsec_").optional(),
   STRIPE_API_BASE: z.url().optional(),   // solo local: stripe-mock (http://127.0.0.1:12111)
   CRON_SECRET: z.string().min(16).optional(),
+  // Bunny Stream (Fase C). Sin ellas, la clase enseña «Vídeo pendiente» y el panel no deja subir
+  BUNNY_LIBRARY_ID: z.string().regex(/^\d+$/).optional(),
+  BUNNY_API_KEY: z.string().min(20).optional(),
+  BUNNY_TOKEN_KEY: z.string().min(20).optional(),
+  BUNNY_CDN_HOSTNAME: z.string().optional(),
 });
 
 export type Entorno = z.infer<typeof esquema>;
