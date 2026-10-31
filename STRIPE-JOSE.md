@@ -170,7 +170,8 @@ Anota en cada caso: qué hiciste, qué salió y la captura si algo falla.
 | 4 cuentas `jsegomeez+…` en producción | Borradas con su perfil, suscripciones, `eventos_ghl`, `emails_salida` y `aceptaciones_pago` (OK de Cristian) | recuento a 0 |
 
 ## Queda para José
-- **Stripe (modo prueba):** cancelar la suscripción colgada de `jose-club-mensual@test.dev` (`cus_VXnN8oa6jLDOoG`) y las de `jsegomeez+club` y `+anual` (sus cuentas ya no existen en la app; sus eventos saldrán «ignorado»).
+- ~~**Stripe (modo prueba):** cancelar la suscripción colgada de `jose-club-mensual@test.dev` (`cus_VXnN8oa6jLDOoG`) y las de `jsegomeez+club` y `+anual`~~ **Hecho (José, 31 oct, 20:22 UTC):** canceladas `jose-club-mensual@test.dev`, `+anual` y también **`+plazos`** (faltaba en la lista; tenía un 2.º cobro de prueba el 30 nov; se canceló su schedule). `+club` ya estaba cancelada desde la subida de plan. Los 3 `customer.subscription.deleted` llegaron «ignorado» (200). Queda el reintento de Stripe del checkout de `jose-club-mensual@test.dev` (`evt_1UWhmsBNRNIy6KElBCxiemum`): sigue dando error (ahora con el motivo de Supabase) hasta que Stripe deje de reintentar (3 días).
+- Rama `Jose` sincronizada con `desarrollo` (revert de `770eda5`, un arreglo de la cancelación que duplicaba el de `8e1a027`). Código idéntico a `desarrollo`.
 - **Secretos:** rotar el `whsec_` del webhook. El secreto de bypass cambia solo con el paso a Vercel Pro de Eternity; entonces hay que poner la URL nueva en el webhook y las 2 claves de Stripe en el proyecto nuevo.
 - **Lanzamiento:** Smart Retries a 7 días y recibos (solo en modo real), nombre público «TrudSales LLC» → Código Maestria, Adaptive Pricing (EUR) y métodos de pago extra; o una cuenta de Stripe solo para esto. Decide Cristian.
 - **No arreglado aún:** el Perfil tarda unos segundos en «Cargando…» en academy (en local no pasa; Vercel y Supabase están en la misma región, iad1 / East US). Se mide después del cambio a Vercel Pro.
