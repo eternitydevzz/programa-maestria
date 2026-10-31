@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState, useTransition } from "react";
 import { marcarNotificaciones } from "@/lib/acciones/notificaciones";
 import type { Notificacion } from "@/lib/datos/notificaciones";
+import { fechaCortaNY } from "@/lib/horario";
 
 export const cuando = (iso: string, ahora = Date.now()): string => {
   const min = Math.round((ahora - new Date(iso).getTime()) / 60_000);
@@ -12,7 +13,7 @@ export const cuando = (iso: string, ahora = Date.now()): string => {
   const h = Math.round(min / 60);
   if (h < 24) return `hace ${h} h`;
   const d = Math.round(h / 24);
-  return d === 1 ? "ayer" : d < 7 ? `hace ${d} días` : new Date(iso).toLocaleDateString("es-ES", { day: "numeric", month: "short" });
+  return d === 1 ? "ayer" : d < 7 ? `hace ${d} días` : fechaCortaNY(iso);
 };
 
 type Props = { lista: Notificacion[]; alAbrir?: () => void; alMarcar?: () => void };

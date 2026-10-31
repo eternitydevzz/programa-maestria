@@ -1,4 +1,4 @@
--- Pruebas de la Fase L · L3 (migración 1301): Simulador (3 ayudas, una petición cada vez), zona horaria, campos del perfil,
+-- Pruebas de la Fase L · L3 (migración 1301) y L4 (1302): Simulador (3 ayudas, una petición cada vez), zona horaria, campos del perfil,
 -- alumno pausado, tope de respuestas guardadas, usos sin perder sumas y limpieza.
 -- Si una comprobación falla lanza un error con su nombre; si termina con «… comprobaciones OK», todo pasó.
 \ir _comun.sql
@@ -108,5 +108,24 @@ select pg_temp.ok(not exists (select 1 from public.solicitudes where email = 'vi
   and exists (select 1 from public.solicitudes where email = 'pendiente-l3@test.dev'),
   'la limpieza borra solo las sin verificar de más de 7 días (las pendientes se quedan)');
 
-select 'RLS seguridad (L3): ' || count(*) || ' comprobaciones OK' from resultados;
+-- L4 (migración 1302): ordenar Sistemas todo o nada, índices y hook del JWT ----------------------------------------------
+select pg_temp.yo_mismo();
+create temp table orden_sis as select array_agg(id order by orden desc, id) as al_reves, count(*) as n from public.sistemas;
+grant select on orden_sis to authenticated;
+select pg_temp.como('00000000-0000-0000-0000-00000000000d');
+select public.ordenar_sistemas((select al_reves from orden_sis));
+select pg_temp.ok((select array_agg(id order by orden) from public.sistemas) = (select al_reves from orden_sis), 'el editor ordena los Sistemas de una vez');
+select pg_temp.falla($$select public.ordenar_sistemas((select al_reves[1:n - 1] from orden_sis))$$, 'una lista incompleta NO cambia el orden');
+select pg_temp.falla($$select public.ordenar_sistemas((select al_reves[1:n - 1] || al_reves[1] from orden_sis))$$, 'una lista con repetidos NO cambia el orden');
+select pg_temp.ok((select array_agg(id order by orden) from public.sistemas) = (select al_reves from orden_sis), 'tras los fallos el orden sigue entero');
+select pg_temp.como('00000000-0000-0000-0000-00000000000b');
+select pg_temp.falla($$select public.ordenar_sistemas((select al_reves from orden_sis))$$, 'el alumno NO ordena Sistemas');
+select pg_temp.yo_mismo();
+select pg_temp.ok((select count(*) from pg_indexes where schemaname = 'public'
+  and indexname in ('auditoria_objeto_idx', 'emails_salida_para_idx', 'entregables_clase_id_idx')) = 3, 'los 3 índices nuevos existen');
+select pg_temp.ok((select proconfig from pg_proc where oid = 'public.custom_access_token_hook'::regproc) @> array['search_path=""'], 'el hook del JWT lleva search_path vacío');
+select pg_temp.ok((public.custom_access_token_hook(jsonb_build_object('user_id', '00000000-0000-0000-0000-00000000000d', 'claims', '{}'::jsonb)) #>> '{claims,user_role}') = 'editor',
+  'el hook sigue poniendo el rol en el JWT');
+
+select 'RLS seguridad (L3 y L4): ' || count(*) || ' comprobaciones OK' from resultados;
 rollback;

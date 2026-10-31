@@ -46,10 +46,9 @@ export async function ordenarSistemas(ids: string[]): Promise<Resultado> {
   const datos = esquemaOrden.safeParse(ids);
   if (!datos.success) return fallo("datos", "Orden no válido.");
   const supabase = await clienteServidor();
-  for (const [i, id] of datos.data.entries()) {
-    const { error } = await supabase.from("sistemas").update({ orden: i + 1 }).eq("id", id);
-    if (error) return fallo("error", "No se ha podido guardar el orden.");
-  }
+  // En una sola transacción (ordenar_sistemas, migración 1302): o se guarda el orden entero o nada (L4)
+  const { error } = await supabase.rpc("ordenar_sistemas", { p_ids: datos.data });
+  if (error) return fallo(error.message.includes("lista_incompleta") ? "datos" : "error", error.message.includes("lista_incompleta") ? "La lista ha cambiado: recarga la página y vuelve a ordenar." : "No se ha podido guardar el orden.");
   await clienteAdmin().from("auditoria").insert({ quien: yo.id, accion: "sistemas_orden", objeto: "sistemas", despues: { ids: datos.data } });
   refrescar();
   return { ok: true, datos: undefined };

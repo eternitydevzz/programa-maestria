@@ -7,6 +7,7 @@ import { textoDesbloqueo, type Seleccion } from "./Arbol";
 import { EditorClase } from "./EditorClase";
 import { TextoEditable } from "./TextoEditable";
 import type { usePanel } from "./usePanel";
+import { hoyNY } from "@/lib/horario";
 
 type Panel = ReturnType<typeof usePanel>;
 
@@ -64,7 +65,7 @@ function PublicarModulo({ m, panel }: { m: ModuloArbol; panel: Panel }) {
 function DetalleModulo({ m, panel }: { m: ModuloArbol; panel: Panel }) {
   const nClases = m.grupos.reduce((n, g) => n + g.clases.length, 0);
   const porFecha = m.desbloqueoFecha !== null;
-  const hoy = new Date().toISOString().slice(0, 10);
+  const hoy = hoyNY();
   return (
     <section className="editor glass" aria-label={`Ajustes de ${m.titulo}`}>
       <div>

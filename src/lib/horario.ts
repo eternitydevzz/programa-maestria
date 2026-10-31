@@ -19,3 +19,9 @@ export function enNuevaYork(fecha: string, hora: string): Date {
 
 export const finDelDiaNY = (fecha: string): Date => enNuevaYork(fecha, "23:59:59");
 export const inicioDelDiaNY = (fecha: string): Date => enNuevaYork(fecha, "00:00:00");
+
+// «Hoy» en Nueva York como «AAAA-MM-DD» (no el día UTC, que a partir de las 19:00/20:00 de Nueva York ya es mañana)
+export const hoyNY = (ahora: Date = new Date()): string => ahora.toLocaleDateString("en-CA", { timeZone: "America/New_York" });
+
+// Fecha corta («31 oct») en hora de Nueva York: igual en el servidor (UTC) y en el navegador (L4)
+export const fechaCortaNY = (iso: string): string => new Date(iso).toLocaleDateString("es-ES", { day: "numeric", month: "short", timeZone: "America/New_York" });

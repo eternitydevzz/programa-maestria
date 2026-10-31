@@ -82,3 +82,11 @@ export function separarEntrega(valor: string): { texto: string; enlace: string }
   const v = valor.trim();
   return /^https:\/\/\S+$/i.test(v) ? { texto: "", enlace: v } : { texto: v, enlace: "" };
 }
+
+// Lo que se manda a la pre-revisión: el texto y el enlace del alumno, sin nuestras etiquetas (L4). Si escribe «</entrega>»
+// no puede cerrar el bloque y colar instrucciones. Solo se quitan esas: el resto (código con < y >) llega tal cual.
+const ETIQUETAS_PRERREVISION = /<\s*\/?\s*(entrega|clase|tarea|rubrica)\b[^>]*>/gi;
+export function entregaParaRevisar(texto: string | null, enlace: string | null): string {
+  const limpio = (t: string) => t.replace(ETIQUETAS_PRERREVISION, "[etiqueta quitada]");
+  return [texto ? `Texto:\n${limpio(texto)}` : "", enlace ? `Enlace: ${limpio(enlace)}` : ""].filter(Boolean).join("\n\n");
+}

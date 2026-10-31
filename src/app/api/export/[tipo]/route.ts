@@ -4,6 +4,7 @@ import { usuarioActual } from "@/lib/dal";
 import { aCsv, fechaCsv, type Celda } from "@/lib/panel/csv";
 import { clienteServidor } from "@/lib/supabase/servidor";
 import { clienteAdmin } from "@/lib/supabase/admin";
+import { hoyNY } from "@/lib/horario";
 
 const TIPOS = ["alumnos", "progreso", "entregables"] as const;
 type Tipo = (typeof TIPOS)[number];
@@ -47,7 +48,7 @@ export async function GET(_: Request, ctx: RouteContext<"/api/export/[tipo]">): 
   const separador = typeof sep?.valor === "string" && sep.valor.length === 1 ? sep.valor : ";";
   const { cabecera, filas: f } = await filas(tipo as Tipo);
   await clienteAdmin().from("auditoria").insert({ quien: yo.id, accion: "exportar_csv", objeto: `csv:${tipo}`, despues: { filas: f.length } });
-  const dia = new Date().toISOString().slice(0, 10);
+  const dia = hoyNY();
   return new Response(aCsv(cabecera, f, separador), {
     headers: { "Content-Type": "text/csv; charset=utf-8", "Content-Disposition": `attachment; filename="${tipo}-${dia}.csv"`, "Cache-Control": "no-store" },
   });

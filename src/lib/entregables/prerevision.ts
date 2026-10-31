@@ -6,7 +6,7 @@ import "server-only";
 import Anthropic from "@anthropic-ai/sdk";
 import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
 import { z } from "zod";
-import { esquemaPrerevision, rubricaDe, simularPrerevision, type Prerevision } from "@/lib/entregables/reglas";
+import { entregaParaRevisar, esquemaPrerevision, rubricaDe, simularPrerevision, type Prerevision } from "@/lib/entregables/reglas";
 import { apuntarGeneracion } from "@/lib/ia/apunte";
 import { esModeloConocido } from "@/lib/ia/precios";
 import { clienteAdmin } from "@/lib/supabase/admin";
@@ -45,7 +45,7 @@ export async function prerevisarEntregable(entregableId: string): Promise<void> 
     await apuntarGeneracion({ herramienta: "prerevision", modelo: usado, uso: { tokensIn: 0, tokensOut: 0 }, claseId: e.clase_id, alumnoId: e.alumno_id });
   } else {
     const m = await modelo();
-    const entrega = [e.texto ? `Texto:\n${e.texto}` : "", e.enlace ? `Enlace: ${e.enlace}` : ""].filter(Boolean).join("\n\n");
+    const entrega = entregaParaRevisar(e.texto as string | null, e.enlace as string | null);
     const respuesta = await new Anthropic().beta.messages.parse({
       model: m,
       max_tokens: 4000,

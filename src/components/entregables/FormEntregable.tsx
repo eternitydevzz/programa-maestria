@@ -5,6 +5,7 @@ import { useState, useTransition } from "react";
 import { enviarEntregable } from "@/lib/acciones/entregables";
 import type { MiEntregable } from "@/lib/datos/entregables";
 import { puedeEnviar, separarEntrega } from "@/lib/entregables/reglas";
+import { fechaCortaNY } from "@/lib/horario";
 
 const ESTADO = {
   enviado: { texto: "Enviado · esperando revisión", clase: "" },
@@ -12,7 +13,7 @@ const ESTADO = {
   a_corregir: { texto: "A corregir", clase: "naranja" },
 } as const;
 
-const fecha = (iso: string) => new Date(iso).toLocaleDateString("es-ES", { day: "numeric", month: "short" });
+const fecha = fechaCortaNY;
 
 function Envio({ e }: { e: MiEntregable }) {
   return (

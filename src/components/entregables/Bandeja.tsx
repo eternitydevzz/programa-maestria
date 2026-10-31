@@ -9,6 +9,7 @@ import { Chip, Chips } from "@/components/ui/Chips";
 import { revisarEntregable } from "@/lib/acciones/entregables";
 import type { EntregableRevisor, FilaBandeja } from "@/lib/datos/entregables";
 import { ETIQUETA_VALORACION, rubricaDe, type EstadoEntregable, type Prerevision } from "@/lib/entregables/reglas";
+import { fechaCortaNY } from "@/lib/horario";
 
 const ESTADOS: { clave: EstadoEntregable; texto: string; tipo: string }[] = [
   { clave: "enviado", texto: "Pendientes", tipo: "naranja" },
@@ -34,7 +35,7 @@ const hace = (iso: string) => {
 const TIPO_VALORACION: Record<Prerevision["criterios"][number]["valoracion"], string> = {
   cumple: "verde", a_medias: "naranja", no_cumple: "rojo", sin_evaluar: "gris",
 };
-const fecha = (iso: string) => new Date(iso).toLocaleDateString("es-ES", { day: "numeric", month: "short" });
+const fecha = fechaCortaNY;
 
 function Ficha({ e, puntosAprobar }: { e: EntregableRevisor; puntosAprobar: number }) {
   const router = useRouter();
