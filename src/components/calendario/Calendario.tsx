@@ -174,12 +174,11 @@ function Grabaciones({ directos, zona }: { directos: DirectoAlumno[]; zona: stri
           <Chip activo={tipo === "semanal"} contador={todas.filter((d) => d.tipo === "semanal").length} onClick={() => setTipo("semanal")}>Semanales</Chip>
           <Chip activo={tipo === "especial"} contador={todas.filter((d) => d.tipo === "especial").length} onClick={() => setTipo("especial")}>Especiales</Chip>
         </Chips>
-        {!!modulos.length && (
-          <select value={modulo} onChange={(e) => setModulo(e.target.value)} aria-label="Filtrar por módulo">
-            <option value="">Todos los módulos</option>
-            {modulos.map((m) => <option key={m.codigo} value={m.codigo}>{m.codigo} · {m.titulo}</option>)}
-          </select>
-        )}
+        {/* «Módulo ▾» como un chip más (maqueta): un select con la forma de .chip */}
+        <select className="chip chip-modulo" value={modulo} onChange={(e) => setModulo(e.target.value)} aria-label="Filtrar por módulo" data-activo={modulo ? "" : undefined}>
+          <option value="">Módulo ▾</option>
+          {modulos.map((m) => <option key={m.codigo} value={m.codigo}>{m.codigo} · {m.titulo}</option>)}
+        </select>
       </div>
       {vista.length ? (
         <div className="lista-grab">

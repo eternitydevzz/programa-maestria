@@ -37,7 +37,8 @@
 /* Grabaciones (B01) */
 .z-calendario .grab-sec { margin-top: 8px; }
 .z-calendario .grab-filtros { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
-.z-calendario .grab-filtros select { font: 500 14px var(--sans); color: var(--ink); background: var(--glass-2); border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; }
+.z-calendario .chip-modulo { appearance: none; font-family: inherit; max-width: 100%; cursor: pointer; }
+.z-calendario .chip-modulo[data-activo] { color: #fff; background: var(--blue); border-color: var(--blue); }
 .z-calendario .lista-grab { display: grid; gap: 10px; }
 .z-calendario .grab { display: flex; gap: 14px; align-items: center; padding: 12px; border-radius: 16px; border: 1px solid var(--line); background: var(--glass); }
 .z-calendario .grab > i { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; flex: none; color: #fff; background: rgb(var(--c, 0, 112, 248)); }
