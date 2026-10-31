@@ -121,6 +121,8 @@ button { font: inherit; color: inherit; }
 .tipo.verde { color: #0f7a3f; background: rgba(32, 201, 151, .14); border-color: rgba(32, 201, 151, .35); }
 [data-tema="oscuro"] .tipo.verde { color: #4be38a; }
 .tipo.gris { color: var(--muted); background: var(--glass); border-color: var(--line); }
+/* En una tabla estrecha la etiqueta puede partirse (en una línea tapaba columnas): con esquinas de 10 px, no una mancha redonda */
+td .tipo { border-radius: 10px; }
 .tipo.rojo { color: #c62828; background: rgba(255, 59, 92, .12); border-color: rgba(255, 59, 92, .35); }
 [data-tema="oscuro"] .tipo.rojo { color: #ff8f8f; }
 .tipo.naranja { color: #a24b00; background: rgba(255, 154, 60, .15); border-color: rgba(255, 154, 60, .4); }
@@ -137,6 +139,15 @@ button { font: inherit; color: inherit; }
 .titulo-sec h2 { font-size: clamp(26px, 3.4vw, 38px); letter-spacing: -.025em; line-height: 1.1; }
 @media (max-width: 720px) { .titulo-sec { margin-top: 36px; } .titulo-sec h2 { font-size: 26px; font-weight: 600; } }
 
+/* Tarjeta de texto y tarjeta oscura (maquetas/marca.css): base global; cada sección puede ajustarla */
+.t { border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 10px; }
+.t h3 { font-size: 17px; letter-spacing: -.01em; line-height: 1.25; }
+.t p { color: var(--muted); font-size: 14px; }
+.t-oscura { color: #fff; border: 1px solid rgba(140, 198, 255, .22);
+  background: radial-gradient(85% 70% at 85% 20%, rgba(0, 112, 248, .55), transparent 70%), radial-gradient(60% 60% at 10% 110%, rgba(77, 163, 255, .35), transparent 70%), #040c2a; }
+.t-oscura .mono { color: #8cc6ff; }
+.t-oscura p { color: #c9d6ea; }
+@media (max-width: 720px) { .t { padding: 18px; border-radius: 18px; } }
 .tarjeta { border-radius: 22px; transition: transform .25s, border-color .25s; }
 a.tarjeta:hover { transform: translateY(-4px); border-color: rgba(77, 163, 255, .5); }
 

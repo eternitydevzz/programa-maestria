@@ -84,7 +84,7 @@
 .z-panel .form-equipo { margin-bottom: 14px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 180px auto; gap: 10px; align-items: end; }
 .z-panel .dos-campos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
 .z-panel .anuncios-lista { margin-top: 14px; }
-.z-panel .anuncio.vista { padding: 0; background: none; border: 0; box-shadow: none; }
+/* La vista previa se ve como la tarjeta real de Inicio (D, 31 oct: sin padding quedaba una caja de cristal a medias) */
 .z-panel .lista-aj { display: grid; gap: 8px; }
 .z-panel .fila-aj { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--glass); font-size: 14px; }
 .z-panel .fila-aj .tipo { margin-left: 8px; }
