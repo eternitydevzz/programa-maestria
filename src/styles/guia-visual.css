@@ -158,3 +158,19 @@
   .g-prompt-cab span { font-size: 13px; }
   .g-detalles { padding: 4px 16px; }
 }
+
+/* Igualado a maquetas/sistema.html: cada parte en un bloque glass (.bloque), «Para qué sirve» como .uso,
+   «Tú:» en amarillo (.tu) y los avisos con la raya roja (.aviso-g) */
+.g-bloque, .g-parte, .g-detalle { border-radius: 22px; padding: 22px; margin-top: 18px; border: 1px solid var(--line);
+  background: linear-gradient(160deg, var(--glass-2), var(--glass)); backdrop-filter: blur(18px) saturate(140%); }
+.g-corto { border-radius: 22px; padding: 22px; }
+.g-parte h2 { font-size: 22px; }
+.g-uso { border-radius: 16px; padding: 14px; border: 1px solid var(--line); background: var(--glass); }
+.g-uso-etq { padding: 0; border-radius: 0; background: none; color: var(--sky); font: 600 10.5px var(--mono); letter-spacing: .12em; }
+.g-uso h3 { font-size: 14.5px; margin: 6px 0 4px; }
+.gv .g-uso p { font-size: 13px; }
+.g-tu { background: rgba(255, 200, 60, .14); border-color: rgba(255, 200, 60, .35); color: var(--hueco-tx); }
+.g-tu svg { color: var(--hueco-tx); }
+.g-aviso { border: 0; border-left: 3px solid #ff3b5c; background: rgba(255, 59, 92, .06); }
+.g-aviso i { color: #ff3b5c; }
+@media (max-width: 720px) { .g-bloque, .g-parte, .g-detalle, .g-corto { padding: 18px; border-radius: 18px; } }

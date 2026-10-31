@@ -3,6 +3,15 @@
    Prefijo .z-calendario (técnico §4). */
 .z-calendario .zona { font-size: 12.5px; color: var(--muted); }
 .z-calendario .nota-unirme { font-size: 12.5px; opacity: .8; }
+/* Copiado de maquetas/calendario.html: subtítulo, h3 de 22 px en la tarjeta, «Semana tipo» en filas y directos ya pasados */
+.z-calendario .sub-cal { color: var(--muted); margin-top: 8px; max-width: 640px; }
+.z-calendario .prox h2 { font-size: 22px; letter-spacing: -.02em; }
+.z-calendario .dia-t { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--glass); font-size: 14px; }
+.z-calendario .dia-t b { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; background: rgba(0, 112, 248, .14); color: var(--glow); flex: none; }
+.z-calendario .dia-t span { margin-left: auto; color: var(--muted); font-size: 13px; }
+.z-calendario .zona { font-size: 12.5px; color: var(--muted); }
+.z-calendario .evento.pasado { opacity: .55; }
+.z-calendario .pop-unirme .nota-pop { font-size: 12.5px; text-align: center; }
 .z-calendario .acciones .btn:disabled { opacity: .55; cursor: not-allowed; }
 .z-calendario .mes-nav { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
 .z-calendario .mes-nav h3 { font-size: 16px; }
@@ -28,7 +37,8 @@
 /* Grabaciones (B01) */
 .z-calendario .grab-sec { margin-top: 8px; }
 .z-calendario .grab-filtros { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
-.z-calendario .grab-filtros select { font: 500 14px var(--sans); color: var(--ink); background: var(--glass-2); border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; }
+.z-calendario .chip-modulo { appearance: none; font-family: inherit; max-width: 100%; cursor: pointer; }
+.z-calendario .chip-modulo[data-activo] { color: #fff; background: var(--blue); border-color: var(--blue); }
 .z-calendario .lista-grab { display: grid; gap: 10px; }
 .z-calendario .grab { display: flex; gap: 14px; align-items: center; padding: 12px; border-radius: 16px; border: 1px solid var(--line); background: var(--glass); }
 .z-calendario .grab > i { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; flex: none; color: #fff; background: rgb(var(--c, 0, 112, 248)); }
@@ -56,20 +66,17 @@
 }
 
 /* Sistemas: «Tu usuario de GitHub» (arriba del listado) */
-.z-sistemas .gh-usuario { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; align-items: center; border-radius: 20px; padding: 16px 18px; margin: 14px 0 18px; }
-.z-sistemas .gh-usuario .gh { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: #0b1a33; color: #fff; }
-.z-sistemas .gh-usuario .gh svg { width: 22px; height: 22px; }
-.z-sistemas .gh-txt { display: grid; gap: 4px; min-width: 0; }
-.z-sistemas .gh-txt p { font-size: 13.5px; color: var(--muted); }
+/* «Acceso a los repos», copiado de maquetas/sistemas.html (.github) */
+.z-sistemas .github { border-radius: 22px; padding: 20px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; align-items: end; margin: 14px 0 22px; }
+.z-sistemas .gh-txt { display: grid; gap: 10px; min-width: 0; }
+.z-sistemas .gh-txt p { font-size: 13px; color: var(--muted); }
 .z-sistemas .gh-txt .tipo { margin-right: 6px; }
-.z-sistemas .gh-form { display: flex; gap: 8px; }
-.z-sistemas .gh-form input { font: 400 16px var(--sans); color: var(--ink); background: var(--glass-2); border: 1px solid var(--line); border-radius: 999px; padding: 9px 14px; width: 180px; }
-.z-sistemas .gh-error { grid-column: 1 / -1; color: #c62828; font-size: 13px; }
-@media (max-width: 720px) {
-  .z-sistemas .gh-usuario { grid-template-columns: auto minmax(0, 1fr); }
-  .z-sistemas .gh-form { grid-column: 1 / -1; }
-  .z-sistemas .gh-form input { flex: 1; width: auto; min-width: 0; }
-}
+.z-sistemas .github .campo { display: grid; gap: 6px; max-width: 420px; font-size: 13px; font-weight: 600; }
+.z-sistemas .github .campo input { font: 400 16px var(--sans); color: var(--ink); background: var(--glass-2); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; width: 100%; }
+.z-sistemas .github .campo input:focus { outline: 2px solid var(--sky); outline-offset: 1px; }
+.z-sistemas .gh-txt .gh-error { color: #c62828; }
+[data-tema="oscuro"] .z-sistemas .gh-txt .gh-error { color: #ff8f8f; }
+@media (max-width: 720px) { .z-sistemas .github { grid-template-columns: minmax(0, 1fr); } }
 
 /* Panel → Directos y Sistemas (panel-gestion.html) */
 .z-panel .barra-alta.izquierda { justify-content: flex-start; }

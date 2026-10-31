@@ -19,7 +19,7 @@ async function leerJson<T>(archivo: string): Promise<T> {
 
 export const leerPrograma = (): Promise<DatosModulos> => leerJson<DatosModulos>(ARCHIVO_MODULOS);
 // Texto de entrada de la sección (antes en data/sistemas.json; ya no se descarga un ZIP: se abre el repo)
-const INTRO_SISTEMAS = [
+export const INTRO_SISTEMAS = [
   "SISTEMAS MAESTRIA",
   "Sistemas listos para replicar",
   "Abre el repo de cada sistema, instálalo con Claude Code y adáptalo a tu cliente. Cada uno trae su guía paso a paso: qué necesitas, cómo instalarlo, cómo publicarlo y qué cambiar para venderlo.",
@@ -42,6 +42,14 @@ export async function leerSistemas(): Promise<DatosSistemas> {
     stack: f.stack, repo: urls[f.slug] ?? repoPorDefecto(f.repo_nombre), portada: f.portada ?? undefined, indice: [], html: "",
   }));
   return { intro: INTRO_SISTEMAS, sistemas };
+}
+
+// Los sistemas en borrador, solo con su nombre: el listado los enseña como «Próximamente» (sin guía ni repo)
+export async function leerProximamente(): Promise<{ slug: string; titulo: string }[]> {
+  const supabase = await clienteServidor();
+  const { data, error } = await supabase.rpc("sistemas_proximamente");
+  if (error) throw new Error(`No se pudieron leer los sistemas en preparación: ${error.message}`);
+  return (data ?? []) as { slug: string; titulo: string }[];
 }
 
 export async function guardarPrograma(datos: DatosModulos): Promise<void> {

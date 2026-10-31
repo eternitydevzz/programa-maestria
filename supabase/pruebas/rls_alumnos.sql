@@ -236,6 +236,7 @@ grant select on d to authenticated;
 select pg_temp.como('00000000-0000-0000-0000-00000000000a');
 select pg_temp.ok(not exists (select 1 from public.directos), 'el Club NO ve los directos');
 select pg_temp.ok(public.enlaces_repos() is null and public.ajustes_directos() is null, 'el Club NO lee los repos ni los ajustes de los directos');
+select pg_temp.ok(not exists (select 1 from public.sistemas_proximamente()), 'el Club NO ve los sistemas «Próximamente»');
 
 select pg_temp.como('00000000-0000-0000-0000-00000000000b');
 select pg_temp.ok(exists (select id, titulo, inicio from public.directos where id = (select id from d)), 'el completo ve los directos (sin el enlace)');
@@ -246,6 +247,8 @@ select pg_temp.falla($$insert into public.asistencias_directo (alumno_id, direct
   'el alumno NO inserta su asistencia a mano (solo /api/directos/[id]/unirme)');
 select pg_temp.falla($$insert into public.directos (titulo, inicio) values ('Mío', now())$$, 'el alumno NO crea directos');
 select pg_temp.ok((public.enlaces_repos() ->> 'jarvis-os') like 'https://github.com/%', 'el completo lee el enlace de su repo');
+select pg_temp.ok((select count(*) from public.sistemas_proximamente() where slug in ('ads-dashboard', 'lead-tracking')) = 2 and not exists (select 1 from public.sistemas where estado = 'borrador'),
+  'el completo ve el nombre de los sistemas en borrador («Próximamente»), pero NO su fila');
 select pg_temp.ok(public.ajustes_directos() ? 'hora' and not (public.ajustes_directos() ? 'enlace_sala'), 'el completo lee el horario de los directos, sin el enlace');
 
 -- La asistencia la escribe el servidor: +20 una sola vez

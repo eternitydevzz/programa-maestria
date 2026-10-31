@@ -1,62 +1,29 @@
 /* Sistemas: listado y guía de instalación */
-.z-sistemas .sis-cab { border-radius: 26px; padding: clamp(26px, 4vw, 40px); position: relative; overflow: hidden; }
-.z-sistemas .sis-cab::after { content: ""; position: absolute; right: -100px; top: -140px; width: 380px; height: 380px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 112, 248, .25), transparent); pointer-events: none; }
-.z-sistemas .sis-cab .mono { color: var(--sky); }
-.z-sistemas .sis-cab h2 { font-size: clamp(30px, 4vw, 46px); letter-spacing: -.03em; line-height: 1.05; margin: 12px 0; }
-.z-sistemas .sis-cab p { color: var(--muted); font-size: 16px; line-height: 1.6; max-width: 680px; }
-
-.z-sistemas .sis-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 18px; margin-top: 24px; }
-.z-sistemas .sis { display: flex; flex-direction: column; border-radius: 22px; overflow: hidden; transition: transform .3s cubic-bezier(.16, 1, .3, 1), box-shadow .3s, border-color .3s; }
-.z-sistemas .sis:hover { transform: translateY(-4px); border-color: rgba(var(--c), .55); box-shadow: 0 24px 50px -24px rgba(var(--c), .6); }
-
-/* Cabecera visual de cada sistema: degradado de su color + rejilla + icono */
-.z-sistemas .sis-visual { position: relative; aspect-ratio: 16 / 9; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; color: #fff; isolation: isolate; overflow: hidden;
-  background: radial-gradient(120% 140% at 100% 0%, rgba(var(--c), .95), rgba(var(--c), .35) 45%, #030a22 85%); }
-.z-sistemas .sis-visual::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: .25;
-  background-image: linear-gradient(rgba(255, 255, 255, .25) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .25) 1px, transparent 1px); background-size: 22px 22px;
-  mask-image: linear-gradient(120deg, transparent 20%, #000); }
-.z-sistemas .sis-visual .icono { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; background: rgba(255, 255, 255, .16); border: 1px solid rgba(255, 255, 255, .3); backdrop-filter: blur(8px); }
-.z-sistemas .sis-visual .icono svg { width: 22px; height: 22px; }
-.z-sistemas .sis-visual .arriba { display: flex; justify-content: space-between; align-items: flex-start; }
-.z-sistemas .sis-visual .nivel { font: 600 10px var(--mono); letter-spacing: .1em; text-transform: uppercase; padding: 5px 10px; border-radius: 999px; background: rgba(3, 10, 34, .55); border: 1px solid rgba(255, 255, 255, .25); }
-.z-sistemas .sis-visual strong { font-size: 22px; letter-spacing: -.02em; text-shadow: 0 2px 12px rgba(0, 0, 0, .4); }
-/* Con portada: la imagen ocupa toda la cabecera y solo queda encima la etiqueta de nivel */
-.z-sistemas .sis-visual.con-portada { padding: 14px; background: #030a22; }
-.z-sistemas .sis-visual.con-portada::before { display: none; }
-.z-sistemas .sis-visual.con-portada img { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.16, 1, .3, 1); }
-.z-sistemas .sis-visual.con-portada .arriba { justify-content: flex-end; }
-.z-sistemas .sis:hover .sis-visual.con-portada img { transform: scale(1.04); }
-.z-sistemas .solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-
-.z-sistemas .sis-txt { padding: 18px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
-.z-sistemas .sis-txt .mono { color: var(--muted); font-size: 10px; }
-.z-sistemas .sis-txt p { font-size: 14px; line-height: 1.55; color: var(--muted); }
+/* Listado, copiado de maquetas/sistemas.html (.rejilla y .tipo.naranja de marca.css, aquí con el prefijo hasta que estén en base.css) */
+.z-sistemas .sub-sis { color: var(--muted); margin-top: 8px; max-width: 680px; }
+.z-sistemas .rejilla { display: grid; gap: 14px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.z-sistemas .sist { padding: 20px; display: flex; flex-direction: column; gap: 10px; color: var(--ink); }
+.z-sistemas .sist .arriba { display: flex; gap: 8px; flex-wrap: wrap; }
+.z-sistemas .sist h3 { font-size: 18px; letter-spacing: -.015em; }
+.z-sistemas .sist p { color: var(--muted); font-size: 13.5px; }
 .z-sistemas .stack { display: flex; flex-wrap: wrap; gap: 6px; }
-.z-sistemas .stack span { font: 600 11px var(--mono); padding: 4px 9px; border-radius: 8px; background: var(--hundido); border: 1px solid var(--line); color: var(--ink); }
-.z-sistemas .sis-pie { margin-top: auto; padding-top: 6px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.z-sistemas .sis-pie .tiempo { display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--muted); }
-.z-sistemas .sis-pie .tiempo svg { width: 14px; height: 14px; }
-.z-sistemas .sis-pie .btn { padding: 9px 15px; font-size: 13px; }
+.z-sistemas .stack span { font-size: 11.5px; padding: 3px 8px; border-radius: 8px; border: 1px solid var(--line); color: var(--muted); }
+.z-sistemas .sist .pie { margin-top: auto; display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--muted); padding-top: 6px; }
+.z-sistemas .sist .pie span { display: inline-flex; align-items: center; gap: 6px; }
+.z-sistemas .sist .pie svg { width: 14px; height: 14px; }
+.z-sistemas .sist .pie b { color: var(--sky); }
+.z-sistemas .tipo.naranja { color: #a24b00; background: rgba(255, 154, 60, .15); border-color: rgba(255, 154, 60, .4); }
+[data-tema="oscuro"] .z-sistemas .tipo.naranja { color: #ffb36b; }
+@media (min-width: 721px) and (max-width: 1100px) { .z-sistemas .rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 720px) { .z-sistemas .rejilla { grid-template-columns: minmax(0, 1fr); } }
 
-/* Guía de un sistema */
-.z-sistemas .guia-cab { position: relative; overflow: hidden; border-radius: 26px; padding: clamp(24px, 4vw, 40px); color: #fff; isolation: isolate;
-  background: radial-gradient(120% 160% at 100% 0%, rgba(var(--c), .9), rgba(var(--c), .3) 40%, #030a22 80%); }
-.z-sistemas .guia-cab::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: .18;
-  background-image: linear-gradient(rgba(255, 255, 255, .3) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .3) 1px, transparent 1px); background-size: 26px 26px;
-  mask-image: linear-gradient(120deg, transparent 30%, #000); }
-.z-sistemas .guia-cab .volver { margin-bottom: 18px; }
-/* Cabecera con portada: se ve la ilustración (lado derecho de la imagen) fundida con el fondo */
-.z-sistemas .guia-cab.con-portada { background: #030a22; }
-/* La mitad izquierda de la portada es su título: la máscara la oculta y deja solo la ilustración */
-.z-sistemas .guia-portada { position: absolute; top: 0; right: 0; z-index: -1; height: 100%; width: auto; max-width: none;
-  mask-image: linear-gradient(to right, transparent 42%, #000 68%); }
-@media (max-width: 760px) { .z-sistemas .guia-portada { display: none; } }
-.z-sistemas .guia-cab .mono { display: block; color: #c7e0ff; }
-.z-sistemas .guia-cab h2 { font-size: clamp(32px, 4.4vw, 52px); letter-spacing: -.03em; line-height: 1.02; margin: 10px 0 12px; }
-.z-sistemas .guia-cab p { color: #d5e2f5; font-size: 16px; line-height: 1.6; max-width: 640px; }
-.z-sistemas .guia-datos { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
-.z-sistemas .guia-datos span { display: inline-flex; align-items: center; gap: 8px; padding: 8px 13px; border-radius: 999px; font-size: 13px; font-weight: 600; background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .22); backdrop-filter: blur(8px); }
-.z-sistemas .guia-datos svg { width: 15px; height: 15px; }
+/* Guía de un sistema: cabecera copiada de maquetas/sistema.html (.cabeza) */
+.z-sistemas .volver-sis { color: var(--sky); font-weight: 600; font-size: 14px; }
+.z-sistemas .cabeza { border-radius: 22px; padding: 26px; display: grid; gap: 12px; margin-top: 14px; }
+.z-sistemas .cabeza .etiquetas { display: flex; gap: 8px; flex-wrap: wrap; }
+.z-sistemas .cabeza .tipo svg { width: 12px; height: 12px; }
+.z-sistemas .cabeza h1 { font-size: clamp(30px, 3.6vw, 44px); letter-spacing: -.03em; line-height: 1.05; }
+.z-sistemas .cabeza p { color: var(--lectura); font-size: 16.5px; line-height: 1.7; max-width: 760px; }
 
 .z-sistemas .repo { display: grid; grid-template-columns: auto 1fr auto; gap: 18px; align-items: center; border-radius: 22px; padding: 18px 20px; margin-top: 18px; }
 .z-sistemas .repo .gh { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; background: #0d1117; color: #fff; box-shadow: 0 10px 24px -10px rgba(0, 0, 0, .5); }
@@ -72,11 +39,11 @@
 /* URLs de repos privados difuminadas para enseñarlas en directo */
 .z-sistemas .censura { filter: blur(5px); user-select: none; transition: filter .2s; }
 
-.z-sistemas .guia-grid { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 24px; margin-top: 24px; align-items: start; }
-.z-sistemas .guia-grid .indice { position: sticky; top: 100px; border-radius: 18px; padding: 14px; }
+.z-sistemas .guia-grid { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 22px; margin-top: 22px; align-items: start; }
+.z-sistemas .guia-grid .indice { position: sticky; top: 90px; border-radius: 18px; padding: 14px; display: grid; gap: 2px; }
 .z-sistemas .guia-grid .indice .mono { display: block; color: var(--muted); padding: 4px 8px 10px; font-size: 10px; }
-.z-sistemas .guia-grid .indice a { display: block; padding: 8px 10px; border-radius: 10px; font-size: 13px; font-weight: 600; color: var(--muted); line-height: 1.35; transition: background .2s, color .2s; }
-.z-sistemas .guia-grid .indice a:hover { background: var(--glass); color: var(--sky); }
+.z-sistemas .guia-grid .indice a { display: block; padding: 6px 10px; border-radius: 10px; font-size: 13.5px; color: var(--muted); line-height: 1.35; transition: background .2s, color .2s; }
+.z-sistemas .guia-grid .indice a:hover { background: rgba(0, 112, 248, .12); color: var(--glow); }
 
 /* El HTML de las guías viene tal cual del original: se le da estilo desde aquí */
 .z-sistemas .guia-grid .lectura { border-radius: 22px; padding: clamp(22px, 3vw, 36px); font-size: 15.5px; line-height: 1.7; }
@@ -109,7 +76,8 @@
 
 @media (max-width: 1023px) {
   .z-sistemas .guia-grid { grid-template-columns: 1fr; }
-  .z-sistemas .guia-grid .indice { position: static; }
+  .z-sistemas .guia-grid .indice { display: none; }
   .z-sistemas .repo { grid-template-columns: auto 1fr; }
   .z-sistemas .repo-botones { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; }
 }
+@media (max-width: 720px) { .z-sistemas .cabeza { padding: 18px; border-radius: 18px; } }
