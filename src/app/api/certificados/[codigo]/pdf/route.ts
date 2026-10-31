@@ -25,7 +25,7 @@ export async function GET(_: Request, ctx: RouteContext<"/api/certificados/[codi
   let ruta = c.ruta_pdf as string | null;
   if (!ruta) {
     try {
-      const pdf = await crearPdfCertificado({ nombre: v.nombre, nivel: c.nivel as ClaveNivel, nivelNombre: v.nivel_nombre, fecha: v.fecha, codigo, sitio: entorno().SITE_URL });
+      const pdf = await crearPdfCertificado({ nombre: v.nombre, nivel: c.nivel as ClaveNivel, nivelNombre: v.nivel_nombre, fecha: `${v.fecha}T12:00:00Z`, codigo, sitio: entorno().SITE_URL });
       ruta = `${c.alumno_id}/${c.nivel}.pdf`;
       const { error: e1 } = await admin.storage.from("certificados").upload(ruta, pdf, { contentType: "application/pdf", upsert: true });
       if (e1) throw new Error(e1.message);

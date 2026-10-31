@@ -1,7 +1,7 @@
 // Las dos piezas del panel con sus datos (solo admin): emitir a mano en la ficha del alumno y la tabla de niveles en
 // Ajustes. Las coloca el director (D6). Leen con la sesión: RLS deja al admin ver los certificados de todos.
 import { usuarioActual } from "@/lib/dal";
-import type { ClaveNivel } from "@/lib/niveles/insignias";
+import { CLAVES_NIVEL } from "@/lib/niveles/insignias";
 import type { FilaNivel } from "@/lib/niveles/niveles";
 import { clienteServidor } from "@/lib/supabase/servidor";
 import { AjustesNiveles } from "./AjustesNiveles";
@@ -21,7 +21,7 @@ export async function EmitirCertificadoPanel({ alumno }: { alumno: string }) {
     <EmitirCertificado
       alumno={alumno}
       nombre={p.data.nombre}
-      tiene={(certs.data ?? []).map((c) => c.nivel as ClaveNivel)}
+      tiene={CLAVES_NIVEL.filter((k) => (certs.data ?? []).some((c) => c.nivel === k))}
       tabla={(tabla.data ?? []) as FilaNivel[]}
       femenino={p.data.tratamiento === "femenino"}
     />
