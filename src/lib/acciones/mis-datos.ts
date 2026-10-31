@@ -3,7 +3,7 @@
 // por email. La descarga de los datos es /api/mis-datos.
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
-import { perfilParaAccion } from "@/lib/dal";
+import { MENSAJE_PAUSADO, estaPausado, perfilParaAccion } from "@/lib/dal";
 import { clienteServidor } from "@/lib/supabase/servidor";
 import { fallo, type Resultado } from "@/lib/validacion";
 
@@ -22,7 +22,7 @@ export async function pedirBorrado(_: unknown, form: FormData): Promise<Resultad
 
 export async function guardarAvisosEmail(activo: boolean): Promise<Resultado> {
   const yo = await perfilParaAccion();
-  if (!yo) return fallo("sin_sesion", "Inicia sesión para cambiar tus avisos.");
+  if (!yo) return fallo("sin_sesion", "Inicia sesión para cambiar tus avisos.");  if (estaPausado(yo)) return fallo("pausado", MENSAJE_PAUSADO);
   if (typeof activo !== "boolean") return fallo("datos", "Valor no válido.");
   const supabase = await clienteServidor();
   const { error } = await supabase.from("perfiles").update({ avisos_email: activo }).eq("id", yo.id);

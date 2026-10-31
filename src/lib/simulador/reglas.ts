@@ -5,6 +5,7 @@ import { z } from "zod";
 
 export const MAX_TURNOS = 30;          // mensajes del alumno por llamada
 export const MAX_CARACTERES = 1000;    // por mensaje
+export const MAX_AYUDAS = 3;           // por llamada (el tope de verdad está en la base, migración 1301)
 
 export type Turno = { rol: "alumno" | "cliente"; texto: string };
 export type TextosEscenario = { personaje?: string; contexto?: string; dolor?: string; objeciones?: string[]; saludo?: string };

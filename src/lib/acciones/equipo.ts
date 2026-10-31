@@ -27,8 +27,14 @@ export async function invitarEquipo(_: unknown, form: FormData): Promise<Resulta
   const { data: existe } = await admin.from("perfiles").select("id, rol, plan, estado").eq("email", d.email).maybeSingle();
   if (existe) {
     if (existe.id === yo.id) return fallo("datos", "No puedes cambiar tu propio rol.");
-    await admin.from("perfiles").update({ rol: d.rol, plan: null, estado: "activo" }).eq("id", existe.id);
-    await admin.auth.admin.updateUserById(existe.id, { ban_duration: "none" });
+    const { error: e1 } = await admin.from("perfiles").update({ rol: d.rol, plan: null, estado: "activo" }).eq("id", existe.id);
+    if (e1) return fallo("error", `No se pudo cambiar el rol de ${d.email}.`);
+    // Si estaba bloqueada (la quitaron del equipo antes), se desbloquea; si falla, el rol vuelve a como estaba (L3.8)
+    const { error: e2 } = await admin.auth.admin.updateUserById(existe.id, { ban_duration: "none" });
+    if (e2) {
+      await admin.from("perfiles").update({ rol: existe.rol, plan: existe.plan, estado: existe.estado }).eq("id", existe.id);
+      return fallo("error", `No se pudo activar la cuenta de ${d.email}.`);
+    }
     await admin.from("auditoria").insert({ quien: yo.id, accion: "cambio_rol", objeto: `perfil:${existe.id}`, antes: { rol: existe.rol, plan: existe.plan, estado: existe.estado }, despues: { rol: d.rol } });
     revalidatePath("/admin/equipo");
     return { ok: true, datos: { nueva: false } };

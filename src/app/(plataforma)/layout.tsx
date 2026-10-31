@@ -9,6 +9,7 @@ import { exigirSesion, tieneAcceso, usuarioActual, type Perfil } from "@/lib/dal
 import { SimularSemana } from "@/components/equipo/SimularSemana";
 import { Bienvenida } from "@/components/niveles/Bienvenida";
 import { Celebracion } from "@/components/niveles/Celebracion";
+import { FijarZona } from "@/components/perfil/FijarZona";
 import { leerAvance, vistaDe } from "@/lib/datos/programa";
 import { urlFoto } from "@/lib/foto-perfil";
 import { clienteServidor } from "@/lib/supabase/servidor";
@@ -19,6 +20,7 @@ async function Avance() {
   return (
     <>
       <FijarPlan club={yo.plan === "membresia"} />
+      <FijarZona actual={yo.zona_horaria} />
       <AvanceTarjeta {...await leerAvance(yo)} />
     </>
   );

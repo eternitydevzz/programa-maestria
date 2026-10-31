@@ -29,6 +29,15 @@ export async function enviarUno(id: string, secretos?: Datos): Promise<boolean> 
   const admin = clienteAdmin();
   const { data: fila } = await admin.from("emails_salida").select("id, para, tipo, datos, intentos, estado").eq("id", id).single();
   if (!fila || fila.estado !== "pendiente") return false;
+  // Email que rebota (webhook de Resend, Fase C): la cola no le escribe más (L3.5). Los que llevan un código (secretos)
+  // los pide la persona en ese momento y sí se intentan, por si ya arregló su buzón (Cristian, 31 oct)
+  if (!secretos) {
+    const { data: rebota } = await admin.from("perfiles").select("id").eq("email", fila.para).eq("email_rebota", true).limit(1).maybeSingle();
+    if (rebota) {
+      await admin.from("emails_salida").update({ estado: "error", error: "email rebota: no se envía" }).eq("id", id);
+      return false;
+    }
+  }
   const { SITE_URL, RESEND_API_KEY, RESEND_FROM } = entorno();
   if (!PLANTILLAS[fila.tipo as TipoEmail]) {
     await admin.from("emails_salida").update({ estado: "error", error: `plantilla ${fila.tipo} no existe` }).eq("id", id);

@@ -32,8 +32,13 @@ export async function proxy(request: NextRequest) {
   // El panel no existe para quien no es del equipo: 404, no 403, para no confirmar que existe
   if (pathname === "/admin" || pathname.startsWith("/admin/") || pathname.startsWith("/api/admin/")) {
     if (!conSesion || !ROLES_EQUIPO.includes(claims?.user_role as (typeof ROLES_EQUIPO)[number])) {
-      // Registro de seguridad (§16, Panel → Equipo): quién (si hay sesión) y qué ruta; sin más datos personales
-      await clienteAdmin().from("auditoria").insert({ accion: "acceso_denegado", objeto: pathname.slice(0, 200), quien: claims?.sub ?? null }).then(() => undefined, () => undefined);
+      // Registro de seguridad (§16, Panel → Equipo): quién (si hay sesión) y qué ruta; sin más datos personales.
+      // Como mucho 30 por hora y por IP (L3.4): quien pruebe rutas en bucle no llena la auditoría (sigue viendo el 404)
+      const admin = clienteAdmin();
+      const ip = (request.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || request.headers.get("x-real-ip") || "desconocida";
+      const { data: apuntar } = await admin.rpc("contar_intento", { p_clave: `aud_denegado:${ip}`, p_ventana_seg: 3600, p_maximo: 30 });
+      if (apuntar !== false)
+        await admin.from("auditoria").insert({ accion: "acceso_denegado", objeto: pathname.slice(0, 200), quien: claims?.sub ?? null }).then(() => undefined, () => undefined);
       return new NextResponse("No encontrado", { status: 404 });
     }
     return respuesta;

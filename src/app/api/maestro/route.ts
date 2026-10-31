@@ -1,9 +1,9 @@
 // Maestro (Fase 6 · A3a, plan §5.8 y técnico §8.6). En este orden:
-// 1) respuesta guardada (búsqueda por texto, coste 0, no gasta uso del día);
+// 1) respuesta guardada (búsqueda por texto, coste 0, no gasta uso del día; como mucho 50 al día);
 // 2) sin ANTHROPIC_API_KEY: aviso «no conectado» (Cristian, 30 oct: Anthropic es app externa → Fase C, sin simulador);
 // 3) uso del día (consumir_mensaje_maestro: Club 2, completo 10); si no quedan, aviso de límite;
 // 4) Claude con el mapa del programa real (Supabase) según el plan, en streaming; se apunta el gasto.
-// Cabeceras para la pantalla: X-Fuente (guardada | ia | limite | sin_ia), X-Pregunta (para 👍 / 👎) y X-Usos-Restantes.
+// Cabeceras para la pantalla: X-Fuente (guardada | ia | limite | sin_ia | tope), X-Pregunta (para 👍 / 👎) y X-Usos-Restantes.
 import Anthropic from "@anthropic-ai/sdk";
 import { z } from "zod";
 import { leerSistemas } from "@/lib/datos";
@@ -56,14 +56,17 @@ export async function POST(req: Request): Promise<Response> {
     const { data } = await supabase.rpc("buscar_respuesta_guardada", { q: pregunta });
     const g = (data as { id: string; respuesta: string; clase_id: string | null; parecido: number }[] | null)?.[0];
     if (g) {
+      // No gasta usos, pero como mucho 50 al día (L3.7): nadie llena preguntas_maestro en bucle
+      const { data: puede, error: eg } = await supabase.rpc("contar_guardada_maestro");
+      if (eg) return new Response("Tu acceso está pausado.", { status: 403 });
+      if (puede === false) return texto("Has hecho muchas preguntas hoy. Vuelve mañana y Maestro te sigue ayudando.", "tope");
       const cat = g.clase_id ? await catalogoDe(yo) : null;
       const c = cat?.clases.find((x) => x.id === g.clase_id);
       const m = c && cat?.modulos.find((x) => x.id === c.modulo_id);
       const { data: fila } = await admin.from("preguntas_maestro")
         .insert({ alumno_id: yo.id, pregunta, fuente: "texto", respuesta_guardada_id: g.id, parecido: g.parecido, tokens_in: 0, tokens_out: 0, coste: 0 })
         .select("id").single();
-      const { data: r } = await admin.from("respuestas_guardadas").select("usos").eq("id", g.id).single();
-      await admin.from("respuestas_guardadas").update({ usos: ((r?.usos as number | undefined) ?? 0) + 1 }).eq("id", g.id);
+      await admin.rpc("sumar_uso_respuesta", { p_id: g.id });   // usos + 1 en la base: dos a la vez no pierden ninguna
       return texto(textoGuardada(g.respuesta, m && c ? { codigo: m.codigo, num: c.num } : null), "guardada", fila ? { "X-Pregunta": fila.id as string } : {});
     }
   }

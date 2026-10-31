@@ -29,9 +29,12 @@ export async function entrar(_: unknown, form: FormData): Promise<Resultado> {
   const supabase = await clienteServidor();
   const { error } = await supabase.auth.signInWithPassword({ email: datos.data.email, password: datos.data.clave });
   if (error) {
-    // Registro de seguridad (§16, Panel → Equipo): sin email en claro ni contraseña; solo un resumen del email
+    // Registro de seguridad (§16, Panel → Equipo): sin email en claro ni contraseña; solo un resumen del email.
+    // Como mucho 30 por hora y por IP (L3.4): un ataque de contraseñas no llena la auditoría
     const huella = createHash("sha256").update(datos.data.email).digest("hex").slice(0, 12);
-    await clienteAdmin().from("auditoria").insert({ accion: "entrada_fallida", objeto: `email:${huella}` });
+    const admin = clienteAdmin();
+    const { data: apuntar } = await admin.rpc("contar_intento", { p_clave: `aud_entrada:${await ipCliente()}`, p_ventana_seg: 3600, p_maximo: 30 });
+    if (apuntar !== false) await admin.from("auditoria").insert({ accion: "entrada_fallida", objeto: `email:${huella}` });
     await esperar(ESPERA_FALLO_MS);
     return fallo("credenciales", "Email o contraseña incorrectos.");
   }

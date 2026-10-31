@@ -1,7 +1,7 @@
 "use server";
 // Campanita (Fase 4): las últimas 10 y marcar como leídas. RLS: cada uno solo las suyas y solo puede cambiar «leída».
 import { z } from "zod";
-import { perfilParaAccion } from "@/lib/dal";
+import { estaPausado, perfilParaAccion } from "@/lib/dal";
 import { leerNotificaciones, type Notificacion } from "@/lib/datos/notificaciones";
 import { clienteServidor } from "@/lib/supabase/servidor";
 import { fallo, type Resultado } from "@/lib/validacion";
@@ -9,6 +9,7 @@ import { fallo, type Resultado } from "@/lib/validacion";
 export async function misNotificaciones(): Promise<Resultado<{ lista: Notificacion[]; sinLeer: number }>> {
   const yo = await perfilParaAccion();
   if (!yo) return fallo("sin_sesion", "Inicia sesión para ver tus avisos.");
+  if (estaPausado(yo)) return { ok: true, datos: { lista: [], sinLeer: 0 } };   // pausado: la campanita, vacía (L3.9)
   try {
     return { ok: true, datos: await leerNotificaciones(10) };
   } catch (e) {

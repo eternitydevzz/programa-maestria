@@ -1,9 +1,10 @@
 "use server";
 // Niveles (Fase 8): «¿Mago o Maga?», la bienvenida (tour_visto), la celebración vista y, en el panel, emitir un
-// certificado a mano y editar la tabla de niveles. Todas con la sesión: RLS y las funciones de 1001 deciden.
+// certificado a mano y editar la tabla de niveles. Todas con la sesión: RLS y las funciones de 1001 deciden. Un alumno
+// pausado no cambia nada (L3.9).
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
-import { perfilParaAccion } from "@/lib/dal";
+import { MENSAJE_PAUSADO, estaPausado, perfilParaAccion } from "@/lib/dal";
 import { CLAVES_NIVEL, type ClaveNivel } from "@/lib/niveles/insignias";
 import { esquemaNiveles } from "@/lib/niveles/niveles";
 import { clienteAdmin } from "@/lib/supabase/admin";
@@ -15,7 +16,7 @@ const tratamiento = z.enum(["masculino", "femenino"]);
 // Se cambia en la bienvenida (paso 3) y en el Perfil
 export async function guardarTratamiento(valor: string): Promise<Resultado> {
   const yo = await perfilParaAccion();
-  if (!yo) return fallo("sin_sesion", "Inicia sesión para guardar tu elección.");
+  if (!yo) return fallo("sin_sesion", "Inicia sesión para guardar tu elección.");  if (estaPausado(yo)) return fallo("pausado", MENSAJE_PAUSADO);
   const t = tratamiento.safeParse(valor);
   if (!t.success) return fallo("datos", "Elige Mago o Maga.");
   const supabase = await clienteServidor();
@@ -28,7 +29,7 @@ export async function guardarTratamiento(valor: string): Promise<Resultado> {
 // Terminar o saltar la bienvenida (con lo que eligió en el paso 3, si eligió)
 export async function terminarBienvenida(valor: string | null): Promise<Resultado> {
   const yo = await perfilParaAccion();
-  if (!yo) return fallo("sin_sesion", "Inicia sesión para continuar.");
+  if (!yo) return fallo("sin_sesion", "Inicia sesión para continuar.");  if (estaPausado(yo)) return fallo("pausado", MENSAJE_PAUSADO);
   const t = valor === null ? null : tratamiento.safeParse(valor);
   if (t && !t.success) return fallo("datos", "Elige Mago o Maga.");
   const supabase = await clienteServidor();
@@ -42,7 +43,7 @@ export async function terminarBienvenida(valor: string | null): Promise<Resultad
 // Perfil → «Ver la bienvenida otra vez»
 export async function verBienvenidaOtraVez(): Promise<Resultado> {
   const yo = await perfilParaAccion();
-  if (!yo) return fallo("sin_sesion", "Inicia sesión para continuar.");
+  if (!yo) return fallo("sin_sesion", "Inicia sesión para continuar.");  if (estaPausado(yo)) return fallo("pausado", MENSAJE_PAUSADO);
   const supabase = await clienteServidor();
   const { error } = await supabase.from("perfiles").update({ tour_visto: false }).eq("id", yo.id);
   if (error) return fallo("error", "No hemos podido abrir la bienvenida. Inténtalo de nuevo.");
@@ -53,7 +54,7 @@ export async function verBienvenidaOtraVez(): Promise<Resultado> {
 // La celebración se cerró: no vuelve a salir (marca todos los suyos)
 export async function celebracionVista(): Promise<Resultado> {
   const yo = await perfilParaAccion();
-  if (!yo) return fallo("sin_sesion", "Inicia sesión para continuar.");
+  if (!yo) return fallo("sin_sesion", "Inicia sesión para continuar.");  if (estaPausado(yo)) return fallo("pausado", MENSAJE_PAUSADO);
   const supabase = await clienteServidor();
   const { error } = await supabase.rpc("marcar_celebrado");
   if (error) return fallo("error", "No hemos podido guardar. Inténtalo de nuevo.");

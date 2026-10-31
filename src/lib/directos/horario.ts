@@ -48,6 +48,14 @@ export const zonaValida = (zona: string): boolean => {
   }
 };
 
+// La zona que manda el navegador (Intl): un nombre de la base de zonas («Europe/Madrid», «UTC»), no un desfase
+// («+02:00»), porque Postgres la usa con «at time zone». null si no sirve.
+export const zonaDelNavegador = (zona: unknown): string | null => {
+  if (typeof zona !== "string") return null;
+  const z = zona.trim();
+  return z.length <= 64 && /^(UTC|[A-Za-z]+(\/[A-Za-z0-9_+-]+){1,2})$/.test(z) && zonaValida(z) ? z : null;
+};
+
 // Google Calendar recibe la hora en UTC (plan §5.2)
 export function enlaceGoogle(titulo: string, inicio: string, duracionMin: number, detalle = ""): string {
   const utc = (t: number) => new Date(t).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");

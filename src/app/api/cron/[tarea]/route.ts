@@ -66,7 +66,14 @@ async function niveles() {
   return { certificados_nuevos: data as number };
 }
 
-const TAREAS: Record<string, () => Promise<unknown>> = { emails: enviarPendientes, accesos, drip, inactivos: () => inactivos(), directos: () => avisosDirectos(), niveles };
+// Diario (L3.5): borra los límites vencidos y las solicitudes sin verificar de más de 7 días (limpiar_tablas(), 1301)
+async function limpieza() {
+  const { data, error } = await clienteAdmin().rpc("limpiar_tablas");
+  if (error) throw new Error(`limpieza: ${error.message}`);
+  return data as { limites: number; solicitudes: number };
+}
+
+const TAREAS: Record<string, () => Promise<unknown>> = { emails: enviarPendientes, accesos, drip, inactivos: () => inactivos(), directos: () => avisosDirectos(), niveles, limpieza };
 
 export async function GET(req: Request, ctx: RouteContext<"/api/cron/[tarea]">): Promise<Response> {
   if (!autorizado(req)) return new Response("No autorizado", { status: 401 });

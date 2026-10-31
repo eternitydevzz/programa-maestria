@@ -48,7 +48,11 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   // El PDF de los certificados lee las fuentes y el logo del disco: que viajen con la función en Vercel (Fase 8)
-  outputFileTracingIncludes: { "/api/certificados/**": ["./src/lib/niveles/fuentes/*.ttf", "./public/marca/logo.png"] },
+  // y la guía común de los Sistemas (leerGuiaComun lee data/guias/_comun.json con readFile: el build no lo ve solo; L3.6)
+  outputFileTracingIncludes: {
+    "/api/certificados/**": ["./src/lib/niveles/fuentes/*.ttf", "./public/marca/logo.png"],
+    "/sistemas/**": ["./data/guias/*.json"],
+  },
   // La foto de perfil puede pesar hasta 5 MB (el límite de verdad lo pone prepararFoto en el servidor)
   experimental: { serverActions: { bodySizeLimit: "6mb" } },
   poweredByHeader: false,

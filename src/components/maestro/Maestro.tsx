@@ -9,7 +9,7 @@ import { useSubirPlan } from "@/components/planes/PopupSubirPlan";
 import { BarraProgreso } from "@/components/ui/BarraProgreso";
 import { valorarRespuesta } from "@/lib/acciones/maestro";
 
-type Fuente = "guardada" | "ia" | "limite" | "sin_ia";
+type Fuente = "guardada" | "ia" | "limite" | "sin_ia" | "tope";   // tope: las 50 respuestas guardadas del día (L3.7)
 type Turno = { role: "user" | "assistant"; content: string; error?: boolean; fuente?: Fuente; pregunta?: string; voto?: boolean };
 type Props = { nombre: string; club: boolean; modulos: number; clases: number; usos: { quedan: number; limite: number } };
 
@@ -67,7 +67,7 @@ export function Maestro({ nombre, club, modulos, clases, usos: inicial }: Props)
     const limpia = pregunta.trim();
     if (!limpia || pensando) return;
     // «No me sirve…»: repite la última pregunta sin su respuesta guardada
-    const previos = turnos.filter((t) => !t.error && t.fuente !== "limite" && t.fuente !== "sin_ia");
+    const previos = turnos.filter((t) => !t.error && t.fuente !== "limite" && t.fuente !== "sin_ia" && t.fuente !== "tope");
     const historial: Turno[] = forzarIA ? previos.slice(0, -1) : [...previos, { role: "user", content: limpia }];
     setTurnos([...historial, { role: "assistant", content: "" }]);
     setTexto("");

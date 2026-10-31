@@ -119,10 +119,14 @@ export async function darAccesoGratis(_: unknown, form: FormData): Promise<Resul
   if (!d.para_siempre && !d.hasta) return fallo("datos", "Elige hasta qué día o marca «Para siempre».");
   const hasta = d.para_siempre ? null : finDelDiaNY(d.hasta!).toISOString();
   const admin = clienteAdmin();
-  const { data: existe } = await admin.from("perfiles").select("id").eq("email", d.email).maybeSingle();
+  const { data: existe, error: e1 } = await admin.from("perfiles").select("id, rol").eq("email", d.email).maybeSingle();
+  if (e1) return fallo("error", "No se ha podido comprobar el email. Inténtalo de nuevo.");
+  // Al equipo no se le da acceso gratis: le quitaría el rol de su lado (plan) y no lo necesita (L3.8)
+  if (existe && existe.rol !== "alumno") return fallo("equipo", "Ese email es de alguien del equipo: ya tiene acceso.");
   let id = existe?.id as string | undefined;
   if (id) {
-    await admin.from("perfiles").update({ acceso_gratis: true, acceso_hasta: hasta, estado: "activo", plan: d.plan }).eq("id", id);
+    const { error: e2 } = await admin.from("perfiles").update({ acceso_gratis: true, acceso_hasta: hasta, estado: "activo", plan: d.plan }).eq("id", id).eq("rol", "alumno");
+    if (e2) return fallo("error", "No se ha podido dar el acceso. Inténtalo de nuevo.");
   } else {
     const r = await crearAlumno({
       nombre: d.nombre, email: d.email, whatsapp: null, plan: d.plan, origen: "gratis", fechaAlta: new Date(),

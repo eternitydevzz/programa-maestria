@@ -45,6 +45,11 @@ export function tieneAcceso(p: Perfil): boolean {
   return estadoOk && (!p.acceso_hasta || new Date(p.acceso_hasta) > new Date());
 }
 
+// Pausado (impago, fin del programa o a mano): entra y ve «Tu acceso está pausado», pero sus acciones no cambian nada
+// (L3.9). La base de datos también lo frena en proteger_perfil (migración 1301).
+export const estaPausado = (p: Perfil): boolean => p.rol === "alumno" && p.estado === "pausado";
+export const MENSAJE_PAUSADO = "Tu acceso está en pausa: no se puede cambiar nada hasta que vuelva.";
+
 // Club (membresía): lo «solo programa completo» se le cierra también en el servidor, no solo en el menú.
 // Quien viene del completo y paga el Club (via_club) conserva plan «completo», así que no entra aquí.
 export const esClub = (p: Perfil): boolean => p.rol === "alumno" && p.plan === "membresia";
