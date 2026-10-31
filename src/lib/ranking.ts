@@ -55,3 +55,13 @@ export function textoFalta(n: MiNivel): string {
   const total = `${cifra(n.puntos)} / ${cifra(n.siguiente_puntos)}`;
   return partes.length ? `${total} · te faltan ${partes.join(" y ")} para ${n.siguiente}` : `${total} · ya casi eres ${n.siguiente}`;
 }
+
+// % de la barra «Tú»: lo avanzado entre el mínimo de su nivel y el del siguiente (no desde 0). Sin siguiente nivel, 100.
+// Si tiene los puntos pero le falta otro requisito (días, entregables), se queda en 100 hasta que suba.
+export function progresoNivel(yo: Pick<MiNivel, "nivel" | "puntos" | "siguiente_puntos">, niveles: Pick<NivelRanking, "nivel" | "puntos">[]): number {
+  if (!yo.siguiente_puntos) return 100;
+  const desde = niveles.find((n) => n.nivel === yo.nivel)?.puntos ?? 0;
+  const tramo = yo.siguiente_puntos - desde;
+  if (tramo <= 0) return 100;
+  return Math.min(100, Math.max(0, ((yo.puntos - desde) / tramo) * 100));
+}

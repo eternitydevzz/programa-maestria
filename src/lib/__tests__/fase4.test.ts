@@ -12,7 +12,7 @@ import {
   separarEntrega,
   simularPrerevision,
 } from "../entregables/reglas";
-import { esquemaPeriodo } from "../ranking";
+import { esquemaPeriodo, progresoNivel } from "../ranking";
 
 vi.mock("server-only", () => ({}));
 
@@ -140,5 +140,23 @@ describe("texto de «Tu nivel»", async () => {
     const p = { clase: 10, modulo: 50, entregable_enviado: 20, entregable_aprobado: 30, directo: 20 };
     expect(comoSeGanan(p, false).map((x) => x.texto)).toEqual(["Clase completada", "Módulo completo"]);
     expect(comoSeGanan(p, true)).toHaveLength(5);
+  });
+});
+
+describe("Barra «Tú» del Ranking: progreso dentro de su nivel", () => {
+  const niveles = [
+    { nivel: "aprendiz", puntos: 300 }, { nivel: "explorador", puntos: 600 }, { nivel: "mago", puntos: 1000 },
+    { nivel: "maestro", puntos: 1800 }, { nivel: "gran_maestro", puntos: 2500 },
+  ];
+  it("cuenta desde el mínimo de su nivel, no desde 0 (1.800 puntos recién llegado a Maestro: 0 %, no 72 %)", () => {
+    expect(progresoNivel({ nivel: "maestro", puntos: 1800, siguiente_puntos: 2500 }, niveles)).toBe(0);
+    expect(progresoNivel({ nivel: "maestro", puntos: 2150, siguiente_puntos: 2500 }, niveles)).toBe(50);
+  });
+  it("sin nivel todavía, desde 0; en el último nivel, 100", () => {
+    expect(progresoNivel({ nivel: null, puntos: 150, siguiente_puntos: 300 }, niveles)).toBe(50);
+    expect(progresoNivel({ nivel: "gran_maestro", puntos: 3000, siguiente_puntos: null }, niveles)).toBe(100);
+  });
+  it("con los puntos pero sin otro requisito (días, entregables), se queda en 100", () => {
+    expect(progresoNivel({ nivel: "mago", puntos: 1900, siguiente_puntos: 1800 }, niveles)).toBe(100);
   });
 });

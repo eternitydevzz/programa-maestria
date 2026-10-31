@@ -6,7 +6,7 @@ import { CreditosInsignias } from "@/components/niveles/CreditosInsignias";
 import type { ClaveNivel } from "@/lib/niveles/insignias";
 import Link from "next/link";
 import { BarraProgreso } from "@/components/ui/BarraProgreso";
-import { comoSeGanan, cifra, PERIODOS, textoFalta, type FilaRanking, type MiNivel, type NivelRanking, type Periodo, type ReglasPuntos } from "@/lib/ranking";
+import { comoSeGanan, cifra, PERIODOS, progresoNivel, textoFalta, type FilaRanking, type MiNivel, type NivelRanking, type Periodo, type ReglasPuntos } from "@/lib/ranking";
 
 type Props = { periodo: Periodo; filas: FilaRanking[]; niveles: NivelRanking[]; yo: MiNivel | null; reglas: ReglasPuntos; completo: boolean; femenino: boolean };
 
@@ -14,7 +14,7 @@ const inicial = (n: string) => n.trim().charAt(0).toUpperCase() || "·";
 
 export function Ranking({ periodo, filas, niveles, yo, reglas, completo, femenino }: Props) {
   const mia = filas.find((f) => f.soy_yo);
-  const porcentaje = yo && yo.siguiente_puntos ? (yo.puntos / yo.siguiente_puntos) * 100 : 100;
+  const porcentaje = yo ? progresoNivel(yo, niveles) : 100;
 
   return (
     <>
