@@ -170,7 +170,11 @@ Anota en cada caso: qué hiciste, qué salió y la captura si algo falla.
 | 4 cuentas `jsegomeez+…` en producción | Borradas con su perfil, suscripciones, `eventos_ghl`, `emails_salida` y `aceptaciones_pago` (OK de Cristian) | recuento a 0 |
 
 ## Queda para José
-- **Stripe (modo prueba):** cancelar la suscripción colgada de `jose-club-mensual@test.dev` (`cus_VXnN8oa6jLDOoG`) y las de `jsegomeez+club` y `+anual` (sus cuentas ya no existen en la app; sus eventos saldrán «ignorado»).
+- **Stripe (modo prueba): cancelar todo lo que siga activo de estas pruebas.** Según tu informe (Claude no lo ha visto en Stripe, no tiene la clave): la suscripción de `jose-club-mensual@test.dev` (`cus_VXnN8oa6jLDOoG`), el Club anual de `+anual` y el **schedule de `+plazos`** (`sub_sched_1UWiE7…`, cobraría la 2.ª cuota el 30 nov). El Club de `+club` se canceló al subir al completo (prueba 6): compruébalo. Las cuentas ya no existen en la app; sus eventos saldrán «ignorado».
+- **Mientras no canceles la de `@test.dev`**, sus reintentos siguen dando «error» en `eventos_stripe` (la opción es nuestra y la invitación falla): es lo esperado; desaparece al cancelarla.
+- **Portal de Stripe:** el título dice «Código MaestrIA»; la marca escrita es «Código Maestria» (solo el logo lleva «IA» en azul). Cambiarlo en la configuración del portal.
+- **Sin probar en academy:** el paso a «pausado» del cron `accesos` (4.6.3; en local sí, caso E). Claude puede lanzarlo con `CRON_SECRET` cuando haya una cuenta de prueba en impago.
+- **Datos que quedan:** `eventos_stripe` guarda los eventos de tus pruebas con tus emails dentro (no se borraron; Cristian decide).
 - **Secretos:** rotar el `whsec_` del webhook. El secreto de bypass cambia solo con el paso a Vercel Pro de Eternity; entonces hay que poner la URL nueva en el webhook y las 2 claves de Stripe en el proyecto nuevo.
 - **Lanzamiento:** Smart Retries a 7 días y recibos (solo en modo real), nombre público «TrudSales LLC» → Código Maestria, Adaptive Pricing (EUR) y métodos de pago extra; o una cuenta de Stripe solo para esto. Decide Cristian.
-- **No arreglado aún:** el Perfil tarda unos segundos en «Cargando…» en academy (en local no pasa; Vercel y Supabase están en la misma región, iad1 / East US). Se mide después del cambio a Vercel Pro.
+- **No arreglado aún:** el Perfil tarda unos segundos en «Cargando…» en academy. **Sin medir** (ni en local ni en academy). Lo único comprobado: Vercel y Supabase están en la misma región (iad1 / East US), así que no es eso. Se mide después del cambio a Vercel Pro.
