@@ -9,7 +9,7 @@ import { guardarSistema, ordenarSistemas, publicarSistema } from "@/lib/acciones
 import { aId, type SistemaEditable } from "@/lib/sistemas/guia";
 
 export type FilaSistemaPanel = Omit<SistemaEditable, "guia"> & {
-  id: string; estado: string; orden: number;
+  id: string; estado: string; orden: number; aperturas?: number;
   guia: { resumen?: string; pasos?: SistemaEditable["guia"]["pasos"]; siFalla?: string; reglas?: string[] };
 };
 type Paso = SistemaEditable["guia"]["pasos"][number];
@@ -116,7 +116,7 @@ export function Sistemas({ lista }: { lista: FilaSistemaPanel[] }) {
       <div className="dos-col sistemas-col">
         <div className="envoltura-tabla glass">
           <table className="tabla">
-            <thead><tr><th>Orden</th><th>Sistema</th><th className="oc">Nivel</th><th>Estado</th><th /></tr></thead>
+            <thead><tr><th>Orden</th><th>Sistema</th><th className="oc">Nivel</th><th>Estado</th><th className="oc">Repo abierto</th><th /></tr></thead>
             <tbody>
               {lista.map((s, i) => (
                 <tr key={s.id} className={abierto?.id === s.id ? "abierta" : undefined}>
@@ -127,6 +127,7 @@ export function Sistemas({ lista }: { lista: FilaSistemaPanel[] }) {
                   <td><button type="button" className="enlace-titulo" onClick={() => setAbierto(s)}>{s.titulo}</button><br /><small className="tenue">{(s.guia.pasos ?? []).length} pasos · {s.repo_nombre}</small></td>
                   <td className="oc">{s.nivel}</td>
                   <td><span className={`tipo ${s.estado === "publicada" ? "verde" : "gris"}`}>{s.estado === "publicada" ? "Publicado" : "Borrador"}</span></td>
+                  <td className="oc" title="Clics en «Ir al repo» de los alumnos del completo">{s.estado === "publicada" ? `${s.aperturas ?? 0} ${s.aperturas === 1 ? "vez" : "veces"}` : "—"}</td>
                   <td><button type="button" className="enlace-azul" disabled={haciendo} onClick={() => publicar(s)}>{s.estado === "publicada" ? "Pasar a borrador" : "Publicar"}</button></td>
                 </tr>
               ))}
