@@ -25,12 +25,3 @@ export function finCompleto(d: { accesoActual: Date | null; ahora: Date; meses: 
   const base = d.accesoActual && d.accesoActual > d.ahora ? d.accesoActual : d.ahora;
   return sumarMeses(base, d.meses);
 }
-
-// Hasta cuándo sigue el acceso si el alumno canceló su suscripción (null si no la ha cancelado). El portal de Stripe
-// cancela con cancel_at (una fecha) y la API con cancel_at_period_end. Los plazos llevan cancel_at por su schedule
-// (se cortan solos tras la última cuota): eso no es una cancelación.
-export function finPorCancelacion(sub: { cancel_at: number | null; cancel_at_period_end: boolean; schedule: unknown }, finPeriodo: string | null): string | null {
-  if (sub.schedule) return null;
-  if (sub.cancel_at) return new Date(sub.cancel_at * 1000).toISOString();
-  return sub.cancel_at_period_end ? finPeriodo : null;
-}
