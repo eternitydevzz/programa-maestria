@@ -92,9 +92,9 @@ const SECCIONES_BIBLIOTECA: [string, string][] = [
   ["rutas", "Rutas"], ["clases", "Clases en vídeo"], ["guias", "Guías PDF"], ["rapidas", "Guías rápidas"], ["prompts", "Prompts"],
   ["skills", "Skills y plugins"], ["mcp", "MCP"], ["herramientas", "Herramientas"], ["posts", "De mis posts"], ["repos", "Mapa de repos"],
 ];
-function MenuBiblioteca({ onNavegar }: { onNavegar: () => void }) {
-  const ruta = usePathname();
-  const dentro = ruta.startsWith("/biblioteca") || ruta.startsWith("/recursos");
+// La ruta llega de NavegacionActiva (dentro de Suspense): aquí no se lee la URL, porque el menú de carga va fuera
+function MenuBiblioteca({ onNavegar, ruta }: { onNavegar: () => void; ruta?: string }) {
+  const dentro = !!ruta && (ruta.startsWith("/biblioteca") || ruta.startsWith("/recursos"));
   return (
     <details className="m-desp" open={dentro || undefined}>
       <summary className={`m-item${dentro ? " activo" : ""}`}>
@@ -111,7 +111,7 @@ function MenuBiblioteca({ onNavegar }: { onNavegar: () => void }) {
   );
 }
 
-function Navegacion({ onNavegar, activa, club, rol, enPanel }: { onNavegar: () => void; activa?: string; club: boolean; rol?: Rol | null; enPanel?: boolean }) {
+function Navegacion({ onNavegar, activa, club, rol, enPanel, ruta }: { onNavegar: () => void; activa?: string; club: boolean; rol?: Rol | null; enPanel?: boolean; ruta?: string }) {
   const delPanel = PANEL.filter((i) => rol && i.roles.includes(rol));
   if (enPanel)
     return (
@@ -129,7 +129,7 @@ function Navegacion({ onNavegar, activa, club, rol, enPanel }: { onNavegar: () =
       {PRINCIPAL.map((item) => (
         <MenuItem key={item.href} item={item} activo={activa === item.href} club={club} onClick={onNavegar} />
       ))}
-      <MenuBiblioteca onNavegar={onNavegar} />
+      <MenuBiblioteca onNavegar={onNavegar} ruta={ruta} />
       <div className="m-etq">Herramientas IA</div>
       {HERRAMIENTAS.map((item) => (
         <MenuItem key={item.href} item={item} activo={activa === item.href} club={club} onClick={onNavegar} />
@@ -146,7 +146,7 @@ function Navegacion({ onNavegar, activa, club, rol, enPanel }: { onNavegar: () =
 
 function NavegacionActiva({ onNavegar, club, rol }: { onNavegar: () => void; club: boolean; rol: Rol | null }) {
   const { ruta, actual } = useActual();
-  return <Navegacion onNavegar={onNavegar} activa={actual?.href} club={club} rol={rol} enPanel={ruta.startsWith("/admin")} />;
+  return <Navegacion onNavegar={onNavegar} activa={actual?.href} club={club} rol={rol} enPanel={ruta.startsWith("/admin")} ruta={ruta} />;
 }
 
 // Páginas que no están en el menú lateral
