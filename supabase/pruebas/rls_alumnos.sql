@@ -344,5 +344,15 @@ update public.sistemas set aperturas = 999 where id = (select id from ap);
 select pg_temp.yo_mismo();
 select pg_temp.ok((select aperturas from public.sistemas where id = (select id from ap)) = (select aperturas from ap) + 1, 'el alumno NO escribe aperturas a mano');
 
+-- Ranking: foto_url solo si es de la carpeta del propio alumno (el servidor la firma) ------------------------------------
+select pg_temp.yo_mismo();
+update public.perfiles set foto_url = '00000000-0000-0000-0000-00000000000a/foto.webp' where id = '00000000-0000-0000-0000-00000000000b';
+select pg_temp.como('00000000-0000-0000-0000-00000000000b');
+select pg_temp.ok((select foto_url from public.ranking('siempre') where soy_yo) is null, 'el ranking NO da una foto de la carpeta de otro');
+select pg_temp.yo_mismo();
+update public.perfiles set foto_url = '00000000-0000-0000-0000-00000000000b/foto.webp' where id = '00000000-0000-0000-0000-00000000000b';
+select pg_temp.como('00000000-0000-0000-0000-00000000000b');
+select pg_temp.ok((select foto_url from public.ranking('siempre') where soy_yo) = '00000000-0000-0000-0000-00000000000b/foto.webp', 'el ranking da la ruta de la foto propia');
+
 select 'RLS alumnos: ' || count(*) || ' comprobaciones OK' from resultados;
 rollback;
