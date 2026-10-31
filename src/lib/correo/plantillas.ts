@@ -12,6 +12,10 @@ let editado: Textos | null = null;
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
+// El logo sale del bucket público «marca» de Supabase (migración 202611010001): academy está protegida con el login de
+// Vercel hasta el lanzamiento y Gmail no podía descargarlo (1 nov). Sin SUPABASE_URL (tests), el del sitio.
+const urlLogo = (sitio: string) => (process.env.SUPABASE_URL ? `${process.env.SUPABASE_URL}/storage/v1/object/public/marca/logo.png` : `${sitio}/marca/logo.png`);
+
 function base(sitio: string, tituloPorDefecto: string, parrafosPorDefecto: string[], botonPorDefecto?: { texto: string; url: string }, extra = ""): string {
   const titulo = editado?.titulo ? esc(editado.titulo) : tituloPorDefecto;
   const parrafos = editado?.texto ? editado.texto.split(/\n\s*\n/).map((p) => esc(p.trim()).replace(/\r?\n/g, "<br>")).filter(Boolean) : parrafosPorDefecto;
@@ -25,7 +29,7 @@ function base(sitio: string, tituloPorDefecto: string, parrafosPorDefecto: strin
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#ffffff;border-radius:22px;border:1px solid #d6e2f3">
 <tr><td style="padding:28px 28px 8px">
   <table role="presentation" cellpadding="0" cellspacing="0"><tr>
-    <td style="background:#ffffff;border-radius:9px;padding:3px;border:1px solid #d6e2f3"><img src="${sitio}/marca/logo.png" width="24" height="24" alt="" style="display:block"></td>
+    <td style="background:#ffffff;border-radius:9px;padding:3px;border:1px solid #d6e2f3"><img src="${urlLogo(sitio)}" width="24" height="24" alt="" style="display:block"></td>
     <td style="padding-left:10px;font-weight:700;font-size:15px;color:#0b1a33">Código Maestr<span style="color:#0062d6">IA</span></td>
   </tr></table>
 </td></tr>
