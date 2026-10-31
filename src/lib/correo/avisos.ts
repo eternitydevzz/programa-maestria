@@ -4,6 +4,7 @@
 // envíe el email o no): nunca se repite.
 import "server-only";
 import { avisoFinCompleto, avisoFinGratis, rachaInactiva } from "@/lib/correo/reglas-avisos";
+import { enZona, zonaValida } from "@/lib/directos/horario";
 import { encolarEmail } from "@/lib/correo/enviar";
 import { clienteAdmin } from "@/lib/supabase/admin";
 
@@ -77,4 +78,25 @@ export async function inactivos(ahora = Date.now()): Promise<{ email13: number; 
     if (!a.es_prueba) { await admin.from("eventos_ghl").insert({ tipo: "inactivo", datos: { email: a.email, nombre: a.nombre, plan: a.plan, ultimo_acceso: a.ultimo_acceso } }); ghl++; }
   }
   return { email13, ghl };
+}
+
+// Cron «directos» (cada 15 min; en vercel.json en la Fase C): email 10 una hora antes de cada directo, a quien tiene el
+// completo con acceso y los avisos activados. La clave de la cola (10:directo:alumno) evita repetir
+export async function avisosDirectos(ahora = Date.now()): Promise<{ email10: number }> {
+  const admin = clienteAdmin();
+  const { data: directos } = await admin.from("directos").select("id, titulo, inicio")
+    .gt("inicio", new Date(ahora).toISOString()).lte("inicio", new Date(ahora + 60 * 60_000).toISOString());
+  if (!directos?.length) return { email10: 0 };
+  const { data: alumnos } = await admin.from("perfiles").select("id, nombre, email, zona_horaria, plan, estado, acceso_hasta, avisos_email")
+    .eq("rol", "alumno").eq("plan", "completo").eq("avisos_email", true).in("estado", ["activo", "aviso_impago", "cancela_al_final"]);
+  const conAcceso = (alumnos ?? []).filter((a) => !a.acceso_hasta || new Date(a.acceso_hasta as string).getTime() > ahora);
+  let email10 = 0;
+  for (const d of directos) {
+    for (const a of conAcceso) {
+      const zona = zonaValida(a.zona_horaria as string) ? (a.zona_horaria as string) : "America/New_York";
+      await encolarEmail(10, a.email as string, `10:${d.id}:${a.id}`, { nombre: a.nombre, titulo: d.titulo, hora: enZona(d.inicio as string, zona).hora, zona });
+      email10++;
+    }
+  }
+  return { email10 };
 }

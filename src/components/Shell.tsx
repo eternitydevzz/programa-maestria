@@ -20,7 +20,10 @@ const PRINCIPAL: Item[] = [
   { href: "/calendario", label: "Calendario", icono: "calendario", vivo: true, soloCompleto: true },
   { href: "/sistemas", label: "Sistemas", icono: "sistemas", soloCompleto: true },
 ];
-const HERRAMIENTAS: Item[] = [{ href: "/maestro", label: "Maestro", icono: "maestro" }];
+const HERRAMIENTAS: Item[] = [
+  { href: "/maestro", label: "Maestro", icono: "maestro" },
+  { href: "/simulador", label: "Simulador de ventas", icono: "herramienta", soloCompleto: true },
+];
 // Menú propio del Panel (§8, maqueta marca.js): solo las secciones que ya existen, cada una para sus roles
 type Rol = "alumno" | "editor" | "revisor" | "admin";
 const PANEL: (Item & { roles: Rol[] })[] = [
@@ -29,9 +32,13 @@ const PANEL: (Item & { roles: Rol[] })[] = [
   { href: "/admin/solicitudes", label: "Solicitudes", icono: "usuario", roles: ["admin"] },
   { href: "/admin/contenido", label: "Contenido", icono: "libro", roles: ["editor", "admin"] },
   { href: "/admin/respuestas", label: "Respuestas", icono: "maestro", roles: ["editor", "admin"] },
+  { href: "/admin/sistemas", label: "Sistemas", icono: "sistemas", roles: ["editor", "admin"] },
+  { href: "/admin/directos", label: "Directos", icono: "video", roles: ["admin", "editor", "revisor"] },
   { href: "/admin/entregables", label: "Entregables", icono: "check", roles: ["revisor", "admin"] },
   { href: "/admin/equipo", label: "Equipo", icono: "escudo", roles: ["admin"] },
   { href: "/admin/anuncios", label: "Anuncios", icono: "megafono", roles: ["admin"] },
+  { href: "/admin/simulador", label: "Simulador", icono: "herramienta", roles: ["admin"] },
+  { href: "/admin/ia", label: "IA", icono: "maestro", roles: ["admin"] },
   { href: "/admin/ajustes", label: "Ajustes", icono: "herramienta", roles: ["admin"] },
 ];
 const TODOS = [...PRINCIPAL, ...HERRAMIENTAS, ...PANEL];

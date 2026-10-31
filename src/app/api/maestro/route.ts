@@ -13,6 +13,7 @@ import { apuntarGeneracion } from "@/lib/ia/apunte";
 import { calcularCoste, esModeloConocido, type Modelo } from "@/lib/ia/precios";
 import { mapaDelPrograma, textoGuardada, validarMensajes } from "@/lib/maestro/maestro";
 import { clienteAdmin } from "@/lib/supabase/admin";
+import { mismoOrigen } from "@/lib/pagos/origen";
 import { clienteServidor } from "@/lib/supabase/servidor";
 
 export const maxDuration = 60;
@@ -36,6 +37,8 @@ async function modeloMaestro(): Promise<Modelo> {
 }
 
 export async function POST(req: Request): Promise<Response> {
+  // Solo desde el propio dominio (contrato 5, plan técnico §9)
+  if (!mismoOrigen(req)) return new Response("Petición no permitida.", { status: 403 });
   // Además del proxy: cada llamada puede gastar créditos de Anthropic
   const yo = await usuarioActual();
   if (!yo) return new Response("Inicia sesión para hablar con Maestro.", { status: 401 });

@@ -5,7 +5,7 @@
 import { timingSafeEqual } from "node:crypto";
 import { enviarPendientes } from "@/lib/correo/enviar";
 import { encolarEmail } from "@/lib/correo/enviar";
-import { avisosAntesDelFin, avisosDelCorte, inactivos } from "@/lib/correo/avisos";
+import { avisosAntesDelFin, avisosDelCorte, avisosDirectos, inactivos } from "@/lib/correo/avisos";
 import { entorno } from "@/lib/entorno";
 import { clienteAdmin } from "@/lib/supabase/admin";
 
@@ -59,7 +59,7 @@ async function drip() {
 
 // Diario: 7 días sin entrar → email 13 (una vez por racha) y evento «inactivo» en la cola de GHL. Sin entrada en
 // vercel.json hasta la Fase C (Cristian, 31 oct): se lanza a mano en local
-const TAREAS: Record<string, () => Promise<unknown>> = { emails: enviarPendientes, accesos, drip, inactivos: () => inactivos() };
+const TAREAS: Record<string, () => Promise<unknown>> = { emails: enviarPendientes, accesos, drip, inactivos: () => inactivos(), directos: () => avisosDirectos() };
 
 export async function GET(req: Request, ctx: RouteContext<"/api/cron/[tarea]">): Promise<Response> {
   if (!autorizado(req)) return new Response("No autorizado", { status: 401 });

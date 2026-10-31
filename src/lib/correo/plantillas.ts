@@ -190,6 +190,16 @@ export function email3(sitio: string, d: { nombre: string; rol: string; enlace?:
   };
 }
 
+// 10 · Directo en 1 hora (a quien tiene el completo; la hora, en su zona)
+export function email10(sitio: string, d: { nombre: string; titulo: string; hora: string; zona: string }): Email {
+  return {
+    asunto: `En 1 hora: ${d.titulo}`,
+    html: base(sitio, `Hola, ${esc(d.nombre)}: el directo empieza en 1 hora`, [`<b>${esc(d.titulo)}</b> empieza a las <b>${esc(d.hora)}</b> (hora de ${esc(d.zona)}).`, "La sala se abre 10 minutos antes. Al entrar sumas +20 puntos."],
+      { texto: "Ir al calendario", url: `${sitio}/calendario` }, dejarDeRecibir(sitio)),
+    texto: `Hola, ${d.nombre}. ${d.titulo} empieza a las ${d.hora} (hora de ${d.zona}). Entra desde ${sitio}/calendario`,
+  };
+}
+
 // 13 · Te echamos de menos (7 días sin entrar; una vez por racha)
 export function email13(sitio: string, d: { nombre: string }): Email {
   return {
@@ -254,7 +264,7 @@ export function email22(sitio: string, d: { nombre: string; nivel: string; codig
 }
 
 export const PLANTILLAS = {
-  3: email3, 4: email4, 5: email5, 6: email6, 7: email7, 8: email8, 9: email9, 11: email11, 12: email12, 13: email13, 14: email14,
+  3: email3, 4: email4, 5: email5, 6: email6, 7: email7, 8: email8, 9: email9, 10: email10, 11: email11, 12: email12, 13: email13, 14: email14,
   15: email15, 17: email17, 18: email18, 19: email19, 20: email20, 21: email21, 22: email22, 23: email23,
 } as const;
 export type TipoEmail = keyof typeof PLANTILLAS;
