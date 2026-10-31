@@ -2,17 +2,18 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { AnuncioActivo } from "@/components/anuncios/AnuncioActivo";
+import { EstaSemana } from "@/components/inicio/EstaSemana";
 import { NuevaClase } from "@/components/inicio/NuevaClase";
 import { SaludoNivel, TuNivel } from "@/components/niveles/TuNivel";
 import { Icon } from "@/components/Icon";
-import { CandadoPlan } from "@/components/planes/PopupSubirPlan";
+import { bienvenida } from "@/lib/contenido/inicio";
 import { exigirSesion } from "@/lib/dal";
 import { leerInicio } from "@/lib/datos/programa";
 
 export const metadata: Metadata = { title: "Inicio" };
 
-// Inicio como el de la Biblioteca (§7.3, maqueta aprobada). Lo que llega en otras fases: «Tu nivel» con las
-// insignias (Fase 4/8), el próximo directo (Fase 7), los anuncios (Fase 5) y el aviso «Nueva clase» (Fase 3).
+// Inicio como el de la Biblioteca (§7.3, maqueta aprobada): hero con el saludo según «Mago / Maga», 01 · Tu nivel,
+// 02 · Empieza por aquí, 03 · Tu ruta, 04 · Esta semana (directo, ranking y último entregable) y el aviso «Nueva clase».
 async function Contenido() {
   const yo = await exigirSesion("/inicio");
   const d = await leerInicio(yo);
@@ -24,7 +25,7 @@ async function Contenido() {
         <div className="b b-hero glass">
           <div>
             <Suspense fallback={<span className="mono">Hola, {nombre}</span>}><SaludoNivel /></Suspense>
-            <h1>Te damos la bienvenida a Código Maestria: aquí tienes todo lo que necesitas para <em>Vender Sistemas IA en USA</em>.</h1>
+            <h1>{bienvenida(yo.tratamiento)} Código Maestria: aquí tienes todo lo que necesitas para <em>Vender Sistemas IA en USA</em>.</h1>
             <p>No veas 1.000 horas de vídeo: dale 1.000 horas de trabajo a la IA.</p>
           </div>
           {d.continuar ? (
@@ -103,18 +104,10 @@ async function Contenido() {
         )}
       </section>
 
-      {d.club && (
-        <section className="sec">
-          <div className="tit"><div><span className="mono">03 · Esta semana</span><h2>Lo que pasa en Código Maestria</h2></div></div>
-          <div className="semana">
-            <CandadoPlan que="Todo esto" className="t t-oscura">
-              <span className="mono">Programa completo</span>
-              <h3>Lo que te falta en el programa completo →</h3>
-              <p>Directos L · X · V, entregables revisados, Sistemas, Simulador de ventas y 10 usos de Maestro al día.</p>
-            </CandadoPlan>
-          </div>
-        </section>
-      )}
+      {/* 04 · Esta semana: directo, mini ranking y último entregable (en el Club, lo que le falta y el ranking) */}
+      <Suspense fallback={null}>
+        <EstaSemana yo={yo} club={d.club} numero="04" />
+      </Suspense>
       {/* Aviso «Nueva clase» (C2): clases publicadas en los últimos 7 días que el alumno tiene abiertas */}
       <Suspense fallback={null}>
         <NuevaClase />

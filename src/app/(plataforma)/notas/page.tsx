@@ -1,0 +1,27 @@
+import type { Metadata } from "next";
+import { Suspense } from "react";
+import { MisNotas } from "@/components/notas/MisNotas";
+import { TituloSeccion } from "@/components/ui/TituloSeccion";
+import { exigirSesion } from "@/lib/dal";
+import { leerMisNotas } from "@/lib/datos/notas";
+import { zonaValida } from "@/lib/directos/horario";
+
+export const metadata: Metadata = { title: "Mis notas" };
+
+// Mis notas (§7.11): por módulo, con buscador; cada nota enlaza a su clase. No hay maqueta: estilo de la Biblioteca.
+async function Contenido() {
+  const yo = await exigirSesion("/notas");
+  const notas = await leerMisNotas(yo.id);
+  return <MisNotas notas={notas} zona={zonaValida(yo.zona_horaria) ? yo.zona_horaria : "America/New_York"} />;
+}
+
+export default function PaginaNotas() {
+  return (
+    <>
+      <TituloSeccion primero mono="Mis notas" titulo="Lo que has apuntado en cada clase" />
+      <Suspense fallback={<p className="cargando">Cargando tus notas…</p>}>
+        <Contenido />
+      </Suspense>
+    </>
+  );
+}

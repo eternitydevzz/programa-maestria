@@ -183,5 +183,15 @@ select pg_temp.como('00000000-0000-0000-0000-00000000000c');
 select pg_temp.ok(not exists (select 1 from public.buscar('zorroabierto')) and not exists (select 1 from public.buscar('zorrobiblioteca')), 'buscar: un alumno pausado no encuentra nada');
 select pg_temp.yo_mismo();
 
+-- Cierre del alumno (1101): el enlace de la comunidad, solo por comunidad_enlace() y solo con acceso
+select pg_temp.ok(not has_function_privilege('anon', 'public.comunidad_enlace()', 'execute'), 'comunidad_enlace: sin sesión no se llama');
+update public.ajustes set valor = '"https://comunidad.ejemplo.com"'::jsonb where clave = 'comunidad_enlace';
+select pg_temp.como('00000000-0000-0000-0000-00000000000a');
+select pg_temp.ok(public.comunidad_enlace() = 'https://comunidad.ejemplo.com', 'comunidad_enlace: el Club con acceso lee el enlace');
+select pg_temp.ok(not exists (select 1 from public.ajustes where clave = 'comunidad_enlace'), 'comunidad_enlace: el alumno sigue sin leer la tabla ajustes');
+select pg_temp.como('00000000-0000-0000-0000-00000000000c');
+select pg_temp.ok(public.comunidad_enlace() is null, 'comunidad_enlace: un alumno pausado no lo lee');
+select pg_temp.yo_mismo();
+
 select 'RLS contenido: ' || count(*) || ' comprobaciones OK' from resultados;
 rollback;
