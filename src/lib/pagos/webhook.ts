@@ -7,7 +7,7 @@ import "server-only";
 import type Stripe from "stripe";
 import { crearAlumno } from "@/lib/alumnos";
 import { encolarEmail } from "@/lib/correo/enviar";
-import { finCompleto } from "@/lib/pagos/fechas";
+import { finCompleto, finPorCancelacion } from "@/lib/pagos/fechas";
 import { OPCIONES, esOpcion, type Opcion } from "@/lib/pagos/precios";
 import { esReal, stripe } from "@/lib/stripe/cliente";
 import { clienteAdmin } from "@/lib/supabase/admin";
@@ -145,7 +145,8 @@ async function pagoFallido(f: Stripe.Invoice): Promise<Resultado> {
   return "aplicado";
 }
 
-// customer.subscription.updated: cancelar al final del periodo (email 17) o quitar la cancelación
+// customer.subscription.updated: cancelar al final del periodo (email 17) o quitar la cancelación.
+// El portal cancela con cancel_at, no con cancel_at_period_end (prueba en academy, 31 oct): lo decide finPorCancelacion
 async function suscripcionCambiada(sub: Stripe.Subscription, creado: number): Promise<Resultado> {
   const s = await suscripcionDe(sub.id);
   if (!s) return "ignorado";
@@ -154,10 +155,11 @@ async function suscripcionCambiada(sub: Stripe.Subscription, creado: number): Pr
   const fin = finPeriodo(sub);
   await admin.from("suscripciones").update({ estado: sub.status, inicio_periodo: inicioPeriodo(sub), fin_periodo: fin }).eq("id", s.id);
   const esClub = s.plan === "membresia";
-  if (sub.cancel_at_period_end && fin && s.perfiles.estado !== "cancela_al_final") {
-    await admin.from("perfiles").update({ estado: "cancela_al_final", ...(esClub ? { acceso_hasta: fin } : {}) }).eq("id", s.alumno_id);
-    await encolarEmail(17, s.perfiles.email, `17:${sub.id}:${fin}`, { nombre: s.perfiles.nombre, accesoHasta: fin });
-  } else if (!sub.cancel_at_period_end && s.perfiles.estado === "cancela_al_final") {
+  const hasta = finPorCancelacion(sub, fin);
+  if (hasta && s.perfiles.estado !== "cancela_al_final") {
+    await admin.from("perfiles").update({ estado: "cancela_al_final", ...(esClub ? { acceso_hasta: hasta } : {}) }).eq("id", s.alumno_id);
+    await encolarEmail(17, s.perfiles.email, `17:${sub.id}:${hasta}`, { nombre: s.perfiles.nombre, accesoHasta: hasta });
+  } else if (!hasta && s.perfiles.estado === "cancela_al_final") {
     await admin.from("perfiles").update({ estado: "activo", ...(esClub ? { acceso_hasta: null } : {}) }).eq("id", s.alumno_id);
   }
   return "aplicado";

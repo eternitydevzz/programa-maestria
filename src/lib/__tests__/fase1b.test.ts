@@ -1,6 +1,6 @@
 // Pruebas de la lógica de pagos (plan técnico §12): precios, descuento al subir de plan y fechas del completo.
 import { describe, expect, it } from "vitest";
-import { descuentoSubida, finCompleto, sumarMeses } from "../pagos/fechas";
+import { descuentoSubida, finCompleto, finPorCancelacion, sumarMeses } from "../pagos/fechas";
 import { OPCIONES, dolares, esOpcion, totalCentimos } from "../pagos/precios";
 
 describe("precios (§2.1 del plan)", () => {
@@ -52,5 +52,22 @@ describe("fin del programa completo", () => {
   });
   it("31 de agosto + 6 meses = fin de febrero (no 3 de marzo)", () => {
     expect(sumarMeses(new Date("2027-08-31T12:00:00Z"), 6).toISOString()).toBe("2028-02-29T12:00:00.000Z");
+  });
+});
+
+describe("cancelar al final del periodo", () => {
+  const fin = "2026-11-30T19:52:54.000Z";
+  const cancelAt = Date.parse(fin) / 1000;
+  it("portal de Stripe: cancel_at con la fecha (cancel_at_period_end sigue en false)", () => {
+    expect(finPorCancelacion({ cancel_at: cancelAt, cancel_at_period_end: false, schedule: null }, fin)).toBe(fin);
+  });
+  it("API: cancel_at_period_end → fin del periodo", () => {
+    expect(finPorCancelacion({ cancel_at: null, cancel_at_period_end: true, schedule: null }, fin)).toBe(fin);
+  });
+  it("plazos: el schedule pone cancel_at tras la última cuota, y eso no es una cancelación", () => {
+    expect(finPorCancelacion({ cancel_at: Date.parse("2026-12-31T00:00:00Z") / 1000, cancel_at_period_end: false, schedule: "sub_sched_1" }, fin)).toBeNull();
+  });
+  it("sin cancelar, o al quitar la cancelación → null", () => {
+    expect(finPorCancelacion({ cancel_at: null, cancel_at_period_end: false, schedule: null }, fin)).toBeNull();
   });
 });
