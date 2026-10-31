@@ -32,8 +32,9 @@ export const enlaceHttps = z
     }
   }, "Pega un enlace que empiece por https://");
 
-// Cuentas de prueba: el email lleva @test (test.dev, test.com…). Se borran todas antes del lanzamiento (Fase 9)
-export const esCorreoDePrueba = (correo: string): boolean => /@test\b/i.test(correo);
+// Cuentas de prueba: el email lleva @test (test.dev, test.com…) o un alias «+prueba» de un buzón real
+// (info+prueba@…: Supabase sí puede mandarle la invitación; Cristian, 1 nov). Se borran todas antes del lanzamiento (C4)
+export const esCorreoDePrueba = (correo: string): boolean => /@test\b/i.test(correo) || /\+prueba[^@]*@/i.test(correo);
 
 // Antibots copiados de la Biblioteca: campo trampa vacío y un tiempo mínimo rellenando el formulario
 export const TIEMPO_MINIMO_MS = 3000;
