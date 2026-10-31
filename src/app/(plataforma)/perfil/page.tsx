@@ -6,7 +6,6 @@ import { DatosPerfil } from "@/components/niveles/DatosPerfil";
 import { FotoPerfil } from "@/components/perfil/FotoPerfil";
 import { AvisosEmail, MisDatos } from "@/components/perfil/MisDatos";
 import { GestionarPago } from "@/components/planes/GestionarPago";
-import { salir } from "@/lib/acciones/acceso";
 import { exigirSesion, type Perfil } from "@/lib/dal";
 import { leerMisNiveles } from "@/lib/datos/niveles";
 import { fechaLarga } from "@/lib/niveles/niveles";
@@ -18,7 +17,7 @@ export const metadata: Metadata = { title: "Perfil" };
 const fecha = (iso: string) => new Date(iso).toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric", timeZone: "America/New_York" });
 
 // Pantalla 12 (§7.12 y §7.15, maquetas/perfil.html). Fase 8 (C1): tus datos, Mago/Maga, contraseña, nivel y
-// certificados. Se conservan la foto (Fase 2), «Mi plan» (Fase 1B), los avisos y «Mis datos» (Fase 5, B2).
+// certificados («Cerrar sesión» ya está en la cabecera). Se conservan la foto (Fase 2), «Mi plan» (Fase 1B), los avisos y «Mis datos» (Fase 5, B2).
 
 // Foto (Fase 2, §16): el bucket es privado; se enseña con una URL firmada de 1 hora
 async function urlFoto(yo: Perfil): Promise<string | null> {
@@ -104,9 +103,6 @@ export default function Perfil() {
           <span className="mono">Perfil</span>
           <h2>Tu perfil</h2>
         </div>
-        <form action={salir}>
-          <button type="submit" className="btn-sec">Cerrar sesión</button>
-        </form>
       </div>
       <Suspense fallback={<p className="cargando">Cargando…</p>}>
         <Contenido />

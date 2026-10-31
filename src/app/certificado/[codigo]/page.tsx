@@ -3,6 +3,7 @@
 // ni se busca.
 import type { Metadata } from "next";
 import Link from "next/link";
+import { connection } from "next/server";
 import { Suspense } from "react";
 import { CreditosInsignias } from "@/components/niveles/CreditosInsignias";
 import { Insignia } from "@/components/niveles/Insignia";
@@ -15,6 +16,7 @@ export const metadata: Metadata = { title: "Verificar certificado", robots: { in
 type Verificado = { nombre: string; nivel: ClaveNivel; nivel_nombre: string; fecha: string };
 
 async function Resultado({ params }: { params: Promise<{ codigo: string }> }) {
+  await connection(); // se comprueba en cada petición: nada de esto se prerenderiza (Cache Components)
   const codigo = codigoValido((await params).codigo);
   let v: Verificado | null = null;
   if (codigo) {
