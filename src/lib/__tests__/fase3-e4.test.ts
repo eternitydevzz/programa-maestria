@@ -2,6 +2,7 @@
 // árbol, clase destacada de Inicio, limpieza de HTML de la IA y los arreglos de las diferencias de A1.
 import { describe, expect, it } from "vitest";
 import { contarFiltros, filtrarArbol, type ModuloArbol } from "../contenido/arbol";
+import { agruparPorModulo, trozo } from "../contenido/notas";
 import { bienvenida, elegirDestacada, ESTADO_ENTREGABLE, faltan, miniRanking } from "../contenido/inicio";
 import { aperturaSimulada, catalogoSimulado, hoySimulado, leerSimulacion } from "../contenido/simular";
 import type { Catalogo } from "../contenido/catalogo";
@@ -167,5 +168,23 @@ describe("Inicio · Esta semana (cierre del alumno)", () => {
   it("cada estado del entregable tiene texto y color", () => {
     expect(ESTADO_ENTREGABLE.aprobado).toEqual({ texto: "Aprobado", color: "verde" });
     expect(ESTADO_ENTREGABLE.a_corregir.color).toBe("rojo");
+  });
+});
+
+describe("Mis notas (cierre del alumno)", () => {
+  const m = (codigo: string, orden: number) => ({ codigo, titulo: `Módulo ${codigo}`, orden });
+  it("agrupa por módulo en el orden del Classroom", () => {
+    const notas = [{ id: 1, modulo: m("M03", 3) }, { id: 2, modulo: m("M01", 1) }, { id: 3, modulo: m("M03", 3) }];
+    const g = agruparPorModulo(notas);
+    expect(g.map((x) => x.modulo.codigo)).toEqual(["M01", "M03"]);
+    expect(g[1].notas.map((n) => n.id)).toEqual([1, 3]);
+    expect(agruparPorModulo([])).toEqual([]);
+  });
+  it("el trozo de la tarjeta: corto entero; largo sin cortar palabras y con «…»", () => {
+    expect(trozo("  hola\n\nmundo ")).toBe("hola mundo");
+    const largo = "palabra ".repeat(60);
+    const t = trozo(largo);
+    expect(t.endsWith("palabra…")).toBe(true);
+    expect(t.length).toBeLessThanOrEqual(221);
   });
 });

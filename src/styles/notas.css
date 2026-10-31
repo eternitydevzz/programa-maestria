@@ -1,0 +1,22 @@
+/* Mis notas (§7.11, cierre del alumno): sin maqueta, con el estilo de la Biblioteca y el Classroom (chips, buscador de
+   sección y tarjetas de cristal). Todo con .z-notas delante. La importa el director en app/layout.tsx. */
+.z-notas .notas-filtros { display: grid; gap: 4px; margin-bottom: 8px; }
+.z-notas .notas-filtros .buscar-seccion { margin: 0 0 8px; }
+.z-notas .notas-mod { margin-top: 34px; }
+.z-notas .notas-mod-tit { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.z-notas .notas-mod-tit .mono { color: var(--sky); }
+.z-notas .notas-mod-tit h3 { font-size: 20px; letter-spacing: -.015em; }
+.z-notas .notas-mod-tit small { color: var(--muted); font-size: 13px; }
+.z-notas .notas-lista { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.z-notas .nota { padding: 18px; display: flex; flex-direction: column; gap: 8px; min-width: 0; color: inherit; }
+.z-notas .nota .mono { font-size: 10.5px; color: var(--sky); }
+.z-notas .nota h4 { font-size: 15px; line-height: 1.35; }
+.z-notas .nota p { font-size: 13.5px; line-height: 1.55; color: var(--muted); overflow-wrap: anywhere; }
+.z-notas .nota small { margin-top: auto; padding-top: 6px; font-size: 12px; color: var(--muted); }
+.z-notas .notas-vacio { border-radius: 22px; padding: 36px 24px; display: grid; justify-items: center; gap: 12px; text-align: center; }
+.z-notas .notas-vacio > svg { width: 34px; height: 34px; color: var(--sky); }
+.z-notas .notas-vacio h3 { font-size: 20px; }
+.z-notas .notas-vacio p { color: var(--muted); max-width: 520px; font-size: 14px; line-height: 1.55; }
+
+@media (max-width: 1100px) { .z-notas .notas-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .z-notas .notas-lista { grid-template-columns: 1fr; } }
