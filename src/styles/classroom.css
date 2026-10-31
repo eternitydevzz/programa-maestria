@@ -33,7 +33,7 @@
 @media (max-width: 900px) { .z-classroom .rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) {
   /* Por debajo de 560 px, carruseles (§4.3): cada grupo se desliza en horizontal */
-  .z-classroom .rejilla { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin-inline: -16px; padding: 4px 16px 10px; }
+  .z-classroom .rejilla { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 16px; gap: 12px; margin-inline: -16px; padding: 4px 16px 10px; }
   .z-classroom .rejilla > * { flex: 0 0 82%; scroll-snap-align: start; }
   .z-classroom .cabecera { grid-template-columns: 1fr; }
   .z-classroom .herr .buscar-seccion { min-width: 0; width: 100%; }

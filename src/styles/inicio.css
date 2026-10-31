@@ -121,7 +121,7 @@ body:not(.captura) .inicio .nuevo { bottom: 64px; }   /* deja sitio a los botone
   .inicio section.sec { margin-top: 48px; }
   .inicio .tit h2 { font-size: 26px; font-weight: 600; }
   /* Carrusel, como el Classroom en móvil */
-  .inicio .clases { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: -16px; padding-inline: 16px; }
+  .inicio .clases { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 16px; scrollbar-width: none; margin-inline: -16px; padding-inline: 16px; }
   .inicio .clases .clase { flex: 0 0 78%; scroll-snap-align: start; border-radius: 18px; }
   .inicio .niveles { justify-content: space-between; gap: 4px; }
   .inicio .niveles figcaption { font-size: 8.5px; letter-spacing: .02em; }

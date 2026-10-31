@@ -110,3 +110,5 @@ button.m-item { border: 0; background: none; width: 100%; font: inherit; font-si
 .cab h1 { flex: 1 1 auto; overflow: hidden; }
 .cab h1, .cab h1 > * { white-space: nowrap; text-overflow: ellipsis; }
 .cab .der { flex: none; }
+/* En móvil la cabecera de la maqueta no lleva título: no cabe junto a los iconos y salía cortado («Inici…») */
+@media (max-width: 480px) { .cab h1 { display: none; } }
