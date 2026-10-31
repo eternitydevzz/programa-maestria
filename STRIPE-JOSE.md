@@ -92,4 +92,54 @@ Anota en cada caso: qué hiciste, qué salió y la captura si algo falla.
 - Si algo no está claro, pregunta antes de hacerlo.
 
 ## Resultado
-*(José: rellena aquí al terminar.)*
+*31 oct 2026 · José (con Claude). Sin claves. No se ha cambiado código.*
+
+### ❌ Bloqueo: el alta por Stripe falla con emails `@test.dev`
+- **Qué pasa:** el webhook recibe `checkout.session.completed`, pero `crearAlumno` falla. `inviteUserByEmail` de Supabase devuelve **400 `email_address_invalid`** («Email address "jose-club-mensual@test.dev" is invalid»). Visto en el log de Auth de Supabase (19:18:00 y 19:18:15 UTC) y en el log de Vercel («No se pudo crear la cuenta de …»).
+- **Causa (comprobada):** el dominio **`test.dev` no existe** (DNS de Google: NXDOMAIN). Supabase no manda la invitación a un dominio sin correo. `test.com` existe pero no tiene MX; no lo he probado. El webhook siempre da de alta con invitación (`webhook.ts`, `enviarEmail: true`), así que **ningún email de prueba que reconoce la app (`@test…`) puede pasar el 4.6 tal como está escrito.**
+- **Además:** en `alumnos.ts:21` se pierde el mensaje real de Supabase; solo queda «No se pudo crear la cuenta». Con el mensaje real se habría visto la causa al momento.
+- **Decisión para Cristian:** (a) que las cuentas de prueba se creen sin invitación (pero entonces no pueden poner contraseña para probar Perfil y portal), (b) un subdominio de prueba con correo real (p. ej. `test.codigomaestria.com` con MX, que la app ya marca como prueba), o (c) probar con emails reales y limpiarlos después (`es_prueba=false` y aviso a GHL).
+- **Queda colgando:** en Stripe hay una suscripción Club **activa (prueba)** de `jose-club-mensual@test.dev` (cliente `cus_VXnN8oa6jLDOoG`, sesión `cs_test_a1zQBDjl…`) que la app no tiene. Stripe reintenta el evento `evt_1UWhmsBNRNIy6KElBCxiemum` hasta 3 días: si se arregla antes, la cuenta se crea sola; si no, cada intento queda en «error» en `eventos_stripe`. No he cancelado nada.
+
+### Pasos
+| Paso | Estado | Prueba |
+|---|---|---|
+| 2.1–2.2 Repo, rama `Jose`, identidad git | OK | `git config --local` → `eternitydevzz` |
+| 2.3 Claves en local | A medias | `vercel env pull` funciona, pero las 7 variables de Supabase/`CRON_SECRET`/`SITE_URL`/`ADMIN_EMAIL`/`CODIGO_SECRETO` son «Sensitive» y salen como `[SENSITIVE]`. Sin `CRON_SECRET` no se puede lanzar el cron del 4.6.3. |
+| 2.4 Secreto de bypass | OK | Ya existía (1, de automatización). Sin él: 302 al login de Vercel. Con él: llega a la app. |
+| 2.5 Admin en academy | Pendiente | Cristian tiene que invitar a José (Panel → Equipo). |
+| §3 Entrar en academy | OK | Con la cookie de bypass, `/login` → 200. |
+| 4.1 Siete precios | OK | Cuenta **TrudSales LLC** (`acct_1QK3Z2BNRNIy6KEl`), modo prueba. Un producto por precio («Código Maestria · …», metadata `app=codigo-maestria`, `clave=…`). Importe, moneda, tipo e intervalo comprobados uno a uno. |
+| 4.2 Ajustes | A medias | Portal: OK, ya estaba (facturas y cambiar tarjeta sí; cambiar plan no; cancelar **al final del periodo**, que hace falta para 4.6.5). «Si fallan todos los reintentos → cancelar»: OK, ya estaba. **Smart Retries** (ahora 8 intentos en 2 semanas; el plan pide 7 días) y **recibos de pago** (ahora desactivados): **solo se pueden cambiar en modo real** y valen para toda la cuenta. No se han tocado; quedan para el lanzamiento. |
+| 4.3 Webhook | OK | `we_1UWhYSBNRNIy6KEl6uls7a4t` («brilliant-voyage»): los 5 eventos, **API `2026-10-28.endive`** (la del código), URL con el secreto de bypass (comprobado por huella SHA-256). |
+| 4.4 Claves en Vercel | OK | `STRIPE_SECRET_KEY` (`sk_test_`) y `STRIPE_WEBHOOK_SECRET` en Preview (todas las ramas, sensitive), por la entrada estándar. Redeploy del despliegue de academy (`dpl_7eghMVQm2J5gfn8LyUAZFp2PUqRX`), **sin push a `desarrollo`**. Una firma falsa da «Firma no válida» (antes, «Falta la firma»). |
+| 4.5 ID en la base | OK | `ajustes.precios.prueba` con los 7 ID nuevos (SQL Editor, José). `real` sigue con todo a `null`. No se ha visto en el Panel (falta el 2.5). |
+
+| Clave | ID de precio |
+|---|---|
+| club_mensual ($47/mes) | `price_1UWh71BNRNIy6KEl2j5A7Lqk` |
+| club_anual ($470/año) | `price_1UWh7OBNRNIy6KElz442RNTK` |
+| completo_unico ($1.997) | `price_1UWh7VBNRNIy6KEl8WIypTuL` |
+| completo_2m ($1.020/mes) | `price_1UWh7bBNRNIy6KElQi8popV5` |
+| completo_3m ($700/mes) | `price_1UWh7mBNRNIy6KEl4u2IhioB` |
+| completo_4s ($510/semana) | `price_1UWh7sBNRNIy6KElBn3s9rVN` |
+| completo_8s ($260/semana) | `price_1UWh84BNRNIy6KElcx5RrrBO` |
+
+### 4.6 Pruebas
+| # | Prueba | Resultado | Qué se hizo y qué salió |
+|---|---|---|---|
+| 1 | Club mensual, 4242 | **KO** | `/planes` → «Unirme al Club» → `jose-club-mensual@test.dev` → Checkout de Stripe a $47 → pago OK → vuelve a `/pago-hecho` (OK). Webhook: `invoice.paid` 200 (ignorado, correcto); `checkout.session.completed` **500** dos veces → la cuenta no se crea (ver «Bloqueo»). |
+| 2 | Club anual, pago único, plazo | No probado | Bloqueado por lo mismo (alta de alumno nuevo). |
+| 3 | Pago que falla (0341) y cron | No probado | Bloqueado; además falta `CRON_SECRET` en local. |
+| 4 | Portal desde Perfil | No probado | Necesita un alumno creado por Stripe. |
+| 5 | Cancelación desde el portal | No probado | Ídem. |
+| 6 | Subir del Club al completo | No probado | Ídem. |
+
+### Otros hallazgos (no tocados)
+- **La cuenta de Stripe es compartida** (PropAI, BRRRR Analyzer, «standard» y otra app `club.codigomaestria.com`, que tiene su propio webhook). Nuestro webhook recibirá también los `checkout.session.completed` de esas apps: no traen `metadata.opcion`, así que `pagoCompletado` lanza un error → 500 y reintentos de Stripe, y cada uno queda como «error» en `eventos_stripe`. Habría que ignorarlos (p. ej. si no hay `opcion`, «ignorado») o usar una cuenta de Stripe aparte.
+- **Adaptive Pricing activado en la cuenta:** el Checkout se abre en EUR (43,81 €) para quien está en España. En la prueba se eligió USD a mano. El evento trae `amount_total` 4700 `usd`.
+- En el Checkout el cliente ve el nombre **«TrudSales LLC»**, no Código Maestria.
+- **`/terminos` y `/privacidad` dan 404**, y son las páginas que enlaza la casilla obligatoria antes de pagar.
+- Quedó un producto anterior «Código MaestrIA» ($47/mes, 22 oct) en la cuenta. No se ha tocado.
+- `vercel link` creó un `.env.local` que solo lleva `VERCEL_OIDC_TOKEN` (ignorado por git).
+- **Secretos:** por error se imprimió en la sesión de trabajo 1 carácter del secreto de bypass y 2 del `whsec_` (no están en el repo), y una captura con el bypass entero (ya borrada). Recomendado: regenerar el secreto de bypass al acabar las pruebas (y poner el nuevo en la URL del webhook) y rotar el `whsec_` del webhook.
