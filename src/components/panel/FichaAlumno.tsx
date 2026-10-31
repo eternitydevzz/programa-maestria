@@ -57,6 +57,7 @@ export function FichaAlumno({ f, esAdmin, certificados }: { f: Ficha; esAdmin: b
         <dt>Puntos</dt><dd>{a.puntos}{a.nivel ? ` · ${a.nivel}` : ""}</dd>
         <dt>Último acceso</dt><dd suppressHydrationWarning>{haceCuanto(a.ultimo_acceso)}</dd>
         <dt>Maestro (30 días)</dt><dd>{f.maestro.total} preguntas · {f.maestro.conIa} con IA</dd>
+        <dt>Simulador</dt><dd>{f.simulador.hoy} {f.simulador.hoy === 1 ? "llamada" : "llamadas"} hoy · {f.simulador.total} en total</dd>
         {f.suscripcion && (<><dt>Pago</dt><dd>{f.suscripcion.estado}{f.suscripcion.cuotas_total ? ` · ${f.suscripcion.cuotas_pagadas}/${f.suscripcion.cuotas_total} cuotas` : ""}</dd></>)}
         {f.stripeCustomer && (<><dt>Stripe</dt><dd><a href={`https://dashboard.stripe.com/customers/${encodeURIComponent(f.stripeCustomer)}`} target="_blank" rel="noopener noreferrer">Ver cliente →</a></dd></>)}
       </dl>
