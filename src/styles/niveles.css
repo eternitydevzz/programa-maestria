@@ -153,3 +153,8 @@
 .z-panel .aj-ia .fila-aj select { width: auto; max-width: 55%; }
 .z-panel .aj-ia .nota { font-size: 12.5px; color: var(--muted); }
 @media (max-width: 560px) { .z-panel .aj-ia .fila-aj { flex-wrap: wrap; } .z-panel .aj-ia .fila-aj select { max-width: 100%; width: 100%; } }
+
+/* D (branding, 31 oct): con una etiqueta de dos líneas al lado («Email (no se cambia)», los umbrales de Ajustes → Niveles)
+   el campo vecino se estiraba y no quedaban alineados. Etiqueta arriba y campo abajo, con su alto natural. */
+.z-perfil .campo, .niv-fila .campo { display: grid; gap: 6px; align-content: end; }
+.z-perfil .campo small { font-weight: 400; color: var(--muted); }

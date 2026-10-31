@@ -74,7 +74,7 @@
   .z-biblioteca .mapa { grid-template-columns: minmax(0, 1fr); }
   .z-biblioteca .buscador .chips { justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; margin-inline: -16px; padding-inline: 16px; }
   .z-biblioteca .buscador .chip { white-space: nowrap; }
-  .z-biblioteca .cuatro.vids { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: -16px; padding-inline: 16px; }
+  .z-biblioteca .cuatro.vids { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 16px; margin-inline: -16px; padding-inline: 16px; }
   .z-biblioteca .cuatro.vids .vid { flex: 0 0 78%; scroll-snap-align: start; }
   .z-biblioteca .tit h1, .z-biblioteca .tit h2 { font-size: 26px; font-weight: 600; }
 }

@@ -19,6 +19,7 @@
 .login-clave button:hover { color: var(--sky); border-color: var(--sky); }
 .login-error { min-height: 20px; font-size: 13.5px; color: #c62828; }
 [data-tema="oscuro"] .login-error { color: #ff8f8f; }
+.login-form .login-error:empty { position: absolute; min-height: 0; }   /* sin error no deja hueco antes del botón (maqueta); sigue en el DOM para el aviso */
 .login-form .btn { width: 100%; padding: 13px 18px; font-size: 15px; }
 .login-form .btn:disabled { opacity: .65; cursor: wait; transform: none; }
 
