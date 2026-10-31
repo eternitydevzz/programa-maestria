@@ -7,13 +7,16 @@ import { Icon } from "@/components/Icon";
 import { Chip, Chips } from "@/components/ui/Chips";
 import { Modal } from "@/components/ui/Modal";
 import type { DirectoAlumno } from "@/lib/datos/directos";
-import { enlaceGoogle, enZona, ventana, type ConfigDirectos } from "@/lib/directos/horario";
+import { enlaceGoogle, enZona, serie, ventana, type ConfigDirectos } from "@/lib/directos/horario";
 export { ProximoMini } from "./ProximoMini";
 
 const DIAS_SEMANA = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"];
 const DIAS_LARGOS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
-const COLORES = ["#0070f8", "#a46bff", "#20c997", "#ff9a3c", "#ff5fa2"];
-const color = (d: DirectoAlumno) => (d.tipo === "especial" ? "#a46bff" : COLORES[new Date(d.inicio).getUTCDay() % COLORES.length]);
+// En «r, g, b»: los estilos de comunidad.css los usan como rgba(var(--c), …)
+const COLORES = ["0, 112, 248", "164, 107, 255", "32, 201, 151", "255, 154, 60", "255, 95, 162"];
+// El día de la semana en Nueva York (el mismo que las tarjetas «Cada semana»), no el de UTC
+const diaNY = (iso: string) => new Date(new Date(iso).toLocaleString("en-US", { timeZone: "America/New_York" })).getDay();
+const color = (d: DirectoAlumno) => (d.tipo === "especial" ? "164, 107, 255" : COLORES[diaNY(d.inicio) % COLORES.length]);
 
 // Reloj del navegador (null en el servidor) y su zona
 let reloj = { segundo: -1, fecha: new Date(0) };
@@ -207,8 +210,11 @@ export function Calendario({ directos, config }: { directos: DirectoAlumno[]; co
   if (!ahora || !zona) return <p className="cargando">Cargando calendario…</p>;
 
   const proximo = directos.find((d) => ventana(d.inicio, d.duracion_min, ahora.getTime()) !== "terminado") ?? null;
-  // La hora de los directos en su zona (con un directo de ejemplo de la serie, para el cambio de horario)
-  const horaLocal = proximo ? enZona(proximo.inicio, zona).hora : config.hora;
+  // La hora de la serie en su zona: el primer directo de la serie de esta semana (ajustes), no el próximo directo,
+  // que puede ser uno suelto a otra hora. Así también cuadra con el cambio de horario.
+  const hoyNY = ahora.toLocaleDateString("en-CA", { timeZone: "America/New_York" });
+  const deLaSerie = serie(hoyNY, 1, config)[0];
+  const horaLocal = deLaSerie ? enZona(deLaSerie.toISOString(), zona).hora : config.hora;
 
   return (
     <>

@@ -6,9 +6,9 @@ import { Icon } from "@/components/Icon";
 import { guardarGithub } from "@/lib/acciones/github";
 
 const ESTADO: Record<string, [string, string]> = {
-  sin_pedir: ["Guardado", "Te invitamos a los 9 repos en cuanto activemos el acceso. Te llega un email."],
+  sin_pedir: ["Guardado", "Te invitamos a los repos de los sistemas en cuanto activemos el acceso. Te llega un email."],
   invitado: ["Invitación enviada", "Acepta la invitación que te llegó de GitHub para ver los repos."],
-  dentro: ["Dentro", "Ya tienes acceso a los 9 repos."],
+  dentro: ["Dentro", "Ya tienes acceso a los repos de los sistemas."],
   sacado: ["Sin acceso", "Tu acceso a los repos está pausado."],
 };
 

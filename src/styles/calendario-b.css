@@ -13,7 +13,7 @@
 
 /* Vista Lista */
 .z-calendario .lista-dir { display: grid; gap: 8px; }
-.z-calendario .fila-dir { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--glass); text-align: left; color: var(--ink); font: inherit; cursor: pointer; border-left: 4px solid var(--c, var(--blue)); }
+.z-calendario .fila-dir { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--glass); text-align: left; color: var(--ink); font: inherit; cursor: pointer; border-left: 4px solid rgb(var(--c, 0, 112, 248)); }
 .z-calendario .fila-dir:hover { background: var(--glass-2); }
 .z-calendario .fila-dir .cuando { display: grid; min-width: 120px; font-size: 12.5px; color: var(--muted); }
 .z-calendario .fila-dir .cuando b { font-size: 18px; color: var(--ink); letter-spacing: -.02em; }
@@ -31,7 +31,7 @@
 .z-calendario .grab-filtros select { font: 500 14px var(--sans); color: var(--ink); background: var(--glass-2); border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; }
 .z-calendario .lista-grab { display: grid; gap: 10px; }
 .z-calendario .grab { display: flex; gap: 14px; align-items: center; padding: 12px; border-radius: 16px; border: 1px solid var(--line); background: var(--glass); }
-.z-calendario .grab > i { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; flex: none; color: #fff; background: var(--c, var(--blue)); }
+.z-calendario .grab > i { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; flex: none; color: #fff; background: rgb(var(--c, 0, 112, 248)); }
 .z-calendario .grab > i svg { width: 20px; height: 20px; }
 .z-calendario .grab > div { display: grid; gap: 2px; min-width: 0; }
 .z-calendario .grab strong { font-size: 14.5px; }
@@ -74,6 +74,7 @@
 /* Panel → Directos y Sistemas (panel-gestion.html) */
 .z-panel .barra-alta.izquierda { justify-content: flex-start; }
 .z-panel .form-directo { margin-bottom: 14px; }
+.z-panel .acciones-directo .enlace-rojo { margin-left: 12px; }
 .z-panel .campos-directo { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .z-panel .directos-col, .z-panel .sistemas-col { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
 .z-panel .grab-celda { display: inline-flex; gap: 8px; align-items: center; flex-wrap: wrap; }

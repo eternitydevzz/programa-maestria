@@ -65,7 +65,7 @@ export function Directos({ directos, enlacePorDefecto, modulos, abierto, respues
       <td className="oc"><span className={`tipo ${d.tipo === "especial" ? "morado" : ""}`}>{d.tipo === "especial" ? "Especial" : "Semanal"}</span></td>
       <td className="oc"><Grabacion d={d} esAdmin={esAdmin} ahora={ahora} /></td>
       <td className="num">{d.entraron || "—"}</td>
-      <td>
+      <td className="acciones-directo">
         <Link href={`/admin/directos?id=${d.id}`} scroll={false} className="enlace-mas">Respuestas ({d.entraron})</Link>
         {esAdmin && d.entraron === 0 && new Date(d.inicio).getTime() > ahora && (
           <button type="button" className="enlace-rojo" disabled={borrando} onClick={() => window.confirm(`¿Borrar «${d.titulo}» del ${enNY(d.inicio)}?`) && empezar(async () => { await borrarDirecto(d.id); router.refresh(); })}>Borrar</button>
