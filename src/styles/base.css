@@ -121,17 +121,30 @@ button { font: inherit; color: inherit; }
 .tipo.verde { color: #0f7a3f; background: rgba(32, 201, 151, .14); border-color: rgba(32, 201, 151, .35); }
 [data-tema="oscuro"] .tipo.verde { color: #4be38a; }
 .tipo.gris { color: var(--muted); background: var(--glass); border-color: var(--line); }
+.tipo.rojo { color: #c62828; background: rgba(255, 59, 92, .12); border-color: rgba(255, 59, 92, .35); }
+[data-tema="oscuro"] .tipo.rojo { color: #ff8f8f; }
+.tipo.naranja { color: #a24b00; background: rgba(255, 154, 60, .15); border-color: rgba(255, 154, 60, .4); }
+[data-tema="oscuro"] .tipo.naranja { color: #ffb36b; }
+.tipo.morado { color: #6a2bd9; background: rgba(164, 107, 255, .14); border-color: rgba(164, 107, 255, .4); }
+[data-tema="oscuro"] .tipo.morado { color: #c9a8ff; }
 
 .barra { height: 6px; border-radius: 999px; background: var(--line); overflow: hidden; }
 .barra > div, .barra > i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--blue), var(--glow)); transition: width .5s; }
 
 .titulo-sec { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 48px 0 18px; }
 .titulo-sec .mono { color: var(--sky); margin-bottom: 8px; display: block; }
+.titulo-sec.primero { margin-top: 8px; }
 .titulo-sec h2 { font-size: clamp(26px, 3.4vw, 38px); letter-spacing: -.025em; line-height: 1.1; }
 @media (max-width: 720px) { .titulo-sec { margin-top: 36px; } .titulo-sec h2 { font-size: 26px; font-weight: 600; } }
 
 .tarjeta { border-radius: 22px; transition: transform .25s, border-color .25s; }
 a.tarjeta:hover { transform: translateY(-4px); border-color: rgba(77, 163, 255, .5); }
+
+/* Placa blanca del logo y logo de las páginas públicas (maquetas/marca.css y acceso.html) */
+.placa { width: 30px; height: 30px; border-radius: 9px; background: #fff; padding: 3px; flex: none; box-shadow: 0 0 0 1px rgba(0, 70, 160, .18), 0 4px 12px -4px rgba(10, 40, 90, .3); }
+.placa img { width: 100%; height: 100%; object-fit: contain; }
+.logo-pub { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; justify-content: center; margin-bottom: 28px; }
+.logo-pub b { color: var(--sky); }
 
 .cargando { padding: 40px 0; text-align: center; color: var(--muted); font-size: 14px; }
 

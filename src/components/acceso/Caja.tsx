@@ -1,24 +1,30 @@
-// Tarjeta de cristal centrada de las páginas públicas de acceso (login, solicitar acceso, crear y recuperar contraseña).
+// Logo arriba y tarjeta de cristal centrada (maquetas/acceso.html) de las páginas públicas de acceso (login, solicitar acceso, crear y recuperar contraseña).
 import type { ReactNode } from "react";
 
 export function CajaAcceso({ titulo, texto, children }: { titulo: string; texto?: ReactNode; children: ReactNode }) {
   return (
     <main className="login">
       <div className="fondo" />
-      <section className="login-caja glass aparece">
-        <div className="login-marca">
-          <i>
+      <div className="bandera" aria-hidden="true">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/marca/bandera.png" alt="" />
+      </div>
+      <div className="login-col">
+        <div className="logo-pub">
+          <span className="placa">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/marca/logo.png" alt="" />
-          </i>
+          </span>
           <span>
             Código Maestr<b>IA</b>
           </span>
         </div>
-        <h1>{titulo}</h1>
-        {texto && <p>{texto}</p>}
-        {children}
-      </section>
+        <section className="login-caja glass aparece">
+          <h1>{titulo}</h1>
+          {texto && <p>{texto}</p>}
+          {children}
+        </section>
+      </div>
     </main>
   );
 }

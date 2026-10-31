@@ -10,6 +10,9 @@
 .z-classroom .cabeza .mono { color: #8cc6ff; display: block; margin: 14px 0 6px; }
 .z-classroom .cabeza h1 { font-size: clamp(26px, 3.4vw, 38px); letter-spacing: -.025em; line-height: 1.1; }
 
+/* La página de clase usa todo el ancho (main de la maqueta: max-width none, 24 px a los lados) */
+.pagina:has(.z-clase .zona) { max-width: none; padding-inline: 24px; }
+@media (max-width: 720px) { .pagina:has(.z-clase .zona) { padding-inline: 16px; } }
 .z-clase .zona { display: grid; grid-template-columns: minmax(0, 820px); justify-content: center; gap: 24px; margin-top: 20px; }
 .z-clase .zona .lectura { min-width: 0; display: grid; gap: 22px; container: lectura / inline-size; }
 .z-clase .zona .lectura > * { min-width: 0; }   /* sin esto, el diagrama (560 px mínimo) ensanchaba la columna en móvil */
