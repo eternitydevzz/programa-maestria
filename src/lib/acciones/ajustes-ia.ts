@@ -17,7 +17,9 @@ export async function guardarAjustesIA(valores: unknown): Promise<Resultado<{ ca
   const { data: antes } = await supabase.from("ajustes").select("clave, valor").in("clave", [...CLAVES_IA]);
   const previo = new Map((antes ?? []).map((a) => [a.clave as string, a.valor]));
   const ahora = new Date().toISOString();
-  const cambios = CLAVES_IA.filter((k) => JSON.stringify(previo.get(k) ?? null) !== JSON.stringify(x.data[k]));
+  // Comparar con las claves ordenadas: jsonb devuelve los objetos con otro orden y saldría «cambiado» sin serlo
+  const estable = (v: unknown): string => JSON.stringify(v, (_, val) => (val && typeof val === "object" && !Array.isArray(val) ? Object.fromEntries(Object.entries(val).sort(([a], [b]) => a.localeCompare(b))) : val));
+  const cambios = CLAVES_IA.filter((k) => estable(previo.get(k) ?? null) !== estable(x.data[k]));
   if (!cambios.length) return { ok: true, datos: { cambiados: 0 } };
   const { error } = await supabase.from("ajustes").upsert(cambios.map((k) => ({ clave: k, valor: x.data[k], actualizado_por: yo.id, actualizado_en: ahora })));
   if (error) return fallo("error", "No se han podido guardar los ajustes.");
