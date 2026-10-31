@@ -174,7 +174,7 @@ Anota en cada caso: qué hiciste, qué salió y la captura si algo falla.
 - **Mientras no canceles la de `@test.dev`**, sus reintentos siguen dando «error» en `eventos_stripe` (la opción es nuestra y la invitación falla): es lo esperado; desaparece al cancelarla.
 - **Portal de Stripe:** el título dice «Código MaestrIA»; la marca escrita es «Código Maestria» (solo el logo lleva «IA» en azul). Cambiarlo en la configuración del portal.
 - **Sin probar en academy:** el paso a «pausado» del cron `accesos` (4.6.3; en local sí, caso E). Claude puede lanzarlo con `CRON_SECRET` cuando haya una cuenta de prueba en impago.
-- **Datos que quedan:** `eventos_stripe` guarda los eventos de tus pruebas con tus emails dentro (no se borraron; Cristian decide).
+- **Datos que quedan:** `eventos_stripe` guarda los eventos de tus pruebas con tus emails dentro: se quedan como registro (Cristian, 31 oct).
 - **Secretos:** rotar el `whsec_` del webhook. El secreto de bypass cambia solo con el paso a Vercel Pro de Eternity; entonces hay que poner la URL nueva en el webhook y las 2 claves de Stripe en el proyecto nuevo.
 - **Lanzamiento:** Smart Retries a 7 días y recibos (solo en modo real), nombre público «TrudSales LLC» → Código Maestria, Adaptive Pricing (EUR) y métodos de pago extra; o una cuenta de Stripe solo para esto. Decide Cristian.
 - **No arreglado aún:** el Perfil tarda unos segundos en «Cargando…» en academy. **Sin medir** (ni en local ni en academy). Lo único comprobado: Vercel y Supabase están en la misma región (iad1 / East US), así que no es eso. Se mide después del cambio a Vercel Pro.
