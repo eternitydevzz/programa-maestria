@@ -127,3 +127,6 @@
 .z-perfil .campo small { font-weight: 400; color: var(--muted); }
 .z-perfil .campo textarea { font: 400 16px var(--sans); color: var(--ink); background: var(--glass-2); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; width: 100%; resize: vertical; }
 .z-perfil .casilla { display: flex; gap: 10px; align-items: flex-start; font-size: 13.5px; color: var(--muted); }
+/* D (branding, 31 oct): el buscador de la barra de Alumnos/Solicitudes se encogía a una píldora con la lupa (maqueta: hasta 300 px) */
+.z-panel .barra-acc .buscar { flex: 1 1 220px; max-width: 300px; margin: 0; }
+.z-panel .barra-acc .buscar input { padding-block: 10px; border-radius: 999px; }
