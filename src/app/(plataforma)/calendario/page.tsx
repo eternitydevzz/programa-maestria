@@ -11,15 +11,24 @@ export const metadata: Metadata = { title: "Calendario" };
 async function Contenido() {
   const yo = await exigirSesion("/calendario");
   if (esClub(yo)) {
-    return <SoloCompleto que="Calendario" titulo="Los directos están en el programa completo" texto="Directos los lunes, miércoles y viernes a las 7 PM (hora de Nueva York) y todas sus grabaciones. Tu progreso se mantiene si pasas al programa completo." />;
+    return <SoloCompleto que="Calendario" titulo="Los directos están en el programa completo" texto="Tres directos a la semana con el equipo, sesiones especiales y todas las grabaciones." />;
   }
   return <Calendario {...await leerDirectosAlumno(yo.id)} />;
 }
 
 export default function PaginaCalendario() {
   return (
-    <Suspense fallback={<p className="cargando">Cargando…</p>}>
-      <Contenido />
-    </Suspense>
+    <>
+      <div className="titulo-sec primero">
+        <div>
+          <span className="mono">Calendario</span>
+          <h2>Directos en vivo</h2>
+          <p className="sub-cal">Lunes, miércoles y viernes a las 7 PM de Nueva York. Las horas salen en la tuya.</p>
+        </div>
+      </div>
+      <Suspense fallback={<p className="cargando">Cargando…</p>}>
+        <Contenido />
+      </Suspense>
+    </>
   );
 }

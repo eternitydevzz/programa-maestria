@@ -12,11 +12,10 @@ export { ProximoMini } from "./ProximoMini";
 
 const DIAS_SEMANA = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"];
 const DIAS_LARGOS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
-// En «r, g, b»: los estilos de comunidad.css los usan como rgba(var(--c), …)
-const COLORES = ["0, 112, 248", "164, 107, 255", "32, 201, 151", "255, 154, 60", "255, 95, 162"];
-// El día de la semana en Nueva York (el mismo que las tarjetas «Cada semana»), no el de UTC
-const diaNY = (iso: string) => new Date(new Date(iso).toLocaleString("en-US", { timeZone: "America/New_York" })).getDay();
-const color = (d: DirectoAlumno) => (d.tipo === "especial" ? "164, 107, 255" : COLORES[diaNY(d.inicio) % COLORES.length]);
+// En «r, g, b» (comunidad.css los usa como rgba(var(--c), …)). Como la maqueta: azul; las sesiones especiales, morado
+const color = (d: DirectoAlumno) => (d.tipo === "especial" ? "164, 107, 255" : "0, 112, 248");
+// La letra de cada día en «Semana tipo» (0 = domingo)
+const LETRA = ["D", "L", "M", "X", "J", "V", "S"];
 
 // Reloj del navegador (null en el servidor) y su zona
 let reloj = { segundo: -1, fecha: new Date(0) };
@@ -55,7 +54,7 @@ function Unirme({ d, abierto, onCerrar }: { d: DirectoAlumno; abierto: boolean; 
   return (
     <Modal abierto={abierto} onCerrar={onCerrar} etiquetadoPor="unirme-titulo">
       <div className="pop-unirme">
-        <span className="mono">{d.titulo}</span>
+        <span className="mono">{sala ? d.titulo : `Antes de entrar · ${d.titulo}`}</span>
         {sala ? (
           <>
             <h3 id="unirme-titulo">¡Listo! Ya puedes entrar</h3>
@@ -65,9 +64,10 @@ function Unirme({ d, abierto, onCerrar }: { d: DirectoAlumno; abierto: boolean; 
         ) : (
           <form onSubmit={enviar}>
             <h3 id="unirme-titulo">¿Qué es lo que te gustaría ver en esta clase?</h3>
-            <textarea value={texto} onChange={(e) => setTexto(e.target.value)} rows={3} maxLength={500} required minLength={3} placeholder="Por ejemplo: cómo cerrar una venta por WhatsApp" aria-label="Lo que te gustaría ver" />
+            <textarea value={texto} onChange={(e) => setTexto(e.target.value)} rows={3} maxLength={500} required minLength={3} placeholder="Ej.: cómo presento el precio de un sistema a una clínica dental" aria-label="Lo que te gustaría ver" />
             {error && <p className="error" role="alert">{error}</p>}
-            <button type="submit" className="btn" disabled={enviando || texto.trim().length < 3}>{enviando ? "Abriendo la sala…" : "Enviar y entrar →"}</button>
+            <button type="submit" className="btn" disabled={enviando || texto.trim().length < 3}>{enviando ? "Abriendo la sala…" : "Enviar y entrar a la sala · +20 puntos →"}</button>
+            <p className="nota-pop">El equipo lee las respuestas antes de empezar.</p>
           </form>
         )}
       </div>
@@ -80,16 +80,17 @@ function TarjetaDirecto({ d, ahora, zona, onUnirme }: { d: DirectoAlumno; ahora:
   const z = enZona(d.inicio, zona);
   return (
     <section className="prox" style={{ "--c": color(d) } as CSSProperties}>
-      <span className="mono"><i className="punto-vivo" />{v === "abierta" && ahora >= new Date(d.inicio) ? "En vivo ahora" : "Próximo directo"}{d.tipo === "especial" ? " · Especial" : ""}</span>
+      <span className="mono"><i className="punto-vivo" />{v === "abierta" && ahora >= new Date(d.inicio) ? "En vivo ahora" : "Próximo directo"}{d.tipo === "especial" ? " · Especial" : ""} · {z.dia}</span>
       <h2>{d.titulo}</h2>
-      <p>{z.dia} · {z.hora}{d.host ? ` · con ${d.host}` : ""}. {d.descripcion ?? ""}</p>
+      <p>{z.hora} en tu hora · {enZona(d.inicio, "America/New_York").hora} en Nueva York · {d.duracion_min} min{d.host ? ` · con ${d.host}` : ""}</p>
+      {d.descripcion && <p>{d.descripcion}</p>}
       {v === "pronto" && <Cuenta hasta={new Date(d.inicio)} ahora={ahora} />}
       <div className="acciones">
         <button type="button" className="btn" disabled={v !== "abierta"} onClick={onUnirme} title={v === "pronto" ? "Se activa 10 minutos antes" : undefined}>
           <Icon nombre="video" /> {d.asistido ? "Volver a la sala" : "Unirme"}
         </button>
         <a className="btn-sec" href={enlaceGoogle(d.titulo, d.inicio, d.duracion_min, d.descripcion ?? "")} target="_blank" rel="noopener noreferrer">
-          <Icon nombre="calendario" /> Google Calendar
+          <Icon nombre="calendario" /> Añadir a Google Calendar
         </a>
       </div>
       <p className="nota-unirme">«Unirme» se activa 10 minutos antes. Al entrar sumas +20 puntos.</p>
@@ -126,7 +127,7 @@ function Mes({ directos, ahora, zona, onElegir }: { directos: DirectoAlumno[]; a
           <div className={`dia${f.getMonth() !== primero.getMonth() ? " fuera" : ""}${f.toDateString() === ahora.toDateString() ? " hoy" : ""}`} key={f.toISOString()}>
             <b>{f.getDate()}</b>
             {(porDia.get(clave(f)) ?? []).map((d) => (
-              <button key={d.id} type="button" className="evento" style={{ "--c": color(d) } as CSSProperties} onClick={() => onElegir(d)}>
+              <button key={d.id} type="button" className={`evento${ventana(d.inicio, d.duracion_min, ahora.getTime()) === "terminado" ? " pasado" : ""}`} style={{ "--c": color(d) } as CSSProperties} onClick={() => onElegir(d)}>
                 <small>{enZona(d.inicio, zona).hora}</small>{d.titulo}
               </button>
             ))}
@@ -223,11 +224,10 @@ export function Calendario({ directos, config }: { directos: DirectoAlumno[]; co
           <section className="prox"><span className="mono">Próximo directo</span><h2>Todavía no hay directos programados</h2><p>El equipo los publica aquí. Te llega un aviso 1 hora antes.</p></section>
         )}
         <section className="semana-tipo glass">
-          <span className="mono">Cada semana · {horaLocal} en tu zona</span>
+          <span className="mono">Semana tipo</span>
           {config.dias.map((dia) => (
-            <div className="tipo-dia" key={dia} style={{ "--c": COLORES[dia % COLORES.length] } as CSSProperties}>
-              <i>{DIAS_SEMANA[(dia + 6) % 7].toUpperCase()}</i>
-              <div><strong>{config.titulo ?? "Directo"}</strong><small>Todos los {DIAS_LARGOS[dia]} · {config.hora} en Nueva York</small></div>
+            <div className="dia-t" key={dia} title={`Todos los ${DIAS_LARGOS[dia]} · ${config.hora} en Nueva York`}>
+              <b>{LETRA[dia]}</b>{config.titulo ?? "Directo"}<span>{horaLocal}</span>
             </div>
           ))}
           <p className="zona">Hora de tu zona: {zona}</p>

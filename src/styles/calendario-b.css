@@ -3,6 +3,15 @@
    Prefijo .z-calendario (técnico §4). */
 .z-calendario .zona { font-size: 12.5px; color: var(--muted); }
 .z-calendario .nota-unirme { font-size: 12.5px; opacity: .8; }
+/* Copiado de maquetas/calendario.html: subtítulo, h3 de 22 px en la tarjeta, «Semana tipo» en filas y directos ya pasados */
+.z-calendario .sub-cal { color: var(--muted); margin-top: 8px; max-width: 640px; }
+.z-calendario .prox h2 { font-size: 22px; letter-spacing: -.02em; }
+.z-calendario .dia-t { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--glass); font-size: 14px; }
+.z-calendario .dia-t b { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; background: rgba(0, 112, 248, .14); color: var(--glow); flex: none; }
+.z-calendario .dia-t span { margin-left: auto; color: var(--muted); font-size: 13px; }
+.z-calendario .zona { font-size: 12.5px; color: var(--muted); }
+.z-calendario .evento.pasado { opacity: .55; }
+.z-calendario .pop-unirme .nota-pop { font-size: 12.5px; text-align: center; }
 .z-calendario .acciones .btn:disabled { opacity: .55; cursor: not-allowed; }
 .z-calendario .mes-nav { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
 .z-calendario .mes-nav h3 { font-size: 16px; }
