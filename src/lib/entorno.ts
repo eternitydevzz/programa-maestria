@@ -11,6 +11,7 @@ const esquema = z.object({
   ADMIN_EMAIL: z.email(),
   RESEND_API_KEY: z.string().optional(),
   RESEND_FROM: z.string().default("Código Maestria <info@codigomaestria.com>"),
+  RESEND_REPLY_TO: z.email().optional(), // academy solo envía: aquí llegan las respuestas de los alumnos
   // Stripe (Fase 1B). sk_test_ en la URL de prueba y en local, sk_live_ solo en producción
   STRIPE_SECRET_KEY: z.string().startsWith("sk_").optional(),
   STRIPE_WEBHOOK_SECRET: z.string().startsWith("whsec_").optional(),
