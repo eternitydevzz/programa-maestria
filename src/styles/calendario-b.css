@@ -66,17 +66,18 @@
 }
 
 /* Sistemas: «Tu usuario de GitHub» (arriba del listado) */
-/* «Acceso a los repos», copiado de maquetas/sistemas.html (.github) */
-.z-sistemas .github { border-radius: 22px; padding: 20px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; align-items: end; margin: 14px 0 22px; }
-.z-sistemas .gh-txt { display: grid; gap: 10px; min-width: 0; }
-.z-sistemas .gh-txt p { font-size: 13px; color: var(--muted); }
-.z-sistemas .gh-txt .tipo { margin-right: 6px; }
-.z-sistemas .github .campo { display: grid; gap: 6px; max-width: 420px; font-size: 13px; font-weight: 600; }
-.z-sistemas .github .campo input { font: 400 16px var(--sans); color: var(--ink); background: var(--glass-2); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; width: 100%; }
-.z-sistemas .github .campo input:focus { outline: 2px solid var(--sky); outline-offset: 1px; }
-.z-sistemas .gh-txt .gh-error { color: #c62828; }
-[data-tema="oscuro"] .z-sistemas .gh-txt .gh-error { color: #ff8f8f; }
-@media (max-width: 720px) { .z-sistemas .github { grid-template-columns: minmax(0, 1fr); } }
+/* «Acceso a los repos», copiado de maquetas/sistemas.html (.github). También en Perfil (hallazgo de José, 31 oct) */
+:is(.z-sistemas, .z-perfil) .github { border-radius: 22px; padding: 20px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; align-items: end; margin: 14px 0 22px; }
+:is(.z-sistemas, .z-perfil) .gh-txt { display: grid; gap: 10px; min-width: 0; }
+:is(.z-sistemas, .z-perfil) .gh-txt p { font-size: 13px; color: var(--muted); }
+:is(.z-sistemas, .z-perfil) .gh-txt .tipo { margin-right: 6px; }
+:is(.z-sistemas, .z-perfil) .github .campo { display: grid; gap: 6px; max-width: 420px; font-size: 13px; font-weight: 600; }
+:is(.z-sistemas, .z-perfil) .github .campo input { font: 400 16px var(--sans); color: var(--ink); background: var(--glass-2); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; width: 100%; }
+:is(.z-sistemas, .z-perfil) .github .campo input:focus { outline: 2px solid var(--sky); outline-offset: 1px; }
+:is(.z-sistemas, .z-perfil) .gh-txt .gh-error { color: #c62828; }
+[data-tema="oscuro"] :is(.z-sistemas, .z-perfil) .gh-txt .gh-error { color: #ff8f8f; }
+@media (max-width: 720px) { :is(.z-sistemas, .z-perfil) .github { grid-template-columns: minmax(0, 1fr); } }
+.z-perfil .github { margin: 0; }
 
 /* Panel → Directos y Sistemas (panel-gestion.html) */
 .z-panel .barra-alta.izquierda { justify-content: flex-start; }

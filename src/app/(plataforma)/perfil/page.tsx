@@ -51,7 +51,7 @@ async function MiPlan({ yo }: { yo: Perfil }) {
         <GestionarPago />
         {club && <Link href="/planes#pagar" className="btn">Pasar al programa completo →</Link>}
       </div>
-      <p className="tenue">«Gestionar pago» abre el portal de Stripe: tarjeta, facturas, cambiar a anual o cancelar.</p>
+      <p className="tenue">«Gestionar pago» abre el portal de Stripe: tarjeta, facturas o cancelar.</p>
     </section>
   );
 }
