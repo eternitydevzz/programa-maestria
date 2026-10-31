@@ -9,7 +9,8 @@ import { GestionarPago } from "@/components/planes/GestionarPago";
 import { exigirSesion, type Perfil } from "@/lib/dal";
 import { leerMisNiveles } from "@/lib/datos/niveles";
 import { fechaLarga } from "@/lib/niveles/niveles";
-import { clienteAdmin } from "@/lib/supabase/admin";
+import { GithubUsuario } from "@/components/sistemas/GithubUsuario";
+import { urlFoto } from "@/lib/foto-perfil";
 import { clienteServidor } from "@/lib/supabase/servidor";
 
 export const metadata: Metadata = { title: "Perfil" };
@@ -19,14 +20,6 @@ const fecha = (iso: string) => new Date(iso).toLocaleDateString("es-ES", { day: 
 // Pantalla 12 (§7.12 y §7.15, maquetas/perfil.html). Fase 8 (C1): tus datos, Mago/Maga, contraseña, nivel y
 // certificados («Cerrar sesión» ya está en la cabecera). Se conservan la foto (Fase 2), «Mi plan» (Fase 1B), los avisos y «Mis datos» (Fase 5, B2).
 
-// Foto (Fase 2, §16): el bucket es privado; se enseña con una URL firmada de 1 hora
-async function urlFoto(yo: Perfil): Promise<string | null> {
-  // Solo su carpeta: foto_url lo puede escribir el alumno, así no puede apuntar a la foto de otro
-  const propia = yo.foto_url?.startsWith(`${yo.id}/`) ? yo.foto_url : null;
-  if (!propia) return null;
-  const { data } = await clienteAdmin().storage.from("fotos-perfil").createSignedUrl(propia, 3600);
-  return data?.signedUrl ?? null;
-}
 
 const ESTADO: Record<Perfil["estado"], { texto: string; clase: string }> = {
   activo: { texto: "Activo", clase: "verde" },
@@ -69,7 +62,7 @@ async function Contenido() {
   const supabase = await clienteServidor();
   const [foto, { data: p }, { data: b }, niveles] = await Promise.all([
     urlFoto(yo),
-    supabase.from("perfiles").select("whatsapp, avisos_email").eq("id", yo.id).maybeSingle(),
+    supabase.from("perfiles").select("whatsapp, avisos_email, github_usuario, github_estado").eq("id", yo.id).maybeSingle(),
     supabase.from("borrados_pedidos").select("pedido_en").eq("alumno_id", yo.id).eq("estado", "pendiente").maybeSingle(),
     alumno ? leerMisNiveles(yo) : Promise.resolve(null),
   ]);
@@ -88,6 +81,8 @@ async function Contenido() {
       <div className="col">
         <MiPlan yo={yo} />
         <AvisosEmail activo={p?.avisos_email ?? true} />
+        {/* Usuario de GitHub (maqueta perfil.html, solo el completo: los repos de los Sistemas) */}
+        {alumno && yo.plan === "completo" && <GithubUsuario usuario={(p?.github_usuario as string | null) ?? null} estado={(p?.github_estado as string) ?? "sin_pedir"} />}
       </div>
       {niveles && <ColeccionCertificados yo={yo} datos={niveles} />}
       {alumno && <div className="ancho"><MisDatos pedido={b ? fecha(b.pedido_en as string) : null} /></div>}

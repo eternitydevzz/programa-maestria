@@ -212,13 +212,13 @@ export function email13(sitio: string, d: { nombre: string }): Email {
 
 // 14 · Tu programa termina pronto (15 y 7 días antes), con las 3 ofertas
 export function email14(sitio: string, d: { nombre: string; dias: number; accesoHasta: string; agenda: string }): Email {
-  const otros = `<p style="margin:14px 0 16px;font-size:14px;line-height:1.7"><a href="${esc(sitio)}/pagar/completo" style="color:#0062d6;font-weight:700">Renovar el programa completo →</a><br>`
+  const otros = `<p style="margin:14px 0 16px;font-size:14px;line-height:1.7"><a href="${esc(sitio)}/planes#pagar" style="color:#0062d6;font-weight:700">Renovar el programa completo →</a><br>`
     + `<a href="${esc(d.agenda)}" style="color:#0062d6;font-weight:700">Agendar una llamada →</a></p>`;
   return {
     asunto: `Tu programa completo termina en ${d.dias} días`,
     html: base(sitio, `Hola, ${esc(d.nombre)}: te quedan ${d.dias} días`, [`Tu acceso al programa completo termina el <b>${fechaLarga(d.accesoHasta)}</b>. Tu progreso se guarda.`, "Puedes seguir con todo pasando al Club, renovar el completo otros 6 meses al mismo precio o hablarlo con nosotros."],
-      { texto: "Pasar al Club", url: `${sitio}/pagar/membresia` }, otros + dejarDeRecibir(sitio)),
-    texto: `Hola, ${d.nombre}. Tu programa completo termina el ${fechaLarga(d.accesoHasta)}. Pasar al Club: ${sitio}/pagar/membresia · Renovar: ${sitio}/pagar/completo · Llamada: ${d.agenda}`,
+      { texto: "Pasar al Club", url: `${sitio}/planes#pagar` }, otros + dejarDeRecibir(sitio)),
+    texto: `Hola, ${d.nombre}. Tu programa completo termina el ${fechaLarga(d.accesoHasta)}. Pasar al Club: ${sitio}/planes#pagar · Renovar: ${sitio}/planes#pagar · Llamada: ${d.agenda}`,
   };
 }
 

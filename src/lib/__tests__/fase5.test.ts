@@ -116,7 +116,7 @@ describe("Ajustes → Emails", async () => {
     expect(e3.asunto).not.toBe(componer(19, sitio, { nombre: "L", codigo: "1" }).asunto);
     const e14 = componer(14, sitio, { nombre: "Ana", dias: 7, accesoHasta: "2026-12-01T12:00:00Z", agenda: "https://agenda.test/x" });
     expect(e14.asunto).toBe("Tu programa completo termina en 7 días");
-    for (const u of ["/pagar/membresia", "/pagar/completo", "https://agenda.test/x"]) expect(e14.html).toContain(u);
+    for (const u of ["/planes#pagar", "https://agenda.test/x"]) expect(e14.html).toContain(u);
     expect(componer(15, sitio, { nombre: "Ana" }).html).toContain(`${sitio}/planes`);
     expect(componer(18, sitio, { nombre: "Ana", accesoHasta: "2026-12-01T12:00:00Z" }).html).toContain("1 de diciembre");
     expect(componer(23, sitio, { nombre: "<b>Ana</b>" }).html).not.toContain("<b>Ana</b>");

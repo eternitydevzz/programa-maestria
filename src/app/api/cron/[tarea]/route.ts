@@ -59,7 +59,14 @@ async function drip() {
 
 // Diario: 7 días sin entrar → email 13 (una vez por racha) y evento «inactivo» en la cola de GHL. Sin entrada en
 // vercel.json hasta la Fase C (Cristian, 31 oct): se lanza a mano en local
-const TAREAS: Record<string, () => Promise<unknown>> = { emails: enviarPendientes, accesos, drip, inactivos: () => inactivos(), directos: () => avisosDirectos() };
+// Diario: niveles que dependen de los días (Club con 60 y 120 días) aunque el alumno no entre (Fase 8)
+async function niveles() {
+  const { data, error } = await clienteAdmin().rpc("revisar_niveles_todos");
+  if (error) throw new Error(`niveles: ${error.message}`);
+  return { certificados_nuevos: data as number };
+}
+
+const TAREAS: Record<string, () => Promise<unknown>> = { emails: enviarPendientes, accesos, drip, inactivos: () => inactivos(), directos: () => avisosDirectos(), niveles };
 
 export async function GET(req: Request, ctx: RouteContext<"/api/cron/[tarea]">): Promise<Response> {
   if (!autorizado(req)) return new Response("No autorizado", { status: 401 });

@@ -10,6 +10,7 @@ import { SimularSemana } from "@/components/equipo/SimularSemana";
 import { Bienvenida } from "@/components/niveles/Bienvenida";
 import { Celebracion } from "@/components/niveles/Celebracion";
 import { leerAvance, vistaDe } from "@/lib/datos/programa";
+import { urlFoto } from "@/lib/foto-perfil";
 import { clienteServidor } from "@/lib/supabase/servidor";
 
 async function Avance() {
@@ -33,12 +34,14 @@ async function Usuario() {
   const yo = await usuarioActual();
   if (!yo) return null;
   const iniciales = yo.nombre.split(" ").slice(0, 2).map((p) => p[0]?.toUpperCase()).join("");
+  const foto = await urlFoto(yo);
   return (
     <>
       {/* «Ver como alumno» (A2): solo editor y admin */}
       {(yo.rol === "editor" || yo.rol === "admin") && <SimularSemana actual={(await vistaDe(yo)).sim} />}
       <div className="usuario">
-        <i className="avatar">{iniciales}</i>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <i className="avatar">{foto ? <img src={foto} alt="" /> : iniciales}</i>
         <span>{yo.nombre}</span>
       </div>
     </>
