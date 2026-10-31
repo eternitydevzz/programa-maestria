@@ -130,5 +130,22 @@ set local role anon;
 select pg_temp.ok((select count(*) from public.certificados) = 0, 'sin sesión NO se lee la tabla de certificados');
 reset role;
 
+-- C2: «Nueva clase» de Inicio (publicada_en y mis_clases_nuevas) ---------------------------------------------------
+update public.clases set estado = 'borrador', publicada_en = now() - interval '30 days' where id in ((select m01_01 from ids), (select m01_08 from ids));
+select pg_temp.ok((select count(*) from public.clases where id = (select m01_01 from ids) and publicada_en < now() - interval '29 days') = 1, 'pasar a borrador no cambia publicada_en');
+update public.clases set estado = 'publicada' where id in ((select m01_01 from ids), (select m01_08 from ids));
+select pg_temp.ok((select count(*) from public.clases where id in ((select m01_01 from ids), (select m01_08 from ids)) and publicada_en > now() - interval '1 minute') = 2, 'al publicar se apunta publicada_en');
+update public.clases set titulo = titulo where id = (select m01_01 from ids);
+select pg_temp.ok((select publicada_en > now() - interval '1 minute' from public.clases where id = (select m01_01 from ids)), 'editar otra cosa no la mueve');
+select pg_temp.como('00000000-0000-0000-0000-00000000000b');
+select pg_temp.ok(exists (select 1 from public.mis_clases_nuevas() where codigo = 'M01' and num = '08'), 'el completo ve la clase nueva solo completo (M01-08)');
+select pg_temp.como('00000000-0000-0000-0000-00000000000a');
+select pg_temp.ok(exists (select 1 from public.mis_clases_nuevas() where codigo = 'M01' and num = '01')
+  and not exists (select 1 from public.mis_clases_nuevas() where codigo = 'M01' and num = '08'), 'el Club ve M01-01 nueva pero NO la solo completo');
+select pg_temp.como('00000000-0000-0000-0000-00000000000c');
+select pg_temp.ok((select count(*) from public.mis_clases_nuevas()) = 0, 'el pausado no ve clases nuevas');
+select pg_temp.yo_mismo();
+select pg_temp.ok(not has_function_privilege('anon', 'public.mis_clases_nuevas()', 'execute'), 'sin sesión NO se piden las clases nuevas (permiso)');
+
 select 'RLS niveles: ' || count(*) || ' comprobaciones OK' from resultados;
 rollback;
