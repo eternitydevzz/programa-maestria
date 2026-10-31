@@ -5,6 +5,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { entorno } from "@/lib/entorno";
 import { opcionesCookie } from "@/lib/supabase/cookies";
 import { ROLES_EQUIPO, esPublica } from "@/lib/rutas";
+import { clienteAdmin } from "@/lib/supabase/admin";
 
 export async function proxy(request: NextRequest) {
   let respuesta = NextResponse.next({ request });
@@ -31,6 +32,8 @@ export async function proxy(request: NextRequest) {
   // El panel no existe para quien no es del equipo: 404, no 403, para no confirmar que existe
   if (pathname === "/admin" || pathname.startsWith("/admin/") || pathname.startsWith("/api/admin/")) {
     if (!conSesion || !ROLES_EQUIPO.includes(claims?.user_role as (typeof ROLES_EQUIPO)[number])) {
+      // Registro de seguridad (§16, Panel → Equipo): quién (si hay sesión) y qué ruta; sin más datos personales
+      await clienteAdmin().from("auditoria").insert({ accion: "acceso_denegado", objeto: pathname.slice(0, 200), quien: claims?.sub ?? null }).then(() => undefined, () => undefined);
       return new NextResponse("No encontrado", { status: 404 });
     }
     return respuesta;

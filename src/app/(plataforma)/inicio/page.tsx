@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { AnuncioActivo } from "@/components/anuncios/AnuncioActivo";
 import { Icon } from "@/components/Icon";
 import { CandadoPlan } from "@/components/planes/PopupSubirPlan";
 import { exigirSesion } from "@/lib/dal";
@@ -49,6 +50,11 @@ async function Contenido() {
           </Link>
         )}
       </section>
+
+      {/* Anuncio activo (Fase 5): para los dos planes; sin anuncio no pinta nada */}
+      <Suspense fallback={null}>
+        <AnuncioActivo />
+      </Suspense>
 
       {d.empieza.length > 0 && (
         <section className="sec">

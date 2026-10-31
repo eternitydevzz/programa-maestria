@@ -18,6 +18,7 @@ import "@/styles/ranking.css";
 import "@/styles/notificaciones.css";
 import "@/styles/entregables.css";
 import "@/styles/equipo.css";
+import "@/styles/panel-b.css";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 const mono = JetBrains_Mono({ variable: "--font-mono", subsets: ["latin"], weight: ["500", "600", "700"] });
