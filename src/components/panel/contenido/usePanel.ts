@@ -59,14 +59,17 @@ export function usePanel(inicial: ModuloArbol[]) {
     });
   }, []);
 
-  const apilar = useCallback((paso: Paso) => setPila((p) => [...p.slice(-49), paso]), []);
+  // La pila vive también en una referencia: «Deshacer» lanza la acción FUERA del actualizador de estado (React lo
+  // ejecuta dos veces en desarrollo y la acción se lanzaba dos veces: medido el 31 oct, dos entradas a 180 ms)
+  const pilaRef = useRef<Paso[]>([]);
+  const ponerPila = useCallback((nueva: Paso[]) => { pilaRef.current = nueva; setPila(nueva); }, []);
+  const apilar = useCallback((paso: Paso) => ponerPila([...pilaRef.current.slice(-49), paso]), [ponerPila]);
   const deshacer = useCallback(() => {
-    setPila((p) => {
-      const ultimo = p[p.length - 1];
-      if (ultimo) queueMicrotask(ultimo.deshacer);
-      return p.slice(0, -1);
-    });
-  }, []);
+    const ultimo = pilaRef.current[pilaRef.current.length - 1];
+    if (!ultimo) return;
+    ponerPila(pilaRef.current.slice(0, -1));
+    ultimo.deshacer();
+  }, [ponerPila]);
 
   const versionModulo = (id: string) => actual.current.find((m) => m.id === id)?.version ?? "";
   const ponerModulo = (id: string, cambio: Partial<ModuloArbol>) => poner((l) => l.map((m) => (m.id === id ? { ...m, ...cambio } : m)));
