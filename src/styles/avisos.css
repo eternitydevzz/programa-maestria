@@ -19,3 +19,15 @@
 @media (max-width: 560px) {
   .aviso-cookies { left: 16px; right: 16px; bottom: 16px; max-width: none; flex-direction: column; align-items: stretch; text-align: left; }
 }
+
+/* Que el aviso no tape nada (L7, 31 oct): en escritorio empieza después del menú lateral (224 px) y, mientras se ve, el
+   botón «Pregúntale a Maestro» sube por encima de él en tableta y móvil */
+@media (min-width: 1024px) {
+  body:has(.menu) .aviso-cookies { left: 240px; }
+}
+@media (max-width: 1023px) {
+  body:has(.aviso-cookies) .flota-maestro { bottom: 128px; }
+}
+@media (max-width: 560px) {
+  body:has(.aviso-cookies) .flota-maestro { bottom: 176px; }
+}
