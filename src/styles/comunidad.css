@@ -72,18 +72,6 @@
 :is(.z-comunidad, .z-calendario) .punto-vivo { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #ff3b5c; box-shadow: 0 0 10px #ff3b5c; margin-right: 8px; animation: latido 1.6s infinite; }
 @keyframes latido { 50% { opacity: .35; } }
 
-/* Entrar a la comunidad (cierre del alumno): botón principal; sin enlace, «Muy pronto» apagado */
-.z-comunidad .com-entrar { padding-top: 6px; }
-.z-comunidad .com-entrar .btn:disabled { opacity: .55; cursor: not-allowed; transform: none; box-shadow: none; }
-.z-comunidad .candado-mini { width: 100%; text-align: left; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
-.z-comunidad .candado-mini small { color: var(--sky); }
-
-/* Entrar a la comunidad (cierre del alumno): botón principal; sin enlace, «Muy pronto» apagado */
-.z-comunidad .com-entrar { padding-top: 6px; }
-.z-comunidad .com-entrar .btn:disabled { opacity: .55; cursor: not-allowed; transform: none; box-shadow: none; }
-.z-comunidad .candado-mini { width: 100%; text-align: left; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
-.z-comunidad .candado-mini small { color: var(--sky); }
-
 /* ---------- Calendario ---------- */
 :is(.z-comunidad, .z-calendario) .cal-hero { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; }
 :is(.z-comunidad, .z-calendario) .prox { position: relative; overflow: hidden; border-radius: 26px; padding: clamp(24px, 3vw, 34px); color: #fff; isolation: isolate; display: flex; flex-direction: column; gap: 14px;
