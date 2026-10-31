@@ -8,13 +8,11 @@ const GUARDADO = "nueva-clase-cerrada";
 
 export function AvisoNuevaClase({ clave, enlace, titulo, portada }: { clave: string; enlace: string; titulo: string; portada: string | null }) {
   const [ver, setVer] = useState(false);
-  const [cerrada, setCerrada] = useState(true);
 
   useEffect(() => {
     let yaCerrada = false;
     try { yaCerrada = localStorage.getItem(GUARDADO) === clave; } catch { /* sin almacenamiento: se enseña */ }
     if (yaCerrada) return;
-    setCerrada(false);
     if (!matchMedia("(max-width: 560px)").matches) {
       const t = setTimeout(() => setVer(true), 1200);
       return () => clearTimeout(t);
@@ -24,7 +22,6 @@ export function AvisoNuevaClase({ clave, enlace, titulo, portada }: { clave: str
     return () => removeEventListener("scroll", alBajar);
   }, [clave]);
 
-  if (cerrada) return null;
   const cerrar = (e: React.MouseEvent) => {
     e.preventDefault();
     setVer(false);
