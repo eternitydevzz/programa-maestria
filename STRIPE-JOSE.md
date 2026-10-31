@@ -72,13 +72,13 @@ Apunta cada ID (`price_…`) con su clave.
 - Comprueba en Panel → Ajustes → Planes y pagos que salen los 7 nuevos después del « · ».
 
 ### 4.6 Pruebas en academy (con tarjetas de prueba de Stripe)
-Usa emails de prueba que acaben en `@test.dev` (la app los marca como cuentas de prueba). Para cada caso, comprueba **en la app** y **en Stripe → Webhooks** (respuesta 200):
+Usa emails reales que reciban la invitación (por ejemplo alias `tu+club@gmail.com`): desde el 31 oct, toda cuenta que nace de un pago en modo prueba queda como cuenta de prueba y no va a GHL. `@test.dev` no sirve (el dominio no existe y Supabase rechaza la invitación). Para cada caso, comprueba **en la app** y **en Stripe → Webhooks** (respuesta 200):
 1. **Club mensual** con `4242 4242 4242 4242` → vuelve a `/pago-hecho`, se crea la cuenta (le llega la invitación de Supabase) y en Panel → Alumnos sale con plan Club.
 2. **Club anual**, **completo pago único** y **un plazo** (por ejemplo 2 × $1.020) → el plazo queda como *schedule* con 2 cobros en Stripe.
 3. **Pago que falla:** tarjeta `4000 0000 0000 0341` (se puede guardar pero falla al cobrar) → el alumno pasa a «aviso de impago» y ve la franja roja. El paso a «pausado» lo hace el cron `accesos`, que en Vercel Hobby **no corre solo**: lánzalo a mano con `vercel curl /api/cron/accesos --deployment <url-del-despliegue> -- -H "Authorization: Bearer $CRON_SECRET"` (`CRON_SECRET` está en Vercel / `.env.produccion.local`).
 4. **Portal:** desde Perfil → gestionar pago abre el portal de Stripe y vuelve a `/perfil`.
 5. **Cancelación** desde el portal → «cancela al final» del periodo.
-6. **Subir de plan** del Club al completo (popup) → descuento del último mes.
+6. **Subir de plan** del Club al completo («Pasar al programa completo» en Perfil → `/planes#pagar`) → descuento del último mes.
 Anota en cada caso: qué hiciste, qué salió y la captura si algo falla.
 
 ### 4.7 Entregar
@@ -157,3 +157,20 @@ Anota en cada caso: qué hiciste, qué salió y la captura si algo falla.
 - En el pago único, Stripe ofrece también Scalapay, Bancontact y EPS (métodos de la cuenta), no solo tarjeta.
 - Datos de prueba creados en Stripe (modo prueba): 7 productos/precios, el webhook, clientes y suscripciones de `jsegomeez+…@gmail.com` y de `jose-club-mensual@test.dev`, la tarjeta 0341 guardada en el cliente `+club` y una factura extra de $47 («Prueba 4.6.3»).
 - **Secretos:** por error se imprimió en la sesión de trabajo 1 carácter del secreto de bypass y 2 del `whsec_` (no están en el repo), y una captura con el bypass entero (ya borrada). Recomendado: regenerar el secreto de bypass al acabar las pruebas (y poner el nuevo en la URL del webhook) y rotar el `whsec_` del webhook.
+
+## Arreglado por Claude (31 oct, rama `desarrollo`, commit 8e1a027)
+| Hallazgo de José | Qué se hizo | Prueba |
+|---|---|---|
+| 4.6.5 cancelar desde el portal no se ve | El webhook mira también `cancel_at` (los plazos no cuentan) | `probar-webhooks.mjs` G2 y G3 + 4 tests de Vitest |
+| Pagos de otras apps de la cuenta → 500 y reintentos | `checkout.session.completed` sin `metadata.opcion` → «ignorado» (200) | G4 + 2 tests |
+| Cuentas con email real en modo prueba no salían como prueba | Alta desde un pago `livemode: false` → `es_prueba` y sin aviso a GHL | G5 |
+| `alumnos.ts` escondía el motivo de Supabase | El error guarda el motivo (solo lo ven el equipo y `eventos_stripe`) | revisado |
+| `/terminos` y `/privacidad` 404 | Páginas provisionales; el texto real va antes del lanzamiento | 200 en local |
+| Perfil: «cambiar a anual» y repos sin tarjeta | Texto corregido; la tarjeta usa el estilo de Sistemas | captura en local |
+| 4 cuentas `jsegomeez+…` en producción | Borradas con su perfil, suscripciones, `eventos_ghl`, `emails_salida` y `aceptaciones_pago` (OK de Cristian) | recuento a 0 |
+
+## Queda para José
+- **Stripe (modo prueba):** cancelar la suscripción colgada de `jose-club-mensual@test.dev` (`cus_VXnN8oa6jLDOoG`) y las de `jsegomeez+club` y `+anual` (sus cuentas ya no existen en la app; sus eventos saldrán «ignorado»).
+- **Secretos:** rotar el `whsec_` del webhook. El secreto de bypass cambia solo con el paso a Vercel Pro de Eternity; entonces hay que poner la URL nueva en el webhook y las 2 claves de Stripe en el proyecto nuevo.
+- **Lanzamiento:** Smart Retries a 7 días y recibos (solo en modo real), nombre público «TrudSales LLC» → Código Maestria, Adaptive Pricing (EUR) y métodos de pago extra; o una cuenta de Stripe solo para esto. Decide Cristian.
+- **No arreglado aún:** el Perfil tarda unos segundos en «Cargando…» en academy (en local no pasa; Vercel y Supabase están en la misma región, iad1 / East US). Se mide después del cambio a Vercel Pro.

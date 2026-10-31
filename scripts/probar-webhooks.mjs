@@ -71,6 +71,30 @@ r = await enviar("customer.subscription.updated", suscripcion(club.sub, true));
 p = await perfil(club.email);
 ok(p?.estado === "cancela_al_final" && Math.abs(new Date(p.acceso_hasta).getTime() / 1000 - finPeriodo) < 2 && (await emails(club.email, 17)) === 1, "G · cancela → «cancela al final» con acceso hasta el fin del periodo y email 17");
 
+// G2 · Quita la cancelación en el portal: vuelve a activo y sin fecha de fin
+await new Promise((x) => setTimeout(x, 1100));
+r = await enviar("customer.subscription.updated", suscripcion(club.sub, false, { cancel_at: null }));
+p = await perfil(club.email);
+ok(p?.estado === "activo" && p.acceso_hasta === null, "G2 · quita la cancelación → activo y sin fecha de fin");
+
+// G3 · Cancela desde el portal con la API nueva (cancel_at = fin del periodo y cancel_at_period_end false; prueba 4.6.5 de José)
+await new Promise((x) => setTimeout(x, 1100));
+r = await enviar("customer.subscription.updated", suscripcion(club.sub, false, { cancel_at: finPeriodo }));
+p = await perfil(club.email);
+ok(p?.estado === "cancela_al_final" && Math.abs(new Date(p.acceso_hasta).getTime() / 1000 - finPeriodo) < 2 && (await emails(club.email, 17)) === 1, "G3 · cancel_at del portal → «cancela al final» (el email 17 no se repite para la misma fecha)");
+
+// G4 · Pago de otra app de la misma cuenta de Stripe (sin metadata.opcion): 200 e ignorado, sin cuenta nueva
+const ajeno = { ...sesion({ ...club, email: `ajeno-${t}@test.dev`, clave: `ajeno${t}` }), metadata: {} };
+r = await enviar("checkout.session.completed", ajeno);
+ok(r.status === 200 && r.cuerpo?.datos?.resultado === "ignorado" && !(await perfil(`ajeno-${t}@test.dev`)), "G4 · checkout de otra app → ignorado (200), sin cuenta");
+
+// G5 · Pago en modo prueba con un email real (como hizo José): la cuenta queda de prueba y no va a GHL
+const real2 = { email: `pago-real-${t}@example.com`, nombre: "Pago Real", opcion: "club_mensual", importe: 4700, sub: `sub_real2_${t}`, clave: `real2${t}` };
+r = await enviar("checkout.session.completed", sesion(real2));
+const pr = (await db.from("perfiles").select("es_prueba").eq("email", real2.email).maybeSingle()).data;
+const ghl = (await db.from("eventos_ghl").select("id").eq("datos->>email", real2.email)).data?.length ?? 0;
+ok(r.status === 200 && pr?.es_prueba === true && ghl === 0, "G5 · pago de prueba con email real → es_prueba y sin aviso a GHL");
+
 // H · Programa completo a 3 plazos: cuenta con 6 meses y schedule de 3 cuotas
 const plazos = { email: `pago-plazos-${t}@test.dev`, nombre: "Pago Plazos", opcion: "completo_3m", importe: 70000, sub: `sub_plazos_${t}`, clave: `plazos${t}` };
 r = await enviar("checkout.session.completed", sesion(plazos));

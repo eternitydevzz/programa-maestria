@@ -47,8 +47,21 @@ async function crearPlazos(subscriptionId: string, o: Opcion): Promise<string> {
   return schedule.id;
 }
 
+// Fecha en que se cancela, o null. El portal de Stripe (API 2026-10-28) marca cancel_at con el fin del periodo y deja
+// cancel_at_period_end en false; las versiones viejas usan cancel_at_period_end. Los plazos se cancelan solos con su
+// schedule y no cuentan como «cancela al final».
+export function fechaCancelacion(sub: Pick<Stripe.Subscription, "cancel_at" | "cancel_at_period_end">, fin: string | null, periodo: string): string | null {
+  if (periodo === "plazos") return null;
+  if (sub.cancel_at) return fecha(sub.cancel_at);
+  return sub.cancel_at_period_end ? fin : null;
+}
+
+// Checkout de otra app de la misma cuenta de Stripe (sin metadata.opcion): no es nuestro y no se reintenta
+export const esCheckoutAjeno = (sesion: Pick<Stripe.Checkout.Session, "metadata">) => !sesion.metadata?.opcion;
+
 // checkout.session.completed: alumno nuevo, subida del Club al completo, renovación o paso del completo al Club
 async function pagoCompletado(sesion: Stripe.Checkout.Session): Promise<Resultado> {
+  if (esCheckoutAjeno(sesion)) return "ignorado";
   const opcion = sesion.metadata?.opcion;
   const email = (sesion.customer_details?.email ?? sesion.customer_email ?? "").toLowerCase();
   if (!esOpcion(opcion) || !email) throw new Error(`Checkout sin opción válida o sin email (${sesion.id})`);
@@ -67,7 +80,7 @@ async function pagoCompletado(sesion: Stripe.Checkout.Session): Promise<Resultad
     const r = await crearAlumno({
       nombre, email, whatsapp: null, plan: o.plan, origen: "stripe", fechaAlta: ahora,
       accesoHasta: o.plan === "completo" ? finCompleto({ accesoActual: null, ahora, meses }).toISOString() : null,
-      enviarEmail: true, extra: { stripe_customer_id: customerId },
+      enviarEmail: true, extra: { stripe_customer_id: customerId }, prueba: !sesion.livemode,
     });
     if (!r.ok) throw new Error(r.error.mensaje);
     alumnoId = r.datos.id;
@@ -154,10 +167,11 @@ async function suscripcionCambiada(sub: Stripe.Subscription, creado: number): Pr
   const fin = finPeriodo(sub);
   await admin.from("suscripciones").update({ estado: sub.status, inicio_periodo: inicioPeriodo(sub), fin_periodo: fin }).eq("id", s.id);
   const esClub = s.plan === "membresia";
-  if (sub.cancel_at_period_end && fin && s.perfiles.estado !== "cancela_al_final") {
-    await admin.from("perfiles").update({ estado: "cancela_al_final", ...(esClub ? { acceso_hasta: fin } : {}) }).eq("id", s.alumno_id);
-    await encolarEmail(17, s.perfiles.email, `17:${sub.id}:${fin}`, { nombre: s.perfiles.nombre, accesoHasta: fin });
-  } else if (!sub.cancel_at_period_end && s.perfiles.estado === "cancela_al_final") {
+  const cancela = fechaCancelacion(sub, fin, s.periodo);
+  if (cancela && s.perfiles.estado !== "cancela_al_final") {
+    await admin.from("perfiles").update({ estado: "cancela_al_final", ...(esClub ? { acceso_hasta: cancela } : {}) }).eq("id", s.alumno_id);
+    await encolarEmail(17, s.perfiles.email, `17:${sub.id}:${cancela}`, { nombre: s.perfiles.nombre, accesoHasta: cancela });
+  } else if (!cancela && s.perfiles.estado === "cancela_al_final") {
     await admin.from("perfiles").update({ estado: "activo", ...(esClub ? { acceso_hasta: null } : {}) }).eq("id", s.alumno_id);
   }
   return "aplicado";
