@@ -88,9 +88,10 @@ const useActual = () => {
 };
 
 // Biblioteca (maqueta marca.js): grupo plegable con sus 10 secciones; abierto dentro de la Biblioteca y sus fichas
-const SECCIONES_BIBLIOTECA: [string, string][] = [
-  ["rutas", "Rutas"], ["clases", "Clases en vídeo"], ["guias", "Guías PDF"], ["rapidas", "Guías rápidas"], ["prompts", "Prompts"],
-  ["skills", "Skills y plugins"], ["mcp", "MCP"], ["herramientas", "Herramientas"], ["posts", "De mis posts"], ["repos", "Mapa de repos"],
+// Con las cifras de la importación del 31 oct (scripts/importar-biblioteca.mjs), como la maqueta
+const SECCIONES_BIBLIOTECA: [string, string, number][] = [
+  ["rutas", "Rutas", 5], ["clases", "Clases en vídeo", 4], ["guias", "Guías PDF", 58], ["rapidas", "Guías rápidas", 313], ["prompts", "Prompts", 116],
+  ["skills", "Skills y plugins", 66], ["mcp", "MCP", 19], ["herramientas", "Herramientas", 66], ["posts", "De mis posts", 20], ["repos", "Mapa de repos", 64],
 ];
 // La ruta llega de NavegacionActiva (dentro de Suspense): aquí no se lee la URL, porque el menú de carga va fuera
 function MenuBiblioteca({ onNavegar, ruta }: { onNavegar: () => void; ruta?: string }) {
@@ -103,8 +104,8 @@ function MenuBiblioteca({ onNavegar, ruta }: { onNavegar: () => void; ruta?: str
         <span className="flecha"><Icon nombre="abajo" /></span>
       </summary>
       <div className="m-sub">
-        {SECCIONES_BIBLIOTECA.map(([id, texto]) => (
-          <Link key={id} href={`/biblioteca#${id}`} onClick={onNavegar}>{texto}</Link>
+        {SECCIONES_BIBLIOTECA.map(([id, texto, n]) => (
+          <Link key={id} href={`/biblioteca#${id}`} onClick={onNavegar}>{texto}<em>{n}</em></Link>
         ))}
       </div>
     </details>
@@ -150,7 +151,7 @@ function NavegacionActiva({ onNavegar, club, rol }: { onNavegar: () => void; clu
 }
 
 // Páginas que no están en el menú lateral
-const OTRAS: [string, string][] = [["/perfil", "Perfil"], ["/admin", "Panel"]];
+const OTRAS: [string, string][] = [["/perfil", "Perfil"], ["/admin", "Panel"], ["/biblioteca", "Biblioteca"], ["/recursos", "Biblioteca"], ["/notificaciones", "Avisos"]];
 
 function TituloPagina() {
   const { ruta, actual } = useActual();
