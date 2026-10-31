@@ -273,5 +273,41 @@ select pg_temp.ok((select count(*) from public.sistemas where slug in ('ads-dash
 select pg_temp.como('00000000-0000-0000-0000-00000000000b');
 select pg_temp.ok(not exists (select 1 from public.sistemas where slug = 'ads-dashboard'), 'un sistema en borrador NO lo ve el alumno');
 
+-- ================================== Fase 6B (Simulador) ==================================
+select pg_temp.yo_mismo();
+update public.ajustes set valor = '5'::jsonb where clave = 'simulador_llamadas_dia';
+insert into public.simulador_escenarios (nombre, negocio, dificultad, activo) values ('Apagado de prueba', 'Prueba', 'facil', false);
+create temp table esc as select id from public.simulador_escenarios where activo order by orden limit 1;
+grant select on esc to authenticated;
+insert into public.simulador_llamadas (alumno_id, escenario_id, objetivo) values ('00000000-0000-0000-0000-00000000000b', (select id from esc), 'diagnostico');
+
+select pg_temp.como('00000000-0000-0000-0000-00000000000a');
+select pg_temp.ok(not exists (select 1 from public.simulador_escenarios), 'el Club NO ve los escenarios');
+select pg_temp.falla($$select public.consumir_llamada_simulador()$$, 'el Club NO puede gastar una llamada (ni por la API)');
+select pg_temp.ok(public.llamadas_restantes() is null, 'el Club no tiene llamadas');
+select pg_temp.ok(not exists (select 1 from public.simulador_llamadas), 'un alumno NO ve las llamadas de otro');
+
+select pg_temp.como('00000000-0000-0000-0000-00000000000b');
+select pg_temp.ok((select count(*) from public.simulador_escenarios) >= 4 and not exists (select 1 from public.simulador_escenarios where not activo),
+  'el completo ve los escenarios activos (no los apagados)');
+select pg_temp.falla($$insert into public.simulador_escenarios (nombre, negocio, dificultad) values ('Mío', 'Mío', 'facil')$$, 'el alumno NO crea escenarios');
+select pg_temp.falla($$insert into public.simulador_llamadas (alumno_id, escenario_id, objetivo) values ('00000000-0000-0000-0000-00000000000b', (select id from esc), 'cierre')$$,
+  'el alumno NO inserta llamadas a mano (solo /api/simulador)');
+select pg_temp.falla($$update public.simulador_llamadas set evaluacion = '{"puntuacion":10}'$$, 'el alumno NO se pone la nota');
+select pg_temp.ok((select count(*) from public.simulador_llamadas) = 1, 'el completo ve su historial');
+select pg_temp.ok(not exists (select 1 from public.uso_simulador), 'nadie lee uso_simulador directamente');
+select pg_temp.ok(public.consumir_llamada_simulador() = 4 and public.consumir_llamada_simulador() = 3 and public.consumir_llamada_simulador() = 2
+  and public.consumir_llamada_simulador() = 1 and public.consumir_llamada_simulador() = 0, 'las 5 llamadas del día se cuentan (quedan 4, 3, 2, 1, 0)');
+select pg_temp.ok(public.consumir_llamada_simulador() = -1, 'la 6.ª llamada del día se rechaza');
+select pg_temp.ok((public.llamadas_restantes() ->> 'usadas')::int = 5 and (public.llamadas_restantes() ->> 'limite')::int = 5, 'llamadas_restantes(): 5 de 5 usadas');
+
+select pg_temp.como('00000000-0000-0000-0000-000000000020');
+select pg_temp.ok(exists (select 1 from public.simulador_llamadas) and exists (select 1 from public.simulador_escenarios where not activo), 'el equipo lee las llamadas y todos los escenarios');
+select pg_temp.falla($$insert into public.simulador_escenarios (nombre, negocio, dificultad) values ('Del revisor', 'x', 'facil')$$, 'el revisor NO crea escenarios');
+select pg_temp.como('00000000-0000-0000-0000-000000000022');
+update public.simulador_escenarios set revisado = true where id = (select id from esc);
+select pg_temp.yo_mismo();
+select pg_temp.ok((select revisado from public.simulador_escenarios where id = (select id from esc)), 'el admin marca un escenario como revisado');
+
 select 'RLS alumnos: ' || count(*) || ' comprobaciones OK' from resultados;
 rollback;
