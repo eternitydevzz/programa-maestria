@@ -99,3 +99,13 @@
 .z-panel .paso-cab input { flex: 1; min-width: 0; font: 600 15px var(--sans); color: var(--ink); background: var(--glass-2); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; }
 @media (max-width: 1100px) { .z-panel .directos-col, .z-panel .sistemas-col { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 720px) { .z-panel .campos-directo { grid-template-columns: minmax(0, 1fr); } }
+
+/* D (branding, 31 oct): sin directo programado la tarjeta no tiene --c y el degradado quedaba inválido (texto blanco
+   sobre fondo claro). Azul de la marca por defecto; el estilo en línea de cada directo lo sigue cambiando. */
+:is(.z-comunidad, .z-calendario) .prox { --c: 0, 112, 248; }
+/* Casillas del mes como .cuadro .d de maquetas/calendario.html: cristal con borde, no rellenas */
+.z-calendario .mes-grid .dsem { text-align: center; font-size: 10px; padding: 4px 0; }
+.z-calendario .dia { min-height: 74px; border-radius: 12px; padding: 6px; gap: 4px; background: var(--glass); border: 1px solid var(--line); }
+.z-calendario .dia.hoy { box-shadow: 0 0 0 2px rgba(77, 163, 255, .25); }
+.z-calendario .dia > b { font: 600 12px var(--sans); color: var(--ink); }
+@media (max-width: 720px) { .z-calendario .mes-grid { gap: 3px; } .z-calendario .dia { min-height: 46px; padding: 4px; } }
