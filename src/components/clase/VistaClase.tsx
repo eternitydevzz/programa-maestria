@@ -235,11 +235,12 @@ export function VistaClase(p: Props) {
       <div className="lectura">
         {c?.bunny_video_id ? (
           <ReproductorBunny
+            key={p.actual.id}
             claseId={p.actual.id}
             titulo={p.actual.titulo}
             // eslint-disable-next-line @next/next/no-img-element
             portada={p.modulo.portada ? <img src={p.modulo.portada} alt="" /> : null}
-            pie={<div className="pie"><span>Clase grabada{p.duracion ? ` · ${p.duracion} min` : ""}</span><span>Pulsa ▶ para verla</span></div>}
+            pie={<div className="pie"><span>Clase grabada{p.duracion ? ` · ${p.duracion} min` : ""}</span><span>Cargando el vídeo…</span></div>}
           />
         ) : (
           <div className="video">
