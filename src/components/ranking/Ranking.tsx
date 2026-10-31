@@ -35,7 +35,7 @@ export function Ranking({ periodo, filas, niveles, yo, reglas, completo, femenin
       <section className="niveles-cnt" aria-label="Niveles">
         {niveles.map((n) => (
           <div key={n.nivel} className={`nv glass${yo?.nivel === n.nivel ? " tu" : ""}`}>
-            <Insignia clave={n.nivel as ClaveNivel} tam={40} />
+            <Insignia clave={n.nivel as ClaveNivel} tam={52} />
             <b>{femenino ? n.f : n.m}</b>
             <span>{n.alumnos} {n.alumnos === 1 ? "alumno" : "alumnos"} · {cifra(n.puntos)}</span>
           </div>
@@ -60,7 +60,7 @@ export function Ranking({ periodo, filas, niveles, yo, reglas, completo, femenin
                         <span>{f.soy_yo ? "Tú" : f.nombre}</span>
                       </span>
                     </td>
-                    <td className="oc">{f.nivel && <Insignia clave={f.nivel as ClaveNivel} tam={22} />} {f.nivel_nombre ?? "—"}</td>
+                    <td className="oc">{f.nivel && <Insignia clave={f.nivel as ClaveNivel} tam={26} />} {f.nivel_nombre ?? "—"}</td>
                     <td className="pts">{cifra(f.puntos)}</td>
                   </tr>
                 ))}
