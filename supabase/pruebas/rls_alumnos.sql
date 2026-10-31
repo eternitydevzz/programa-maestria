@@ -227,5 +227,51 @@ select pg_temp.ok(not exists (select 1 from public.modulos where titulo = 'cambi
   and not exists (select 1 from public.clases where titulo = 'cambiado por el revisor')
   and not exists (select 1 from public.clases_contenido where resumen = 'cambiado por el revisor'), 'el revisor NO edita módulos, clases ni su contenido');
 
+-- ================================== Fase 7 (B3) ==================================
+select pg_temp.yo_mismo();
+create temp table d as
+with x as (insert into public.directos (titulo, inicio, enlace_sala) values ('Directo de prueba', now() + interval '5 minutes', 'https://sala.test/secreta') returning id) select id from x;
+grant select on d to authenticated;
+
+select pg_temp.como('00000000-0000-0000-0000-00000000000a');
+select pg_temp.ok(not exists (select 1 from public.directos), 'el Club NO ve los directos');
+select pg_temp.ok(public.enlaces_repos() is null and public.ajustes_directos() is null, 'el Club NO lee los repos ni los ajustes de los directos');
+
+select pg_temp.como('00000000-0000-0000-0000-00000000000b');
+select pg_temp.ok(exists (select id, titulo, inicio from public.directos where id = (select id from d)), 'el completo ve los directos (sin el enlace)');
+select pg_temp.falla($$select enlace_sala from public.directos$$, 'el completo NO puede leer el enlace de la sala');
+select pg_temp.falla($$select * from public.directos$$, 'select * tampoco da el enlace (permiso por columna)');
+select pg_temp.falla($$select * from public.directos_equipo(now() - interval '1 day', now() + interval '1 day')$$, 'el alumno NO llama a directos_equipo()');
+select pg_temp.falla($$insert into public.asistencias_directo (alumno_id, directo_id, que_quiere_ver) values ('00000000-0000-0000-0000-00000000000b', (select id from d), 'Quiero ver ventas')$$,
+  'el alumno NO inserta su asistencia a mano (solo /api/directos/[id]/unirme)');
+select pg_temp.falla($$insert into public.directos (titulo, inicio) values ('Mío', now())$$, 'el alumno NO crea directos');
+select pg_temp.ok((public.enlaces_repos() ->> 'jarvis-os') like 'https://github.com/%', 'el completo lee el enlace de su repo');
+select pg_temp.ok(public.ajustes_directos() ? 'hora' and not (public.ajustes_directos() ? 'enlace_sala'), 'el completo lee el horario de los directos, sin el enlace');
+
+-- La asistencia la escribe el servidor: +20 una sola vez
+select pg_temp.yo_mismo();
+insert into public.asistencias_directo (alumno_id, directo_id, que_quiere_ver) values ('00000000-0000-0000-0000-00000000000b', (select id from d), 'Quiero ver cierres');
+select pg_temp.falla($$insert into public.asistencias_directo (alumno_id, directo_id, que_quiere_ver) values ('00000000-0000-0000-0000-00000000000b', (select id from d), 'Otra vez')$$, 'una sola asistencia por directo');
+select pg_temp.ok((select count(*) from public.puntos where alumno_id = '00000000-0000-0000-0000-00000000000b' and motivo = 'directo' and referencia = (select id from d) and puntos = 20) = 1,
+  'entrar a un directo suma +20 una sola vez');
+select pg_temp.como('00000000-0000-0000-0000-00000000000b');
+select pg_temp.ok((select count(*) from public.asistencias_directo) = 1, 'el alumno ve su asistencia');
+select pg_temp.como('00000000-0000-0000-0000-00000000000a');
+select pg_temp.ok(not exists (select 1 from public.asistencias_directo), 'un alumno NO ve la asistencia de otro');
+
+-- Equipo: el panel lee el enlace y cuántos entraron; solo el admin escribe
+select pg_temp.como('00000000-0000-0000-0000-000000000020');
+select pg_temp.ok((select enlace_sala from public.directos_equipo(now() - interval '1 day', now() + interval '1 day') where id = (select id from d)) = 'https://sala.test/secreta'
+  and (select entraron from public.directos_equipo(now() - interval '1 day', now() + interval '1 day') where id = (select id from d)) = 1, 'el equipo lee el enlace y cuántos entraron');
+select pg_temp.ok(exists (select 1 from public.asistencias_directo), 'el equipo lee las respuestas del popup');
+select pg_temp.falla($$insert into public.directos (titulo, inicio) values ('Del revisor', now())$$, 'el revisor NO crea directos');
+select pg_temp.como('00000000-0000-0000-0000-000000000022');
+insert into public.directos (titulo, inicio) values ('Del admin', now() + interval '2 days');
+select pg_temp.yo_mismo();
+select pg_temp.ok(exists (select 1 from public.directos where titulo = 'Del admin'), 'el admin crea directos');
+select pg_temp.ok((select count(*) from public.sistemas where slug in ('ads-dashboard','lead-tracking') and estado = 'borrador') = 2, 'Ads Dashboard y Lead Tracking en borrador');
+select pg_temp.como('00000000-0000-0000-0000-00000000000b');
+select pg_temp.ok(not exists (select 1 from public.sistemas where slug = 'ads-dashboard'), 'un sistema en borrador NO lo ve el alumno');
+
 select 'RLS alumnos: ' || count(*) || ' comprobaciones OK' from resultados;
 rollback;

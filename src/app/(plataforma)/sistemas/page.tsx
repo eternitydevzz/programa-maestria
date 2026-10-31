@@ -5,6 +5,8 @@ import { Icon, type NombreIcono } from "@/components/Icon";
 import { CANDADO_SISTEMAS, SoloCompleto } from "@/components/planes/SoloCompleto";
 import { esClub, exigirSesion } from "@/lib/dal";
 import { leerSistemas } from "@/lib/datos";
+import { clienteServidor } from "@/lib/supabase/servidor";
+import { GithubUsuario } from "@/components/sistemas/GithubUsuario";
 import { colorSistema } from "@/lib/tipos";
 
 export const metadata: Metadata = { title: "Sistemas" };
@@ -20,8 +22,13 @@ const ICONOS: Record<string, NombreIcono> = {
 };
 
 async function Listado() {
-  if (esClub(await exigirSesion("/sistemas"))) return <SoloCompleto {...CANDADO_SISTEMAS} />;
-  const { intro, sistemas } = await leerSistemas();
+  const yo = await exigirSesion("/sistemas");
+  if (esClub(yo)) return <SoloCompleto {...CANDADO_SISTEMAS} />;
+  const supabase = await clienteServidor();
+  const [{ intro, sistemas }, { data: gh }] = await Promise.all([
+    leerSistemas(),
+    supabase.from("perfiles").select("github_usuario, github_estado").eq("id", yo.id).maybeSingle(),
+  ]);
   return (
     <>
       <section className="sis-cab glass aparece">
@@ -29,6 +36,7 @@ async function Listado() {
         <h2>{intro[1]}</h2>
         <p>{intro[2]}</p>
       </section>
+      {yo.rol === "alumno" && <GithubUsuario usuario={(gh?.github_usuario as string | null) ?? null} estado={(gh?.github_estado as string) ?? "sin_pedir"} />}
       <div className="sis-grid">
         {sistemas.map((s, i) => (
           <Link
