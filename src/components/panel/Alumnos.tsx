@@ -45,8 +45,14 @@ export function Alumnos({ filas, filtro: inicial, abierto, ficha, esAdmin, accio
         <Chips etiqueta="Filtrar alumnos">
           {FILTROS.map((x) => <Chip key={x.clave} activo={filtro === x.clave} contador={cuenta[x.clave]} onClick={() => setFiltro(x.clave)}>{x.texto}</Chip>)}
         </Chips>
-        {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- es una descarga (Route Handler), no una página */}
-        {esAdmin && <a className="btn-sec csv" href="/api/export/alumnos">CSV</a>}
+        {/* Exportar (§8.9): son descargas (Route Handler), no páginas */}
+        {esAdmin && (
+          <span className="csv csv-grupo" aria-label="Exportar en CSV">
+            <a className="btn-sec" href="/api/export/alumnos" download>CSV alumnos</a>
+            <a className="btn-sec" href="/api/export/progreso" download>CSV progreso</a>
+            <a className="btn-sec" href="/api/export/entregables" download>CSV entregables</a>
+          </span>
+        )}
       </div>
       <div className="dos-col ficha-col">
         {vista.length ? (
