@@ -127,6 +127,7 @@ button { font: inherit; color: inherit; }
 
 .titulo-sec { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 48px 0 18px; }
 .titulo-sec .mono { color: var(--sky); margin-bottom: 8px; display: block; }
+.titulo-sec.primero { margin-top: 8px; }
 .titulo-sec h2 { font-size: clamp(26px, 3.4vw, 38px); letter-spacing: -.025em; line-height: 1.1; }
 @media (max-width: 720px) { .titulo-sec { margin-top: 36px; } .titulo-sec h2 { font-size: 26px; font-weight: 600; } }
 
