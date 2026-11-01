@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Maquetas aprobadas (HTML y JS de prototipo, no son código de la app): Frontend/manual.md
+    "Frontend/**",
   ]),
 ]);
 

@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Classroom · Código Maestria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="marca.css">
+<style>
+/* Classroom: §7.4 del plan principal. 21 módulos: 6 abiertos y 15 que se abren uno por semana. */
+.cabecera { display: grid; grid-template-columns: 1fr auto; gap: 18px; align-items: end; margin-top: 12px; }
+.cabecera h1 { font-size: clamp(32px, 4.2vw, 52px); line-height: 1.03; letter-spacing: -.035em; margin-top: 10px; }
+.cabecera p { color: var(--muted); margin-top: 8px; max-width: 620px; }
+.herr { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin: 26px 0 18px; }
+.buscar-sec { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--glass-2); color: var(--muted); font-size: 14px; min-width: 260px; }
+.buscar-sec svg { width: 16px; height: 16px; color: var(--glow); }
+
+.rejilla { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.mod { display: flex; flex-direction: column; overflow: hidden; }
+.mod .img { position: relative; aspect-ratio: 16/9; background: linear-gradient(135deg, #0a1f5c, #0070f8); }
+.mod .img img { width: 100%; height: 100%; object-fit: cover; }
+.mod .img .etq { position: absolute; top: 12px; right: 12px; }
+.mod .cuerpo { padding: 16px 18px 18px; display: grid; gap: 8px; flex: 1; }
+.mod h3 { font-size: 17px; letter-spacing: -.01em; line-height: 1.25; }
+.mod .meta { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.mod .pct { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--muted); margin-top: auto; }
+.mod .pct .barra { flex: 1; }
+.mod .incl { font-size: 13px; color: var(--muted); }
+/* Sin clases todavía: portada generada con el nombre */
+.portada-texto { position: absolute; inset: 0; display: flex; align-items: flex-end; padding: 18px; color: #fff; font-weight: 800; font-size: 26px; letter-spacing: -.03em; line-height: 1.05;
+  background: radial-gradient(70% 80% at 85% 15%, rgba(0, 112, 248, .7), transparent 70%), #040c2a; }
+/* Candado de tiempo: imagen difuminada y el candado */
+.mod.bloq .img img { filter: blur(6px) grayscale(.4); transform: scale(1.06); opacity: .7; }
+.mod.bloq .img::after { content: ""; position: absolute; inset: 0; background: rgba(3, 10, 34, .35); }
+.mod.bloq .aviso-bloq { position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; text-align: center; color: #fff; gap: 6px; }
+/* Solo el candado, centrado y sin texto (Cristian, 30 oct) */
+.mod.bloq .aviso-bloq svg { width: 34px; height: 34px; }
+.mod.bloq .aviso-bloq b { font-size: 15px; }
+.mod.bloq .aviso-bloq small { font-size: 12px; color: #c9d6ea; }
+.mod.bloq h3, .mod.bloq .meta { color: var(--muted); }
+.grupo-tit { margin: 40px 0 14px; display: flex; align-items: center; gap: 10px; }
+.grupo-tit h2 { font-size: 22px; letter-spacing: -.02em; }
+.grupo-tit p { color: var(--muted); font-size: 14px; }
+.grupo-tit .tipo { white-space: nowrap; flex: none; }
+.bonus { display: grid; grid-template-columns: 220px 1fr auto; gap: 18px; align-items: center; padding: 14px; margin-top: 18px; }
+.bonus img { border-radius: 14px; aspect-ratio: 16/9; object-fit: cover; }
+.b1-img { position: relative; border-radius: 14px; overflow: hidden; }
+[data-plan="club"] .b1-img img { filter: blur(6px) grayscale(.4); transform: scale(1.06); }
+@media (max-width: 900px) { .rejilla { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) {
+  /* Por debajo de 560 px, carruseles (§4.3): cada grupo se desliza en horizontal */
+  .rejilla { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin-inline: -16px; padding: 4px 16px 10px; }
+  .rejilla .mod { flex: 0 0 82%; scroll-snap-align: start; }
+  .cabecera { grid-template-columns: 1fr; }
+  .buscar-sec { min-width: 0; width: 100%; }
+  .chips { flex-wrap: nowrap; overflow-x: auto; width: 100%; }
+  .chip { flex: none; }
+  .bonus { grid-template-columns: 1fr; }
+  .tarjeta { border-radius: 18px; }
+}
+</style>
+</head>
+<body>
+<div class="fondo"></div>
+<div class="bandera"><img src="assets/bandera.png" alt=""></div>
+<aside class="menu" id="menu" aria-label="Menú principal"></aside>
+<div class="velo-menu"></div>
+
+<div class="pagina">
+  <header class="cab glass" id="cab"></header>
+  <main>
+    <section class="cabecera">
+      <div>
+        <span class="mono">Classroom · 21 módulos · semana 12</span>
+        <h1>Tu programa, <em>un módulo cada semana</em></h1>
+        <p>Los 6 primeros se abrieron el primer día y, desde entonces, uno nuevo cada semana. Te avisamos por email cuando se abre el siguiente.</p>
+      </div>
+    </section>
+
+    <div class="herr">
+      <div class="chips" role="group" aria-label="Filtrar por fase">
+        <button class="chip" aria-pressed="true">Todos<span>21</span></button>
+        <button class="chip">Fase 0<span>2</span></button>
+        <button class="chip">Fase 1<span>3</span></button>
+        <button class="chip">Fase 2<span>6</span></button>
+        <button class="chip">Fase 3<span>3</span></button>
+        <button class="chip">Fase 4<span>3</span></button>
+        <button class="chip">Sin fase<span>4</span></button>
+      </div>
+      <div class="buscar-sec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>Buscar un módulo</div>
+    </div>
+
+    <div class="grupo-tit"><span class="tipo verde">Abiertos · 17</span><p>Los 6 del primer día y uno por semana</p></div>
+    <section class="rejilla" id="abiertos"></section>
+
+    <div class="grupo-tit"><span class="tipo gris">🔒 Próximas semanas · 4</span><p>Se abre uno cada semana</p></div>
+    <section class="rejilla" id="cerrados"></section>
+
+    <a class="bonus glass tarjeta" href="#" onclick="return esClub() ? abrirPopup('Las grabaciones de los directos') : true">
+      <div class="b1-img"><img src="assets/portadas/b1.webp" alt=""><div class="candado-plan" data-solo="club" id="cand-b1"></div></div>
+      <div><span class="mono">Bonus · B01</span><h3 style="font-size:18px;margin-top:4px">Acompañamiento en vivo (grabaciones)</h3>
+        <p style="color:var(--muted);font-size:14px" data-solo="completo">Todos los directos grabados, por tipo y por módulo.</p>
+        <p style="color:var(--muted);font-size:14px" data-solo="club">Todos los directos grabados, por tipo y por módulo.</p></div>
+      <span class="btn sec" data-solo="completo">Ver grabaciones →</span>
+      <span class="btn prin" data-solo="club">Ver qué incluye →</span>
+    </a>
+    <p style="margin-top:28px;color:var(--muted);font-size:12px">Maqueta con datos de ejemplo: Ana, alta el lunes 2 nov; hoy es viernes 22 ene (semana 12). Títulos, fases y número de clases: los reales de la demo. ⚠️ Los 4 módulos nuevos aún no tienen código ni fase (pendiente de Cristian).</p>
+  </main>
+</div>
+<script src="marca.js"></script>
+<script>
+iniciar('classroom');
+document.getElementById('cand-b1').innerHTML = icono('candado') + '<small>Incluido en el programa completo</small>';
+const club = esClub();
+// Los 6 abiertos (decisión del 30 oct). Los 4 nuevos sin código ni fase todavía.
+const abiertos = [
+  { tit: 'Primer paso Maestria', cod: 'M01', fase: 0, clases: 8, club: 6, img: 'm1', pct: 63 },
+  { tit: 'Director AI', proximamente: true },
+  { tit: '¿Cómo vender en USA?', proximamente: true },
+  { tit: 'Maestria Systems', clases: 9, club: 0, sistemas: true, pct: 0 },
+  { tit: 'Contenido y Clones con IA', cod: 'M12', fase: 3, clases: 13, club: 11, img: 'm12', pct: 15 },
+  { tit: 'Gestión de clientes', proximamente: true },
+  // Abiertos por el drip hasta la semana 12 (hoy, 22 ene)
+  ...[['M02','Mentalidad del Instalador',0,6,4,'m2',100],['M03','Fundamentos de IA y Prompt Engineering',1,13,11,'m3',100],['M04','Diagnóstico MaestrIA: dónde se pierde la venta',1,9,7,'m4',100],
+      ['M05','Asistentes GPT para ventas',1,10,8,'m5',88],['M06','Infraestructura comercial con GoHighLevel',2,14,12,'m6',75],['M07','Embudos que Duplican (2X)',2,9,7,'m7',57],
+      ['M08','Tráfico y Ads para el sistema',2,6,4,'m8',50],['M09','Automatizaciones en Make',2,14,12,'m9',33],['M10','Automatizaciones Avanzadas en n8n',2,23,21,'m10',14],
+      ['M11','Agentes de Venta Conversacionales',2,26,24,'m11',4],['M13','Creación de Apps con IA',3,18,16,'m13',0]]
+    .map(([cod, tit, fase, clases, clubN, img, pct]) => ({ cod, tit, fase, clases, club: clubN, img, pct })),
+];
+const cerrados = [
+  ['M14','Claude Code y consultoría técnica',3,9,'m14'],['M15','Agencia MaestrIA',4,11,'m15'],['M16','Ventas y Cierre MaestrIA',4,12,'m16'],['M17','Certificación y Portafolio MaestrIA',4,5,'m17'],
+];
+const meta = (m) => [m.cod, m.fase != null ? `Fase ${m.fase}` : null, m.clases != null ? `${m.clases} clases` : null].filter(Boolean).join(' · ');
+
+document.getElementById('abiertos').innerHTML = abiertos.map((m) => {
+  if (m.proximamente) return `<a class="mod glass tarjeta" href="#"><div class="img"><div class="portada-texto">${m.tit}</div><span class="etq tipo gris" style="background:rgba(3,10,34,.6);color:#fff;border-color:rgba(255,255,255,.3)">Próximamente</span></div>
+    <div class="cuerpo"><span class="meta">Nuevo módulo</span><h3>${m.tit}</h3><p class="incl">Las clases de este módulo están en camino.</p></div></a>`;
+  const img = m.img ? `<img src="assets/portadas/${m.img}.webp" alt="">` : `<div class="portada-texto">${m.tit}</div>`;
+  const nuevo = m.cod === 'M13' ? '<span class="etq tipo" style="background:#0070f8;color:#fff;border-color:#0070f8">Nuevo</span>' : '';
+  const incl = m.sistemas
+    ? (club ? '' : '<p class="incl">9 sistemas listos para instalar</p>')
+    : (club ? `<p class="incl">${m.club} de ${m.clases} episodios incluidos</p>` : '');
+  const bloqPlan = m.sistemas && club;
+  return `<a class="mod glass tarjeta" href="${m.cod === 'M01' ? 'clase.html' : '#'}" ${bloqPlan ? `onclick="return abrirPopup('Maestria Systems')"` : ''}><div class="img ${bloqPlan ? 'con-candado' : ''}">${img}${nuevo}${bloqPlan ? `<div class="candado-plan">${icono('candado')}<small>Incluido en el programa completo</small></div>` : ''}</div>
+    <div class="cuerpo"><span class="meta">${meta(m)}</span><h3>${m.tit}</h3>${incl}
+    <div class="pct"><div class="barra"><i style="width:${m.pct}%"></i></div>${m.pct}%</div></div></a>`;
+}).join('');
+
+document.getElementById('cerrados').innerHTML = cerrados.map(([cod, tit, fase, n, img], i) => {
+  return `<div class="mod glass tarjeta bloq"><div class="img"><img src="assets/portadas/${img}.webp" alt="">
+      <div class="aviso-bloq" role="img" aria-label="Módulo cerrado">${icono('candado')}</div></div>
+    <div class="cuerpo"><span class="meta">${cod} · Fase ${fase} · ${n} clases</span><h3>${tit}</h3></div></div>`;
+}).join('');
+</script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel · Gestión · Código Maestria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="marca.css">
+<style>
+/* Pantalla 17 (§8.5–§8.8): Entregables, Anuncios, Directos, IA, Simulador, Sistemas, Equipo y Ajustes, con ?tab=. Datos de ejemplo. */
+.pestanas { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 18px; }
+.dos-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+.criterios { display: grid; gap: 8px; font-size: 14px; }
+.criterios div { display: flex; gap: 10px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--glass); }
+.criterios b { margin-left: auto; }
+.lista-aj { display: grid; gap: 8px; }
+.fila-aj { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--glass); font-size: 14px; flex-wrap: nowrap; }
+.fila-aj input { flex: none; width: 96px; padding: 7px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--glass-2); font: 14px Inter; color: var(--ink); }
+.sw { width: 34px; height: 20px; border-radius: 999px; background: var(--blue); position: relative; flex: none; display: inline-block; }
+.sw::after { content: ""; position: absolute; top: 2px; right: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; }
+@media (max-width: 1100px) { .dos-col { grid-template-columns: 1fr; } }
+.form-equipo { margin-bottom: 14px; display: grid; grid-template-columns: 1fr 200px auto; gap: 10px; align-items: end; }
+@media (max-width: 720px) { .tabla .oc { display: none; } .form-equipo { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="fondo"></div>
+<aside class="menu" id="menu" aria-label="Panel"></aside>
+<div class="velo-menu"></div>
+<div class="pagina">
+  <header class="cab glass" id="cab"></header>
+  <main>
+    <div class="tit"><div><span class="mono">Panel</span><h1 id="titulo"></h1></div></div>
+    <nav class="pestanas" id="pestanas"></nav>
+    <div id="vista"></div>
+    <p class="vacio-nota">Nombres, cifras y textos de ejemplo.</p>
+  </main>
+</div>
+<script src="marca.js"></script>
+<script>
+const TABS = { entregables: 'Entregables', anuncios: 'Anuncios', directos: 'Directos', ia: 'IA', simulador: 'Simulador', sistemas: 'Sistemas', equipo: 'Equipo', ajustes: 'Ajustes' };
+const tab = TABS[URLP.get('tab')] ? URLP.get('tab') : 'entregables';
+iniciar(tab, { panel: true });
+document.getElementById('titulo').textContent = TABS[tab];
+document.getElementById('pestanas').innerHTML = Object.entries(TABS).map(([k, t]) => `<a class="chip" aria-pressed="${k === tab}" href="?tab=${k}">${t}</a>`).join('');
+const tipo = (t, c) => `<span class="tipo ${c || ''}">${t}</span>`;
+const tabla = (cab, filas) => `<div class="envoltura-tabla glass"><table class="tabla"><thead><tr>${cab.map((c) => `<th>${c}</th>`).join('')}</tr></thead><tbody>${filas.map((f) => `<tr>${f.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+
+const V = {
+  entregables: () => `<div class="chips" style="margin-bottom:14px"><button class="chip" aria-pressed="true">Pendientes <span>4</span></button><button class="chip">A corregir <span>1</span></button><button class="chip">Aprobados <span>37</span></button></div>
+    <div class="dos-col">${tabla(['Alumno', 'Clase', 'Enviado', 'Estado'], [['Carla Ríos', 'M04 · Clase 5', 'hace 3 h', tipo('Pendiente', 'naranja')], ['Diego Mora', 'M07 · Clase 2', 'ayer', tipo('Pendiente', 'naranja')], ['Luis Herrera', 'M06 · Clase 9', 'hace 2 días', tipo('Pendiente', 'naranja')]])}
+      <section class="t glass"><span class="mono">Carla Ríos · M04 · Clase 5</span><h3>Diagnóstico de un negocio real</h3>
+        <p>Enlace: docs.google.com/… · «Analicé una clínica dental de Miami…»</p>
+        <span class="mono">Pre-revisión de la IA (solo propone)</span>
+        <div class="criterios"><div>Identifica dónde se pierde la venta<b>✓</b></div><div>Calcula cuánto pierde al mes<b>✓</b></div><div>Propone un sistema concreto<b style="color:#ff9a3c">A medias</b></div></div>
+        <label class="campo">Tu feedback<textarea rows="3">Muy buen diagnóstico. Concreta qué sistema le instalarías y en cuánto tiempo.</textarea></label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn prin">Aprobar · +30 puntos</button><button class="btn sec">Pedir cambios</button></div></section></div>`,
+  anuncios: () => `<div class="dos-col"><form class="t glass" onsubmit="return false"><span class="mono">Nuevo anuncio</span>
+      <label class="campo">Título<input value="Nuevo módulo en camino: Director AI"></label><label class="campo">Texto<textarea rows="3">Las primeras clases llegan esta semana.</textarea></label>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label class="campo">Desde<input type="date" value="2027-01-18"></label><label class="campo">Hasta<input type="date" value="2027-01-25"></label></div>
+      <button class="btn prin">Programar anuncio</button></form>
+    <section class="t glass"><span class="mono">Vista previa en Inicio</span><span class="mono" style="color:var(--muted)">Anuncio</span><h3>Nuevo módulo en camino: Director AI</h3><p>Las primeras clases llegan esta semana.</p></section></div>`,
+  directos: () => `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px"><button class="btn prin">Nueva sesión</button><button class="btn sec">Crear la serie L/X/V…</button></div>
+    ${tabla(['Fecha (NY)', 'Sesión', 'Tipo', 'Grabación', 'Entraron', ''], [['vie 22 ene · 7 PM', 'Preguntas y respuestas', tipo('Semanal'), '—', '—', '<a href="#" style="color:var(--sky)">Respuestas (9)</a>'], ['mié 20 ene · 7 PM', 'Revisión de casos', tipo('Semanal'), tipo('Subida', 'verde'), '14', '<a href="#" style="color:var(--sky)">Respuestas (12)</a>'], ['jue 14 ene · 7 PM', 'Clones con IA', tipo('Especial', 'morado'), tipo('Subida', 'verde'), '19', '<a href="#" style="color:var(--sky)">Respuestas (17)</a>']])}`,
+  ia: () => `<div class="rejilla" style="--cols:4;margin-bottom:14px"><div class="t glass cifra"><span class="mono">Capa IA</span><b>Encendida</b><span><span class="sw"></span></span></div><div class="t glass cifra"><span class="mono">Gasto 7 días</span><b>$9,80</b></div><div class="t glass cifra"><span class="mono">Gasto 30 días</span><b>$38,40</b></div><div class="t glass cifra"><span class="mono">Maestro sin IA</span><b>61 %</b></div></div>
+    <div class="dos-col">${tabla(['Herramienta', 'Llamadas', 'Gasto 30 días'], [['Maestro', '412', '$14,20'], ['Generar con IA', '38', '$11,60'], ['Simulador', '96', '$10,10'], ['Pre-revisión', '41', '$2,50']])}
+    ${tabla(['Alumno', 'Llamadas', 'Gasto'], [['Luis Herrera', '64', '$4,10'], ['Carla Ríos', '58', '$3,70'], ['Ana García', '18', '$0,60']])}</div>`,
+  simulador: () => tabla(['Escenario', 'Negocio', 'Dificultad', 'Estado', 'Encendido'], [['Clínica dental', 'Miami', 'Fácil', tipo('Revisado', 'verde'), '<span class="sw"></span>'], ['Inmobiliaria', 'Houston', 'Media', tipo('Revisado', 'verde'), '<span class="sw"></span>'], ['Skincare online', 'Tienda en internet', 'Media', tipo('Pendiente de revisión', 'naranja'), '<span class="sw"></span>'], ['Agencia de marketing', 'EE. UU.', 'Difícil', tipo('Pendiente de revisión', 'naranja'), '<span class="sw"></span>']]),
+  sistemas: () => `<div style="margin-bottom:14px"><button class="btn prin">Nuevo sistema</button></div>` + tabla(['', 'Sistema', 'Nivel', 'Estado', 'Repo abierto por'], [['⋮⋮', 'Dashboard de Ventas', 'Intermedio', tipo('Publicado', 'verde'), '17 alumnos'], ['⋮⋮', 'Jarvis OS', 'Intermedio', tipo('Publicado', 'verde'), '15'], ['⋮⋮', 'Web Creator 360', 'Avanzado', tipo('Publicado', 'verde'), '9'], ['⋮⋮', 'AutoGuiones PRO', 'Intermedio', tipo('Publicado', 'verde'), '12'], ['⋮⋮', 'Constructor de Agencia IA', 'Avanzado', tipo('Publicado', 'verde'), '8'], ['⋮⋮', 'Carrusel Creator Pro', 'Intermedio', tipo('Publicado', 'verde'), '11'], ['⋮⋮', 'Crear vídeos 3.0', 'Intermedio', tipo('Publicado', 'verde'), '10'], ['⋮⋮', 'Ads Dashboard', '—', tipo('Borrador', 'gris'), '—'], ['⋮⋮', 'Lead Tracking', '—', tipo('Borrador', 'gris'), '—']]),
+  equipo: () => `<form class="t glass form-equipo" onsubmit="return false"><label class="campo">Email<input value="editor@ejemplo.com"></label><label class="campo">Rol<select><option>Editor</option><option>Revisor</option><option>Admin</option></select></label><button class="btn prin">Invitar</button></form>`
+    + tabla(['Persona', 'Rol', 'Qué puede hacer', ''], [['info@eternity.llc', tipo('Admin'), 'Todo', ''], ['editor@ejemplo.com', tipo('Editor', 'morado'), 'Contenido y Sistemas · no ve emails ni WhatsApp', '<a href="#" style="color:#c62828">Quitar</a>'], ['revisor@ejemplo.com', tipo('Revisor', 'gris'), 'Entregables · ficha de alumno solo para leer', '<a href="#" style="color:#c62828">Quitar</a>']]),
+  ajustes: () => `<div class="dos-col">
+    <section class="t glass"><span class="mono">Planes y pagos</span><div class="lista-aj">
+      <div class="fila-aj">Club · mensual<input value="price_…47"></div><div class="fila-aj">Club · anual<input value="price_…470"></div><div class="fila-aj">Completo · pago único<input value="price_…1997"></div><div class="fila-aj">Duración del completo<input value="6 meses"></div></div></section>
+    <section class="t glass"><span class="mono">Niveles y puntos</span><div class="lista-aj">
+      <div class="fila-aj">Aprendiz / Aprendiz<input value="300"></div><div class="fila-aj">Explorador / Exploradora<input value="600"></div><div class="fila-aj">Mago / Maga<input value="1.000"></div><div class="fila-aj">Maestro / Maestra<input value="1.800"></div><div class="fila-aj">Gran Maestro / Gran Maestra<input value="2.500"></div></div></section>
+    <section class="t glass"><span class="mono">Maestro y Simulador</span><div class="lista-aj">
+      <div class="fila-aj">Usos de IA al día · Club<input value="2"></div><div class="fila-aj">Usos de IA al día · Completo<input value="10"></div><div class="fila-aj">Llamadas del Simulador al día · Completo<input value="5"></div></div></section>
+    <section class="t glass"><span class="mono">Emails</span><div class="lista-aj">
+      <div class="fila-aj">1 · Crea tu contraseña<a href="#" style="color:var(--sky)">Editar · Enviarme una prueba</a></div><div class="fila-aj">19 · Código de verificación<a href="#" style="color:var(--sky)">Editar · Enviarme una prueba</a></div><div class="fila-aj">22 · ¡Subiste de nivel!<a href="#" style="color:var(--sky)">Editar · Enviarme una prueba</a></div>
+      <div class="fila-aj">Envíos con error<span class="tipo rojo">1</span></div></div></section></div>`,
+};
+document.getElementById('vista').innerHTML = V[tab]();
+</script>
+</body>
+</html>

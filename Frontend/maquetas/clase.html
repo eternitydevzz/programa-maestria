@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clase · Código Maestria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="marca.css">
+<style>
+/* Clase: §7.5 del plan principal, con los anchos corregidos el 30 oct:
+   lectura fluida (máx. 820 px); lista al lado solo desde 1.440 px; índice fijo desde 1.680 px. */
+main { max-width: none; padding-inline: 24px; }
+.cabeza { position: relative; border-radius: 22px; overflow: hidden; padding: 28px; color: #fff; max-width: 1200px; margin: 0 auto; }
+.cabeza img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(14px) saturate(1.2); transform: scale(1.15); }
+.cabeza::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(3, 10, 34, .9), rgba(3, 10, 34, .55)); }
+.cabeza > * { position: relative; z-index: 1; }
+.cabeza a { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: #c9d6ea; }
+.cabeza .mono { color: #8cc6ff; display: block; margin: 14px 0 6px; }
+.cabeza h1 { font-size: clamp(26px, 3.4vw, 38px); letter-spacing: -.025em; line-height: 1.1; }
+
+.zona { display: grid; grid-template-columns: minmax(0, 820px); justify-content: center; gap: 24px; margin-top: 20px; }
+.lectura { min-width: 0; display: grid; gap: 22px; }
+.lectura > * { min-width: 0; }   /* sin esto, el diagrama (560 px mínimo) ensanchaba la columna en móvil */
+/* Lista de clases: desplegable por debajo de 1.440 px; al lado desde 1.440 px */
+.lista { border-radius: 22px; }
+.lista summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px; padding: 16px 18px; font-weight: 700; }
+.lista summary::-webkit-details-marker { display: none; }
+.lista summary .pctm { margin-left: auto; font-size: 13px; color: var(--muted); font-weight: 600; }
+.lista summary .flecha { transition: transform .2s; color: var(--muted); }
+.lista[open] summary .flecha { transform: rotate(180deg); }
+.lista .grupos { padding: 0 12px 14px; display: grid; gap: 4px; max-height: 520px; overflow-y: auto; }
+.lista .g { margin: 12px 8px 4px; }
+.ep { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 12px; font-size: 14px; line-height: 1.3; }
+.ep:hover { background: var(--glass-2); }
+.ep .n { width: 26px; height: 26px; border-radius: 999px; border: 1px solid var(--line); display: grid; place-items: center; font-size: 11px; font-weight: 700; flex: none; color: var(--muted); }
+.ep.hecho .n { background: var(--hecho); color: #fff; border: 0; }
+.ep.actual { background: rgba(0, 112, 248, .1); border: 1px solid var(--sky); }
+.ep.actual .n { border-color: var(--sky); color: var(--sky); }
+.ep.bloq { color: var(--muted); }
+.ep .cand { margin-left: auto; font-size: 12px; }
+
+@media (min-width: 1440px) {
+  .zona { grid-template-columns: minmax(0, 820px) 360px; }
+  .lista { position: sticky; top: 88px; align-self: start; }
+  .lista summary { cursor: default; } .lista summary .flecha { display: none; }
+  .lista .grupos { max-height: calc(100vh - 190px); }
+}
+/* Entre 721 y 1.439 px: el desplegable va encima del vídeo */
+@media (min-width: 721px) and (max-width: 1439px) { .lista { order: -1; } }
+.indice { display: none; }
+@media (min-width: 1680px) {
+  .zona { grid-template-columns: 200px minmax(0, 820px) 360px; }
+  .indice { display: block; position: sticky; top: 88px; align-self: start; font-size: 13px; }
+  .indice a { display: block; padding: 5px 10px; border-left: 2px solid var(--line); color: var(--muted); }
+  .indice a.activo { border-color: var(--sky); color: var(--sky); font-weight: 600; }
+}
+
+.video { position: relative; aspect-ratio: 16/9; border-radius: 22px; overflow: hidden; background: #040c2a; }
+.video img { width: 100%; height: 100%; object-fit: cover; opacity: .55; }
+.video .play { position: absolute; inset: 0; margin: auto; width: 76px; height: 76px; border-radius: 50%; background: rgba(255, 255, 255, .92); display: grid; place-items: center; box-shadow: 0 10px 40px rgba(0, 112, 248, .5); }
+.video .play svg { width: 30px; height: 30px; color: #071338; margin-left: 4px; }
+.video .pie { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 18px; display: flex; justify-content: space-between; color: #c9d6ea; font-size: 13px; background: linear-gradient(transparent, rgba(3, 10, 34, .85)); }
+
+.acciones { position: sticky; top: 76px; z-index: 20; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 10px; border-radius: 999px; }
+.acciones .sp { flex: 1; }
+.marcar { display: inline-flex; align-items: center; gap: 8px; }
+.marcar i { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--line); }
+
+.bloque { border-radius: 22px; padding: 24px; }
+.bloque > .mono { display: block; margin-bottom: 6px; }
+.bloque h2 { font-size: 22px; letter-spacing: -.02em; margin-bottom: 12px; }
+.bloque p, .bloque li { color: var(--lectura); font-size: 16.5px; line-height: 1.7; }
+.resumen { font-size: 18px !important; }
+.ir { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.ir a { padding: 8px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--glass); font-size: 13px; font-weight: 600; }
+.etqs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+
+.pasos { list-style: none; display: grid; gap: 4px; position: relative; }
+.pasos::before { content: ""; position: absolute; left: 13px; top: 14px; bottom: 14px; width: 2px; background: var(--line); }
+.pasos li { position: relative; display: flex; gap: 14px; align-items: flex-start; padding: 8px 0; font-size: 15.5px !important; }
+.pasos li i { position: relative; z-index: 1; width: 28px; height: 28px; border-radius: 50%; flex: none; border: 2px solid var(--line); background: var(--navy-2); display: grid; place-items: center; font-style: normal; color: #fff; font-size: 14px; }
+.pasos li.hecho i { background: #1aa486; border-color: #1aa486; }
+.pasos li.hecho span { text-decoration: line-through; color: var(--muted); }
+.progreso-pasos { display: flex; align-items: center; gap: 12px; margin-top: 14px; font-size: 13px; color: var(--muted); }
+.progreso-pasos .barra { flex: 1; }
+.progreso-pasos .barra i { background: var(--hecho); }
+
+.diagrama { overflow-x: auto; }
+.diagrama svg { width: 100%; min-width: 560px; height: auto; }
+
+.prompt-card { border-radius: 18px; border: 1px solid var(--line); overflow: hidden; }
+.prompt-card header { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--line); background: var(--glass); }
+.prompt-card header b { font-size: 14px; }
+.prompt-card header .btn { margin-left: auto; padding: 7px 12px; font-size: 13px; }
+.prompt-card pre { white-space: pre-wrap; padding: 16px; font: 13.5px/1.7 "JetBrains Mono", monospace; color: var(--ink); background: rgba(0, 20, 60, .04); }
+[data-tema="oscuro"] .prompt-card pre { background: rgba(0, 0, 0, .3); }
+.hueco { background: var(--hueco-bg); color: var(--hueco-tx); padding: 1px 5px; border-radius: 5px; font-weight: 600; }
+
+.archivos { display: grid; gap: 8px; }
+.archivo { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--glass); font-size: 14px; }
+.archivo small { color: var(--muted); }
+.archivo .btn { margin-left: auto; padding: 7px 12px; font-size: 13px; }
+
+.activo-card { display: flex; gap: 14px; align-items: center; padding: 16px; border-radius: 16px; background: rgba(0, 112, 248, .08); border: 1px solid rgba(77, 163, 255, .35); }
+.activo-card i { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; background: linear-gradient(135deg, #1aa0ff, #0057d8); color: #fff; font-style: normal; flex: none; }
+.tarea { margin-top: 14px; padding: 16px 18px; border-left: 4px solid var(--sky); border-radius: 0 14px 14px 0; background: var(--glass-2); }
+.tarea p { font-size: 15.5px !important; color: var(--ink) !important; margin-top: 4px; }
+.rubrica { margin-top: 14px; }
+.rubrica ul { margin: 8px 0 0 18px; }
+.rubrica li { font-size: 14.5px !important; }
+.form-ent { margin-top: 16px; display: grid; gap: 10px; }
+.form-ent textarea, .notas textarea { width: 100%; min-height: 110px; padding: 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--navy-2); color: var(--ink); font: 16px/1.5 Inter; resize: vertical; }
+.form-ent .fila { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.form-ent .fila span { color: var(--muted); font-size: 13px; }
+
+.relacionados { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.rel { padding: 16px; border-radius: 16px; display: grid; gap: 6px; }
+.rel h3 { font-size: 15px; }
+.transcripcion summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 10px; font-weight: 700; }
+.transcripcion summary::-webkit-details-marker { display: none; }
+.guardado { color: #1aa486; font-size: 13px; font-weight: 600; margin-top: 8px; }
+.siguiente { display: flex; align-items: center; gap: 16px; padding: 20px 22px; border-radius: 22px; color: #fff;
+  background: radial-gradient(85% 90% at 85% 20%, rgba(0, 112, 248, .55), transparent 70%), #040c2a; }
+.siguiente .mono { color: #8cc6ff; }
+.siguiente h3 { font-size: 18px; }
+.siguiente b { margin-left: auto; font-size: 22px; }
+
+@media (max-width: 720px) {
+  main { padding-inline: 16px; }
+  .cabeza { padding: 20px; border-radius: 18px; }
+  .acciones { top: 58px; border-radius: 18px; }
+  .acciones .btn { flex: 1; padding: 10px 12px; font-size: 13px; }
+  .acciones .sp { display: none; }
+  .bloque { padding: 18px; border-radius: 18px; }
+  .ir { display: grid; counter-reset: ir; }
+  .ir a { border-radius: 12px; }
+  .ir a::before { counter-increment: ir; content: counter(ir) ". "; color: var(--muted); }
+  .relacionados { grid-template-columns: 1fr; }
+  /* En móvil la lista va después de la clase (como el club) */
+  .lista { order: 99; }
+  .zona { display: flex; flex-direction: column; }
+}
+</style>
+</head>
+<body>
+<div class="fondo"></div>
+<aside class="menu" id="menu" aria-label="Menú principal"></aside>
+<div class="velo-menu"></div>
+
+<div class="pagina">
+  <header class="cab glass" id="cab"></header>
+  <main>
+    <section class="cabeza">
+      <img src="assets/portadas/m13.webp" alt="">
+      <a href="classroom.html">← Volver al Classroom</a>
+      <span class="mono">M13 · Fase 3 · Clase 01 de 18</span>
+      <h1>Qué herramienta vamos a usar y por qué</h1>
+    </section>
+
+    <div class="zona">
+      <nav class="indice" aria-label="En esta clase">
+        <span class="mono" style="display:block;margin:0 0 8px 10px">En esta clase</span>
+        <a class="activo" href="#corto">01 · En corto</a><a href="#checklist">02 · Checklist</a><a href="#diagrama">03 · Diagrama</a><a href="#prompts">04 · Prompts</a>
+        <a href="#archivos">06 · Archivos</a><a href="#activo">07 · Activo y tarea</a><a href="#relacionados">08 · Relacionados</a><a href="#transcripcion">09 · Transcripción</a><a href="#notas">10 · Mis notas</a>
+      </nav>
+
+      <div class="lectura">
+        <div class="video"><img src="assets/portadas/m13.webp" alt=""><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+          <div class="pie"><span>Clase grabada · 18 min</span><span>Bunny Stream</span></div></div>
+
+        <div class="acciones glass">
+          <button class="btn sec marcar"><i></i>Marcar completada</button>
+          <button class="btn sec">Copiar para Claude</button>
+          <span class="sp"></span>
+          <a class="btn prin" href="#">Siguiente clase →</a>
+        </div>
+
+        <article class="bloque glass" id="corto">
+          <span class="mono">01 · En corto</span>
+          <p class="resumen">Antes de construir nada, eliges <em>una sola herramienta</em> para crear tus apps con IA y entiendes por qué esa y no otra: qué te deja hacer, cuánto cuesta y cómo encaja con lo que vas a vender.</p>
+          <div class="ir"><a href="#checklist">Elegir mi stack</a><a href="#prompts">Prompt para comparar</a><a href="#activo">Mi tarea de hoy</a></div>
+          <div class="etqs"><span class="tipo">Herramientas</span><span class="tipo">Claude Code</span><span class="tipo">WebApps</span></div>
+        </article>
+
+        <article class="bloque glass" id="checklist">
+          <span class="mono">02 · Checklist</span>
+          <h2>Pasos de esta clase</h2>
+          <ol class="pasos">
+            <li class="hecho"><i>✓</i><span>Ver la clase entera</span></li>
+            <li class="hecho"><i>✓</i><span>Apuntar qué tipo de app quieres construir primero</span></li>
+            <li><i></i><span>Comparar las 3 herramientas con el prompt de abajo</span></li>
+            <li><i></i><span>Elegir una y crear tu cuenta</span></li>
+            <li><i></i><span>Escribir tu stack en Mis notas</span></li>
+          </ol>
+          <div class="progreso-pasos"><span>2 de 5 hechos</span><div class="barra"><i style="width:40%"></i></div></div>
+        </article>
+
+        <article class="bloque glass" id="diagrama">
+          <span class="mono">03 · Diagrama</span>
+          <h2>Cómo encaja la herramienta</h2>
+          <div class="diagrama">
+            <svg viewBox="0 0 720 150" role="img" aria-label="Idea, herramienta, app, cliente">
+              <defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="var(--sky)"/></marker></defs>
+              <g font-family="Inter" font-size="14" font-weight="600" text-anchor="middle">
+                <rect x="10" y="45" width="140" height="60" rx="14" fill="var(--glass-2)" stroke="var(--line)"/><text x="80" y="80" fill="var(--ink)">Tu idea</text>
+                <rect x="200" y="45" width="140" height="60" rx="14" fill="rgba(0,112,248,.12)" stroke="var(--sky)"/><text x="270" y="80" fill="var(--ink)">La herramienta</text>
+                <rect x="390" y="45" width="140" height="60" rx="14" fill="var(--glass-2)" stroke="var(--line)"/><text x="460" y="80" fill="var(--ink)">Tu app</text>
+                <rect x="580" y="45" width="130" height="60" rx="14" fill="var(--glass-2)" stroke="var(--line)"/><text x="645" y="80" fill="var(--ink)">El cliente</text>
+              </g>
+              <g stroke="var(--sky)" stroke-width="2" marker-end="url(#f)"><path d="M150 75h44"/><path d="M340 75h44"/><path d="M530 75h44"/></g>
+            </svg>
+          </div>
+          <p style="font-size:13px;color:var(--muted)">Pulsa un recuadro para ver su detalle. En la app, en móvil el diagrama va en vertical; en esta maqueta se desliza</p>
+        </article>
+
+        <article class="bloque glass" id="prompts">
+          <span class="mono">04 · Prompts</span>
+          <h2>Prompt para elegir tu herramienta</h2>
+          <div class="prompt-card">
+            <header><b>Comparar herramientas</b><button class="btn prin">Copiar prompt</button></header>
+<pre>Quiero construir una <span class="hueco">[TIPO DE APP]</span> para negocios de <span class="hueco">[NICHO]</span> en EE. UU.
+Compara Claude Code, Lovable y Bolt para mi caso: qué puedo hacer con cada una,
+cuánto me cuesta al mes y cuál me recomiendas si mi nivel es <span class="hueco">[NIVEL]</span>.</pre>
+          </div>
+        </article>
+
+        <article class="bloque glass" id="archivos">
+          <span class="mono">06 · Archivos</span>
+          <div class="archivos">
+            <div class="archivo">📄<div>Comparativa de herramientas<br><small>PDF · 420 KB</small></div><a class="btn sec" href="#">Descargar</a></div>
+            <div class="archivo">📊<div>Plantilla de costes<br><small>Hoja de cálculo · 38 KB</small></div><a class="btn sec" href="#">Descargar</a></div>
+          </div>
+        </article>
+
+        <article class="bloque glass" id="activo">
+          <span class="mono">07 · Activo que te llevas</span>
+          <div class="activo-card"><i>★</i><div><b>Stack elegido</b><p style="font-size:14px;color:var(--muted)">La herramienta con la que vas a construir todo el módulo</p></div></div>
+          <div class="tarea"><span class="mono">Tu tarea</span><p>Escribe qué herramienta elegiste, por qué, y la primera app que vas a construir con ella.</p></div>
+          <div data-solo="completo">
+            <div class="rubrica"><span class="mono">Lo que miramos al revisar</span>
+              <ul><li>Dice qué herramienta y por qué, con su coste al mes</li><li>La app que propone resuelve un problema de un negocio real</li></ul></div>
+            <div class="form-ent">
+              <textarea placeholder="Tu entregable: escribe aquí o pega un enlace (https://…)"></textarea>
+              <div class="fila"><button class="btn prin">Enviar entregable →</button><span>El equipo lo revisa y te deja el feedback aquí. +20 puntos al enviarlo, +30 si se aprueba.</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="bloque glass" id="relacionados">
+          <span class="mono">08 · Recursos relacionados</span>
+          <h2>Sigue leyendo</h2>
+          <div class="relacionados">
+            <a class="rel glass tarjeta" href="#"><span class="tipo">Guía</span><h3>Claude Code desde cero</h3></a>
+            <a class="rel glass tarjeta" href="#"><span class="tipo">Prompts</span><h3>Pack: construir una WebApp</h3></a>
+          </div>
+        </article>
+
+        <article class="bloque glass" id="transcripcion">
+          <details class="transcripcion"><summary><span class="mono">09 · Transcripción</span><span style="margin-left:auto;color:var(--muted);font-size:13px">Ver ▾</span></summary>
+            <p style="margin-top:12px">…</p></details>
+        </article>
+
+        <article class="bloque glass notas" id="notas">
+          <span class="mono">10 · Mis notas</span>
+          <textarea>Me quedo con Claude Code: ya lo uso y me deja construir sin límites de plantilla.</textarea>
+          <div class="guardado">Guardado ✓</div>
+        </article>
+
+        <a class="siguiente" href="#"><div><span class="mono">Siguiente →</span><h3>Qué podemos construir: 10 casos de negocio con IA</h3></div><b>→</b></a>
+        <p style="color:var(--muted);font-size:12px">Maqueta: títulos, grupos y "activos" reales del M13 de la demo; los textos de los bloques son de ejemplo.</p>
+      </div>
+
+      <details class="lista glass" id="lista">
+        <summary><span>Contenido del módulo <span style="color:var(--muted);font-weight:500">(18)</span></span><span class="pctm" id="pctm"></span><span class="flecha">▾</span></summary>
+        <div class="grupos" id="grupos"></div>
+      </details>
+    </div>
+  </main>
+</div>
+<script src="marca.js"></script>
+<script>
+iniciar('classroom');
+const M13 = [{"g":"Introducción","c":[["01","Qué herramienta vamos a usar y por qué"],["02","Qué podemos construir: 10 casos de negocio con IA"],["03","Las partes de una WebApp"],["04","Fases de la creación de una WebApp"]]},{"g":"1. Software con IA","c":[["05","Encuentra tu stack y configúralo"],["06","Fundamentos del prompting para construir software"],["07","GPT como cofundador técnico"],["08","El plano para crear software con IA"]]},{"g":"2. Idea y marca","c":[["09","Interés × Mercado × Utilidad"],["10","Itera: encuentra el producto correcto"],["11","Nombres, dominio y marca"],["12","Inspiración de UI, plantillas y guía de estilo"]]},{"g":"3. MVP","c":[["13","Diseño frontend conectado a tu guía de estilo"],["14","Configura tu sistema y tus datos"],["15","Características clave e interacciones"],["16","Pulir diseño y experiencia"],["17","Prueba final y publicación"]]},{"g":"Negocio","c":[["18","Cómo vender una app como activo dentro del sistema"]]}];
+const soloCompleto = ['17', '18'];   // las 2 últimas, como en el seed
+const club = esClub();
+document.getElementById('pctm').textContent = club ? '0 de 16 · 0 %' : '0 de 18 · 0 %';
+document.getElementById('grupos').innerHTML = M13.map((g) => `<div class="g mono">${g.g}</div>` + g.c.map(([n, t]) => {
+  const bloq = club && soloCompleto.includes(n);
+  return `<a class="ep ${n === '01' ? 'actual' : ''} ${bloq ? 'bloq' : ''}" href="#" title="${bloq ? 'Incluido en el programa completo' : ''}"><span class="n">${n}</span><span>${t}</span>${bloq ? '<span class="cand">🔒</span>' : ''}</a>`;
+}).join('')).join('');
+// Al lado desde 1.440 px: siempre abierta. Por debajo, plegada al entrar.
+const lista = document.getElementById('lista');
+const ajustar = () => { if (innerWidth >= 1440) lista.open = true; };
+ajustar(); addEventListener('resize', ajustar);
+</script>
+</body>
+</html>

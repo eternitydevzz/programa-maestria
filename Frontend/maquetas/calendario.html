@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendario · Código Maestria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="marca.css">
+<style>
+/* Pantalla 8 (§7.8): Calendario (solo completo), popup «¿Qué te gustaría ver en esta clase?» y Grabaciones (B01).
+   Hoy, viernes 22 ene 2027. Directos L/X/V a las 7 PM de Nueva York = 6 PM en Ciudad de México (enero, sin horario de verano). ?directo=1 abre el popup. */
+.arriba-cal { display: grid; grid-template-columns: 1.2fr 1fr; gap: 14px; margin-bottom: 22px; }
+.cuenta { display: flex; gap: 8px; }
+.cuenta div { flex: 1; text-align: center; padding: 10px 4px; border-radius: 12px; background: rgba(255, 255, 255, .08); }
+.cuenta b { display: block; font-size: 26px; letter-spacing: -.04em; }
+.cuenta small { font: 600 9px "JetBrains Mono", monospace; letter-spacing: .08em; color: #8ea3c4; }
+.vivo { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #ff3b5c; box-shadow: 0 0 10px #ff3b5c; margin-right: 6px; }
+.acc { display: flex; gap: 10px; flex-wrap: wrap; }
+.semana-tipo { display: grid; gap: 10px; }
+.dia-t { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--glass); font-size: 14px; }
+.dia-t b { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; background: rgba(0, 112, 248, .14); color: var(--glow); flex: none; }
+.dia-t span { margin-left: auto; color: var(--muted); font-size: 13px; }
+.zona { font-size: 12.5px; color: var(--muted); }
+.mes { border-radius: 22px; padding: 18px; }
+.mes-cab { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; gap: 10px; flex-wrap: wrap; }
+.mes-cab h3 { font-size: 18px; }
+.cuadro { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.cuadro .dn { font: 600 10px "JetBrains Mono", monospace; text-transform: uppercase; color: var(--muted); text-align: center; padding: 4px 0; }
+.cuadro .d { min-height: 74px; border-radius: 12px; border: 1px solid var(--line); padding: 6px; font-size: 12px; display: grid; align-content: start; gap: 4px; background: var(--glass); }
+.cuadro .d.fuera { opacity: .35; }
+.cuadro .d.hoy { border-color: var(--sky); box-shadow: 0 0 0 2px rgba(77, 163, 255, .25); }
+.cuadro .ev { font-size: 10.5px; padding: 3px 5px; border-radius: 6px; background: rgba(0, 112, 248, .14); color: var(--glow); line-height: 1.2; }
+.cuadro .ev.esp { background: rgba(164, 107, 255, .16); color: #6a2bd9; }
+[data-tema="oscuro"] .cuadro .ev.esp { color: #c9a8ff; }
+.cuadro .ev.pasado { opacity: .55; }
+.grab { display: flex; gap: 14px; align-items: center; padding: 12px; border-radius: 16px; border: 1px solid var(--line); background: var(--glass); }
+.grab img { width: 120px; aspect-ratio: 16/9; object-fit: cover; border-radius: 10px; flex: none; }
+.grab h4 { font-size: 14.5px; }
+.grab p { font-size: 12.5px; color: var(--muted); }
+.lista-grab { display: grid; gap: 10px; }
+.modal { --ancho: 520px; display: grid; gap: 14px; }
+.modal textarea { min-height: 110px; resize: vertical; }
+@media (max-width: 900px) { .arriba-cal { grid-template-columns: 1fr; } }
+@media (max-width: 720px) {
+  .cuadro { gap: 3px; } .cuadro .d { min-height: 46px; padding: 4px; } .cuadro .ev { font-size: 0; padding: 0; height: 6px; border-radius: 3px; }
+  .grab img { width: 88px; }
+}
+</style>
+</head>
+<body>
+<div class="fondo"></div>
+<div class="bandera"><img src="assets/bandera.png" alt=""></div>
+<aside class="menu" id="menu" aria-label="Menú principal"></aside>
+<div class="velo-menu"></div>
+<div class="pagina">
+  <header class="cab glass" id="cab"></header>
+  <main>
+    <div class="tit"><div><span class="mono">Calendario</span><h1>Directos en vivo</h1><p>Lunes, miércoles y viernes a las 7 PM de Nueva York. Las horas salen en la tuya.</p></div></div>
+
+    <section class="bloqueada glass" data-solo="club">
+      <span class="cand-gr" id="cand"></span>
+      <h2>Los directos están en el programa completo</h2>
+      <p>Tres directos a la semana con el equipo, sesiones especiales y todas las grabaciones.</p>
+      <button class="btn prin" onclick="abrirPopup('Calendario')">Ver el programa completo →</button>
+    </section>
+
+    <div data-solo="completo">
+      <section class="arriba-cal">
+        <article class="t t-oscura">
+          <span class="mono"><span class="vivo"></span>Próximo directo · hoy, viernes 22 ene</span>
+          <h3 style="font-size:22px">Preguntas y respuestas</h3>
+          <div class="cuenta"><div><b>00</b><small>DÍAS</small></div><div><b>08</b><small>HORAS</small></div><div><b>27</b><small>MIN</small></div></div>
+          <p>6:00 PM en tu hora · 7:00 PM en Nueva York · 60 min</p>
+          <div class="acc"><button class="btn prin" onclick="abrirDirecto()" title="Se activa 10 min antes">Unirme</button><a class="btn sec" href="#" style="background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.2)">Añadir a Google Calendar</a></div>
+          <p style="font-size:12.5px">«Unirme» se activa 10 minutos antes. Al entrar sumas +20 puntos.</p>
+        </article>
+        <article class="t glass">
+          <span class="mono">Semana tipo</span>
+          <div class="semana-tipo">
+            <div class="dia-t"><b>L</b>Clase en directo<span>6:00 PM</span></div>
+            <div class="dia-t"><b>X</b>Revisión de casos<span>6:00 PM</span></div>
+            <div class="dia-t"><b>V</b>Preguntas y respuestas<span>6:00 PM</span></div>
+          </div>
+          <p class="zona">Hora de tu zona: America/Mexico_City</p>
+        </article>
+      </section>
+
+      <section class="mes glass">
+        <div class="mes-cab"><h3>Enero 2027</h3><div class="seg"><button aria-pressed="true">Mes</button><button aria-pressed="false">Lista</button></div></div>
+        <div class="cuadro" id="cuadro"></div>
+      </section>
+
+      <section style="margin-top:40px">
+        <div class="tit"><div><span class="mono">B01 · Grabaciones</span><h2>Directos grabados</h2></div></div>
+        <div class="chips" style="margin-bottom:14px"><button class="chip" aria-pressed="true">Todas <span>34</span></button><button class="chip">Semanales <span>31</span></button><button class="chip">Especiales <span>3</span></button><button class="chip">Módulo ▾</button></div>
+        <div class="lista-grab" id="grab"></div>
+      </section>
+    </div>
+    <p class="vacio-nota">Datos de ejemplo: títulos de los directos y grabaciones inventados para la maqueta; días y horas, los del plan.</p>
+  </main>
+</div>
+<script src="marca.js"></script>
+<script>
+iniciar('calendario');
+document.getElementById('cand').innerHTML = icono('candado');
+// Enero 2027 empieza en viernes. Semanas de lunes a domingo.
+const tit = { 1: 'Clase en directo', 3: 'Revisión de casos', 5: 'Preguntas y respuestas' };
+let html = ['L', 'M', 'X', 'J', 'V', 'S', 'D'].map((d) => `<div class="dn">${d}</div>`).join('');
+for (let i = 0; i < 35; i++) {
+  const dia = i - 3;                       // el 1 cae en la 5.ª columna (viernes)
+  const dentro = dia >= 1 && dia <= 31;
+  const dsem = (i % 7) + 1;                // 1 = lunes … 7 = domingo
+  let ev = '';
+  if (dentro && tit[dsem]) ev = `<span class="ev ${dia < 22 ? 'pasado' : ''}">6 PM · ${tit[dsem]}</span>`;
+  if (dia === 28) ev += '<span class="ev esp">Sesión especial · ofertas</span>';
+  html += `<div class="d ${dentro ? '' : 'fuera'} ${dia === 22 ? 'hoy' : ''}"><b>${dentro ? dia : ''}</b>${ev}</div>`;
+}
+document.getElementById('cuadro').innerHTML = html;
+const G = [['m13', 'Clase en directo · M13: elegir tu stack', 'Semanal · lunes 18 ene · 58 min'], ['m12', 'Sesión especial · clones con IA', 'Especial · jueves 14 ene · 74 min'], ['m11', 'Revisión de casos · agentes de venta', 'Semanal · miércoles 20 ene · 61 min']];
+document.getElementById('grab').innerHTML = G.map(([img, t, s]) => `<a class="grab tarjeta" href="#"><img src="assets/portadas/${img}.webp" alt=""><div><h4>${t}</h4><p>${s}</p></div><span style="margin-left:auto;color:var(--sky);font-weight:700">▶</span></a>`).join('');
+
+// Popup antes de entrar a la sala (Cristian, 30 oct): al enviarlo, +20 puntos (una vez por directo)
+function abrirDirecto() {
+  const d = document.createElement('div');
+  d.className = 'velo-pop';
+  d.innerHTML = `<form class="modal" onsubmit="return false"><span class="mono">Antes de entrar</span>
+    <h2 style="font-size:22px;letter-spacing:-.02em">¿Qué es lo que te gustaría ver en esta clase?</h2>
+    <label class="campo"><textarea placeholder="Ej.: cómo presento el precio de un sistema a una clínica dental">Cómo presento el precio de un sistema a una clínica dental</textarea></label>
+    <button class="btn prin" style="padding:14px">Enviar y entrar a la sala · +20 puntos →</button>
+    <p style="font-size:12.5px;color:var(--muted);text-align:center">El equipo lee las respuestas antes de empezar.</p></form>`;
+  d.addEventListener('click', (e) => { if (e.target === d) d.remove(); });
+  document.body.appendChild(d);
+}
+if (URLP.has('directo') && !esClub()) abrirDirecto();
+</script>
+</body>
+</html>

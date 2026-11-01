@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entrar · Código Maestria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="marca.css">
+<style>
+/* Pantalla 1 (§7.1): Login, Solicitar acceso (con código), Crear contraseña y Recuperar.
+   En la app es una tarjeta cada vez; en la maqueta salen todas juntas para revisarlas de un vistazo. */
+.publica { max-width: 1200px; margin: 0 auto; padding: 28px 16px 90px; }
+.logo-pub { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; justify-content: center; margin-bottom: 28px; }
+.logo-pub b { color: var(--sky); }
+.galeria { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; align-items: start; }
+.paso-lbl { font: 600 10.5px "JetBrains Mono", monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px 6px; }
+.caja { border-radius: 28px; padding: 28px 26px; display: grid; gap: 16px; }
+.caja h1 { font-size: 26px; letter-spacing: -.025em; line-height: 1.15; }
+.caja > p { color: var(--muted); font-size: 14px; margin-top: -8px; }
+.caja .btn { width: 100%; padding: 13px 18px; font-size: 15px; }
+.enlaces { display: flex; justify-content: space-between; font-size: 13px; color: var(--sky); font-weight: 600; }
+.codigo { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+.codigo input { text-align: center; font: 700 22px Inter; color: var(--ink); background: var(--glass-2); border: 1px solid var(--line); border-radius: 14px; padding: 12px 0; width: 100%; }
+.codigo input.lleno { border-color: var(--sky); }
+.ok { width: 56px; height: 56px; border-radius: 18px; display: grid; place-items: center; background: rgba(32, 201, 151, .16); color: #0f7a3f; font-size: 26px; }
+[data-tema="oscuro"] .ok { color: #4be38a; }
+.reglas { display: grid; gap: 4px; font-size: 12.5px; color: var(--muted); }
+.reglas .si { color: #0f7a3f; }
+[data-tema="oscuro"] .reglas .si { color: #4be38a; }
+@media (max-width: 1023px) { .galeria { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 720px) { .galeria { grid-template-columns: 1fr; } .caja { padding: 22px 18px; border-radius: 24px; } }
+</style>
+</head>
+<body>
+<div class="fondo"></div>
+<div class="bandera"><img src="assets/bandera.png" alt=""></div>
+<main class="publica">
+  <div class="logo-pub"><span class="placa"><img src="assets/logo.png" alt=""></span><span>Código Maestr<b>IA</b></span></div>
+  <div class="galeria">
+    <div>
+      <p class="paso-lbl">1 · Entrar</p>
+      <form class="caja glass" onsubmit="return false">
+        <h1>Entra en Código Maestria</h1>
+        <p>Tus clases, tu nivel y tus Sistemas, donde los dejaste.</p>
+        <label class="campo">Email<input type="email" autocomplete="email" value="ana@ejemplo.com"></label>
+        <label class="campo">Contraseña<input type="password" autocomplete="current-password" value="contraseña"></label>
+        <button class="btn prin">Entrar →</button>
+        <div class="enlaces"><a href="#">¿Olvidaste tu contraseña?</a><a href="#">Solicitar acceso</a></div>
+        <a class="btn sec" href="planes.html">Ver los planes</a>
+      </form>
+    </div>
+
+    <div>
+      <p class="paso-lbl">2 · Solicitar acceso</p>
+      <form class="caja glass" onsubmit="return false">
+        <h1>Solicita tu acceso</h1>
+        <p>Te enviamos un código para comprobar tu email.</p>
+        <label class="campo">Nombre y apellido<input autocomplete="name" value="Ana García"></label>
+        <label class="campo">Email<input type="email" autocomplete="email" value="ana@ejemplo.com"></label>
+        <label class="campo">WhatsApp <small>(opcional)</small><input type="tel" autocomplete="tel" placeholder="+34 600 000 000"></label>
+        <button class="btn prin">Solicitar acceso →</button>
+      </form>
+    </div>
+
+    <div>
+      <p class="paso-lbl">3 · Código del email</p>
+      <form class="caja glass" onsubmit="return false">
+        <h1>Revisa tu email</h1>
+        <p>Escribe el código de 6 cifras que te enviamos a <b>ana@ejemplo.com</b>. Caduca en 15 minutos.</p>
+        <div class="codigo" aria-label="Código de 6 cifras">
+          <input class="lleno" value="4" inputmode="numeric" autocomplete="one-time-code"><input class="lleno" value="8" inputmode="numeric"><input class="lleno" value="1" inputmode="numeric"><input inputmode="numeric"><input inputmode="numeric"><input inputmode="numeric">
+        </div>
+        <button class="btn prin">Comprobar código →</button>
+        <div class="enlaces"><a href="#">Reenviar el código</a><span style="color:var(--muted);font-weight:500">Te quedan 5 intentos</span></div>
+      </form>
+    </div>
+
+    <div>
+      <p class="paso-lbl">4 · Solicitud enviada</p>
+      <div class="caja glass">
+        <span class="ok">✓</span>
+        <h1>Recibimos tu solicitud</h1>
+        <p style="margin-top:0">Te escribimos al email cuando esté aprobada.</p>
+      </div>
+    </div>
+
+    <div>
+      <p class="paso-lbl">5 · Crear contraseña (del email de acceso)</p>
+      <form class="caja glass" onsubmit="return false">
+        <h1>Bienvenida, Ana. Crea tu contraseña</h1>
+        <label class="campo">Contraseña nueva<input type="password" autocomplete="new-password" value="contraseña-larga"></label>
+        <label class="campo">Repítela<input type="password" autocomplete="new-password" value="contraseña-larga"></label>
+        <div class="reglas"><span class="si">✓ Mínimo 8 caracteres</span><span class="si">✓ Las dos coinciden</span></div>
+        <button class="btn prin">Crear contraseña y entrar →</button>
+      </form>
+    </div>
+
+    <div>
+      <p class="paso-lbl">6 · Recuperar contraseña</p>
+      <form class="caja glass" onsubmit="return false">
+        <h1>Recupera tu contraseña</h1>
+        <p>Te enviamos un enlace para crear una nueva.</p>
+        <label class="campo">Email<input type="email" autocomplete="email" value="ana@ejemplo.com"></label>
+        <button class="btn prin">Enviar el enlace →</button>
+        <div class="enlaces"><a href="#">← Volver a entrar</a></div>
+      </form>
+    </div>
+  </div>
+  <p class="vacio-nota">Maqueta: en la app sale una tarjeta cada vez, centrada sobre el fondo de luces. Campos de 16 px para que el iPhone no haga zoom. Pie: «Código Maestria» · Términos · Privacidad.</p>
+</main>
+<script src="marca.js"></script>
+<script>iniciar('', { sinMenu: true });</script>
+</body>
+</html>

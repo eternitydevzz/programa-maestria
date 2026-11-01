@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ranking · Código Maestria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="marca.css">
+<style>
+/* Pantalla 11 (§7.10): Ranking en formato juego. Puntos de §12.3; niveles de §12.42. Alumnos de ejemplo. */
+.niveles-cnt { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 22px; }
+.nv { border-radius: 20px; padding: 16px; display: grid; justify-items: center; gap: 6px; text-align: center; }
+.nv b { font-size: 15px; }
+.nv span { font-size: 12.5px; color: var(--muted); }
+.nv.tu { border-color: rgba(164, 107, 255, .6); box-shadow: 0 0 0 3px rgba(164, 107, 255, .2); }
+.dos-col { display: grid; grid-template-columns: 1.6fr 1fr; gap: 14px; align-items: start; }
+.tabla .pos { width: 34px; font-weight: 700; color: var(--muted); }
+.tabla tr.yo td { background: rgba(0, 112, 248, .1); }
+.tabla .pts { text-align: right; font-weight: 700; }
+.tu-barra { display: grid; gap: 6px; font-size: 13px; color: var(--muted); }
+.tu-barra .barra { height: 10px; }
+.tu-barra .barra i { background: linear-gradient(90deg, rgb(106, 43, 217), rgb(164, 107, 255)); }
+.como { display: grid; gap: 8px; font-size: 14px; }
+.como div { display: flex; justify-content: space-between; padding: 8px 10px; border-radius: 10px; background: var(--glass); border: 1px solid var(--line); }
+.como b { color: var(--sky); }
+@media (max-width: 900px) { .dos-col { grid-template-columns: 1fr; } .niveles-cnt { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; } .nv { padding: 10px 4px; border-radius: 14px; } .nv b { font-size: 11px; } .nv span { font-size: 10.5px; } }
+@media (max-width: 560px) { .tabla .oc { display: none; } }
+</style>
+</head>
+<body>
+<div class="fondo"></div>
+<div class="bandera"><img src="assets/bandera.png" alt=""></div>
+<aside class="menu" id="menu" aria-label="Menú principal"></aside>
+<div class="velo-menu"></div>
+<div class="pagina">
+  <header class="cab glass" id="cab"></header>
+  <main>
+    <div class="tit"><div><span class="mono">Ranking</span><h1>Sube de nivel como en un juego</h1></div>
+      <div class="seg" role="group" aria-label="Periodo"><button aria-pressed="false">7 días</button><button aria-pressed="true">30 días</button><button aria-pressed="false">Siempre</button></div></div>
+    <section class="niveles-cnt" id="niveles"></section>
+    <div class="dos-col">
+      <div class="envoltura-tabla glass"><table class="tabla"><thead><tr><th>#</th><th>Alumno</th><th class="oc">Nivel</th><th style="text-align:right">Puntos</th></tr></thead><tbody id="filas"></tbody></table></div>
+      <div style="display:grid;gap:14px">
+        <article class="t glass"><span class="mono">Tú</span><h3>Maga · 1.420 puntos · puesto 4</h3>
+          <div class="tu-barra"><div class="barra"><i style="width:52.5%"></i></div><span id="falta"></span></div></article>
+        <article class="t glass"><span class="mono">Cómo se ganan los puntos</span>
+          <div class="como"><div>Clase completada<b>+10</b></div><div>Módulo completo<b>+50</b></div>
+            <div data-solo="completo">Entregable enviado<b>+20</b></div><div data-solo="completo">Entregable aprobado<b>+30</b></div><div data-solo="completo">Entrar a un directo<b>+20</b></div></div>
+          <p style="font-size:12.5px" id="req"></p></article>
+      </div>
+    </div>
+    <p class="vacio-nota">Alumnos y puntos de ejemplo. Insignias de game-icons.net (Lorc y Delapouite, CC BY 3.0).</p>
+  </main>
+</div>
+<script src="marca.js"></script>
+<script src="insignias.js"></script>
+<script>
+iniciar('ranking');
+const cuantos = { aprendiz: 18, explorador: 11, mago: 7, maestro: 2, gran_maestro: 0 };
+document.getElementById('niveles').innerHTML = NIVELES.map((n) =>
+  `<div class="nv glass ${n.clave === 'mago' ? 'tu' : ''}">${insignia(n.clave, 52)}<b>${n.m}</b><span>${cuantos[n.clave]} alumnos · ${fmt(n.puntos)}</span></div>`).join('');
+const F = [['Carla R.', 2140, 'maestro', 'f', '#0070f8'], ['Diego M.', 1980, 'maestro', 'm', '#20c997'], ['Marta L.', 1610, 'mago', 'f', '#ff9a3c'], ['Tú', 1420, 'mago', 'f', '#a46bff'], ['Jorge P.', 1300, 'mago', 'm', '#ff5fa2'], ['Lucía S.', 980, 'explorador', 'f', '#1aa486'], ['Andrés T.', 720, 'explorador', 'm', '#0057d8']];
+document.getElementById('filas').innerHTML = F.map(([n, p, nv, g, c], i) => {
+  const N = NIVELES.find((x) => x.clave === nv);
+  return `<tr class="${n === 'Tú' ? 'yo' : ''}"><td class="pos">${i + 1}</td><td><span class="nombre-av"><span class="mini" style="background:${c}">${n[0]}</span>${n}</span></td>
+    <td class="oc"><span class="nombre-av">${insignia(nv, 26)}${g === 'f' ? N.f : N.m}</span></td><td class="pts">${fmt(p)}</td></tr>`;
+}).join('');
+document.getElementById('falta').innerHTML = esClub() ? '1.420 / 1.800 · te faltan 380 puntos para Maestra y llevar 60 días (llevas 81 ✓)' : '1.420 / 1.800 · te faltan 380 puntos y 3 entregables aprobados para Maestra';
+document.getElementById('req').textContent = esClub() ? 'Maestro y Gran Maestro piden además 60 y 120 días desde tu alta.' : 'Maestro y Gran Maestro piden además 5 y 10 entregables aprobados.';
+</script>
+</body>
+</html>

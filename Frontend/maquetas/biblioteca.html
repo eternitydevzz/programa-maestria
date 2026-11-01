@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biblioteca · Código Maestria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="marca.css">
+<style>
+/* Pantalla 18 (§7.20): la Biblioteca copiada dentro de Programa (la ven los dos planes). Títulos y cifras reales de web/*.js
+   de la Biblioteca (30 oct); en la maqueta salen 3–4 de cada sección con «Ver todos (N)». */
+.buscador { max-width: 760px; margin: 0 auto 18px; display: grid; gap: 14px; }
+.buscador .buscar { max-width: none; display: flex; }
+.chips { justify-content: center; }
+.sec-b { margin-top: 56px; scroll-margin-top: 90px; }
+.cuatro { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.tres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.rec { border-radius: 20px; padding: 18px; display: grid; gap: 8px; align-content: start; }
+.rec h3 { font-size: 15px; line-height: 1.35; }
+.rec p { font-size: 13px; color: var(--muted); }
+.vid { border-radius: 20px; overflow: hidden; }
+.vid .img { position: relative; aspect-ratio: 16/9; background: #0b1a33; }
+.vid img { width: 100%; height: 100%; object-fit: cover; }
+.vid .play { position: absolute; left: 12px; bottom: 10px; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--blue); color: #fff; box-shadow: 0 0 20px var(--blue); }
+.vid .play svg { width: 14px; }
+.vid h3 { font-size: 14.5px; padding: 12px 14px 16px; }
+.ruta-b { border-radius: 20px; padding: 16px; display: flex; gap: 14px; align-items: center; }
+.ruta-b .ic { width: 44px; height: 44px; border-radius: 14px; flex: none; background: linear-gradient(135deg, rgb(var(--c)), rgba(var(--c), .55)); }
+.ruta-b h3 { font-size: 15px; }
+.ruta-b span { font-size: 12.5px; color: var(--muted); }
+.ruta-b .fl { margin-left: auto; color: var(--sky); }
+.ver-todos { display: block; text-align: center; margin-top: 12px; color: var(--sky); font-weight: 700; font-size: 14px; }
+.pack { border-radius: 20px; padding: 16px 18px; display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.pack b { font-size: 15px; }
+.pack span { font-size: 13px; color: var(--sky); font-weight: 600; }
+.lista-pack { display: grid; gap: 10px; }
+.mapa { border-radius: 22px; padding: 22px; display: grid; grid-template-columns: auto 1fr auto; gap: 18px; align-items: center; }
+.mapa .num { font-size: 52px; font-weight: 800; letter-spacing: -.04em; color: var(--sky); }
+@media (max-width: 1100px) { .cuatro { grid-template-columns: repeat(2, 1fr); } .tres { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .cuatro, .tres { grid-template-columns: 1fr; } .mapa { grid-template-columns: 1fr; } .chips { justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; margin-inline: -16px; padding-inline: 16px; } .chip { white-space: nowrap; }
+  .cuatro.vids { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: -16px; padding-inline: 16px; }
+  .cuatro.vids .vid { flex: 0 0 78%; scroll-snap-align: start; } }
+</style>
+</head>
+<body>
+<div class="fondo"></div>
+<div class="bandera"><img src="assets/bandera.png" alt=""></div>
+<aside class="menu" id="menu" aria-label="Menú principal"></aside>
+<div class="velo-menu"></div>
+<div class="pagina">
+  <header class="cab glass" id="cab"></header>
+  <main>
+    <div class="tit" style="justify-content:center;text-align:center"><div><span class="mono">Biblioteca · incluida en tu plan</span><h1>Todo lo que uso para vender Sistemas IA en USA</h1><p style="margin-inline:auto">Clases, guías, prompts, skills y MCP en un solo sitio.</p></div></div>
+    <div class="buscador"><div class="buscar">${''}</div><div class="chips" id="chips"></div></div>
+    <div id="secciones"></div>
+    <p class="vacio-nota">Copiado de la Biblioteca (sin enlaces a su web, §1). La sincronización automática queda para la Fase futura.</p>
+  </main>
+</div>
+<script src="marca.js"></script>
+<script>
+iniciar('biblioteca');
+document.querySelector('.buscador .buscar').innerHTML = icono('buscar') + '<span>Busca en toda la Biblioteca: guías, prompts, skills…</span><kbd>/</kbd>';
+const total = SECCIONES_BIBLIOTECA.reduce((s, x) => s + x[2], 0);
+document.getElementById('chips').innerHTML = `<button class="chip" aria-pressed="true">Todo <span>${fmt(total)}</span></button>` +
+  SECCIONES_BIBLIOTECA.map(([id, t, n]) => `<a class="chip" href="#${id}">${t} <span>${n}</span></a>`).join('');
+const play = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+const sec = (id, num, etq, h2, cuerpo, n) => `<section class="sec-b" id="${id}"><div class="tit"><div><span class="mono">${num} · ${etq}</span><h2>${h2}</h2></div></div>${cuerpo}${n ? `<a class="ver-todos" href="#">Ver todos (${n}) ↓</a>` : ''}</section>`;
+const rec = (items, cls = 'cuatro') => `<div class="${cls}">${items.map(([t, d]) => `<a class="rec glass tarjeta" href="#"><h3>${t}</h3>${d ? `<p>${d}</p>` : ''}</a>`).join('')}</div>`;
+const RUTAS = [['Empieza con IA', 6, '32, 201, 151'], ['Domina Claude', 8, '77, 163, 255'], ['Claude Code y agentes', 7, '164, 107, 255'], ['Contenido y vídeo con IA', 7, '255, 154, 60'], ['Vende IA a empresas', 7, '255, 95, 162']];
+const CLASES = [['5 sistemas IA para vender en USA', 'dHyIWdqZgqw'], ['Cómo dominar la IA en 1 hora', 'IbMPq0-BVuw'], ['Cómo crear tu Agencia IA en USA', 'LfltRzupJrQ'], ['Así vendo Sistemas IA en USA', 'UPa0uNzbH1s']];
+document.getElementById('secciones').innerHTML = [
+  sec('rutas', '01', 'Rutas de aprendizaje', 'Sigue un camino, de fácil a difícil',
+    `<div class="tres">${RUTAS.map(([t, n, c]) => `<a class="ruta-b glass tarjeta" href="#" style="--c:${c}"><span class="ic"></span><div><h3>${t}</h3><span>${n} pasos</span></div><span class="fl">▾</span></a>`).join('')}</div>`),
+  sec('clases', '02', 'Clases en vídeo', 'Empieza por aquí',
+    `<div class="cuatro vids">${CLASES.map(([t, id]) => `<a class="vid glass tarjeta" href="#"><div class="img"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt=""><span class="play">${play}</span></div><h3>${t}</h3></a>`).join('')}</div>`),
+  sec('guias', '03', 'Guías PDF', 'Guías paso a paso', rec([['Tu primer cliente en USA sin experiencia ni testimonios'], ['Cómo encontrar un mercado ganador para vender IA'], ['Cómo conseguir clientes en USA con IA: el plan de 30 días'], ['El stack de IA para conseguir y atender clientes en USA']]), 58),
+  sec('rapidas', '04', 'Guías rápidas', 'Lo justo para entenderlo', rec([['¿Qué es un asistente de IA y para qué sirve?'], ['¿La IA te va a quitar el trabajo?'], ['¿Es peligrosa la inteligencia artificial?'], ['Lo que nunca debes decirle a la IA']]), 313),
+  sec('prompts', '05', 'Prompts', '555 prompts en 116 packs',
+    `<div class="lista-pack">${[['Encuentra el dinero que tu negocio ya tiene', 4], ['Vende lo que ya no usas', 4], ['Qué dice un chat de cómo te tratan', 3]].map(([t, n]) => `<a class="pack glass" href="#"><b>${t}</b><span>Ver los ${n} prompts ▾</span></a>`).join('')}</div>`, 116),
+  sec('skills', '06', 'Skills y plugins', 'Dale superpoderes a Claude', rec([['Las skills oficiales de Anthropic'], ['Caveman: menos tokens, misma respuesta'], ['Skills oficiales de Remotion']], 'tres'), 66),
+  sec('mcp', '07', 'MCP', 'Conecta Claude con tus herramientas', rec([['Playwright MCP: Claude maneja el navegador'], ['n8n MCP: Claude arma tus flujos de n8n'], ['Supabase MCP: Claude habla con tu base de datos']], 'tres'), 19),
+  sec('herramientas', '08', 'Herramientas', 'Lo que uso cada semana', rec([['Orca: varios agentes trabajando a la vez'], ['Revisión de seguridad automática en GitHub'], ['whisper.cpp: transcribe audio en tu ordenador']], 'tres'), 66),
+  sec('posts', '09', 'De mis posts', 'Lo que publico, explicado entero', rec([['Claude lleva tu canal de YouTube: 11 skills gratis'], ['Claude lleva tu Instagram: la guía completa de las skills'], ['Claude lleva tu LinkedIn: 11 skills gratis']], 'tres'), 20),
+  sec('repos', '10', 'Mapa de repos', 'Herramientas open source para instalar y vender',
+    `<a class="mapa glass tarjeta" href="#"><span class="num">64</span><div><h3 style="font-size:19px">Mapa de oportunidades: 64 repos para instalar y vender</h3><p style="color:var(--muted);font-size:14px">Herramientas open source evaluadas por facilidad de instalación y de venta, con precios de setup y mensualidad.</p></div><span class="btn prin">Abrir el mapa →</span></a>`),
+].join('');
+</script>
+</body>
+</html>

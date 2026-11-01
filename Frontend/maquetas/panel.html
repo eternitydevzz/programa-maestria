@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel · Resumen · Código Maestria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="marca.css">
+<style>
+/* Pantalla 15 (§8.1): Panel → Resumen. Todas las cifras son de ejemplo (hoy no hay alumnos). */
+.negocio { --cols: 4; margin-bottom: 14px; }
+.cifra { border-radius: 20px; padding: 18px; display: grid; gap: 4px; }
+.cifra small { font-size: 12px; color: var(--muted); }
+.cifra .sube { color: #1aa486; font-weight: 700; }
+.cifra .baja { color: #c62828; font-weight: 700; }
+.alerta { border-color: rgba(255, 59, 92, .45); }
+.barras { display: grid; gap: 8px; }
+.barra-mod { display: grid; grid-template-columns: 52px 1fr 44px; gap: 10px; align-items: center; font-size: 12.5px; }
+.barra-mod .barra { height: 10px; }
+.barra-mod span:last-child { text-align: right; color: var(--muted); }
+.dos-col { display: grid; grid-template-columns: 1.3fr 1fr; gap: 14px; margin-top: 14px; align-items: start; }
+.lista-p { display: grid; gap: 8px; font-size: 13.5px; }
+.lista-p div { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 12px; background: var(--glass); border: 1px solid var(--line); }
+.lista-p .tipo { margin-left: auto; }
+@media (max-width: 1100px) { .negocio { --cols: 2; } .dos-col { grid-template-columns: 1fr; } }
+@media (max-width: 720px) { .negocio.rejilla { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+<div class="fondo"></div>
+<aside class="menu" id="menu" aria-label="Panel"></aside>
+<div class="velo-menu"></div>
+<div class="pagina">
+  <header class="cab glass" id="cab"></header>
+  <main>
+    <div class="tit"><div><span class="mono">Panel</span><h1>Resumen</h1></div><a class="btn sec" href="#">Exportar CSV</a></div>
+
+    <section class="rejilla negocio">
+      <div class="cifra glass"><span class="mono">MRR estimado</span><b>$2.256</b><small>48 del Club × $47 · <span class="sube">+12 %</span> frente al mes pasado</small></div>
+      <div class="cifra glass"><span class="mono">Altas · bajas del mes</span><b>14 · 3</b><small>Tasa de bajas <span class="baja">4,2 %</span></small></div>
+      <div class="cifra glass"><span class="mono">Cancelaciones programadas</span><b>$141</b><small>al mes dejarán de entrar (3 alumnos)</small></div>
+      <div class="cifra glass"><span class="mono">Con acceso</span><b>71</b><small>65 de pago · 6 gratis</small></div>
+    </section>
+    <section class="rejilla negocio">
+      <div class="cifra glass"><span class="mono">Alumnos por plan</span><b>48 · 23</b><small>Club · Completo</small></div>
+      <div class="cifra glass"><span class="mono">Activos 7 / 30 días</span><b>52 / 66</b><small>% medio del programa: 38 %</small></div>
+      <div class="cifra glass alerta"><span class="mono">Pagos fallidos hoy</span><b>2</b><small>se cortan mañana si no pagan</small></div>
+      <div class="cifra glass"><span class="mono">Completos que terminan en 30 días</span><b>4</b><small>avisos a los 15 y 7 días</small></div>
+      <div class="cifra glass"><span class="mono">Solicitudes nuevas</span><b>3</b><small>la más vieja, de hace 2 días</small></div>
+      <div class="cifra glass"><span class="mono">Entregables pendientes</span><b>4</b><small>de 3 alumnos</small></div>
+      <div class="cifra glass"><span class="mono">Maestro sin IA</span><b>61 %</b><small>objetivo: 90 % · últimos 30 días</small></div>
+      <div class="cifra glass"><span class="mono">Gasto de IA del mes</span><b>$38,40</b><small>Maestro, Generar, Simulador y pre-revisión</small></div>
+    </section>
+
+    <div class="dos-col">
+      <section class="t glass"><span class="mono">Avance por módulo</span><h3>¿Dónde se atascan?</h3><div class="barras" id="barras"></div></section>
+      <div style="display:grid;gap:14px">
+        <section class="t glass"><span class="mono">Últimos entregables</span>
+          <div class="lista-p"><div><span class="mini" style="background:#0070f8">C</span>Carla · M04 · Clase 5<span class="tipo naranja">Pendiente</span></div>
+            <div><span class="mini" style="background:#20c997">D</span>Diego · M07 · Clase 2<span class="tipo naranja">Pendiente</span></div>
+            <div><span class="mini" style="background:#a46bff">L</span>Luis · M06 · Clase 9<span class="tipo verde">Aprobado</span></div></div></section>
+        <section class="t glass"><span class="mono">Últimas solicitudes</span>
+          <div class="lista-p"><div><span class="mini" style="background:#ff9a3c">R</span>Rosa Méndez<span class="tipo">Nueva</span></div>
+            <div><span class="mini" style="background:#ff5fa2">P</span>Pablo Ruiz<span class="tipo">Nueva</span></div></div>
+          <a href="panel-alumnos.html?ver=solicitudes" style="color:var(--sky);font-weight:600;font-size:14px">Ver las 3 solicitudes →</a></section>
+      </div>
+    </div>
+    <p class="vacio-nota">Todas las cifras y los nombres son de ejemplo: hoy no hay alumnos activos.</p>
+  </main>
+</div>
+<script src="marca.js"></script>
+<script>
+iniciar('resumen', { panel: true });
+const M = [['M01', 92], ['M02', 81], ['M03', 74], ['M04', 63], ['M05', 51], ['M06', 44], ['M07', 30], ['M08', 27], ['M09', 19], ['M10', 12], ['M11', 8], ['M12', 41], ['M13', 5]];
+document.getElementById('barras').innerHTML = M.map(([m, p]) => `<div class="barra-mod"><span class="mono">${m}</span><div class="barra"><i style="width:${p}%"></i></div><span>${p} %</span></div>`).join('');
+</script>
+</body>
+</html>

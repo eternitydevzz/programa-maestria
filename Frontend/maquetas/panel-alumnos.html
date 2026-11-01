@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel · Alumnos · Código Maestria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="marca.css">
+<style>
+/* Pantalla 15 (§8.2 y §8.3): Solicitudes (?ver=solicitudes) y Alumnos con su ficha. Nombres y cifras de ejemplo. */
+.barra-acc { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+.barra-acc .buscar { display: flex; max-width: 300px; }
+.dos-col { display: grid; grid-template-columns: 1fr 360px; gap: 14px; align-items: start; }
+.ficha { border-radius: 22px; padding: 20px; display: grid; gap: 14px; position: sticky; top: 90px; }
+.ficha .cara { display: flex; gap: 12px; align-items: center; }
+.ficha .cara .mini { width: 48px; height: 48px; font-size: 18px; }
+.ficha dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; font-size: 13.5px; }
+.ficha dt { color: var(--muted); }
+.ficha dd { text-align: right; font-weight: 600; }
+.acciones { display: flex; flex-wrap: wrap; gap: 6px; }
+.acciones .btn { padding: 7px 12px; font-size: 12.5px; }
+.tabla td.num { text-align: right; }
+.aprobar { border-radius: 18px; padding: 16px; display: grid; grid-template-columns: 1fr 1fr auto; gap: 12px; align-items: end; margin-top: 14px; }
+@media (max-width: 1100px) { .dos-col { grid-template-columns: 1fr; } .ficha { position: static; } }
+@media (max-width: 720px) { .aprobar { grid-template-columns: 1fr; } .tabla .oc { display: none; } .barra-acc .buscar { display: flex; } }
+</style>
+</head>
+<body>
+<div class="fondo"></div>
+<aside class="menu" id="menu" aria-label="Panel"></aside>
+<div class="velo-menu"></div>
+<div class="pagina">
+  <header class="cab glass" id="cab"></header>
+  <main id="contenido"></main>
+</div>
+<script src="marca.js"></script>
+<script>
+const ver = new URLSearchParams(location.search).get('ver') === 'solicitudes' ? 'solicitudes' : 'alumnos';
+const main = document.getElementById('contenido');
+const tipo = (t, c) => `<span class="tipo ${c || ''}">${t}</span>`;
+
+if (ver === 'solicitudes') {
+  const S = [['Rosa Méndez', 'rosa@ejemplo.com', '+52 55 0000 0000', 'hace 2 días'], ['Pablo Ruiz', 'pablo@ejemplo.com', '—', 'ayer'], ['Elena Vidal', 'elena@ejemplo.com', '+34 600 000 001', 'hoy']];
+  main.innerHTML = `
+    <div class="tit"><div><span class="mono">Panel</span><h1>Solicitudes</h1><p>Las más viejas primero. El rol no se elige aquí: solo en Equipo.</p></div></div>
+    <div class="barra-acc"><button class="btn prin">Aprobar seleccionados (2)</button><button class="btn sec">Rechazar</button></div>
+    <div class="envoltura-tabla glass"><table class="tabla"><thead><tr><th></th><th>Nombre</th><th class="oc">Email</th><th class="oc">WhatsApp</th><th>Enviada</th><th>Email verificado</th></tr></thead>
+    <tbody>${S.map(([n, e, w, f], i) => `<tr><td><input type="checkbox" ${i < 2 ? 'checked' : ''}></td><td><span class="nombre-av"><span class="mini" style="background:${['#ff9a3c', '#ff5fa2', '#20c997'][i]}">${n[0]}</span>${n}</span></td><td class="oc">${e}</td><td class="oc">${w}</td><td>${f}</td><td>${tipo('Sí ✓', 'verde')}</td></tr>`).join('')}</tbody></table></div>
+    <form class="aprobar glass" onsubmit="return false">
+      <label class="campo">Plan<select><option>Club Código Maestria</option><option>Programa completo</option></select></label>
+      <label class="campo">Fecha de fin <small>(vacío = mientras pague)</small><input type="date"></label>
+      <button class="btn prin">Aprobar y enviar el acceso →</button>
+    </form>
+    <p class="vacio-nota">Al aprobar: se crea la cuenta, le llega el email para crear su contraseña y, si toca, el evento a GHL. Datos de ejemplo.</p>`;
+  iniciar('solicitudes', { panel: true });
+} else {
+  const A = [
+    ['Ana García', 'Club', 'Stripe', 12, 65, 'hoy', 1420, 'Maga', ['Activo', 'verde'], '—', '#a46bff'],
+    ['Luis Herrera', 'Completo', 'Stripe · 3 plazos', 12, 52, 'ayer', 1610, 'Mago', ['Activo', 'verde'], '2 may', '#0070f8'],
+    ['Carla Ríos', 'Completo', 'Solicitud', 20, 88, 'hoy', 2140, 'Maestra', ['Activo', 'verde'], '18 mar', '#20c997'],
+    ['Jorge Pinto', 'Club', 'Stripe', 9, 40, 'hace 3 días', 1300, 'Mago', ['Pago fallido', 'rojo'], '—', '#ff5fa2'],
+    ['Marta León', 'Club', 'Alta a mano', 15, 70, 'hace 6 días', 1610, 'Maga', ['Cancela al final', 'naranja'], '23 feb', '#ff9a3c'],
+    ['Andrés Toro', 'Club', 'Acceso gratis', 4, 22, 'hace 9 días', 720, 'Explorador', ['Gratis', 'morado'], 'para siempre', '#0057d8'],
+  ];
+  main.innerHTML = `
+    <div class="tit"><div><span class="mono">Panel</span><h1>Alumnos</h1></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sec">Dar acceso gratis</button><button class="btn prin">Alta a mano</button></div></div>
+    <div class="barra-acc"><div class="buscar">${icono('buscar')}<span>Buscar alumno</span></div>
+      <div class="chips"><button class="chip" aria-pressed="true">Todos <span>71</span></button><button class="chip">Club <span>48</span></button><button class="chip">Completo <span>23</span></button><button class="chip">Pago fallido <span>2</span></button><button class="chip">Cancelan <span>3</span></button><button class="chip">Gratis <span>6</span></button><button class="chip">Sin acceso <span>9</span></button></div>
+      <button class="btn sec" style="margin-left:auto">CSV</button></div>
+    <div class="dos-col">
+      <div class="envoltura-tabla glass"><table class="tabla"><thead><tr><th>Alumno</th><th>Plan</th><th class="oc">Origen</th><th class="oc">Semana</th><th class="oc">%</th><th class="oc">Último acceso</th><th class="oc">Puntos</th><th class="oc">Nivel</th><th>Estado</th><th class="oc">Fin de acceso</th></tr></thead>
+      <tbody>${A.map(([n, p, o, s, pc, u, pts, nv, [e, c], fin, col], i) => `<tr style="${i === 0 ? 'background:rgba(0,112,248,.08)' : ''}"><td><span class="nombre-av"><span class="mini" style="background:${col}">${n[0]}</span>${n}</span></td><td>${p}</td><td class="oc">${o}</td><td class="oc num">${s}</td><td class="oc num">${pc} %</td><td class="oc">${u}</td><td class="oc num">${fmt(pts)}</td><td class="oc">${nv}</td><td>${tipo(e, c)}</td><td class="oc">${fin}</td></tr>`).join('')}</tbody></table></div>
+      <aside class="ficha glass">
+        <div class="cara"><span class="mini" style="background:#a46bff">A</span><div><b>Ana García</b><p style="font-size:13px;color:var(--muted)">ana@ejemplo.com</p></div></div>
+        <dl><dt>Plan</dt><dd>Club · $47/mes</dd><dt>Alta</dt><dd>2 nov · semana 12</dd><dt>Avance</dt><dd>112 de 172 clases</dd><dt>Puntos</dt><dd>1.420 · Maga</dd>
+          <dt>Maestro (30 días)</dt><dd>41 preguntas · 18 con IA</dd><dt>Último pago</dt><dd>2 ene · $47 ✓</dd><dt>Stripe</dt><dd><a href="#" style="color:var(--sky)">Ver cliente →</a></dd></dl>
+        <span class="mono">Acciones</span>
+        <div class="acciones"><button class="btn sec">Pausar</button><button class="btn sec">Reenviar acceso</button><button class="btn sec">Cambiar plan</button><button class="btn sec">Cambiar fecha de fin</button><button class="btn sec">Cambiar fecha de alta</button><button class="btn sec">Emitir certificado</button><button class="btn sec" style="color:#c62828">Dar de baja</button></div>
+        <p style="font-size:12px;color:var(--muted)">Cambiar el plan aquí no toca Stripe: si tiene suscripción activa, avisa «Cancélala en Stripe».</p>
+      </aside>
+    </div>
+    <p class="vacio-nota">Nombres, cifras y fechas de ejemplo. El editor no ve emails ni WhatsApp (decisión 59).</p>`;
+  iniciar('alumnos', { panel: true });
+}
+</script>
+</body>
+</html>

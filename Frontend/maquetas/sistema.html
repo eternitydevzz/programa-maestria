@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard de Ventas · Código Maestria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="marca.css">
+<style>
+/* Pantalla 7 (§7.7): guía de un sistema. Textos reales de data/guias/dashboard-ventas.json de la demo. */
+.cabeza { border-radius: 22px; padding: 26px; display: grid; gap: 12px; margin-bottom: 22px; }
+.cabeza h1 { font-size: clamp(30px, 3.6vw, 44px); letter-spacing: -.03em; line-height: 1.05; }
+.cabeza p { color: var(--lectura); font-size: 16.5px; line-height: 1.7; max-width: 760px; }
+.cabeza .acciones { display: flex; gap: 10px; flex-wrap: wrap; }
+.dos { display: grid; grid-template-columns: 220px 1fr; gap: 22px; align-items: start; }
+.indice { position: sticky; top: 90px; border-radius: 18px; padding: 14px; display: grid; gap: 2px; font-size: 13.5px; }
+.indice a { padding: 6px 10px; border-radius: 10px; color: var(--muted); }
+.indice a.si { background: rgba(0, 112, 248, .12); color: var(--glow); font-weight: 600; }
+.bloque { border-radius: 22px; padding: 22px; display: grid; gap: 14px; margin-bottom: 18px; }
+.bloque h2 { font-size: 22px; letter-spacing: -.02em; }
+.usos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.uso { border-radius: 16px; padding: 14px; border: 1px solid var(--line); background: var(--glass); display: grid; gap: 4px; }
+.uso b { font-size: 14.5px; }
+.uso span { font-size: 13px; color: var(--muted); }
+.paso-g { border: 1px solid var(--line); border-radius: 18px; padding: 16px; display: grid; gap: 10px; background: var(--glass); }
+.paso-g header { display: flex; gap: 12px; align-items: center; }
+.paso-g header b { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; background: rgba(0, 112, 248, .14); color: var(--glow); flex: none; }
+.paso-g header h3 { font-size: 16px; }
+.paso-g p { font-size: 14px; color: var(--muted); }
+.paso-g .tu { font-size: 13.5px; padding: 10px 12px; border-radius: 12px; background: rgba(255, 200, 60, .14); color: var(--hueco-tx); }
+.paso-g.cerrado { padding: 12px 16px; }
+.aviso-g { font-size: 14px; padding: 12px 14px; border-radius: 14px; border-left: 3px solid #ff3b5c; background: rgba(255, 59, 92, .06); }
+@media (max-width: 1023px) { .dos { grid-template-columns: 1fr; } .indice { display: none; } }
+@media (max-width: 720px) { .usos { grid-template-columns: 1fr; } .cabeza, .bloque { padding: 18px; border-radius: 18px; } .cabeza .acciones .btn { flex: 1; } }
+</style>
+</head>
+<body>
+<div class="fondo"></div>
+<div class="bandera"><img src="assets/bandera.png" alt=""></div>
+<aside class="menu" id="menu" aria-label="Menú principal"></aside>
+<div class="velo-menu"></div>
+<div class="pagina">
+  <header class="cab glass" id="cab"></header>
+  <main>
+    <a href="sistemas.html" style="color:var(--sky);font-weight:600;font-size:14px">← Volver a Sistemas</a>
+    <section class="cabeza glass" style="margin-top:14px">
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="tipo">Intermedio</span><span class="tipo gris">Web · Supabase + Vercel</span><span class="tipo gris">⏱ 45–60 min</span></div>
+      <h1>Dashboard de Ventas</h1>
+      <p>Un panel para dirigir la parte comercial de tu negocio: CRM con pipelines, equipo de callers y closers, reparto de leads, ventas, comisiones y pagos. Opcional: análisis de llamadas con IA y conexión con GoHighLevel.</p>
+      <div class="acciones"><a class="btn prin" href="#">Abrir el repo en GitHub →</a><a class="btn sec" href="classroom.html">Ver su clase en Maestria Systems</a></div>
+    </section>
+
+    <div class="dos">
+      <nav class="indice glass" aria-label="Índice"><a class="si" href="#que">Qué es</a><a href="#necesitas">Qué necesitas</a><a href="#pasos">Pasos (10)</a><a href="#seguridad">Seguridad</a><a href="#errores">Si algo falla</a><a href="#adaptar">Adaptarlo a tu cliente</a></nav>
+      <div>
+        <section class="bloque glass" id="que"><span class="mono">01 · Qué es</span><h2>Para qué lo vas a usar</h2>
+          <div class="usos">
+            <div class="uso"><span class="mono">CRM</span><b>Todos tus leads en un sitio</b><span>Pipelines con columnas, como en GoHighLevel. Subes tus leads con un CSV y no se duplican.</span></div>
+            <div class="uso"><span class="mono">Equipo</span><b>Callers y closers</b><span>Cada uno con su rol, su horario, sus leads y su reporte de fin de día.</span></div>
+            <div class="uso"><span class="mono">Finanzas</span><b>Ventas, comisiones y pagos</b><span>Comisiones por tramos, pagos pendientes de las ventas en cuotas y liquidaciones.</span></div>
+            <div class="uso"><span class="mono">IA</span><b>Análisis de llamadas (opcional)</b><span>Claude analiza las llamadas de tu equipo.</span></div>
+          </div></section>
+
+        <section class="bloque glass" id="necesitas"><span class="mono">02 · Qué necesitas</span><h2>Antes de empezar</h2>
+          <div class="usos">
+            <div class="uso"><b>Claude Code</b><span>Con un plan Pro o superior de Claude. Es donde vas a pegar los prompts.</span></div>
+            <div class="uso"><b>Alrededor de una hora</b><span>Puedes parar cuando quieras: hay un prompt para retomar donde lo dejaste.</span></div>
+            <div class="uso"><b>3 cuentas gratuitas</b><span>GitHub, Supabase y Vercel. La IA es opcional y se paga por uso.</span></div>
+            <div class="uso"><b>Los datos de tu negocio</b><span>Su nombre, qué vendes y quién hay en tu equipo.</span></div>
+          </div></section>
+
+        <section class="bloque glass" id="pasos"><span class="mono">03 · Pasos</span><h2>Instálalo pegando prompts en Claude Code</h2>
+          <div class="paso-g"><header><b>1</b><h3>Descarga el sistema</h3></header>
+            <p>Claude baja el código desde el repo a tu computadora y deja todo preparado para configurarlo.</p>
+            <div class="prompt">Quiero instalar el sistema Dashboard de Ventas. Crea una carpeta llamada sistemas-maestria en mi Escritorio (si no existe) y descarga dentro el repositorio del sistema. Después instala sus dependencias con npm install y crea el archivo .env.local copiando .env.example. Cuando termines, explícame en 3 frases sencillas qué has hecho.<button>Copiar</button></div>
+            <p><b>Qué verás:</b> en tu Escritorio aparece la carpeta sistemas-maestria y Claude te resume lo que hizo.</p></div>
+          <div class="paso-g"><header><b>2</b><h3>Crea tus cuentas</h3></header>
+            <p>El sistema usa 3 servicios gratuitos: GitHub guarda el código, Supabase guarda los datos y Vercel lo pone en internet.</p>
+            <div class="tu">Tú: crea cada cuenta tú mismo y escribe «listo» en Claude cuando termines. Tus contraseñas las pones siempre tú.</div></div>
+          <div id="resto"></div></section>
+
+        <section class="bloque glass" id="seguridad"><span class="mono">04 · Seguridad</span><h2>Lo que no puedes olvidar</h2>
+          <div class="aviso-g"><b>La Secret key de Supabase da acceso a todo:</b> nunca la compartas ni la subas a GitHub.</div>
+          <div class="aviso-g"><b>Cierra el registro libre de Supabase.</b> Así solo entra en tu panel quien tú crees.</div></section>
+
+        <section class="bloque glass" id="errores"><span class="mono">05 · Si algo falla</span><h2>Pégale el error a Claude</h2>
+          <div class="prompt">Me ha salido este error mientras instalaba Dashboard de Ventas: <span class="hueco">[PEGA AQUÍ EL ERROR]</span>. Revisa el código del sistema, mi archivo .env.local y, si ya está publicado, los logs de Vercel. Explícame en una frase qué pasa y arréglalo.<button>Copiar</button></div></section>
+
+        <section class="bloque glass" id="adaptar"><span class="mono">06 · Adaptarlo a tu cliente</span><h2>Qué cambiar para venderlo</h2>
+          <p style="color:var(--muted)">Texto de ejemplo: nombre y logo del cliente, sus productos y su equipo (el texto real sale de la guía del sistema).</p></section>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="marca.js"></script>
+<script>
+iniciar('sistemas');
+const resto = ['Crea la base de datos', 'Crea tu clave de cifrado', 'Prepara el panel para tu negocio', 'Crea tu usuario y el de tu equipo', 'Guárdalo en tu GitHub', 'Publícalo en internet', 'Emails de avisos (opcional)', 'Conecta GoHighLevel (opcional)'];
+document.getElementById('resto').innerHTML = resto.map((t, i) => `<div class="paso-g cerrado" style="margin-top:10px"><header><b>${i + 3}</b><h3>${t}</h3><span style="margin-left:auto;color:var(--muted)">▾</span></header></div>`).join('');
+if (esClub()) abrirPopup('Dashboard de Ventas');
+</script>
+</body>
+</html>

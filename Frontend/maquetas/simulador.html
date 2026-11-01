@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador de ventas · Código Maestria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="marca.css">
+<style>
+/* Pantalla 10 (§7.18): Simulador de ventas, copiado de system. Solo programa completo, 5 llamadas al día.
+   Los 4 escenarios son los de system (negocio y ciudad); la dificultad de cada uno no la apunté: aquí es de ejemplo. */
+.escenario { border-radius: 20px; padding: 18px; display: grid; gap: 8px; border: 1px solid var(--line); background: var(--glass); cursor: pointer; text-align: left; color: var(--ink); }
+.escenario[aria-pressed="true"] { border-color: var(--sky); background: rgba(0, 112, 248, .1); box-shadow: 0 0 0 3px rgba(77, 163, 255, .2); }
+.escenario h3 { font-size: 16px; }
+.escenario .tipo { justify-self: start; }
+.escenario p { font-size: 13px; color: var(--muted); }
+.objetivos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.paso-sim { display: grid; gap: 14px; margin-bottom: 28px; }
+.paso-sim > h2 { font-size: 20px; letter-spacing: -.015em; }
+.empezar { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.empezar span { color: var(--muted); font-size: 13.5px; }
+.hist { display: grid; gap: 10px; }
+.fila-h { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; border: 1px solid var(--line); background: var(--glass); font-size: 14px; flex-wrap: wrap; }
+.fila-h b { font-size: 20px; letter-spacing: -.03em; color: var(--sky); margin-left: auto; }
+@media (max-width: 720px) { .objetivos { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="fondo"></div>
+<div class="bandera"><img src="assets/bandera.png" alt=""></div>
+<aside class="menu" id="menu" aria-label="Menú principal"></aside>
+<div class="velo-menu"></div>
+<div class="pagina">
+  <header class="cab glass" id="cab"></header>
+  <main>
+    <div class="tit"><div><span class="mono">Herramientas IA</span><h1>Simulador de ventas</h1>
+      <p>Practica diagnóstico y cierre en inglés con un dueño de negocio de EE. UU. simulado. Al terminar, te llega una evaluación con mejoras concretas.</p></div></div>
+
+    <section class="bloqueada glass" data-solo="club">
+      <span class="cand-gr" id="cand"></span>
+      <h2>El Simulador está en el programa completo</h2>
+      <p>5 llamadas al día con dueños de negocio de EE. UU. simulados, y una evaluación en español después de cada una.</p>
+      <button class="btn prin" onclick="abrirPopup('El Simulador de ventas')">Ver el programa completo →</button>
+    </section>
+
+    <div data-solo="completo">
+      <section class="paso-sim">
+        <span class="mono">1 · Escenario</span><h2>¿Con quién practicas hoy?</h2>
+        <div class="rejilla fija" style="--cols:4" id="esc"></div>
+      </section>
+      <section class="paso-sim">
+        <span class="mono">2 · Objetivo</span><h2>¿Qué tipo de llamada?</h2>
+        <div class="objetivos">
+          <button class="escenario" aria-pressed="true"><h3>Llamada de diagnóstico</h3><p>Descubre dónde pierde ventas y si le encaja un sistema.</p></button>
+          <button class="escenario" aria-pressed="false"><h3>Llamada de cierre</h3><p>Presenta la propuesta, responde objeciones y cierra.</p></button>
+        </div>
+        <div class="empezar"><button class="btn prin">Empezar llamada →</button><span>Te quedan <b>3 de 5</b> llamadas hoy · la llamada es en inglés y la evaluación en español</span></div>
+      </section>
+      <section class="paso-sim">
+        <span class="mono">Tu historial</span><h2>Llamadas anteriores</h2>
+        <div class="hist">
+          <div class="fila-h"><span class="tipo">Diagnóstico</span>Clínica dental · Miami<span style="color:var(--muted)">hoy, 11:20</span><b>7/10</b><a href="#" style="color:var(--sky);font-weight:600">Ver evaluación →</a></div>
+          <div class="fila-h"><span class="tipo morado">Cierre</span>Inmobiliaria · Houston<span style="color:var(--muted)">hoy, 9:05</span><b>5/10</b><a href="#" style="color:var(--sky);font-weight:600">Ver evaluación →</a></div>
+        </div>
+      </section>
+    </div>
+    <p class="vacio-nota">Datos de ejemplo: dificultad de cada escenario, notas e historial. Vacío: «Todavía no has hecho ninguna llamada».</p>
+  </main>
+</div>
+<script src="marca.js"></script>
+<script>
+iniciar('simulador');
+document.getElementById('cand').innerHTML = icono('candado');
+const E = [['Clínica dental', 'Miami', 'Fácil', 'verde'], ['Inmobiliaria', 'Houston', 'Media', ''], ['Skincare online', 'Tienda en internet', 'Media', ''], ['Agencia de marketing', 'EE. UU.', 'Difícil', 'naranja']];
+document.getElementById('esc').innerHTML = E.map(([n, c, d, col], i) =>
+  `<button class="escenario" aria-pressed="${i === 0}"><span class="tipo ${col}">${d}</span><h3>${n}</h3><p>${c}</p></button>`).join('');
+</script>
+</body>
+</html>
