@@ -129,5 +129,19 @@ select pg_temp.ok((select proconfig from pg_proc where oid = 'public.custom_acce
 select pg_temp.ok((public.custom_access_token_hook(jsonb_build_object('user_id', '00000000-0000-0000-0000-00000000000d', 'claims', '{}'::jsonb)) #>> '{claims,user_role}') = 'editor',
   'el hook sigue poniendo el rol en el JWT');
 
+-- Cambiar el email (Cristian, 1 nov): cuando Auth confirma el email nuevo, perfiles lo copia y quita email_rebota
+select pg_temp.yo_mismo();
+update public.perfiles set email_rebota = true where id = '00000000-0000-0000-0000-00000000000a';
+update auth.users set email = 'club-nuevo@test.dev' where id = '00000000-0000-0000-0000-00000000000a';
+select pg_temp.ok((select email = 'club-nuevo@test.dev' and not email_rebota from public.perfiles where id = '00000000-0000-0000-0000-00000000000a'),
+  'al confirmar el email nuevo en Auth, perfiles lo copia y quita la marca de rebote');
+update public.perfiles set email_rebota = true where id = '00000000-0000-0000-0000-00000000000a';
+update auth.users set last_sign_in_at = now() where id = '00000000-0000-0000-0000-00000000000a';
+select pg_temp.ok((select email_rebota from public.perfiles where id = '00000000-0000-0000-0000-00000000000a'),
+  'otros cambios en Auth (entrar) NO quitan la marca de rebote');
+select pg_temp.como('00000000-0000-0000-0000-00000000000a');
+select pg_temp.falla($$update public.perfiles set email = 'otro@test.dev' where id = '00000000-0000-0000-0000-00000000000a'$$, 'el alumno sigue sin poder cambiar perfiles.email a mano');
+select pg_temp.yo_mismo();
+
 select 'RLS seguridad (L3 y L4): ' || count(*) || ' comprobaciones OK' from resultados;
 rollback;

@@ -14,6 +14,8 @@ export const whatsapp = z
 
 export const nombre = z.string().trim().min(2, "Escribe tu nombre y apellido").max(80, "El nombre es demasiado largo");
 export const email = z.string().trim().toLowerCase().pipe(z.email("Escribe un email válido")).pipe(z.string().max(200));
+// Perfil → cambiar el email: válido y distinto del que ya tiene
+export const emailNuevo = (actual: string) => email.refine((e) => e !== actual.trim().toLowerCase(), "Ese ya es tu email.");
 export const codigo6 = z.string().trim().regex(/^\d{6}$/, "El código tiene 6 cifras");
 export const clave = z.string().min(10, "La contraseña necesita al menos 10 caracteres").max(200);
 
