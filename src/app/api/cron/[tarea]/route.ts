@@ -1,8 +1,9 @@
 // Crons de Vercel (plan técnico §8.2), protegidos con CRON_SECRET (Vercel lo manda en «Authorization: Bearer …»).
 // Fase 1B: «emails» (cola) y «accesos» (impagos y fechas de fin). Fase 4: «drip» (módulo nuevo abierto). Fase 5:
 // avisos de fin de acceso (14, 15, 18 y 23) dentro de «accesos», e «inactivos» (13).
-// Cada uno guarda su última ejecución en ajustes.crons.
+// Fase C: «ghl» (cola eventos_ghl → webhook). Cada uno guarda su última ejecución en ajustes.crons.
 import { timingSafeEqual } from "node:crypto";
+import { enviarPendientesGHL } from "@/lib/ghl/enviar";
 import { enviarPendientes } from "@/lib/correo/enviar";
 import { encolarEmail } from "@/lib/correo/enviar";
 import { avisosAntesDelFin, avisosDelCorte, avisosDirectos, inactivos } from "@/lib/correo/avisos";
@@ -73,7 +74,7 @@ async function limpieza() {
   return data as { limites: number; solicitudes: number };
 }
 
-const TAREAS: Record<string, () => Promise<unknown>> = { emails: enviarPendientes, accesos, drip, inactivos: () => inactivos(), directos: () => avisosDirectos(), niveles, limpieza };
+const TAREAS: Record<string, () => Promise<unknown>> = { emails: enviarPendientes, accesos, drip, inactivos: () => inactivos(), directos: () => avisosDirectos(), niveles, limpieza, ghl: enviarPendientesGHL };
 
 export async function GET(req: Request, ctx: RouteContext<"/api/cron/[tarea]">): Promise<Response> {
   if (!autorizado(req)) return new Response("No autorizado", { status: 401 });

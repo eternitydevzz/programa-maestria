@@ -203,6 +203,20 @@ select pg_temp.ok(exists (select 1 from public.eventos_ghl where tipo = 'modulo_
 select pg_temp.ok(not exists (select 1 from public.eventos_ghl where tipo = 'modulo_terminado' and datos ->> 'email' = 'club@test.dev'),
   'una cuenta de prueba NO encola eventos de GHL');
 
+-- Cola de GHL: cambios de acceso (migración 202611010005) solo de cuentas reales y solo pago fallido, pausado y baja
+update public.perfiles set estado = 'aviso_impago' where id = '00000000-0000-0000-0000-000000000021';
+update public.perfiles set estado = 'pausado' where id = '00000000-0000-0000-0000-000000000021';
+update public.perfiles set estado = 'activo' where id = '00000000-0000-0000-0000-000000000021';
+update public.perfiles set nombre = 'Real Ranking' where id = '00000000-0000-0000-0000-000000000021';
+update public.perfiles set estado = 'pausado' where id = '00000000-0000-0000-0000-00000000000a';
+update public.perfiles set estado = 'activo' where id = '00000000-0000-0000-0000-00000000000a';
+select pg_temp.ok((select array_agg(datos ->> 'estado' order by datos ->> 'estado') from public.eventos_ghl
+                    where tipo = 'acceso' and datos ->> 'email' = 'real-rls@ejemplo.com') = array['aviso_impago', 'pausado'],
+  'pago fallido y pausado encolan «acceso» para GHL; volver a activo o cambiar el nombre, no');
+select pg_temp.ok(not exists (select 1 from public.eventos_ghl where tipo = 'acceso' and datos ->> 'email' = 'club@test.dev'),
+  'una cuenta de prueba pausada NO encola «acceso»');
+select pg_temp.ok(not has_function_privilege('authenticated', 'public.ghl_cambio_acceso()', 'execute'), 'ghl_cambio_acceso: solo el servidor');
+
 -- Pedir que se borren mis datos -----------------------------------------------------------------------------
 select pg_temp.como('00000000-0000-0000-0000-00000000000a');
 insert into public.borrados_pedidos (alumno_id, motivo) values ('00000000-0000-0000-0000-00000000000a', 'Ya no lo uso');
