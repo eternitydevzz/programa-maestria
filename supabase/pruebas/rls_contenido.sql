@@ -133,8 +133,8 @@ select pg_temp.ok(public.consumir_mensaje_maestro() = 1, 'Maestro: el 1.º uso d
 select pg_temp.ok(public.consumir_mensaje_maestro() = 0, 'Maestro: el 2.º deja 0');
 select pg_temp.ok(public.consumir_mensaje_maestro() = -1, 'Maestro: el 3.º del día se rechaza (-1)');
 select pg_temp.ok((select usados from public.usos_maestro_hoy()) = 2, 'Maestro: el rechazado no cuenta (siguen 2 usados)');
--- Si Claude falla, el servidor devuelve el uso (solo el servidor: si no, el alumno se devolvería usos sin fin)
-select pg_temp.falla($$select public.devolver_mensaje_maestro('00000000-0000-0000-0000-00000000000a')$$, 'Maestro: un alumno no puede devolverse usos');
+-- Si Claude falla, el servidor devuelve el uso. Que el alumno no pueda llamarla se mira en rls_seguridad.sql con
+-- has_function_privilege: llamarla por SQL sin permiso tumba el Postgres de la imagen local (archivo §, 1415).
 select pg_temp.yo_mismo();
 select public.devolver_mensaje_maestro('00000000-0000-0000-0000-00000000000a');
 select pg_temp.como('00000000-0000-0000-0000-00000000000a');
