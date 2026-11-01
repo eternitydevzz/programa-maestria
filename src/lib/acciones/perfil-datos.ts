@@ -11,6 +11,7 @@ import { clienteAdmin } from "@/lib/supabase/admin";
 import { clienteServidor } from "@/lib/supabase/servidor";
 import { entorno } from "@/lib/entorno";
 import { clave, emailNuevo, fallo, nombre, whatsapp, type Resultado } from "@/lib/validacion";
+import { mensajeErrorClave } from "@/lib/acceso/mensaje-clave";
 
 const esquemaDatos = z.object({ nombre, whatsapp });
 
@@ -37,6 +38,7 @@ export async function cambiarClave(_previo: Resultado | null, form: FormData): P
   if (!d.success) return fallo("datos", d.error.issues[0]?.message ?? "Revisa la contraseña.");
   const supabase = await clienteServidor();
   const { error } = await supabase.auth.updateUser({ password: d.data.clave });
+  if (error?.code === "weak_password") return fallo("debil", mensajeErrorClave(error)); // filtrada o demasiado fácil (HaveIBeenPwned)
   if (error) return fallo(error.code === "same_password" ? "misma" : "error", error.code === "same_password" ? "Esa ya es tu contraseña: elige otra." : "No hemos podido cambiar tu contraseña. Inténtalo de nuevo.");
   return { ok: true, datos: undefined };
 }

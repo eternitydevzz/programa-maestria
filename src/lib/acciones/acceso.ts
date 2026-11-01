@@ -5,6 +5,7 @@ import { createHash, randomUUID } from "node:crypto";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod";
+import { mensajeErrorClave } from "@/lib/acceso/mensaje-clave";
 import { CADUCA_MIN, MAX_INTENTOS, codigoCorrecto, generarCodigo, hashCodigo } from "@/lib/codigos";
 import { encolarEmail } from "@/lib/correo/enviar";
 import { entorno } from "@/lib/entorno";
@@ -163,7 +164,7 @@ export async function crearClave(_: unknown, form: FormData): Promise<Resultado>
   const { data: auth } = await supabase.auth.getUser();
   if (!auth.user) return fallo("sin_sesion", "El enlace ha caducado. Pide uno nuevo desde «Recuperar contraseña».");
   const { error } = await supabase.auth.updateUser({ password: datos.data.clave });
-  if (error) return fallo("error", error.message.includes("different") ? "Usa una contraseña distinta de la anterior." : "No hemos podido guardar la contraseña. Inténtalo de nuevo.");
+  if (error) return fallo("error", mensajeErrorClave(error));
   // Email 7 (bienvenida): solo la primera vez; la clave única evita repetirlo si recupera la contraseña después
   const { data: p } = await supabase.from("perfiles").select("nombre, email, plan, rol").eq("id", auth.user.id).maybeSingle();
   if (p?.rol === "alumno" && p.plan) {
