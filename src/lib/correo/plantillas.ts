@@ -2,6 +2,7 @@
 // Español neutro, tuteo, «IA», sin cursiva. Los textos se editan en Panel → Ajustes → Emails (Fase 5): asunto, título,
 // texto y botón; el enlace del botón y los bloques propios (el código, el feedback…) se quedan. Ver componer().
 import "server-only";
+import { CID_LOGO } from "./logo";
 
 export type Email = { asunto: string; html: string; texto: string };
 // Lo que se edita en Ajustes. {nombre} y el resto de datos del email se sustituyen al enviar
@@ -12,11 +13,9 @@ let editado: Textos | null = null;
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
-// El logo sale del bucket público «marca» de Supabase (migración 202611010001): academy está protegida con el login de
-// Vercel hasta el lanzamiento y Gmail no podía descargarlo (1 nov). Sin SUPABASE_URL (tests), el del sitio.
-const urlLogo = (sitio: string) => (process.env.SUPABASE_URL ? `${process.env.SUPABASE_URL}/storage/v1/object/public/marca/logo.png` : `${sitio}/marca/logo.png`);
-
-function base(sitio: string, tituloPorDefecto: string, parrafosPorDefecto: string[], botonPorDefecto?: { texto: string; url: string }, extra = ""): string {
+// El logo va incrustado en el email (cid:, lo adjunta cuerpoResend) y no enlazado (Cristian, 1 nov): Resend avisa de que
+// una imagen de otro dominio puede parecer sospechosa a Gmail, y academy está protegida hasta C4.
+function base(_sitio: string, tituloPorDefecto: string, parrafosPorDefecto: string[], botonPorDefecto?: { texto: string; url: string }, extra = ""): string {
   const titulo = editado?.titulo ? esc(editado.titulo) : tituloPorDefecto;
   const parrafos = editado?.texto ? editado.texto.split(/\n\s*\n/).map((p) => esc(p.trim()).replace(/\r?\n/g, "<br>")).filter(Boolean) : parrafosPorDefecto;
   const boton = botonPorDefecto && editado?.boton ? { ...botonPorDefecto, texto: editado.boton } : botonPorDefecto;
@@ -29,7 +28,7 @@ function base(sitio: string, tituloPorDefecto: string, parrafosPorDefecto: strin
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#ffffff;border-radius:22px;border:1px solid #d6e2f3">
 <tr><td style="padding:28px 28px 8px">
   <table role="presentation" cellpadding="0" cellspacing="0"><tr>
-    <td style="background:#ffffff;border-radius:9px;padding:3px;border:1px solid #d6e2f3"><img src="${urlLogo(sitio)}" width="24" height="24" alt="" style="display:block"></td>
+    <td style="background:#ffffff;border-radius:9px;padding:3px;border:1px solid #d6e2f3"><img src="cid:${CID_LOGO}" width="24" height="24" alt="" style="display:block"></td>
     <td style="padding-left:10px;font-weight:700;font-size:15px;color:#0b1a33">Código Maestr<span style="color:#0062d6">IA</span></td>
   </tr></table>
 </td></tr>

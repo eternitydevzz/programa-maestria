@@ -4,6 +4,7 @@
 import { revalidatePath } from "next/cache";
 import { EMAILS, esquemaTextos, esquemaTipoEditable } from "@/lib/correo/catalogo";
 import { encolarEmail } from "@/lib/correo/enviar";
+import { CID_LOGO } from "@/lib/correo/logo";
 import { componer, type Textos, type TipoEmail } from "@/lib/correo/plantillas";
 import { MARCA_PRUEBA } from "@/lib/correo/prueba";
 import { perfilParaAccion } from "@/lib/dal";
@@ -20,7 +21,8 @@ export async function vistaPreviaEmail(tipo: number, textos: Textos): Promise<Re
   if (!t.success || !x.success) return fallo("datos", x.error?.issues[0]?.message ?? "Email no válido.");
   const ficha = EMAILS.find((e) => e.tipo === tipo)!;
   const e = componer(tipo as TipoEmail, entorno().SITE_URL, ficha.ejemplo, x.data);
-  return { ok: true, datos: { asunto: e.asunto, html: e.html } };
+  // En el email el logo va incrustado (cid:); en la vista previa del panel, el de la web
+  return { ok: true, datos: { asunto: e.asunto, html: e.html.replaceAll(`cid:${CID_LOGO}`, "/marca/logo.png") } };
 }
 
 // «Enviarme una prueba» (Fase C): el email con los textos GUARDADOS y los datos de ejemplo, al email del admin y con
