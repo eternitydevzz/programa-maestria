@@ -9,7 +9,8 @@ import { Icon } from "@/components/Icon";
 export default function ErrorPlataforma({ error, retry }: { error: unknown; retry: () => void }) {
   useEffect(() => {
     console.error(error);
-    Sentry.captureException(error); // el error que ve el alumno, con su pantalla
+    // Los del servidor llegan con «digest» y ya los avisa onRequestError (instrumentation.ts): aquí solo los del navegador
+    if (!(error instanceof Error && "digest" in error)) Sentry.captureException(error);
   }, [error]);
   const digest = error instanceof Error && "digest" in error ? String((error as Error & { digest?: string }).digest ?? "") : "";
   return (

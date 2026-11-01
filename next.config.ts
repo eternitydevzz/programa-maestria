@@ -69,6 +69,7 @@ export default withSentryConfig(nextConfig, {
   project: process.env.SENTRY_PROJECT,
   authToken: process.env.SENTRY_AUTH_TOKEN,
   tunnelRoute: "/monitoring",
+  suppressOnRouterTransitionStartWarning: true, // ese aviso es para las trazas de navegación, que están apagadas
   widenClientFileUpload: true,
   silent: !process.env.CI,
   telemetry: false,
