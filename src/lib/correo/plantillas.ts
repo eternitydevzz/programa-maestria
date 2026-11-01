@@ -51,6 +51,18 @@ export function email19(sitio: string, d: { nombre: string; codigo: string }): E
   };
 }
 
+// 24 · Ya tienes cuenta: pidió acceso con un email que ya tiene cuenta (la pantalla no lo dice; Cristian, 1 nov)
+export function email24(sitio: string, d: { nombre: string }): Email {
+  const recuperar = `¿No recuerdas la contraseña? <a href="${esc(`${sitio}/recuperar`)}" style="color:#0062d6">Crea una nueva aquí</a>. Si no pediste acceso tú, ignora este email.`;
+  return {
+    asunto: "Ya tienes cuenta en Código Maestria",
+    html: base(sitio, `Hola, ${esc(d.nombre)}: ya tienes cuenta`,
+      ["Has pedido acceso con este email, pero ya tienes una cuenta en Código Maestria. No hace falta que esperes: entra con tu email y tu contraseña.", recuperar],
+      { texto: "Entrar", url: `${sitio}/login` }),
+    texto: `Hola, ${d.nombre}. Ya tienes una cuenta en Código Maestria con este email. Entra aquí: ${sitio}/login. ¿No recuerdas la contraseña? ${sitio}/recuperar`,
+  };
+}
+
 // 20 · Solicitud no aprobada
 export function email20(sitio: string, d: { nombre: string; motivo?: string | null }): Email {
   const parrafos = [
@@ -268,7 +280,7 @@ export function email22(sitio: string, d: { nombre: string; nivel: string; codig
 
 export const PLANTILLAS = {
   3: email3, 4: email4, 5: email5, 6: email6, 7: email7, 8: email8, 9: email9, 10: email10, 11: email11, 12: email12, 13: email13, 14: email14,
-  15: email15, 17: email17, 18: email18, 19: email19, 20: email20, 21: email21, 22: email22, 23: email23,
+  15: email15, 17: email17, 18: email18, 19: email19, 20: email20, 21: email21, 22: email22, 23: email23, 24: email24,
 } as const;
 export type TipoEmail = keyof typeof PLANTILLAS;
 
