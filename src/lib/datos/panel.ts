@@ -4,6 +4,8 @@ import "server-only";
 import { zonaValida } from "@/lib/directos/horario";
 import type { FilaAlumno } from "@/lib/panel/filtros";
 import { negocio, tasaBajas, type FilaSuscripcion } from "@/lib/panel/negocio";
+import { miMundo } from "@/lib/datos/mundo";
+import { clienteAdmin } from "@/lib/supabase/admin";
 import { clienteServidor } from "@/lib/supabase/servidor";
 
 export type Resumen = Record<string, number | string | null> & { mrr: number; clubPagando: number; cancelanAlMes: number; cancelan: number; tasaBajas: number };
@@ -15,20 +17,21 @@ export async function leerResumen(): Promise<{
   solicitudes: { nombre: string; creado_en: string }[];
 }> {
   const supabase = await clienteServidor();
+  const mundo = await miMundo(supabase);
   const [cifras, modulos, subs, entregables, solicitudes] = await Promise.all([
     supabase.rpc("panel_resumen"),
     supabase.rpc("panel_avance_modulos"),
     supabase.from("suscripciones").select("plan, opcion, periodo, estado, importe_centimos, perfiles!inner(estado, es_prueba)"),
-    supabase.from("entregables").select("estado, perfiles!entregables_alumno_id_fkey(nombre), clases(num, modulos(codigo))").order("creado_en", { ascending: false }).limit(5),
-    supabase.from("solicitudes").select("nombre, creado_en").eq("estado", "pendiente").order("creado_en", { ascending: true }).limit(5),
+    supabase.from("entregables").select("estado, perfiles!entregables_alumno_id_fkey!inner(nombre, es_prueba), clases(num, modulos(codigo))")
+      .eq("perfiles.es_prueba", mundo).order("creado_en", { ascending: false }).limit(5),
+    // solicitudes no tiene RLS de lectura (solo el servidor): con la clave secreta, y el Resumen es solo del admin
+    clienteAdmin().from("solicitudes").select("nombre, creado_en").eq("estado", "pendiente").eq("es_prueba", mundo).order("creado_en", { ascending: true }).limit(5),
   ]);
   if (cifras.error) throw new Error(`No se pudo leer el resumen: ${cifras.error.message}`);
   const c = cifras.data as Record<string, number | string | null>;
   // El mismo «mundo» que las cifras: el admin de prueba ve las suscripciones de prueba
-  const { data: yo } = await supabase.auth.getClaims(); // JWT verificado en local (ver usuarioActual)
-  const { data: miPerfil } = await supabase.from("perfiles").select("es_prueba").eq("id", yo?.claims?.sub ?? "").maybeSingle();
   const filas = ((subs.data ?? []) as unknown as (Omit<FilaSuscripcion, "cancela_al_final"> & { perfiles: { estado: string; es_prueba: boolean } })[])
-    .filter((s) => s.perfiles.es_prueba === Boolean(miPerfil?.es_prueba))
+    .filter((s) => s.perfiles.es_prueba === mundo)
     .map((s) => ({ ...s, cancela_al_final: s.perfiles.estado === "cancela_al_final" }));
   const dinero = negocio(filas);
   type E = { estado: string; perfiles: { nombre: string } | null; clases: { num: string; modulos: { codigo: string } | null } | null };
