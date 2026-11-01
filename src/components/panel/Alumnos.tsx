@@ -81,7 +81,7 @@ export function Alumnos({ filas, filtro: inicial, abierto, ficha, esAdmin, accio
                       <td className="oc" suppressHydrationWarning>{haceCuanto(f.ultimo_acceso)}</td>
                       <td className="oc num">{formato.format(f.puntos)}</td>
                       <td className="oc">{f.nivel ?? "—"}</td>
-                      <td><span className={`tipo ${e.color}`}>{e.texto}</span>{f.borrado_pedido && <span className="tipo rojo" title="Ha pedido que se borren sus datos">Borrar</span>}</td>
+                      <td><span className={`tipo ${e.color}`}>{e.texto}</span>{f.email_rebota && <span className="tipo rojo" title="No se le envían emails: su email rebotó o se desactivaron">Sin emails</span>}{f.borrado_pedido && <span className="tipo rojo" title="Ha pedido que se borren sus datos">Borrar</span>}</td>
                       <td className="oc">{f.acceso_gratis && !f.acceso_hasta ? "para siempre" : fechaCorta(f.acceso_hasta)}</td>
                     </tr>
                   );

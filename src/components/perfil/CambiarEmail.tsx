@@ -5,11 +5,15 @@
 import { useActionState, useState, useSyncExternalStore } from "react";
 import { cambiarEmail } from "@/lib/acciones/perfil-datos";
 
-const sinCambios = () => () => {};
+// La franja «Tu email no es válido» lleva a /perfil#email: si ya estás en el perfil solo cambia el #
+const escucharHash = (aviso: () => void) => {
+  window.addEventListener("hashchange", aviso);
+  return () => window.removeEventListener("hashchange", aviso);
+};
 
 export function CambiarEmail() {
   // La URL al llegar: ?email=cambiado | caducado (vuelve del enlace) y #email (ábrelo). En el servidor, vacía.
-  const url = useSyncExternalStore(sinCambios, () => window.location.search + window.location.hash, () => "");
+  const url = useSyncExternalStore(escucharHash, () => window.location.search + window.location.hash, () => "");
   const vuelta = new URLSearchParams(url.split("#")[0]).get("email");
   const [aMano, setAbierto] = useState<boolean | null>(null);
   const abierto = aMano ?? (url.endsWith("#email") && vuelta !== "cambiado");

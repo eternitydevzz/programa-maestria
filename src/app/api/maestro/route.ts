@@ -109,11 +109,17 @@ export async function POST(req: Request): Promise<Response> {
   const salida = new ReadableStream<Uint8Array>({
     async start(control) {
       try {
+        let escrito = false;
         for await (const evento of stream)
-          if (evento.type === "content_block_delta" && evento.delta.type === "text_delta") control.enqueue(codificador.encode(evento.delta.text));
+          if (evento.type === "content_block_delta" && evento.delta.type === "text_delta" && evento.delta.text) {
+            escrito = true;
+            control.enqueue(codificador.encode(evento.delta.text));
+          }
         const final = await stream.finalMessage();
         if (final.stop_reason === "refusal")
           control.enqueue(codificador.encode(await devolverUso("No puedo responder a eso. Prueba a reformular la pregunta o llévala al directo del viernes.")));
+        else if (!escrito) // respuesta vacía sin error: tampoco cuenta (Cristian, 1 nov)
+          control.enqueue(codificador.encode(await devolverUso("Maestro no devolvió respuesta. Prueba de nuevo en un momento.")));
         // El gasto ya está hecho: se apunta (generaciones_ia, para el panel) y se guarda en la pregunta
         const servido = esModeloConocido(final.model) ? final.model : modelo;
         const u = final.usage;

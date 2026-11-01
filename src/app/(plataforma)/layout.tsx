@@ -58,6 +58,12 @@ async function Puerta({ children }: { children: React.ReactNode }) {
   if (!tieneAcceso(yo)) redirect("/pausado");
   return (
     <>
+      {/* Su email rebota (o el admin le quitó los emails): que lo cambie (Cristian, 1 nov) */}
+      {yo.email_rebota && (
+        <Link href="/perfil#email" className="franja-impago">
+          Tu email no es válido, cámbialo en tu perfil por favor. <b>Cambiar email →</b>
+        </Link>
+      )}
       {yo.estado === "aviso_impago" && (
         <Link href="/perfil" className="franja-impago">
           <b>Tu pago falló.</b> Actualízalo hoy para no perder el acceso →

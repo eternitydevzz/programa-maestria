@@ -24,9 +24,10 @@ export type Perfil = {
   tratamiento: "masculino" | "femenino" | null;
   foto_url: string | null;
   ultimo_acceso: string | null;
+  email_rebota: boolean;   // no se le envían emails (rebotó o lo desactivó el admin): franja «Tu email no es válido»
 };
 
-const COLUMNAS = "id, nombre, email, rol, plan, estado, fecha_alta, acceso_hasta, zona_horaria, tratamiento, foto_url, ultimo_acceso";
+const COLUMNAS = "id, nombre, email, rol, plan, estado, fecha_alta, acceso_hasta, zona_horaria, tratamiento, foto_url, ultimo_acceso, email_rebota";
 
 // Una vez por petición (cache de React): el layout y la página no consultan dos veces
 export const usuarioActual = cache(async (): Promise<Perfil | null> => {

@@ -143,5 +143,18 @@ select pg_temp.como('00000000-0000-0000-0000-00000000000a');
 select pg_temp.falla($$update public.perfiles set email = 'otro@test.dev' where id = '00000000-0000-0000-0000-00000000000a'$$, 'el alumno sigue sin poder cambiar perfiles.email a mano');
 select pg_temp.yo_mismo();
 
+-- Interruptor «Enviarle emails» de la ficha (Cristian, 1 nov): el admin lo cambia; el alumno no
+insert into auth.users (id, email) values ('00000000-0000-0000-0000-000000000011', 'admin-emails@test.dev');
+insert into public.perfiles (id, nombre, email, rol, plan, estado, origen, es_prueba, fecha_alta) values
+  ('00000000-0000-0000-0000-000000000011', 'Admin emails', 'admin-emails@test.dev', 'admin', null, 'activo', 'manual', true, now());
+select pg_temp.como('00000000-0000-0000-0000-000000000011');
+update public.perfiles set email_rebota = true where id = '00000000-0000-0000-0000-00000000000b';
+select pg_temp.ok((select email_rebota from public.perfiles where id = '00000000-0000-0000-0000-00000000000b'), 'el admin desactiva los emails de un alumno');
+update public.perfiles set email_rebota = false where id = '00000000-0000-0000-0000-00000000000b';
+select pg_temp.ok((select not email_rebota from public.perfiles where id = '00000000-0000-0000-0000-00000000000b'), 'el admin los vuelve a activar');
+select pg_temp.como('00000000-0000-0000-0000-00000000000b');
+select pg_temp.falla($$update public.perfiles set email_rebota = true where id = '00000000-0000-0000-0000-00000000000b'$$, 'el alumno NO toca su interruptor de emails');
+select pg_temp.yo_mismo();
+
 select 'RLS seguridad (L3 y L4): ' || count(*) || ' comprobaciones OK' from resultados;
 rollback;
