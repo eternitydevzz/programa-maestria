@@ -13,7 +13,9 @@ import { clienteAdmin } from "@/lib/supabase/admin";
 type FilaClase = Omit<ClaseComun, "grupo" | "grupo_orden"> & { grupos: { nombre: string; orden: number } | null };
 
 export async function leerCatalogo(): Promise<Catalogo> {
-  "use cache";
+  // remote y no la de memoria: en Vercel (serverless) la de memoria no dura entre peticiones y cada página volvía a
+  // pedir el catálogo a Supabase (80–150 ms; medido 1 nov). Doc de Next 16: use-cache.md, «Runtime caching»
+  "use cache: remote";
   cacheLife("max");
   cacheTag("contenido");
   if (process.env.MEDIR_TIEMPOS === "1") console.log(JSON.stringify({ medir: "cache:catalogo:FALLO", filtros: "", ini: Date.now(), ms: 0 }));
