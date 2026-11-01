@@ -220,3 +220,4 @@
 .repro-barra a { flex: 1 1 auto; min-width: 0; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-decoration: none; }
 .repro-barra button { flex: none; width: 28px; height: 28px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .25); background: transparent; color: #fff; cursor: pointer; }
 @media (max-width: 560px) { .repro-mini { right: 16px; left: 16px; width: auto; bottom: 84px; } }
+.repro-oculto { visibility: hidden; }

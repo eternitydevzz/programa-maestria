@@ -23,9 +23,8 @@ export function leerEventoPlayerjs(data: unknown, origen: string): { evento: str
   return { evento: m.event, valor: m.value };
 }
 
-export type Donde = "clase" | "mini" | "cerrado";
-export function dondeSeVe(e: { hayVideo: boolean; enSuClase: boolean; sonando: boolean }): Donde {
-  if (!e.hayVideo) return "cerrado";
-  if (e.enSuClase) return "clase";
-  return e.sonando ? "mini" : "cerrado";
+// Bunny contesta a «getPaused» pero no avisa solo de «play» (comprobado en Chrome real, 1 nov). Al salir de la clase se
+// le pregunta: sonando → mini; en pausa → se cierra; sin respuesta → mini (el alumno lo cierra con ✕)
+export function alSalirDeLaClase(enPausa: boolean | null): "mini" | "cerrado" {
+  return enPausa === true ? "cerrado" : "mini";
 }

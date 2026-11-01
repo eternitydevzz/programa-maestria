@@ -1,7 +1,7 @@
 // Mini reproductor (Cristian, 1 nov): un solo vídeo en toda la app; al salir de la clase mientras suena, sigue en pequeño
 // abajo a la derecha. Se habla con el iframe de Bunny por player.js (pjs-implementation.js de Bunny).
 import { describe, expect, it } from "vitest";
-import { dondeSeVe, leerEventoPlayerjs, mensajePlayerjs } from "../video/reproductor";
+import { alSalirDeLaClase, leerEventoPlayerjs, mensajePlayerjs } from "../video/reproductor";
 
 describe("mensajePlayerjs", () => {
   it("es el JSON de player.js con método, valor y oyente", () => {
@@ -24,16 +24,13 @@ describe("leerEventoPlayerjs", () => {
   });
 });
 
-describe("dondeSeVe", () => {
-  it("con su clase en pantalla, en la clase (suene o no)", () => {
-    expect(dondeSeVe({ hayVideo: true, enSuClase: true, sonando: false })).toBe("clase");
-    expect(dondeSeVe({ hayVideo: true, enSuClase: true, sonando: true })).toBe("clase");
+// Bunny contesta a «getPaused» pero no avisa solo de «play» (probado en Chrome real, 1 nov): al salir se le pregunta
+describe("alSalirDeLaClase", () => {
+  it("sonando (getPaused = false) → mini; en pausa → se cierra", () => {
+    expect(alSalirDeLaClase(false)).toBe("mini");
+    expect(alSalirDeLaClase(true)).toBe("cerrado");
   });
-  it("fuera de la clase: en mini si suena; si está en pausa, se cierra", () => {
-    expect(dondeSeVe({ hayVideo: true, enSuClase: false, sonando: true })).toBe("mini");
-    expect(dondeSeVe({ hayVideo: true, enSuClase: false, sonando: false })).toBe("cerrado");
-  });
-  it("sin vídeo, cerrado", () => {
-    expect(dondeSeVe({ hayVideo: false, enSuClase: false, sonando: true })).toBe("cerrado");
+  it("si Bunny no contesta, mini (el alumno lo cierra con ✕)", () => {
+    expect(alSalirDeLaClase(null)).toBe("mini");
   });
 });

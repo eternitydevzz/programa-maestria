@@ -5,8 +5,8 @@
 // uno sonando escondido (Next 16 esconde la página anterior con <Activity> en vez de quitarla). El iframe nunca cambia de
 // sitio en el DOM (solo de estilo): moverlo lo recargaría.
 import Link from "next/link";
-import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { dondeSeVe, leerEventoPlayerjs, mensajePlayerjs } from "@/lib/video/reproductor";
+import { createContext, useCallback, useContext, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { alSalirDeLaClase, leerEventoPlayerjs, mensajePlayerjs } from "@/lib/video/reproductor";
 
 export type VideoClase = { claseId: string; titulo: string; url: string; enlace: string };
 type Hueco = { claseId: string; el: HTMLElement };
@@ -15,57 +15,69 @@ type Ctx = { video: VideoClase | null; abrir: (v: VideoClase) => void; ponerHuec
 const Contexto = createContext<Ctx | null>(null);
 export const useReproductor = () => useContext(Contexto);
 
+// Pregunta al reproductor de Bunny si está en pausa (player.js «getPaused»). Sin respuesta en 800 ms: null
+function preguntarPausa(f: HTMLIFrameElement | null): Promise<boolean | null> {
+  const ventana = f?.contentWindow;
+  if (!ventana) return Promise.resolve(null);
+  const oyente = `pausa-${Date.now()}`;
+  return new Promise((listo) => {
+    const fin = (v: boolean | null) => { window.removeEventListener("message", oir); clearTimeout(reloj); listo(v); };
+    const oir = (e: MessageEvent) => {
+      if (e.source !== ventana) return;
+      const m = leerEventoPlayerjs(e.data, e.origin);
+      const texto = typeof e.data === "string" ? e.data : JSON.stringify(e.data);
+      if (m?.evento === "getPaused" && texto.includes(oyente)) fin(m.valor === true);
+    };
+    const reloj = setTimeout(() => fin(null), 800);
+    window.addEventListener("message", oir);
+    ventana.postMessage(mensajePlayerjs("getPaused", undefined, oyente), "*");
+  });
+}
+
 export function ProveedorReproductor({ children }: { children: ReactNode }) {
   const [video, setVideo] = useState<VideoClase | null>(null);
-  const [modo, setModo] = useState<"clase" | "mini">("clase");
+  // «decidiendo»: acaba de salir de su clase y se le pregunta a Bunny si suena (la caja sigue montada, invisible)
+  const [modo, setModo] = useState<"clase" | "decidiendo" | "mini">("clase");
   const [hueco, setHueco] = useState<Hueco | null>(null);
   const iframe = useRef<HTMLIFrameElement>(null);
-  const actual = useRef<VideoClase | null>(null);   // para los avisos sin cierres viejos
-  const sonando = useRef(false);
+  const actual = useRef<VideoClase | null>(null);   // para las respuestas sin cierres viejos
+  const modoActual = useRef(modo);
+  const cambiarModo = useCallback((m: typeof modo) => { modoActual.current = m; setModo(m); }, []);
 
-  const cerrar = useCallback(() => { actual.current = null; sonando.current = false; setVideo(null); }, []);
-  const abrir = useCallback((v: VideoClase) => { actual.current = v; sonando.current = false; setVideo(v); setModo("clase"); }, []);
+  const cerrar = useCallback(() => { actual.current = null; setVideo(null); }, []);
+  const abrir = useCallback((v: VideoClase) => { actual.current = v; setVideo(v); cambiarModo("clase"); }, [cambiarModo]);
   const ponerHueco = useCallback((h: Hueco) => {
     setHueco(h);
-    if (actual.current?.claseId === h.claseId) setModo("clase");
-  }, []);
+    if (actual.current?.claseId === h.claseId) cambiarModo("clase");
+  }, [cambiarModo]);
   const quitarHueco = useCallback((claseId: string) => {
     setHueco((h) => (h?.claseId === claseId ? null : h));
     if (actual.current?.claseId !== claseId) return;
-    if (dondeSeVe({ hayVideo: true, enSuClase: false, sonando: sonando.current }) === "mini") setModo("mini");
-    else cerrar();
-  }, [cerrar]);
-
-  // Avisos del reproductor de Bunny (player.js): solo de nuestro iframe
-  useEffect(() => {
-    const oir = (e: MessageEvent) => {
-      if (e.source !== iframe.current?.contentWindow) return;
-      const m = leerEventoPlayerjs(e.data, e.origin);
-      if (!m) return;
-      if (m.evento === "ready") {
-        for (const ev of ["play", "pause", "ended"]) iframe.current?.contentWindow?.postMessage(mensajePlayerjs("addEventListener", ev, "cm"), e.origin);
-      } else if (m.evento === "play") sonando.current = true;
-      else if (m.evento === "pause" || m.evento === "ended") sonando.current = false;
-    };
-    window.addEventListener("message", oir);
-    return () => window.removeEventListener("message", oir);
-  }, []);
+    cambiarModo("decidiendo");
+    void preguntarPausa(iframe.current).then((enPausa) => {
+      // Si mientras tanto volvió a su clase o abrió otra, no se toca
+      if (actual.current?.claseId !== claseId || modoActual.current !== "decidiendo") return;
+      if (alSalirDeLaClase(enPausa) === "mini") cambiarModo("mini");
+      else cerrar();
+    });
+  }, [cambiarModo, cerrar]);
 
   const ctx = useMemo(() => ({ video, abrir, ponerHueco, quitarHueco }), [video, abrir, ponerHueco, quitarHueco]);
   const enSuClase = Boolean(video && hueco?.claseId === video.claseId);
+  const fuera = !enSuClase && (modo === "mini" || modo === "decidiendo");
   return (
     <Contexto.Provider value={ctx}>
       {children}
-      {video && (modo === "mini" || enSuClase) && (
-        <CajaVideo video={video} mini={modo === "mini" && !enSuClase} hueco={enSuClase ? hueco!.el : null} iframe={iframe} cerrar={cerrar} />
+      {video && (fuera || enSuClase) && (
+        <CajaVideo video={video} mini={fuera} oculto={fuera && modo === "decidiendo"} hueco={enSuClase ? hueco!.el : null} iframe={iframe} cerrar={cerrar} />
       )}
     </Contexto.Provider>
   );
 }
 
 // En la clase, la caja copia la posición y el tamaño de su hueco (scroll, cambio de tamaño de la ventana o del hueco)
-function CajaVideo({ video, mini, hueco, iframe, cerrar }: {
-  video: VideoClase; mini: boolean; hueco: HTMLElement | null; iframe: React.RefObject<HTMLIFrameElement | null>; cerrar: () => void;
+function CajaVideo({ video, mini, oculto, hueco, iframe, cerrar }: {
+  video: VideoClase; mini: boolean; oculto: boolean; hueco: HTMLElement | null; iframe: React.RefObject<HTMLIFrameElement | null>; cerrar: () => void;
 }) {
   const caja = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
@@ -84,7 +96,7 @@ function CajaVideo({ video, mini, hueco, iframe, cerrar }: {
     return () => { ro.disconnect(); window.removeEventListener("scroll", colocar, { capture: true }); window.removeEventListener("resize", colocar); };
   }, [hueco]);
   return (
-    <div ref={caja} className={mini ? "repro repro-mini" : "repro"} role={mini ? "region" : undefined} aria-label={mini ? "Vídeo en reproducción" : undefined}>
+    <div ref={caja} className={["repro", mini && "repro-mini", oculto && "repro-oculto"].filter(Boolean).join(" ")} role={mini ? "region" : undefined} aria-label={mini ? "Vídeo en reproducción" : undefined}>
       {mini && (
         <div className="repro-barra">
           <Link href={video.enlace}>{video.titulo}</Link>
