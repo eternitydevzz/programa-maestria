@@ -8,6 +8,7 @@ import { Icon } from "@/components/Icon";
 import { useSubirPlan } from "@/components/planes/PopupSubirPlan";
 import { BarraProgreso } from "@/components/ui/BarraProgreso";
 import { valorarRespuesta } from "@/lib/acciones/maestro";
+import { usoDevuelto } from "@/lib/maestro/maestro";
 
 type Fuente = "guardada" | "ia" | "limite" | "sin_ia" | "tope";   // tope: las 50 respuestas guardadas del día (L3.7)
 type Turno = { role: "user" | "assistant"; content: string; error?: boolean; fuente?: Fuente; pregunta?: string; voto?: boolean };
@@ -94,6 +95,11 @@ export function Maestro({ nombre, club, modulos, clases, usos: inicial }: Props)
         escribir({ content: acumulado, fuente, pregunta: preguntaId });
       }
       if (!acumulado.trim()) escribir({ content: "Maestro no devolvió respuesta. Prueba de nuevo.", error: true });
+      // Claude falló o se negó y la ruta devolvió el uso: vuelve al contador y la respuesta no cuenta como de IA
+      else if (fuente === "ia" && usoDevuelto(acumulado)) {
+        escribir({ content: acumulado, error: true, fuente: undefined, pregunta: undefined });
+        setUsos((u) => ({ ...u, quedan: Math.min(u.limite, u.quedan + 1) }));
+      }
     } catch {
       escribir({ content: "Sin conexión con Maestro. Revisa tu internet y prueba de nuevo.", error: true });
     } finally {

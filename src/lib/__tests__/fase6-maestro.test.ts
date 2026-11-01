@@ -2,7 +2,7 @@
 // plan, cómo se enseña una respuesta guardada, el % resuelto sin IA y el formulario del panel de respuestas.
 import { describe, expect, it } from "vitest";
 import type { Catalogo } from "../contenido/catalogo";
-import { esquemaRespuesta, mapaDelPrograma, porcentajeSinIA, textoGuardada, validarMensajes } from "../maestro/maestro";
+import { AVISO_USO_DEVUELTO, avisoUsoDevuelto, esquemaRespuesta, mapaDelPrograma, porcentajeSinIA, textoGuardada, usoDevuelto, validarMensajes } from "../maestro/maestro";
 
 const mod = (id: string, codigo: string, extra: Partial<Catalogo["modulos"][number]> = {}) => ({
   id, slug: codigo.toLowerCase(), codigo, titulo: `Módulo ${codigo}`, fase: 1, portada: null, orden: 1, es_bonus: false, enlace: null,
@@ -56,6 +56,22 @@ describe("respuesta guardada", () => {
   it("añade dónde verlo en la clase, con el código del módulo (la pantalla lo convierte en enlace)", () => {
     expect(textoGuardada("Así se hace.", { codigo: "M04", num: "03" })).toBe("Así se hace.\n\nMás en M04 · Clase 03.");
     expect(textoGuardada("Solo texto.", null)).toBe("Solo texto.");
+  });
+});
+
+describe("si Claude falla, se devuelve el uso del día", () => {
+  it("el aviso dice el motivo y que no se descontó el uso", () => {
+    const aviso = avisoUsoDevuelto("Maestro no pudo responder ahora (529).");
+    expect(aviso).toBe(`\n\nMaestro no pudo responder ahora (529). ${AVISO_USO_DEVUELTO}`);
+  });
+  it("la pantalla lo reconoce al final de la respuesta, también tras un texto cortado a mitad", () => {
+    expect(usoDevuelto(avisoUsoDevuelto("Maestro no pudo responder ahora."))).toBe(true);
+    expect(usoDevuelto(`Primero mira M04 y${avisoUsoDevuelto("Maestro no pudo responder ahora.")}`)).toBe(true);
+  });
+  it("una respuesta normal, o que solo nombra el aviso en medio, no devuelve nada", () => {
+    expect(usoDevuelto("Mira M04 · Clase 03.")).toBe(false);
+    expect(usoDevuelto(`${AVISO_USO_DEVUELTO} Pero sigue la respuesta.`)).toBe(false);
+    expect(usoDevuelto("")).toBe(false);
   });
 });
 

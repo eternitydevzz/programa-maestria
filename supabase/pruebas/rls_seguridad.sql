@@ -10,6 +10,8 @@ select pg_temp.ok(not has_function_privilege('authenticated', 'public.gastar_ayu
   and not has_function_privilege('anon', 'public.ocupar_llamada_simulador(uuid,uuid)', 'execute'), 'ayudas y ocupar la llamada: solo el servidor');
 select pg_temp.ok(not has_function_privilege('authenticated', 'public.limpiar_tablas()', 'execute')
   and not has_function_privilege('authenticated', 'public.sumar_uso_respuesta(uuid)', 'execute'), 'limpieza y usos de respuestas: solo el servidor');
+select pg_temp.ok(not has_function_privilege('authenticated', 'public.devolver_mensaje_maestro(uuid)', 'execute')
+  and not has_function_privilege('anon', 'public.devolver_mensaje_maestro(uuid)', 'execute'), 'devolver el uso de Maestro: solo el servidor');
 select pg_temp.ok(has_function_privilege('authenticated', 'public.contar_guardada_maestro()', 'execute')
   and not has_function_privilege('anon', 'public.contar_guardada_maestro()', 'execute'), 'el tope de guardadas: con sesión, nunca anon');
 

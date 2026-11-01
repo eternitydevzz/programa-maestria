@@ -50,6 +50,12 @@ export function mapaDelPrograma(cat: Catalogo, plan: "membresia" | "completo" | 
 export const textoGuardada = (respuesta: string, clase: { codigo: string; num: string } | null) =>
   clase ? `${respuesta}\n\nMás en ${clase.codigo} · Clase ${clase.num}.` : respuesta;
 
+// Si Claude falla (error, corte a mitad o se niega), la ruta devuelve el uso y acaba la respuesta con este aviso;
+// la pantalla lo reconoce al final para sumar el uso al contador (Cristian, 1 nov)
+export const AVISO_USO_DEVUELTO = "No se te ha descontado el uso de IA de hoy.";
+export const avisoUsoDevuelto = (motivo: string) => `\n\n${motivo} ${AVISO_USO_DEVUELTO}`;
+export const usoDevuelto = (respuesta: string) => respuesta.trimEnd().endsWith(AVISO_USO_DEVUELTO);
+
 // Objetivo del plan: 90 % resuelto sin IA (respuestas guardadas)
 export const porcentajeSinIA = (c: { texto: number; total: number }): number | null => (c.total ? Math.round((c.texto / c.total) * 100) : null);
 
