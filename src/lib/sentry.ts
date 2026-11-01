@@ -4,7 +4,8 @@
 // Sin DSN no envía nada (local y CI).
 export const opcionesSentry = {
   dsn: process.env.NEXT_PUBLIC_SENTRY_DSN,
-  tracesSampleRate: 0,
+  // Trazas apagadas; SENTRY_TRAZAS (0–1) las enciende un rato para medir la velocidad (solo el servidor la lee)
+  tracesSampleRate: Number(process.env.SENTRY_TRAZAS ?? 0) || 0,
   dataCollection: {
     userInfo: false,
     cookies: false,
