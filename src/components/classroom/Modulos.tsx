@@ -30,7 +30,7 @@ function Tarjeta({ m, club, hoy, indice }: { m: ModuloTarjeta; club: boolean; ho
   const candadoTiempo = !m.abierto && !proximamente;
   const nuevo = m.abierto && m.abre && diasDesde(m.abre, hoy) >= 0 && diasDesde(m.abre, hoy) < 7 && m.orden > 6;
   const pct = m.clasesPlan ? Math.round((m.hechas / m.clasesPlan) * 100) : 0;
-  const href = candadoTiempo || candadoPlan ? undefined : `/classroom/${m.slug}`;
+  const href = candadoTiempo || candadoPlan ? undefined : `/classroom/${m.slug}${m.primeraClase ? `/${m.primeraClase}` : ""}`;
   const meta = proximamente ? "Nuevo módulo" : [m.codigo, m.fase !== null ? `Fase ${m.fase}` : null, `${m.clasesTotal} clases`].filter(Boolean).join(" · ");
   const incl = proximamente
     ? "Las clases de este módulo están en camino."

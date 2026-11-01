@@ -34,7 +34,7 @@ async function Contenido({ params, searchParams }: { params: Params; searchParam
   const delPlan = lista.filter((c) => !(club && c.soloCompleto));
   const modulo: ModuloTarjeta = {
     id: mod.id, slug: mod.slug, codigo: mod.codigo, titulo: mod.titulo, fase: mod.fase, portada: mod.portada, orden: mod.orden,
-    esBonus: mod.es_bonus, enlace: mod.enlace, abierto: true, abre: null, clasesPlan: delPlan.length, clasesTotal: lista.length, hechas: 0,
+    esBonus: mod.es_bonus, enlace: mod.enlace, abierto: true, abre: null, clasesPlan: delPlan.length, clasesTotal: lista.length, hechas: 0, primeraClase: null,
     borrador: false, desbloqueo: null,
   };
   const avisos = [

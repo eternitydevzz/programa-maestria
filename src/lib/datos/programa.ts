@@ -45,6 +45,7 @@ export type ModuloTarjeta = {
   clasesPlan: number;           // clases que cuenta su plan (sin las «solo completo» en el Club)
   clasesTotal: number;
   hechas: number;
+  primeraClase: string | null; // la que abre la tarjeta: la primera sin candado de plan (como el redirect de /classroom/[modulo])
   borrador: boolean;            // solo lo ve el equipo («Ver borradores»)
   desbloqueo: Desbloqueo | null; // engranaje del equipo; null para el alumno
 };
@@ -100,6 +101,8 @@ export async function leerClassroom(yo: Perfil): Promise<ModuloTarjeta[]> {
       abre: m.es_bonus ? null : (ap?.abre ?? null),
       clasesPlan: delPlan.length, clasesTotal: suyas.length,
       hechas: delPlan.filter((c) => hechas.has(c.id)).length,
+      // La tarjeta enlaza directo a la clase: sin pasar por /classroom/[modulo], que solo redirige (un viaje menos, 1 nov)
+      primeraClase: (delPlan[0] ?? suyas[0])?.num ?? null,
       borrador: m.estado === "borrador",
       desbloqueo: desbloqueoDe(drip.get(m.id)),
     };
@@ -128,6 +131,7 @@ export async function leerModulo(yo: Perfil, slug: string): Promise<{ modulo: Mo
       id: m.id, slug: m.slug, codigo: m.codigo, titulo: m.titulo, fase: m.fase, portada: m.portada, orden: m.orden,
       esBonus: m.es_bonus, enlace: m.enlace, abierto, abre: ap?.abre ?? null,
       clasesPlan: delPlan.length, clasesTotal: lista.length, hechas: delPlan.filter((c) => c.hecha).length,
+      primeraClase: (lista.find((c) => !c.candado) ?? lista[0])?.num ?? null,
       borrador: m.estado === "borrador", desbloqueo: desbloqueoDe(drip.get(m.id)),
     },
     clases: lista,

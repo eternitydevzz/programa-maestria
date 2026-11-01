@@ -1,11 +1,10 @@
 "use client";
 // Campanita de la cabecera (plan §7.13): punto si hay avisos sin leer y desplegable con los últimos 10 + «Ver todos».
 // La coloca el director en Shell.tsx (contrato 3). Se carga sola con una Server Action: no necesita props del layout.
-// Vuelve a mirar al abrirla y al volver a la pestaña (sin sondeo continuo).
+// Vuelve a mirar al abrirla y al volver a la pestaña (sin sondeo continuo). Lee de /api/notificaciones (GET).
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { misNotificaciones } from "@/lib/acciones/notificaciones";
 import type { Notificacion } from "@/lib/datos/notificaciones";
 import { ListaNotificaciones } from "./ListaNotificaciones";
 
@@ -28,11 +27,13 @@ export function Campanita() {
   const ruta = usePathname();
 
   const cargar = useCallback(async () => {
-    const r = await misNotificaciones();
-    if (!r.ok) return setError(r.error.mensaje);
+    const r = await fetch("/api/notificaciones", { cache: "no-store" })
+      .then((res) => res.json() as Promise<{ ok: true; lista: Notificacion[]; sinLeer: number } | { ok: false; mensaje: string }>)
+      .catch(() => ({ ok: false as const, mensaje: "No hemos podido cargar tus avisos." }));
+    if (!r.ok) return setError(r.mensaje);
     setError("");
-    setLista(r.datos.lista);
-    setSinLeer(r.datos.sinLeer);
+    setLista(r.lista);
+    setSinLeer(r.sinLeer);
   }, []);
 
   // Al entrar, al cambiar de página y al volver a la pestaña
