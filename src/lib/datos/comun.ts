@@ -16,6 +16,7 @@ export async function leerCatalogo(): Promise<Catalogo> {
   "use cache";
   cacheLife("max");
   cacheTag("contenido");
+  if (process.env.MEDIR_TIEMPOS === "1") console.log(JSON.stringify({ medir: "cache:catalogo:FALLO", filtros: "", ini: Date.now(), ms: 0 }));
   const supabase = clienteAdmin();
   const [mods, clases] = await Promise.all([
     supabase.from("modulos").select("id, slug, codigo, titulo, fase, portada, orden, es_bonus, enlace, estado, oculto, en_membresia, en_completo").order("orden"),
