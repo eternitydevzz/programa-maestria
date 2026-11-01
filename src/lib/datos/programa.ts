@@ -109,6 +109,14 @@ export async function leerClassroom(yo: Perfil): Promise<ModuloTarjeta[]> {
   });
 }
 
+// El id de una clase por su módulo y número, del catálogo en caché: deja pedir su contenido a la vez que el módulo
+// (la página de la clase hacía 3 tandas de consultas seguidas; 1 nov, velocidad)
+export async function idDeClase(yo: Perfil, slug: string, num: string): Promise<string | null> {
+  const cat = await catalogoVista(yo, await vistaDe(yo));
+  const m = cat.modulos.find((x) => x.slug === slug);
+  return (m && cat.clases.find((c) => c.modulo_id === m.id && c.num === num)?.id) ?? null;
+}
+
 export async function leerModulo(yo: Perfil, slug: string): Promise<{ modulo: ModuloTarjeta; clases: ClaseLista[] } | null> {
   const v = await vistaDe(yo);
   const drip = await dripEquipo(v);

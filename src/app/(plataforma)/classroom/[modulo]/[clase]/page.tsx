@@ -5,7 +5,7 @@ import { CabeceraClase, ClaseCerrada } from "@/components/clase/PartesClase";
 import { VistaClase } from "@/components/clase/VistaClase";
 import { Entregable } from "@/components/entregables/Entregable";
 import { exigirSesion } from "@/lib/dal";
-import { leerClaseCompleta, leerModulo, vistaDe } from "@/lib/datos/programa";
+import { idDeClase, leerClaseCompleta, leerModulo, vistaDe } from "@/lib/datos/programa";
 
 type Params = Promise<{ modulo: string; clase: string }>;
 
@@ -14,7 +14,10 @@ export const metadata: Metadata = { title: "Clase" };
 async function Contenido({ params }: { params: Params }) {
   const { modulo, clase } = await params;
   const yo = await exigirSesion(`/classroom/${modulo}/${clase}`);
-  const datos = await leerModulo(yo, modulo);
+  // El contenido se pide a la vez que el módulo (no después): si la clase está cerrada, RLS no lo da y aquí se descarta
+  const contenido = idDeClase(yo, modulo, clase).then((id) => (id ? leerClaseCompleta(yo, id) : null));
+  contenido.catch(() => undefined); // si la clase está cerrada o no existe no se espera: que su fallo no quede sin atender
+  const [datos, v] = await Promise.all([leerModulo(yo, modulo), vistaDe(yo)]);
   if (!datos) notFound();
   const actual = datos.clases.find((c) => c.num === clase);
   if (!actual) notFound();
@@ -22,7 +25,7 @@ async function Contenido({ params }: { params: Params }) {
 
   const cabecera = <CabeceraClase m={m} num={actual.num} total={datos.clases.length} />;
 
-  // El contenido protegido no se pide si la clase está cerrada (y RLS tampoco lo daría)
+  // Clase cerrada: su contenido no se enseña (y RLS tampoco lo da)
   if (actual.candado) {
     return (
       <>
@@ -31,7 +34,8 @@ async function Contenido({ params }: { params: Params }) {
       </>
     );
   }
-  const [todo, v] = await Promise.all([leerClaseCompleta(yo, actual.id), vistaDe(yo)]);
+  const todo = await contenido;
+  if (!todo) notFound();
   return (
     <>
       {cabecera}
