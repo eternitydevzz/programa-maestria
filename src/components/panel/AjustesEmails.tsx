@@ -1,10 +1,10 @@
 "use client";
 // Panel → Ajustes → Emails (plan §8.8; maqueta panel-gestion.html?tab=ajustes, sección «Emails»): la lista de los 23 con
 // «Editar», el editor (asunto, título, texto y botón; vacío = el texto de siempre) con su vista previa, y los envíos con
-// error. «Enviarme una prueba», en la Fase C (Cristian, 31 oct).
+// error. «Enviarme una prueba» manda la versión guardada al email del admin (Fase C, 1 nov).
 import { useRouter } from "next/navigation";
 import { useEffect, useState, useTransition } from "react";
-import { guardarTextosEmail, vistaPreviaEmail } from "@/lib/acciones/ajustes";
+import { enviarmePrueba, guardarTextosEmail, vistaPreviaEmail } from "@/lib/acciones/ajustes";
 import type { FichaEmail } from "@/lib/correo/catalogo";
 
 type Textos = { asunto?: string; titulo?: string; texto?: string; boton?: string };
@@ -52,6 +52,11 @@ function Editor({ ficha, guardados, alCerrar }: { ficha: FichaEmail; guardados: 
           if (r.ok) router.refresh();
         })}>Guardar</button>
         <button type="button" className="btn-sec" onClick={() => setT(VACIO)}>Volver al texto de siempre</button>
+        <button type="button" className="btn-sec" disabled={guardando} title="Envía la versión guardada, con los datos de ejemplo" onClick={() => empezar(async () => {
+          const r = await enviarmePrueba(ficha.tipo);
+          setAviso(r.ok ? `Prueba enviada a ${r.datos.para} (versión guardada).` : r.error.mensaje);
+          if (!r.ok) router.refresh();
+        })}>Enviarme una prueba</button>
         <button type="button" className="btn-sec" onClick={alCerrar}>Cerrar</button>
       </div>
       {aviso && <p className="panel-aviso" role="status">{aviso}</p>}

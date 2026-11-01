@@ -6,6 +6,7 @@ import { entorno } from "@/lib/entorno";
 import { clienteAdmin } from "@/lib/supabase/admin";
 import { cuerpoResend } from "./cuerpo-resend";
 import { componer, PLANTILLAS, type Textos, type TipoEmail } from "./plantillas";
+import { asuntoPrueba, MARCA_PRUEBA } from "./prueba";
 
 const TIMEOUT_MS = 5000;
 const MAX_INTENTOS = 2;
@@ -48,6 +49,7 @@ export async function enviarUno(id: string, secretos?: Datos): Promise<boolean> 
   const { data: ajuste } = await admin.from("ajustes").select("valor").eq("clave", "textos_emails").maybeSingle();
   const textos = ((ajuste?.valor ?? {}) as Record<string, Textos>)[String(fila.tipo)] ?? null;
   const email = componer(fila.tipo as TipoEmail, SITE_URL, { ...(fila.datos as Datos), ...secretos }, textos);
+  if ((fila.datos as Datos)[MARCA_PRUEBA]) email.asunto = asuntoPrueba(email.asunto);
 
   if (!RESEND_API_KEY) {
     if (process.env.NODE_ENV === "production") throw new Error("Falta RESEND_API_KEY en producción");

@@ -1,9 +1,11 @@
 "use server";
 // Panel → Ajustes → Emails (plan §8.8; en B2 solo Emails, Cristian 31 oct): editar asunto, título, texto y botón de cada
-// email y verlo antes con los datos de ejemplo. «Enviarme una prueba», en la Fase C. Solo admin.
+// email, verlo antes con los datos de ejemplo y enviarse una prueba (Fase C). Solo admin.
 import { revalidatePath } from "next/cache";
 import { EMAILS, esquemaTextos, esquemaTipoEditable } from "@/lib/correo/catalogo";
+import { encolarEmail } from "@/lib/correo/enviar";
 import { componer, type Textos, type TipoEmail } from "@/lib/correo/plantillas";
+import { MARCA_PRUEBA } from "@/lib/correo/prueba";
 import { perfilParaAccion } from "@/lib/dal";
 import { entorno } from "@/lib/entorno";
 import { clienteAdmin } from "@/lib/supabase/admin";
@@ -19,6 +21,25 @@ export async function vistaPreviaEmail(tipo: number, textos: Textos): Promise<Re
   const ficha = EMAILS.find((e) => e.tipo === tipo)!;
   const e = componer(tipo as TipoEmail, entorno().SITE_URL, ficha.ejemplo, x.data);
   return { ok: true, datos: { asunto: e.asunto, html: e.html } };
+}
+
+// «Enviarme una prueba» (Fase C): el email con los textos GUARDADOS y los datos de ejemplo, al email del admin y con
+// «[Prueba]» en el asunto. Pasa por la cola (queda en emails_salida con su resend_id) y se envía al momento
+export async function enviarmePrueba(tipo: number): Promise<Resultado<{ para: string }>> {
+  const yo = await perfilParaAccion("admin");
+  if (!yo) return fallo("sin_permiso", "Solo el admin puede enviar pruebas.");
+  const t = esquemaTipoEditable.safeParse(tipo);
+  if (!t.success) return fallo("datos", "Ese email no se puede probar aquí.");
+  const ficha = EMAILS.find((e) => e.tipo === tipo)!;
+  const clave = `prueba:${tipo}:${Date.now()}`;
+  try {
+    await encolarEmail(tipo as TipoEmail, yo.email, clave, { ...ficha.ejemplo, [MARCA_PRUEBA]: true }, true);
+  } catch {
+    return fallo("error", "No se ha podido preparar la prueba.");
+  }
+  const { data } = await clienteAdmin().from("emails_salida").select("estado, error").eq("clave_unica", clave).maybeSingle();
+  if (data?.estado !== "enviado") return fallo("error", `No se ha enviado: ${data?.error ?? "error desconocido"}.`);
+  return { ok: true, datos: { para: yo.email } };
 }
 
 // Guarda los textos de un email (vacío = el texto de siempre). Se usan desde el siguiente envío
