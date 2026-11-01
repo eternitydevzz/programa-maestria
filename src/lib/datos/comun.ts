@@ -30,5 +30,8 @@ export async function leerCatalogo(): Promise<Catalogo> {
 }
 
 export async function catalogoDe(yo: Perfil): Promise<Catalogo> {
-  return filtrarCatalogo(await leerCatalogo(), yo, tieneAcceso(yo));
+  const ini = Date.now();
+  const cat = await leerCatalogo();
+  if (process.env.MEDIR_TIEMPOS === "1") console.log(JSON.stringify({ medir: "cache:catalogo", filtros: "", ini, ms: Date.now() - ini }));
+  return filtrarCatalogo(cat, yo, tieneAcceso(yo));
 }
