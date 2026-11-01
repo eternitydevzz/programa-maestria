@@ -21,8 +21,10 @@ export async function vistaPreviaEmail(tipo: number, textos: Textos): Promise<Re
   if (!t.success || !x.success) return fallo("datos", x.error?.issues[0]?.message ?? "Email no válido.");
   const ficha = EMAILS.find((e) => e.tipo === tipo)!;
   const e = componer(tipo as TipoEmail, entorno().SITE_URL, ficha.ejemplo, x.data);
-  // En el email el logo va incrustado (cid:); en la vista previa del panel, el de la web
-  return { ok: true, datos: { asunto: e.asunto, html: e.html.replaceAll(`cid:${CID_LOGO}`, "/marca/logo.png") } };
+  // En el email el logo va incrustado (cid:). La vista previa es un iframe aislado, sin la sesión de Vercel: academy
+  // le bloquea /marca/logo.png (1 nov), así que usa el del bucket público «marca» de Supabase
+  const logo = `${entorno().SUPABASE_URL}/storage/v1/object/public/marca/logo.png`;
+  return { ok: true, datos: { asunto: e.asunto, html: e.html.replaceAll(`cid:${CID_LOGO}`, logo) } };
 }
 
 // «Enviarme una prueba» (Fase C): el email con los textos GUARDADOS y los datos de ejemplo, al email del admin y con
