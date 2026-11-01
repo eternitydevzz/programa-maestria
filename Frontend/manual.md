@@ -6,7 +6,7 @@
 ## 1. Cómo ver las maquetas
 - Abrir con un servidor local desde la raíz del repo: `python3 -m http.server -d Frontend/maquetas 4220` (✅ probado el 1 nov) y entrar en `http://localhost:4220/inicio.html` (también `classroom.html`, `clase.html`…). ⚠️ Antes se servían con la entrada `maquetas` del `launch.json` de la Biblioteca; esa ruta ya no vale.
 - Abajo a la derecha, los botones de la maqueta cambian entre **Club** y **Completo** y entre **claro** y **oscuro** (también con `?plan=completo` y `?tema=oscuro` en la URL).
-- Las **capturas** (206 PNG, `<pantalla>-<plan>-<tema>-<ancho>.png`, a 1280 y 390 px) **no están en el repo** (118 MB): están en el Mac, en la carpeta «Programa Maestria» (ver el plan).
+- Las **capturas** (206 PNG, `<pantalla>-<plan>-<tema>-<ancho>.png`, a 1280 y 390 px) **no están en el repo** (118 MB): están en el Mac, en `PROYECTOS/GENERAL/Programa Maestria/maquetas-capturas/`.
 - Ejemplo común a las maquetas: Ana, del Club, alta el lunes 2 nov; «hoy» es el viernes 22 ene (semana 12, 81 días). Títulos, fases y número de clases: los reales de la demo; los textos de los bloques son de ejemplo.
 
 ## 2. Pantallas
