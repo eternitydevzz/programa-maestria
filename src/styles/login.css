@@ -44,3 +44,4 @@
 .login-marca img { width: 100%; height: 100%; object-fit: contain; }
 .login-marca b { color: var(--sky); }
 .login-marca small { display: block; font: 600 9.5px var(--mono); letter-spacing: .14em; color: var(--muted); margin-top: 2px; }
+.login-legal { margin-top: 14px; text-align: center; font-size: 13px; }

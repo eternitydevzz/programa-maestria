@@ -1,15 +1,11 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { CajaAcceso } from "@/components/acceso/Caja";
+import { PaginaLegal } from "@/components/legal/PaginaLegal";
+import { Zona } from "@/components/Zona";
+import { PRIVACIDAD } from "@/lib/legal/textos";
 
 export const metadata: Metadata = { title: "Privacidad" };
 
-// Provisional hasta el lanzamiento (textos legales en la Fase C): la casilla de /planes enlaza aquí y no puede dar 404
+// Provisional de Claude hasta que el abogado dé el definitivo (Cristian, 1 nov). Incluye las cookies (#cookies)
 export default function Privacidad() {
-  return (
-    <CajaAcceso titulo="Privacidad" texto="Estamos terminando el texto de privacidad. Lo publicaremos aquí antes de abrir las ventas.">
-      <p className="login-nota">Si tienes una duda sobre tus datos, escríbenos a <a href="mailto:info@codigomaestria.com">info@codigomaestria.com</a>.</p>
-      <p className="login-nota"><Link href="/planes">Volver a los planes</Link></p>
-    </CajaAcceso>
-  );
+  return <Zona nombre="legal"><PaginaLegal texto={PRIVACIDAD} /></Zona>;
 }

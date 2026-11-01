@@ -1,0 +1,12 @@
+/* /terminos y /privacidad (PaginaLegal): misma cabecera y pie que /planes, texto en una columna de 720 px */
+.z-legal .publica { position: relative; max-width: 1100px; margin: 0 auto; padding: 28px 16px 90px; }
+.z-legal .publica-cab { display: flex; align-items: center; justify-content: space-between; margin-bottom: 40px; }
+.z-legal .publica-cab .logo-pub { margin: 0; }
+.z-legal .legal { position: relative; max-width: 720px; margin: 0 auto; display: grid; gap: 14px; }
+.z-legal .legal h1 { font-size: clamp(30px, 4vw, 44px); line-height: 1.05; letter-spacing: -.03em; }
+.z-legal .legal h2 { font-size: 20px; letter-spacing: -.015em; margin: 18px 0 6px; }
+.z-legal .legal p { color: var(--muted); line-height: 1.6; margin: 0 0 8px; }
+.z-legal .legal section { scroll-margin-top: 24px; }
+.z-legal .legal-aviso { border: 1px solid var(--line, rgba(0, 0, 0, .1)); border-radius: 14px; padding: 12px 14px; font-size: 14px; }
+.z-legal .legal-indice { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 14px; }
+.z-legal .publica-pie { margin-top: 40px; display: flex; flex-wrap: wrap; gap: 18px; justify-content: center; color: var(--muted); font-size: 13px; }

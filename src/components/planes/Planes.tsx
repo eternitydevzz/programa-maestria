@@ -100,7 +100,7 @@ export function Planes({ conSesion }: { conSesion: boolean }) {
           )}
           <label className="casilla">
             <input type="checkbox" name="desistimiento" required />
-            <span>Acepto que el acceso empiece ya y renuncio al derecho de desistimiento. Sé que no hay reembolsos. <small>(Texto provisional: lo da el abogado en la Fase 9.)</small></span>
+            <span>Pido que el acceso empiece ya y acepto que por eso pierdo el <Link href="/terminos#desistimiento">derecho de desistimiento</Link>. Sé que no hay reembolsos.</span>
           </label>
           <label className="casilla">
             <input type="checkbox" name="terminos" required />

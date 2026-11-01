@@ -24,6 +24,9 @@ export function CajaAcceso({ titulo, texto, children }: { titulo: string; texto?
           {texto && <p>{texto}</p>}
           {children}
         </section>
+        <p className="login-nota login-legal">
+          <a href="/terminos">Términos</a> · <a href="/privacidad">Privacidad</a>
+        </p>
       </div>
     </main>
   );
