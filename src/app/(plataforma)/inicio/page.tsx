@@ -8,14 +8,17 @@ import { SaludoNivel, TuNivel } from "@/components/niveles/TuNivel";
 import { Icon } from "@/components/Icon";
 import { bienvenida } from "@/lib/contenido/inicio";
 import { exigirSesion } from "@/lib/dal";
+import { debeProvocarError } from "@/lib/probar-error";
 import { leerInicio } from "@/lib/datos/programa";
 
 export const metadata: Metadata = { title: "Inicio" };
 
 // Inicio como el de la Biblioteca (§7.3, maqueta aprobada): hero con el saludo según «Mago / Maga», 01 · Tu nivel,
 // 02 · Empieza por aquí, 03 · Tu ruta, 04 · Esta semana (directo, ranking y último entregable) y el aviso «Nueva clase».
-async function Contenido() {
+async function Contenido({ searchParams }: { searchParams: Promise<{ "probar-error"?: string }> }) {
   const yo = await exigirSesion("/inicio");
+  // Provocar la página de error en academy (solo cuentas de prueba; Cristian, 1 nov)
+  if (debeProvocarError(yo, (await searchParams)["probar-error"])) throw new Error("Error de prueba provocado con ?probar-error=1");
   const d = await leerInicio(yo);
   const nombre = yo.nombre.split(" ")[0];
   const enlace = (c: { slug: string; num: string }) => `/classroom/${c.slug}/${c.num}`;
@@ -116,10 +119,10 @@ async function Contenido() {
   );
 }
 
-export default function Inicio() {
+export default function Inicio({ searchParams }: { searchParams: Promise<{ "probar-error"?: string }> }) {
   return (
     <Suspense fallback={<p className="cargando">Cargando…</p>}>
-      <Contenido />
+      <Contenido searchParams={searchParams} />
     </Suspense>
   );
 }
