@@ -1,6 +1,7 @@
 "use client";
 // Error que tumba hasta el layout raíz: sustituye a todo el documento, así que no lleva las hojas de estilo de la app.
 // Lleva la marca (§4) en estilos propios y sigue el tema del sistema.
+import * as Sentry from "@sentry/nextjs";
 import { useEffect } from "react";
 
 const CSS = `
@@ -22,6 +23,7 @@ a { border: 1px solid var(--linea); color: var(--tinta); background: transparent
 export default function ErrorGlobal({ error, retry }: { error: unknown; retry: () => void }) {
   useEffect(() => {
     console.error(error);
+    Sentry.captureException(error); // el error que ve el alumno, con su pantalla
   }, [error]);
   return (
     <html lang="es">

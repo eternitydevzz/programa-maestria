@@ -1,6 +1,7 @@
 // La única puerta de datos de la sesión (plan técnico §4–§5). Cada página y cada acción pasa por aquí;
 // RLS es la segunda puerta. Lee el perfil de la tabla en cada petición: un corte de acceso vale al momento.
 import "server-only";
+import * as Sentry from "@sentry/nextjs";
 import { cache } from "react";
 import { notFound, redirect } from "next/navigation";
 import { after, connection } from "next/server";
@@ -39,6 +40,7 @@ export const usuarioActual = cache(async (): Promise<Perfil | null> => {
   const { data: auth } = await supabase.auth.getClaims();
   const id = auth?.claims?.sub;
   if (!id) return null;
+  Sentry.setUser({ id }); // Sentry cuenta a cuántos alumnos les falla algo (solo el id, sin email)
   const { data } = await supabase.from("perfiles").select(COLUMNAS).eq("id", id).maybeSingle();
   return (data as Perfil | null) ?? null;
 });

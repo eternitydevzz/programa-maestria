@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { withSentryConfig } from "@sentry/nextjs/config";
 
 // Cabeceras de seguridad (Fase 9, plan técnico §9 y §16). CSP sin nonces (guía de Next «Without Nonces»): con Cache
 // Components las páginas tienen partes estáticas y un nonce obligaría a pintarlas en cada petición. Por eso script-src
@@ -61,4 +62,14 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+// Sentry: sube los source maps (para ver la línea exacta del error) solo si hay SENTRY_AUTH_TOKEN, y los borra del
+// build después. Los avisos del navegador entran por /monitoring (fuera del proxy, ver su matcher).
+export default withSentryConfig(nextConfig, {
+  org: process.env.SENTRY_ORG,
+  project: process.env.SENTRY_PROJECT,
+  authToken: process.env.SENTRY_AUTH_TOKEN,
+  tunnelRoute: "/monitoring",
+  widenClientFileUpload: true,
+  silent: !process.env.CI,
+  telemetry: false,
+});
