@@ -41,7 +41,7 @@ function Tarjeta({ m, club, hoy, indice }: { m: ModuloTarjeta; club: boolean; ho
   const contenido = (
     <>
       <div className={`img${candadoPlan ? " con-candado" : ""}`}>
-        {m.portada && !proximamente ? (
+        {m.portada ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={m.portada} alt="" loading={indice < 6 ? "eager" : "lazy"} width={640} height={360} />
         ) : (
