@@ -100,6 +100,7 @@ function CajaVideo({ video, mini, oculto, hueco, iframe, cerrar }: {
       {mini && (
         <div className="repro-barra">
           <Link href={video.enlace}>{video.titulo}</Link>
+          <Link href={video.enlace} className="repro-volver" aria-label="Volver a la clase" title="Volver a la clase">↗</Link>
           <button type="button" aria-label="Cerrar el vídeo" onClick={cerrar}>✕</button>
         </div>
       )}

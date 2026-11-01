@@ -221,3 +221,4 @@
 .repro-barra button { flex: none; width: 28px; height: 28px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .25); background: transparent; color: #fff; cursor: pointer; }
 @media (max-width: 560px) { .repro-mini { right: 16px; left: 16px; width: auto; bottom: 84px; } }
 .repro-oculto { visibility: hidden; }
+.repro-barra a.repro-volver { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 999px; background: var(--blue); font-size: 15px; }
