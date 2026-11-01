@@ -137,6 +137,24 @@ update public.clases set estado = 'publicada' where id in ((select m01_01 from i
 select pg_temp.ok((select count(*) from public.clases where id in ((select m01_01 from ids), (select m01_08 from ids)) and publicada_en > now() - interval '1 minute') = 2, 'al publicar se apunta publicada_en');
 update public.clases set titulo = titulo where id = (select m01_01 from ids);
 select pg_temp.ok((select publicada_en > now() - interval '1 minute' from public.clases where id = (select m01_01 from ids)), 'editar otra cosa no la mueve');
+-- 202611010006: una clase publicada ANTES de clases_nuevas_desde (lo subido el día del lanzamiento) en un módulo del día del alta no es nueva
+update public.ajustes set valor = '"2999-01-01T00:00:00Z"' where clave = 'clases_nuevas_desde';
+select pg_temp.como('00000000-0000-0000-0000-00000000000b');
+select pg_temp.ok(not exists (select 1 from public.mis_clases_nuevas() where codigo = 'M01'), 'lo publicado antes del corte en un módulo del día 1 NO sale como nuevo');
+select pg_temp.yo_mismo();
+-- Un módulo semanal que se le abrió hace 3 días (alta hace 10, M02 en la semana 2) sí sale; con alta hace 20 días, ya no
+update public.modulos set drip_completo_semana = 2 where codigo = 'M02';
+update public.perfiles set fecha_alta = now() - interval '10 days' where id = '00000000-0000-0000-0000-00000000000b';
+select pg_temp.como('00000000-0000-0000-0000-00000000000b');
+select pg_temp.ok((select codigo from public.mis_clases_nuevas() limit 1) = 'M02', 'el módulo que se le abrió esta semana sale como nuevo (el primero)');
+select pg_temp.yo_mismo();
+update public.perfiles set fecha_alta = now() - interval '20 days' where id = '00000000-0000-0000-0000-00000000000b';
+select pg_temp.como('00000000-0000-0000-0000-00000000000b');
+select pg_temp.ok(not exists (select 1 from public.mis_clases_nuevas() where codigo = 'M02'), 'pasada su semana, el módulo ya NO es nuevo');
+select pg_temp.yo_mismo();
+update public.perfiles set fecha_alta = now() where id = '00000000-0000-0000-0000-00000000000b';
+-- Publicada después del corte: nueva 7 días aunque el módulo se abriera el día del alta
+update public.ajustes set valor = to_jsonb(now() - interval '1 day') where clave = 'clases_nuevas_desde';
 select pg_temp.como('00000000-0000-0000-0000-00000000000b');
 select pg_temp.ok(exists (select 1 from public.mis_clases_nuevas() where codigo = 'M01' and num = '08'), 'el completo ve la clase nueva solo completo (M01-08)');
 select pg_temp.como('00000000-0000-0000-0000-00000000000a');
