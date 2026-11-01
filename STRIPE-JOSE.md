@@ -1,5 +1,21 @@
 # Plan para José: conectar Stripe (modo prueba) en Programa Maestría
 
+## 🚀 Para el lanzamiento (2 nov) — lo primero que hay que hacer
+> Lo prepara Claude el 1 nov. **Decisiones de Cristian:** cuenta de Stripe **compartida** (TrudSales LLC), cobrar **siempre en USD**, nombre público **«Código Maestria»**. Nada de claves en el repo ni en el chat.
+
+Hoy en academy el pago dice **«Los pagos todavía no están activados»**: el proyecto de Vercel nuevo (Pro, equipo «Eternity Group») **no tiene las claves de Stripe**.
+
+1. **Precios en modo real:** crear en modo real los mismos 7 precios del §4.1 (USD) y poner sus ID en `ajustes.precios.real` (como el §4.5, cambiando `{prueba}` por `{real}`). **Hoy los 7 están a `null`** (comprobado el 1 nov): con `sk_live_` y sin esto, nadie puede pagar.
+2. **Webhook de producción** en modo real: `https://academy.codigomaestria.com/api/webhooks/stripe`, los 5 eventos del §4.3 y **API `2026-10-28.endive`** (la de la cuenta es `2024-10-28.acacia`: hay que fijarla). Mientras academy tenga la protección de Vercel, la URL lleva `?x-vercel-protection-bypass=…` con el secreto del **Pro** (el viejo del Hobby ya no sirve); al quitar la protección (Cristian dice «lanza»), sin él.
+3. **Claves en Vercel Pro** (proyecto `programa-maestria` del equipo Eternity Group): `STRIPE_SECRET_KEY` (`sk_live_…`) y `STRIPE_WEBHOOK_SECRET` (el `whsec_` del webhook real) en **Production**; las de prueba (`sk_test_` y su `whsec_`) en **Preview**. Por la entrada estándar (§4.4) y **redesplegar** producción.
+4. **Mirar el webhook de prueba** `we_1UWhYS…`: si acumula errores desde el 31 oct (la URL lleva el bypass viejo), ponle el secreto del Pro o desactívalo.
+5. **Cobrar siempre en USD:** desactivar **Adaptive Pricing** (hoy en España sale en EUR).
+6. **Nombre público** «Código Maestria» (hoy «TrudSales LLC») y en el **portal** «Código Maestria» (hoy «Código MaestrIA»).
+7. **Smart Retries a 7 días** y **recibos de pago** activados (solo se cambian en modo real).
+8. **Un pago real pequeño** (Club mensual) con tarjeta propia → entra en la app → **reembolsarlo** y cancelar la suscripción. Comprobar en el Checkout el aviso legal de abajo del botón («Al pagar aceptas los Términos…», añadido el 1 nov) y que los enlaces `/terminos` y `/privacidad` abren.
+9. **Cancelar lo que quede de las pruebas** (modo prueba): `jose-club-mensual@test.dev`, Club anual de `+anual`, schedule de `+plazos` (§ «Queda para José»). Y comprobar que no queda **ningún cobro activo del Club antiguo** (`club.codigomaestria.com`).
+10. Avisar a Cristian: «Stripe listo», con cada punto OK/KO.
+
 > Rama de trabajo: **`Jose`** (sale de `desarrollo`, commit `0aa7dca`). Fecha: 31 oct 2026. Lo prepara Claude para Cristian.
 > Todo en **modo prueba** de Stripe (`sk_test_…`). No toca cobros reales. Producción con `sk_live_` va en el lanzamiento, no ahora.
 
