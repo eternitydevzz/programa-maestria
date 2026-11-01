@@ -7,6 +7,7 @@ import { Icon, type NombreIcono } from "@/components/Icon";
 import { Buscador } from "@/components/buscar/Buscador";
 import { Campanita } from "@/components/notificaciones/Campanita";
 import { ProveedorSubirPlan, useSubirPlan } from "@/components/planes/PopupSubirPlan";
+import { ProveedorReproductor } from "@/components/video/ReproductorGlobal";
 import { salir } from "@/lib/acciones/acceso";
 
 // soloCompleto: en el Club sale con candado y abre el popup de subir de plan (§7.17)
@@ -225,9 +226,11 @@ export function FijarPlan({ club }: { club: boolean }) {
 export function Shell({ children, avance, usuario }: { children: ReactNode; avance: ReactNode; usuario: ReactNode }) {
   return (
     <ProveedorSubirPlan>
-      <Marco avance={avance} usuario={usuario}>
-        {children}
-      </Marco>
+      <ProveedorReproductor>
+        <Marco avance={avance} usuario={usuario}>
+          {children}
+        </Marco>
+      </ProveedorReproductor>
     </ProveedorSubirPlan>
   );
 }
