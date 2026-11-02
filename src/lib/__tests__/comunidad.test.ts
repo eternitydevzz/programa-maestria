@@ -61,6 +61,7 @@ describe("filas → muro", () => {
       meGusta: [],
     }, { id: "yo", equipo: false }, AHORA);
     expect(p.comentarios).toBe(2);
+    expect(p.real?.ultimoComentario).toBe("hace 1 min");
     expect(p.real?.comentarios.map((c) => [c.id, c.autor.iniciales, c.puedoBorrar])).toEqual([["c1", "DF", false], ["c2", "JG", true]]);
     expect(p.real?.puedoBorrar).toBe(false);
     expect(p.real?.puedoFijar).toBe(false);

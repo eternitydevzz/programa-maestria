@@ -117,3 +117,14 @@ grant insert (publicacion_id, texto, como_equipo) on public.comentarios to authe
 grant delete on public.comentarios to authenticated;
 grant insert (publicacion_id, alumno_id), delete on public.me_gusta to authenticated;
 revoke execute on function public.firmar_comunidad() from public, anon, authenticated;
+
+-- Cabecera de la comunidad con datos reales: cuántos miembros hay (alumnos con acceso, del mismo «mundo» que quien mira,
+-- como el ranking) y cuántos entraron en las últimas 24 horas. Solo números: ni nombres, ni ids, ni emails.
+create function public.resumen_comunidad() returns table (miembros int, activos_hoy int)
+language sql stable security definer set search_path = '' as $$
+  select count(*)::int, count(*) filter (where p.ultimo_acceso > now() - interval '24 hours')::int
+  from public.ranking_alumnos() a join public.perfiles p on p.id = a.id
+  where public.en_comunidad()
+$$;
+revoke execute on function public.resumen_comunidad() from public, anon;
+grant execute on function public.resumen_comunidad() to authenticated;

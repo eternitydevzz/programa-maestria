@@ -199,9 +199,13 @@
 .z-comunidad .vacio-c { color: var(--muted); padding: 10px 4px; }
 
 /* Comunidad real (Jose, 3 nov): comentarios debajo de cada publicación, su caja para comentar, y borrar/fijar */
-.z-comunidad .comentarios-c { display: grid; gap: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+.z-comunidad .post-c.fijada-c { box-shadow: var(--sombra), inset 0 0 0 1px rgba(0, 112, 248, .35); }
+.z-comunidad .post-cab .pin { white-space: nowrap; }
+.z-comunidad .post-cab .pin + .gestion-c { margin-left: 4px; }
+.z-comunidad .reaccion.abierta { color: var(--sky); border-color: rgba(77, 163, 255, .45); background: rgba(0, 112, 248, .08); }
+.z-comunidad .comentarios-c { display: grid; gap: 10px; padding-top: 14px; border-top: 1px solid var(--line); }
 .z-comunidad .comentario-c { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; align-items: start; }
-.z-comunidad .comentario-c > div { padding: 10px 14px; border-radius: 4px 16px 16px 16px; background: var(--hundido); border: 1px solid var(--line); min-width: 0; }
+.z-comunidad .comentario-c > div { padding: 9px 13px; border-radius: 4px 14px 14px 14px; background: rgba(0, 112, 248, .05); min-width: 0; }
 .z-comunidad .comentario-c strong { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 13.5px; }
 .z-comunidad .comentario-c strong small { font-weight: 500; font-size: 12px; color: var(--muted); }
 .z-comunidad .comentario-c .rol { font: 700 9px var(--mono); letter-spacing: .08em; padding: 2px 6px; border-radius: 6px; background: var(--blue); color: #fff; }
@@ -212,8 +216,12 @@
 .z-comunidad .comentar-c textarea:focus { outline: none; border-color: var(--blue); }
 .z-comunidad .comentar-c .btn.peque { padding: 9px 14px; font-size: 13px; white-space: nowrap; }
 .z-comunidad .ver-todos { justify-self: start; background: none; border: 0; padding: 0; font: 600 13px var(--sans); color: var(--sky); cursor: pointer; }
-.z-comunidad .gestion-c { margin-left: auto; display: flex; gap: 12px; align-items: center; }
-.z-comunidad .cartel .gestion-c { justify-content: flex-end; }
+.z-comunidad .gestion-c { position: relative; margin-left: auto; display: flex; gap: 8px; align-items: center; }
+.z-comunidad .mas-c { width: 32px; height: 32px; border-radius: 50%; border: 1px solid transparent; background: none; color: var(--muted); font: 700 18px/1 var(--sans); cursor: pointer; }
+.z-comunidad .mas-c:hover, .z-comunidad .mas-c[aria-expanded="true"] { color: var(--ink); background: var(--glass-2); border-color: var(--line); }
+.z-comunidad .menu-c { position: absolute; top: 38px; right: 0; z-index: 5; display: grid; min-width: 170px; padding: 6px; border-radius: 14px; }
+.z-comunidad .menu-c button { text-align: left; padding: 9px 12px; border: 0; border-radius: 10px; background: none; font: 600 13.5px var(--sans); color: var(--ink); cursor: pointer; }
+.z-comunidad .menu-c button:hover { background: rgba(0, 112, 248, .08); } .z-comunidad .menu-c button.rojo { color: #ff3b5c; }
 .z-comunidad .enlace-c { background: none; border: 0; padding: 0; font: 600 12.5px var(--sans); color: var(--muted); cursor: pointer; }
 .z-comunidad .enlace-c:hover { color: var(--ink); } .z-comunidad .enlace-c.rojo:hover { color: #ff3b5c; }
 .z-comunidad .comentario-c .enlace-c { margin-top: 4px; font-size: 12px; }

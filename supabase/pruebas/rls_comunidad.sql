@@ -57,6 +57,16 @@ set local role anon;
 select pg_temp.falla($$select count(*) from public.publicaciones$$, 'anónimo NO lee la comunidad');
 reset role;
 
+-- 5b) Resumen de la cabecera: solo números; el pausado no lo ve
+select pg_temp.como('00000000-0000-0000-0000-00000000000b');
+select pg_temp.ok((select miembros >= 2 from public.resumen_comunidad()), 'completo: ve cuántos miembros hay');
+select pg_temp.como('00000000-0000-0000-0000-00000000000c');
+select pg_temp.ok((select miembros = 0 from public.resumen_comunidad()), 'pausado: NO ve el resumen');
+select pg_temp.yo_mismo();
+-- Sin llamarla como anon: en la imagen local de Postgres, denegar una función a anon desde psql tumba el proceso (pasa
+-- también con ranking(), que ya existía). Se mira el permiso, como en rls_secciones.
+select pg_temp.ok(not has_function_privilege('anon', 'public.resumen_comunidad()', 'execute'), 'anónimo NO llama al resumen');
+
 -- 6) Comunidad oculta en el menú: el alumno ya no entra; el equipo sí
 insert into public.ajustes (clave, valor) values ('secciones', '{"comunidad": {"oculta": true}}');
 select pg_temp.como('00000000-0000-0000-0000-00000000000b');

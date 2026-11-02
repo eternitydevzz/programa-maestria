@@ -2,7 +2,7 @@
 // Comunidad «premium» (maqueta comunidad-d.html, elegida por Cristian el 2 nov): portada azul noche fina con historias y la
 // cinta de actividad, canales a la izquierda, el muro en el centro (el anuncio como cartel, la pregunta como bocadillo con
 // enlace a Maestro) y el lateral a la derecha. Comunidad real (Jose, 3 nov): publicar, comentar, «me gusta», borrar y fijar
-// se guardan en la base de datos; las publicaciones de demo siguen debajo, de momento, sin comentarios.
+// se guardan en la base de datos, con el mismo formato que tenía la demo (lib/demo, ya no se enseña).
 // Sin el acceso a «Directos»: el Calendario está oculto por ahora (Jose, 3 nov).
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -82,31 +82,40 @@ function Comentarios({ p, comoEquipo }: { p: PublicacionVista; comoEquipo: boole
   );
 }
 
-function Pie({ p, meGusta, onMeGusta }: { p: PublicacionVista; meGusta: boolean; onMeGusta: () => void }) {
+function Pie({ p, meGusta, onMeGusta, abierto, onComentarios }: { p: PublicacionVista; meGusta: boolean; onMeGusta: () => void; abierto: boolean; onComentarios: () => void }) {
+  const ultimo = p.real ? p.real.ultimoComentario : p.hace;
   return (
     <div className="post-pie">
-      <button type="button" className={`reaccion${meGusta ? " activa" : ""}`} onClick={onMeGusta} aria-pressed={meGusta}>
+      <button type="button" className={`reaccion${meGusta ? " activa" : ""}`} onClick={onMeGusta} aria-pressed={meGusta} aria-label="Me gusta">
         <Icon nombre="corazon" /> {p.likes + (meGusta ? 1 : 0)}
       </button>
-      <span className="reaccion"><Icon nombre="comunidad" /> {p.comentarios}</span>
+      <button type="button" className={`reaccion${abierto ? " abierta" : ""}`} onClick={onComentarios} aria-expanded={abierto} aria-label={`Comentarios (${p.comentarios})`}>
+        <Icon nombre="comunidad" /> {p.comentarios || "Comentar"}
+      </button>
       {p.quienesComentan.length > 0 && (
         <span className="apilados">
           <div>{p.quienesComentan.map((a) => <Avatar key={a.nombre} autor={a} chico />)}</div>
-          {!p.real && `Último comentario ${p.hace}`}
+          {ultimo && `Último comentario ${ultimo}`}
         </span>
       )}
     </div>
   );
 }
 
-// Borrar (autor o equipo) y fijar (equipo), solo en las publicaciones de verdad
+// «⋯» con fijar (equipo) y borrar (autor o equipo), solo en las publicaciones de verdad
 function Gestion({ p }: { p: PublicacionVista }) {
+  const [menu, setMenu] = useState(false);
   const { ocupado, aviso, hacer } = useAccion();
   if (!p.real || (!p.real.puedoBorrar && !p.real.puedoFijar)) return null;
   return (
     <div className="gestion-c">
-      {p.real.puedoFijar && <button type="button" className="enlace-c" disabled={ocupado} onClick={() => hacer(() => fijarPublicacion(p.id, !p.fijada))}>{p.fijada ? "Quitar de fijado" : "Fijar arriba"}</button>}
-      {p.real.puedoBorrar && <button type="button" className="enlace-c rojo" disabled={ocupado} onClick={() => window.confirm("¿Borrar esta publicación y sus comentarios?") && hacer(() => borrarPublicacion(p.id))}>Borrar</button>}
+      <button type="button" className="mas-c" aria-expanded={menu} aria-label="Opciones de la publicación" onClick={() => setMenu((m) => !m)}>⋯</button>
+      {menu && (
+        <div className="menu-c pd-vidrio" role="menu">
+          {p.real.puedoFijar && <button type="button" role="menuitem" disabled={ocupado} onClick={() => hacer(() => fijarPublicacion(p.id, !p.fijada), () => setMenu(false))}>{p.fijada ? "Quitar de fijado" : "Fijar arriba"}</button>}
+          {p.real.puedoBorrar && <button type="button" role="menuitem" className="rojo" disabled={ocupado} onClick={() => window.confirm("¿Borrar esta publicación y sus comentarios?") && hacer(() => borrarPublicacion(p.id))}>Borrar</button>}
+        </div>
+      )}
       {aviso && <span className="aviso-c" role="alert">{aviso}</span>}
     </div>
   );
@@ -120,45 +129,30 @@ function Quien({ p }: { p: PublicacionVista }) {
         <strong>{p.autor.nombre} {p.autor.rol && <span className="rol">{p.autor.rol}</span>}</strong>
         <small>{p.hace} · {p.categoria}</small>
       </div>
+      {p.fijada && <span className="pin">📌 Fijado</span>}
       <Gestion p={p} />
     </div>
   );
 }
 
+// Todas con el mismo formato (Jose, 3 nov): la fijada lleva su marca, la pregunta su bocadillo y su enlace a Maestro, y la
+// victoria su filo verde. Los comentarios se abren al pulsar su botón.
 function Post({ p, meGusta, onMeGusta, comoEquipo }: { p: PublicacionVista; meGusta: boolean; onMeGusta: () => void; comoEquipo: boolean }) {
-  const clase = p.clase && <Link href={p.clase.href} className="post-clase"><Icon nombre="classroom" /> {p.clase.etiqueta}</Link>;
-  const pie = <Pie p={p} meGusta={meGusta} onMeGusta={onMeGusta} />;
-  const comentarios = p.real && <Comentarios p={p} comoEquipo={comoEquipo} />;
-  // El anuncio fijado, como un cartel con su franja
-  if (p.fijada) {
-    return (
-      <article className="post-c cartel pd-vidrio">
-        <div className="franja"><span>{p.categoria} · fijado</span><span>{p.autor.nombre}</span></div>
-        <div className="cuerpo"><Gestion p={p} /><h3>{p.titulo}</h3>{p.texto && <p>{p.texto}</p>}{clase}{pie}{comentarios}</div>
-      </article>
-    );
-  }
-  // La pregunta, como un bocadillo, con su pregunta lista para Maestro
-  if (p.categoria === "Preguntas") {
-    return (
-      <article className="post-c bocadillo pd-vidrio">
-        <Quien p={p} />
-        <h3>{p.titulo}</h3>{p.texto && <p>{p.texto}</p>}{clase}
-        <Link className="a-maestro" href={`/maestro?p=${encodeURIComponent(p.titulo)}`}><Icon nombre="maestro" /> Pregúntaselo también a Maestro →</Link>
-        {pie}{comentarios}
-      </article>
-    );
-  }
+  const [abierto, setAbierto] = useState(false);
+  const clases = ["post-c", "pd-vidrio", p.fijada && "fijada-c", p.categoria === "Preguntas" && "bocadillo", p.categoria === "Victorias" && "victoria"].filter(Boolean).join(" ");
   return (
-    <article className={`post-c pd-vidrio${p.categoria === "Victorias" ? " victoria" : ""}`}>
+    <article className={clases}>
       <Quien p={p} />
-      <h3>{p.titulo}</h3>{p.texto && <p>{p.texto}</p>}{clase}
-      {pie}{comentarios}
+      <h3>{p.titulo}</h3>{p.texto && <p>{p.texto}</p>}
+      {p.clase && <Link href={p.clase.href} className="post-clase"><Icon nombre="classroom" /> {p.clase.etiqueta}</Link>}
+      {p.categoria === "Preguntas" && <Link className="a-maestro" href={`/maestro?p=${encodeURIComponent(p.titulo)}`}><Icon nombre="maestro" /> Pregúntaselo también a Maestro →</Link>}
+      <Pie p={p} meGusta={meGusta} onMeGusta={onMeGusta} abierto={abierto} onComentarios={() => setAbierto((a) => !a)} />
+      {abierto && p.real && <Comentarios p={p} comoEquipo={comoEquipo} />}
     </article>
   );
 }
 
-type Props = { iniciales: PublicacionVista[]; yo: Autor; equipo: boolean; miembros: { total: number; enLinea: number }; caras: Autor[]; lateral: ReactNode };
+type Props = { iniciales: PublicacionVista[]; yo: Autor; equipo: boolean; miembros: { total: number; activosHoy: number }; caras: Autor[]; lateral: ReactNode };
 
 export function Feed({ iniciales: posts, yo, equipo, miembros, caras, lateral }: Props) {
   const [filtro, setFiltro] = useState<Categoria | null>(null);
@@ -201,8 +195,8 @@ export function Feed({ iniciales: posts, yo, equipo, miembros, caras, lateral }:
           <span className="pd-etiqueta">Comunidad Maestria</span>
           <h1 className="pd-titular">Aquí se celebran <em>los clientes cerrados</em></h1>
           <div className="gente">
-            <span className="caras">{caras.map((a) => <Avatar key={a.nombre} autor={a} chico />)}</span>
-            <span className="vivo" aria-hidden="true" /><span><b>{miembros.enLinea} en línea</b> · {miembros.total} miembros</span>
+            {caras.length > 0 && <span className="caras">{caras.map((a) => <Avatar key={a.nombre} autor={a} chico />)}</span>}
+            <span className="vivo" aria-hidden="true" /><span><b>{miembros.activosHoy} {miembros.activosHoy === 1 ? "activo" : "activos"} hoy</b> · {miembros.total} {miembros.total === 1 ? "miembro" : "miembros"}</span>
           </div>
         </div>
         <div className="historias" role="group" aria-label="Ver por tipo">

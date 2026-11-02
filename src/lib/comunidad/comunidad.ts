@@ -44,7 +44,7 @@ export type FilaMeGusta = { publicacion_id: string; alumno_id: string };
 export type ComentarioVista = { id: string; autor: Autor; texto: string; hace: string; puedoBorrar: boolean };
 // Una publicación de verdad: la de demo más sus comentarios, si le di «me gusta» y si puedo borrarla o fijarla
 export type PublicacionVista = Publicacion & {
-  real?: { comentarios: ComentarioVista[]; meGustaYo: boolean; puedoBorrar: boolean; puedoFijar: boolean };
+  real?: { comentarios: ComentarioVista[]; ultimoComentario: string | null; meGustaYo: boolean; puedoBorrar: boolean; puedoFijar: boolean };
 };
 
 const autorDe = (nombre: string, comoEquipo: boolean): Autor => ({ nombre, iniciales: comoEquipo ? "CM" : iniciales(nombre), nivel: 0, color: "", ...(comoEquipo ? { rol: "Equipo" } : {}) });
@@ -70,7 +70,7 @@ export function aVista(
         titulo: p.titulo, texto: p.texto, fijada: p.fijada,
         likes: gustos.length - (meGustaYo ? 1 : 0),   // el muro suma 1 si «me gusta» está marcado
         comentarios: comentarios.length, quienesComentan: ultimos,
-        real: { comentarios, meGustaYo, puedoBorrar: yo.equipo || p.autor_id === yo.id, puedoFijar: yo.equipo },
+        real: { comentarios, ultimoComentario: comentarios.at(-1)?.hace ?? null, meGustaYo, puedoBorrar: yo.equipo || p.autor_id === yo.id, puedoFijar: yo.equipo },
       };
     });
 }
