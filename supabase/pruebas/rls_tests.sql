@@ -50,11 +50,10 @@ select pg_temp.como('00000000-0000-0000-0000-00000000000d');
 select pg_temp.ok(jsonb_array_length(public.mis_tests()) = 3, 'el equipo ve los 3 (también el borrador)');
 select pg_temp.ok((public.corregir_test((select m02 from tt), array[0,0,0,0,0,0,0,0,0,0]) ->> 'puntos')::int = 0, 'el equipo prueba sin sumar puntos');
 
--- Sin sesión
+-- Sin sesión: se mira el permiso (llamar a la función sin él tumba el Postgres del CI; 2 nov)
 select pg_temp.yo_mismo();
-set local role anon;
-select pg_temp.falla($$select public.mis_tests()$$, 'sin sesión: nada');
-select pg_temp.yo_mismo();
+select pg_temp.ok(not has_function_privilege(r, f, 'execute'), 'sin sesión: NO llama a ' || f)
+from unnest(array['anon']) r, unnest(array['public.mis_tests()', 'public.test_para_hacer(uuid)', 'public.corregir_test(uuid,int[])']) f;
 
 select 'RLS tests: ' || count(*) || ' comprobaciones OK' from resultados;
 rollback;
