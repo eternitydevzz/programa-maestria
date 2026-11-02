@@ -1,18 +1,53 @@
-/* Ranking (Fase 4): copiado de maquetas/ranking.html y de las piezas comunes de maquetas/marca.css (seg, t, envoltura-tabla,
-   tabla, nombre-av, mini), con el prefijo .z-ranking (técnico §4). Valores y variables de la maqueta. */
-.z-ranking .seg { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; border: 1px solid var(--line); background: var(--glass); }
-.z-ranking .seg a { padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--muted); white-space: nowrap; text-decoration: none; }
-.z-ranking .seg a.si { background: var(--blue); color: #fff; }
+/* Ranking «atrevido» (maquetas/ranking-b.html, elegida por Cristian el 2 nov), con el prefijo .z-ranking. La portada es la
+   del Classroom (classroom.css .portada-cr) con el podio a la derecha; «Tu camino» con los 6 niveles; tabla y fichas. */
 
-.z-ranking .niveles-cnt { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-bottom: 22px; }
-.z-ranking .nv { border-radius: 20px; padding: 16px; display: grid; justify-items: center; gap: 6px; text-align: center; min-width: 0; }
-.z-ranking .nv b { font-size: 15px; }
-.z-ranking .nv span { font-size: 12.5px; color: var(--muted); }
-.z-ranking .nv.tu { border-color: rgba(164, 107, 255, .6); box-shadow: 0 0 0 3px rgba(164, 107, 255, .2); }
+/* Portada azul con el podio */
+.z-ranking .portada-rk { position: relative; overflow: hidden; margin-top: 18px; padding: 30px 34px 0; border-radius: 28px; color: #fff;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 28px; align-items: end;
+  background: radial-gradient(90% 140% at 100% 0%, rgba(77, 163, 255, .55), transparent 55%), radial-gradient(70% 120% at 0% 100%, rgba(0, 112, 248, .55), transparent 60%), linear-gradient(135deg, rgba(4, 12, 42, .9), rgba(7, 30, 90, .8));
+  border: 1px solid rgba(140, 198, 255, .4); box-shadow: 0 30px 70px -30px rgba(0, 60, 180, .6), inset 0 1px 0 rgba(255, 255, 255, .15); }
+.z-ranking .portada-rk .texto { align-self: center; padding-bottom: 30px; }
+.z-ranking .portada-rk .mono { display: inline-flex; padding: 6px 12px; border-radius: 999px; background: rgba(77, 163, 255, .18); border: 1px solid rgba(140, 198, 255, .4); color: #bfe0ff; }
+.z-ranking .portada-rk h1 { color: #fff; font-size: clamp(32px, 4vw, 50px); line-height: 1.03; letter-spacing: -.035em; margin-top: 14px; }
+.z-ranking .portada-rk h1 em { color: #6fb6ff; font-style: normal; }
+.z-ranking .portada-rk p { color: #c7d6ee; font-size: 16px; margin-top: 10px; max-width: 520px; }
+.z-ranking .seg { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; margin-top: 18px; background: rgba(255, 255, 255, .08); border: 1px solid rgba(140, 198, 255, .35); }
+.z-ranking .seg a { padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; color: #c7d6ee; white-space: nowrap; text-decoration: none; }
+.z-ranking .seg a.si { background: #fff; color: #030a22; }
+.z-ranking .subir-rk { display: flex; align-items: center; gap: 8px; margin-top: 16px; padding: 12px 18px; border-radius: 999px; border: 0; cursor: pointer;
+  font: 700 14px var(--sans); background: #fff; color: #030a22; box-shadow: 0 0 0 4px rgba(77, 163, 255, .35); transition: transform .2s; }
+.z-ranking .subir-rk:hover { transform: translateY(-1px); }
+.z-ranking .subir-rk svg { width: 17px; height: 17px; color: var(--blue); }
 
+.z-ranking .podio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: end; }
+.z-ranking .peldano { display: grid; justify-items: center; gap: 8px; text-align: center; min-width: 0; }
+.z-ranking .peldano .cara { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; object-fit: cover; font-weight: 800; font-size: 22px; color: #fff;
+  background: var(--blue); border: 3px solid #bfe0ff; box-shadow: 0 0 0 6px rgba(77, 163, 255, .25); }
+.z-ranking .peldano.libre .cara { background: rgba(255, 255, 255, .08); border: 2px dashed rgba(140, 198, 255, .5); box-shadow: none; color: #8cc6ff; font-size: 18px; }
+.z-ranking .peldano b { font-size: 15px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.z-ranking .peldano small { color: #c7d6ee; font-size: 12.5px; }
+.z-ranking .peldano .base { width: 100%; border-radius: 16px 16px 0 0; display: grid; place-items: center; font: 800 30px var(--sans); color: #fff;
+  background: linear-gradient(180deg, rgba(77, 163, 255, .5), rgba(0, 112, 248, .15)); border: 1px solid rgba(140, 198, 255, .45); border-bottom: 0; }
+.z-ranking .peldano.p1 .base { height: 130px; background: linear-gradient(180deg, #4da3ff, rgba(0, 112, 248, .35)); box-shadow: 0 0 40px rgba(77, 163, 255, .5); }
+.z-ranking .peldano.p2 .base { height: 92px; } .z-ranking .peldano.p3 .base { height: 70px; }
+.z-ranking .peldano.libre .base { color: rgba(255, 255, 255, .5); }
+
+/* Tu camino */
+.z-ranking .grupo-rk { margin: 40px 0 14px; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.z-ranking .grupo-rk h2 { font-size: 22px; letter-spacing: -.02em; }
+.z-ranking .grupo-rk p { color: var(--muted); font-size: 14px; }
+.z-ranking .mapa-rk { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; padding: 34px 20px 22px; border-radius: 26px;
+  background: linear-gradient(160deg, var(--glass-2), var(--glass)); border: 1px solid var(--line); box-shadow: var(--sombra); backdrop-filter: blur(18px) saturate(140%); }
+.z-ranking .mapa-rk::before { content: ""; position: absolute; left: 8%; right: 8%; top: 66px; height: 4px; border-radius: 4px; background: var(--line); }
+.z-ranking .parada { position: relative; display: grid; justify-items: center; align-content: start; gap: 6px; text-align: center; min-width: 0; }
+.z-ranking .parada b { font-size: 14.5px; } .z-ranking .parada > span:last-child { font-size: 12px; color: var(--muted); }
+.z-ranking .parada .aqui { position: absolute; top: -26px; display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; white-space: nowrap;
+  font: 600 10.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: #fff; background: var(--blue); }
+.z-ranking .parada .aqui i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.z-ranking .parada .insignia { position: relative; z-index: 1; }
+
+/* Tabla y fichas */
 .z-ranking .dos-col { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 14px; align-items: start; }
-.z-ranking .columna { display: grid; gap: 14px; min-width: 0; }
-
 .z-ranking .envoltura-tabla { border-radius: 22px; overflow-x: auto; }
 .z-ranking .tabla { width: 100%; border-collapse: collapse; font-size: 13.5px; }
 .z-ranking .tabla th { text-align: left; font: 600 10.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding: 10px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
@@ -23,24 +58,23 @@
 .z-ranking .tabla .pts { text-align: right; font-weight: 700; }
 .z-ranking .nombre-av { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
 .z-ranking .mini { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 700; color: #fff; background: var(--blue); flex: none; object-fit: cover; }
-
 .z-ranking .t { border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 10px; }
-.z-ranking .t h3 { font-size: 17px; letter-spacing: -.01em; line-height: 1.25; }
 .z-ranking .t p { color: var(--muted); font-size: 14px; }
-.z-ranking .tu-barra { display: grid; gap: 6px; font-size: 13px; color: var(--muted); }
-.z-ranking .tu-barra .barra { height: 10px; }
-.z-ranking .tu-barra .barra > div { background: linear-gradient(90deg, rgb(106, 43, 217), rgb(164, 107, 255)); box-shadow: none; }
-.z-ranking .como { display: grid; gap: 8px; font-size: 14px; }
-.z-ranking .como div { display: flex; justify-content: space-between; padding: 8px 10px; border-radius: 10px; background: var(--glass); border: 1px solid var(--line); }
-.z-ranking .como b { color: var(--sky); }
+.z-ranking .fichas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.z-ranking .fichas div { padding: 14px; border-radius: 16px; background: var(--glass); border: 1px solid var(--line); display: grid; gap: 6px; }
+.z-ranking .fichas b { font-size: 24px; letter-spacing: -.03em; color: var(--sky); line-height: 1; }
+.z-ranking .fichas span { font-size: 13px; color: var(--muted); }
 .z-ranking .t .req { font-size: 12.5px; }
 .z-ranking .vacio-nota { color: var(--muted); font-size: 12px; padding: 10px 12px; }
 
-@media (max-width: 900px) {
-  .z-ranking .dos-col { grid-template-columns: minmax(0, 1fr); }
-  .z-ranking .niveles-cnt { gap: 6px; }
-  .z-ranking .nv { padding: 10px 4px; border-radius: 14px; }
-  .z-ranking .nv b { font-size: 11px; }
-  .z-ranking .nv span { font-size: 10.5px; }
+@media (prefers-reduced-motion: reduce) { .z-ranking .subir-rk { transition: none; } }
+@media (max-width: 1100px) { .z-ranking .portada-rk, .z-ranking .dos-col { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 700px) {
+  .z-ranking .portada-rk { padding: 22px 18px 0; border-radius: 22px; }
+  .z-ranking .peldano .cara { width: 50px; height: 50px; font-size: 18px; }
+  .z-ranking .peldano.p1 .base { height: 100px; } .z-ranking .peldano.p2 .base { height: 72px; } .z-ranking .peldano.p3 .base { height: 56px; }
+  .z-ranking .peldano b { font-size: 13px; }
+  .z-ranking .mapa-rk { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 34px; padding-top: 34px; }
+  .z-ranking .mapa-rk::before { display: none; }
 }
 @media (max-width: 560px) { .z-ranking .tabla .oc { display: none; } }
