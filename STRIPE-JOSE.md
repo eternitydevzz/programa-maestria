@@ -193,3 +193,46 @@ Anota en cada caso: qué hiciste, qué salió y la captura si algo falla.
 - **Secretos:** rotar el `whsec_` del webhook. El secreto de bypass cambia solo con el paso a Vercel Pro de Eternity; entonces hay que poner la URL nueva en el webhook y las 2 claves de Stripe en el proyecto nuevo.
 - **Lanzamiento:** Smart Retries a 7 días y recibos (solo en modo real), nombre público «TrudSales LLC» → Código Maestria, Adaptive Pricing (EUR) y métodos de pago extra; o una cuenta de Stripe solo para esto. Decide Cristian.
 - **No arreglado aún:** el Perfil tarda unos segundos en «Cargando…» en academy. **Sin medir** (ni en local ni en academy). Lo único comprobado: Vercel y Supabase están en la misma región (iad1 / East US), así que no es eso. Se mide después del cambio a Vercel Pro.
+
+## Resultado del lanzamiento (2 nov, José con Claude)
+*Sin claves. No se ha cambiado código. Hecho con Playwright en el Chrome de José; José pegó a mano las 4 claves y el bypass (Claude no las vio) y lanzó el SQL en Supabase.*
+
+### ❌ Fallos y pendientes (primero)
+- **Siguen cobrando suscripciones del sistema antiguo (modo real):** 2 activas de «MaestrIA Membership» (creadas el 28 oct) y 1 de «Club MaestrIA» que cancela sola el 23 nov. No se han tocado: decide Cristian.
+- **Cuenta `jsegomeez+lanzamiento@gmail.com` (pago real de $0,50):** nació como alumno **real** (no `es_prueba`, el pago era real). Según el código, su alta encola el aviso a GHL y los emails; no se ha mirado en la base. Suscripción cancelada y reembolsada. Borrarla necesita el OK de Cristian.
+- **Cambios de cuenta que afectan a todas las apps de TrudSales** (PropAI, BRRRR…): Adaptive Pricing apagado en Checkout, nombre público «Código Maestria», recibos de pago activados, Smart Retries 8 intentos en 1 semana.
+- **Smart Retries:** la política guardada es «8 veces en 1 semana», pero la línea de abajo sigue diciendo «Después de 14 días · Enviar correo a un miembro del equipo». Sin aclarar si es otra automatización.
+- **Portal real (compartido):** «Los clientes pueden cambiar de plan» está activado, pero solo para BRRRR Analyzer Pro/Elite; nuestros productos no están, así que nuestros alumnos no deberían poder cambiar. **No visto** el portal real desde academy.
+- En el Checkout real aparece **Cash App Pay** (método extra; queda para «Después»).
+- Modo prueba: 3 suscripciones activas del producto antiguo «Código MaestrIA» (23 oct, emails `@prueba.test`/`@ejemplo.com`), de la app vieja. No tocadas.
+- **Rastros de las comprobaciones:** 4 filas en `aceptaciones_pago` con `jsegomeez+comprobacion@gmail.com` y 4 Checkouts reales sin pagar (caducan solos en 24 h).
+- El webhook de Preview apunta a la URL fija de la rama `Jose` (`programa-maestria-git-jose-…vercel.app`): si se borra la rama, deja de funcionar.
+- **Sin comprobar:** el `SITE_URL` de Preview (si es academy, tras pagar en Preview se vuelve a academy, no a la Preview).
+- La carpeta local seguía enlazada al Vercel Hobby viejo (`.vercel/project.json`); no se usó la CLI.
+- **Secretos:** durante el trabajo, la `sk_test_` de la cuenta quedó un momento escrita en un archivo local de Playwright (ignorado por git) y se borró; nunca pasó por el chat. Rotarla es opcional (afecta también a las pruebas de las otras apps).
+
+### Tabla
+| Punto | OK/KO | Prueba |
+|---|---|---|
+| 1. Claves en Vercel Pro | OK | API de Vercel: `STRIPE_SECRET_KEY` y `STRIPE_WEBHOOK_SECRET` en Production y en Preview, las 4 «sensitive». Production redesplegada (`dpl_ANaJC4…`): el Checkout lee `ajustes.precios.real` y crea sesiones `cs_live_` → la clave es la real. Preview de `Jose` redesplegada (`dpl_2DDj4z…`). |
+| 2a. Webhook real | OK | `we_1UXQTt…` «codigo-maestria-academy», `https://academy.codigomaestria.com/api/webhooks/stripe` (sin bypass, academy es pública), API `2026-10-28.endive`, solo los 5 eventos. 3 entregas, 3 × 200 (2 «aplicado» + `invoice.paid`). |
+| 2b. Webhook de prueba | OK | `we_1UWhYS…` renombrado «codigo-maestria-preview» → Preview de `Jose` con el bypass del Pro (huella SHA-256 igual). Reenvío de `evt_1UWjjz…` → 200 «ignorado». |
+| 3. 7 precios reales | OK | Copiados de prueba a real (`app=codigo-maestria`, `clave=…`); IDs abajo. `ajustes.precios.real` con los 7 (SQL de José); `prueba` sin cambios. |
+| 4a. Solo USD | OK | Adaptive Pricing apagado. Checkout real: «47,00 US$», sin EUR (antes 43,66 €). |
+| 4b. Nombre «Código Maestria» | OK | Nombre público cambiado (razón social y extracto bancario «TRUDSALES» sin tocar). Checkout real: «Código Maestria». Portal de prueba: «Código Maestria: gestiona tu membresía». |
+| 4c. Recibos | OK | «Pagos que se han efectuado correctamente» activado (comprobado tras recargar). |
+| 4d. Smart Retries 7 días | OK con duda | 8 reintentos en 1 semana; si fallan todos → cancelar (ya estaba). Ver la duda de arriba. |
+| 5. Pago real pequeño | OK | Precio temporal $0,50 → pago real `pi_3UXR5o…` (20:40) → webhook «aplicado» → llega la invitación (José) → reembolsado (20:42; Stripe no devuelve su comisión) → suscripción cancelada (20:44, webhook «aplicado») → Club otra vez a $47 (Checkout real) → precio de $0,50 archivado. |
+| 6a. Suscripciones de prueba | OK | Modo prueba: ninguna activa de los productos «Código Maestria · …». |
+| 6b. Rotar `whsec_` | OK | Rotado el del webhook de prueba (José) y puesto en Preview; el reenvío da 200 con el secreto nuevo. El real es nuevo de hoy. |
+
+| Clave | ID real |
+|---|---|
+| club_mensual ($47/mes) | `price_1UXQhTBNRNIy6KElUeTRkEOD` |
+| club_anual ($470/año) | `price_1UXQiBBNRNIy6KEldICitofe` |
+| completo_unico ($1.997) | `price_1UXQiSBNRNIy6KElpYA3Vegw` |
+| completo_2m ($1.020/mes) | `price_1UXQijBNRNIy6KElkAG3mxMK` |
+| completo_3m ($700/mes) | `price_1UXQj1BNRNIy6KEle6uyaIhl` |
+| completo_4s ($510/semana) | `price_1UXQjKBNRNIy6KEltrYiT7hH` |
+| completo_8s ($260/semana) | `price_1UXQjcBNRNIy6KEluRz6IDJ2` |
+| (archivado) Club $0,50 temporal | `price_1UXR3mBNRNIy6KElvYR3XXXX` |
