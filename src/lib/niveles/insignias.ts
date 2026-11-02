@@ -2,11 +2,16 @@
 // solo el trazo, recoloreado con la marca. La misma fuente para la web (<Insignia>) y el PDF del certificado (drawSvgPath).
 // Sin dependencias de servidor: se prueba con Vitest.
 export type ClaveNivel = "aprendiz" | "explorador" | "mago" | "maestro" | "gran_maestro";
-export type DibujoInsignia = { clave: ClaveNivel; icono: string; autor: string; c1: string; c2: string; d: string };
+// «Curioso»: el nivel de entrada (0–299 puntos; Cristian, 2 nov). No es un nivel de la base de datos (sin certificado):
+// es lo que se enseña cuando nivel_alumno() devuelve nivel null.
+export type ClaveInsignia = ClaveNivel | "curioso";
+export type DibujoInsignia = { clave: ClaveInsignia; icono: string; autor: string; c1: string; c2: string; d: string };
 
 export const CLAVES_NIVEL: ClaveNivel[] = ["aprendiz", "explorador", "mago", "maestro", "gran_maestro"];
 
-export const INSIGNIAS: Record<ClaveNivel, DibujoInsignia> = {
+export const INSIGNIAS: Record<ClaveInsignia, DibujoInsignia> = {
+  curioso: { clave: "curioso", icono: "magnifying-glass", autor: "Lorc", c1: "56, 189, 248", c2: "2, 132, 199",
+    d: "M333.78 20.188c-39.97 0-79.96 15.212-110.405 45.656-58.667 58.667-60.796 152.72-6.406 213.97l-15.782 15.748 13.25 13.25 15.75-15.78c61.248 54.39 155.3 52.26 213.968-6.407 60.887-60.886 60.888-159.894 0-220.78C413.713 35.4 373.753 20.187 333.78 20.187zm0 18.562c35.15 0 70.285 13.44 97.158 40.313 53.745 53.745 53.744 140.6 0 194.343-51.526 51.526-133.46 53.643-187.5 6.375l.218-.217c-2.35-2.05-4.668-4.17-6.906-6.407-2.207-2.206-4.288-4.496-6.313-6.812l-.218.22c-47.27-54.04-45.152-135.976 6.374-187.502C263.467 52.19 298.63 38.75 333.78 38.75zm0 18.813c-30.31 0-60.63 11.6-83.81 34.78-46.362 46.362-46.362 121.234 0 167.594 10.14 10.142 21.632 18.077 33.905 23.782-24.91-19.087-40.97-49.133-40.97-82.94 0-15.323 3.292-29.888 9.22-43-4.165 20.485.44 40.88 14.47 54.907 24.583 24.585 68.744 20.318 98.624-9.562 29.88-29.88 34.146-74.04 9.56-98.625-2.375-2.376-4.943-4.473-7.655-6.313 45.13 8.648 79.954 46.345 84.25 92.876 4.44-35.07-6.82-71.726-33.813-98.72-23.18-23.18-53.47-34.78-83.78-34.78zM176.907 297.688L42.094 432.5l34.562 34.563L211.47 332.25l-34.564-34.563zM40 456.813L24 472.78 37.22 486l15.968-16L40 456.812z" },
   aprendiz: { clave: "aprendiz", icono: "open-book", autor: "Lorc", c1: "32, 201, 151", c2: "15, 143, 106",
     d: "M149.688 85.625c-1.234.005-2.465.033-3.72.063-33.913.806-75.48 10.704-127.25 33.718V362.78c60.77-28.82 106.718-37.067 144.22-33.092 33.502 3.55 59.685 16.66 83.562 31.187v-242.97c-23.217-17.744-50.195-30.04-85.97-32-3.52-.192-7.142-.296-10.843-.28zm211.968 0c-3.7-.016-7.322.088-10.844.28-35.773 1.96-62.75 14.256-85.968 32v242.97c23.876-14.527 50.06-27.637 83.562-31.188 37.502-3.974 83.45 4.272 144.22 33.094V119.407c-51.77-23.014-93.337-32.912-127.25-33.72-1.255-.028-2.486-.056-3.72-.06zm5.72 261.78c-1.038-.002-2.074.017-3.095.033-4.808.075-9.43.37-13.905.843-33.932 3.597-59.603 17.976-85.53 34.44v.28c-6.554-1.99-13.02-2.37-19.408-.97-25.566-16.177-51.003-30.202-84.468-33.75-5.595-.592-11.44-.883-17.564-.842-32.04.213-71.833 9.778-124.687 35.937v42.53c60.77-28.823 106.714-37.067 144.218-33.092 18.545 1.965 34.837 6.845 49.75 13.28-4.682 6.064-9.308 13.268-13.875 21.688h117.156c-5.93-8.22-11.798-15.414-17.626-21.56 14.996-6.503 31.39-11.43 50.062-13.408 37.503-3.974 83.448 4.27 144.22 33.094v-42.53c-53.16-26.31-93.115-35.863-125.25-35.97z" },
   explorador: { clave: "explorador", icono: "compass", autor: "Lorc", c1: "255, 154, 60", c2: "227, 93, 18",
@@ -20,4 +25,7 @@ export const INSIGNIAS: Record<ClaveNivel, DibujoInsignia> = {
 };
 
 // Crédito CC BY 3.0 (plan §9 Fase 8: «citando al autor de cada icono»)
-export const CREDITO_INSIGNIAS = "Insignias: open-book, compass y wizard-staff de Lorc; wizard-face y jewel-crown de Delapouite, de game-icons.net (CC BY 3.0)";
+export const CREDITO_INSIGNIAS = "Insignias: magnifying-glass, open-book, compass y wizard-staff de Lorc; wizard-face y jewel-crown de Delapouite, de game-icons.net (CC BY 3.0)";
+
+// Nombre del nivel de entrada según el tratamiento («Curiosa» en femenino)
+export const nombreCurioso = (femenino: boolean) => (femenino ? "Curiosa" : "Curioso");

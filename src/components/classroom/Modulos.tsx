@@ -12,6 +12,7 @@ import { BarraProgreso } from "@/components/ui/BarraProgreso";
 import { Candado } from "@/components/ui/Candado";
 import { EditorModulo, NuevoModulo, type Edicion } from "./EditorModulo";
 import { SubirNivel, type NivelResumen } from "./SubirNivel";
+import { Insignia } from "@/components/niveles/Insignia";
 import { Etiqueta } from "@/components/ui/Etiqueta";
 import type { ModuloTarjeta } from "@/lib/datos/programa";
 
@@ -170,8 +171,6 @@ export function Modulos({ modulos, club, hoy, edicion, nivel = null }: Props) {
   const cerrados = normales.filter(cerrado).sort((a, b) => (a.abre ?? "9").localeCompare(b.abre ?? "9") || a.orden - b.orden);
   const bonus = modulos.filter((m) => m.esBonus);
 
-  const hechas = normales.reduce((n, m) => n + (m.abierto ? m.hechas : 0), 0);
-  const total = normales.reduce((n, m) => n + m.clasesPlan, 0);
 
   return (
     <>
@@ -184,14 +183,21 @@ export function Modulos({ modulos, club, hoy, edicion, nivel = null }: Props) {
           </h1>
           <p>Cada semana se abre un módulo nuevo y te avisamos por email cuando llega.</p>
         </div>
-        <div className="avance-cr" aria-label="Tu nivel y tu avance">
-          {/* El nivel en lugar de «Tu avance» (Cristian, 2 nov) */}
-          <span className="mono">{nivel ? `Nivel · ${nivel.nombre ?? "Sin nivel todavía"} · ${nivel.puntos} pts` : "Equipo · sin nivel"}</span>
-          <div className="cifras">
-            <div><span className="ico"><Icon nombre="classroom" /></span><b>{hechas}</b><small>de {total} clases vistas</small></div>
-            <div><span className="ico"><Icon nombre="capas" /></span><b>{abiertos.length}</b><small>{abiertos.length === 1 ? "módulo abierto" : "módulos abiertos"}{cerrados.length ? ` · ${cerrados.length} por llegar` : ""}</small></div>
-          </div>
-          {/* En lugar de «M02 se abre el…» (Cristian, 2 nov): sus puntos, su nivel y los tests */}
+        {/* Derecha: la insignia del nivel, sus puntos y «Subir de nivel» (Cristian, 2 nov: más de juego) */}
+        <div className="avance-cr">
+          {nivel ? (
+            <div className="nivel-cr">
+              <Insignia clave={nivel.clave} tam={84} titulo={`Nivel ${nivel.nombre}`} />
+              <div>
+                <span className="mono">Tu nivel</span>
+                <b>Nivel {nivel.nombre}</b>
+                <small>{nivel.puntos} puntos{nivel.siguiente ? ` · te faltan ${nivel.faltan} para ${nivel.siguiente}` : " · nivel máximo"}</small>
+                <BarraProgreso valor={nivel.siguientePuntos ? Math.min(100, Math.round((nivel.puntos / nivel.siguientePuntos) * 100)) : 100} etiqueta="Progreso hacia el siguiente nivel" />
+              </div>
+            </div>
+          ) : (
+            <span className="mono">Equipo · sin nivel</span>
+          )}
           <SubirNivel nivel={nivel} />
         </div>
       </section>

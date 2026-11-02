@@ -8,9 +8,12 @@ import { createPortal } from "react-dom";
 import { Icon } from "@/components/Icon";
 import { BarraProgreso } from "@/components/ui/BarraProgreso";
 import { Modal } from "@/components/ui/Modal";
+import { Insignia } from "@/components/niveles/Insignia";
+import type { ClaveInsignia } from "@/lib/niveles/insignias";
 import { empezarTest, enviarTest, misTests, type Correccion, type TestLista, type TestParaHacer } from "@/lib/acciones/tests";
 
-export type NivelResumen = { nombre: string | null; puntos: number; siguiente: string | null; siguientePuntos: number | null; faltan: number } | null;
+// nombre: siempre con nombre (por debajo de 300 puntos, «Curioso» / «Curiosa»: el nivel de entrada; Cristian, 2 nov)
+export type NivelResumen = { clave: ClaveInsignia; nombre: string; puntos: number; siguiente: string | null; siguientePuntos: number | null; faltan: number } | null;
 
 export function SubirNivel({ nivel }: { nivel: NivelResumen }) {
   const router = useRouter();
@@ -53,8 +56,10 @@ export function SubirNivel({ nivel }: { nivel: NivelResumen }) {
         <div className="editor-mod nivel-pop">
           {!test && (
             <>
-              <span className="mono">Tu nivel</span>
-              <h2 id="subir-nivel">{nivel?.nombre ?? "Todavía sin nivel"}</h2>
+              <div className="nivel-cab">
+                {nivel && <Insignia clave={nivel.clave} tam={64} />}
+                <div><span className="mono">Tu nivel</span><h2 id="subir-nivel">{nivel ? `Nivel ${nivel.nombre}` : "Equipo"}</h2></div>
+              </div>
               {nivel && (
                 <div className="nivel-cifras">
                   <p><b>{nivel.puntos}</b> puntos{nivel.siguiente ? <> · te faltan <b>{nivel.faltan}</b> para <b>{nivel.siguiente}</b></> : " · nivel máximo"}</p>

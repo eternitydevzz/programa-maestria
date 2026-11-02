@@ -12,7 +12,7 @@ export function ColeccionCertificados({ yo, datos }: { yo: Perfil; datos: MisNiv
   return (
     <section className="t glass ancho" id="certificados">
       <span className="mono">Mi nivel y mis certificados</span>
-      {datos.nivel && <BarraNivel nivel={datos.nivel} tabla={datos.tabla} />}
+      {datos.nivel && <BarraNivel nivel={datos.nivel} tabla={datos.tabla} femenino={yo.tratamiento === "femenino"} />}
       <div className="certs">
         {piezas.map((p) => (
           <div key={p.clave} className={`cert${p.tiene ? "" : " no"}`}>

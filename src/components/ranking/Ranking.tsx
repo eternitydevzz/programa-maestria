@@ -60,7 +60,8 @@ export function Ranking({ periodo, filas, niveles, yo, reglas, completo, femenin
                         <span>{f.soy_yo ? "Tú" : f.nombre}</span>
                       </span>
                     </td>
-                    <td className="oc">{f.nivel && <Insignia clave={f.nivel as ClaveNivel} tam={26} />} {f.nivel_nombre ?? "—"}</td>
+                    {/* Sin nivel = «Curioso», el nivel de entrada (2 nov); de los demás no sabemos si es Curioso o Curiosa */}
+                    <td className="oc"><Insignia clave={(f.nivel ?? "curioso") as ClaveNivel | "curioso"} tam={26} /> {f.nivel_nombre ?? "Curioso/a"}</td>
                     <td className="pts">{cifra(f.puntos)}</td>
                   </tr>
                 ))}

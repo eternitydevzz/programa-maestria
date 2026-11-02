@@ -11,21 +11,10 @@
 .z-classroom .portada-cr .texto p { color: #c7d6ee; font-size: 16px; margin-top: 10px; max-width: 560px; }
 .z-classroom .avance-cr { display: grid; gap: 12px; min-width: 0; }
 .z-classroom .avance-cr .mono { justify-self: start; }
-.z-classroom .avance-cr .cifras { display: flex; gap: 10px; }
-.z-classroom .avance-cr .cifras > div { min-width: 150px; padding: 14px 16px; border-radius: 18px; display: grid; gap: 4px;
-  background: linear-gradient(135deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, .04)); border: 1px solid rgba(140, 198, 255, .35); backdrop-filter: blur(12px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18); }
-.z-classroom .avance-cr .ico { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; background: rgba(77, 163, 255, .22); color: #bfe0ff; }
-.z-classroom .avance-cr .ico svg { width: 16px; height: 16px; }
-.z-classroom .avance-cr .cifras b { font-size: 32px; letter-spacing: -.04em; line-height: 1; margin-top: 4px; }
-.z-classroom .avance-cr .cifras small { font-size: 12.5px; color: #a9c6ee; }
-.z-classroom .avance-cr .prox { display: flex; gap: 8px; align-items: flex-start; max-width: 330px; font-size: 13px; color: #c7d6ee; }
-.z-classroom .avance-cr .prox b { color: #fff; }
-.z-classroom .avance-cr .prox svg { width: 16px; height: 16px; flex: none; margin-top: 2px; color: #6fb6ff; }
 @media (max-width: 1100px) { .z-classroom .portada-cr { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 560px) {
   .z-classroom .portada-cr { padding: 22px 18px; border-radius: 22px; }
-  .z-classroom .avance-cr .cifras > div { min-width: 0; flex: 1; }
-}
+  }
 
 .z-classroom .grupo-tit { margin: 40px 0 14px; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
 .z-classroom .grupo-tit h2 { font-size: 22px; letter-spacing: -.02em; }
@@ -243,3 +232,15 @@
 .nivel-pop .resultado .ganados { justify-self: center; padding: 8px 16px; border-radius: 999px; font-weight: 800; color: #fff; background: var(--blue); box-shadow: 0 0 24px rgba(0, 112, 248, .45); }
 @media (max-width: 560px) { .nivel-pop .lista-tests li { grid-template-columns: minmax(0, 1fr) auto; } .nivel-pop .lista-tests li .btn, .nivel-pop .lista-tests li .btn-sec { grid-column: 1 / -1; } }
 @media (prefers-reduced-motion: reduce) { .z-classroom .avance-cr .subir-nivel { transition: none; } }
+
+/* Derecha de la tarjeta: insignia, «Nivel Curioso», puntos y barra (Cristian, 2 nov) */
+.z-classroom .nivel-cr { display: flex; gap: 16px; align-items: center; padding: 16px 18px; border-radius: 20px; min-width: 320px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, .04)); border: 1px solid rgba(140, 198, 255, .35); backdrop-filter: blur(12px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18); }
+.z-classroom .nivel-cr > div { display: grid; gap: 6px; flex: 1; min-width: 0; }
+.z-classroom .nivel-cr .mono { padding: 0; border: 0; background: none; color: #8cc6ff; }
+.z-classroom .nivel-cr b { font-size: 24px; letter-spacing: -.03em; line-height: 1.1; }
+.z-classroom .nivel-cr small { font-size: 13px; color: #c7d6ee; }
+.z-classroom .nivel-cr .barra { background: rgba(255, 255, 255, .16); }
+.nivel-pop .nivel-cab { display: flex; gap: 14px; align-items: center; }
+.nivel-pop .nivel-cab h2 { margin-top: 4px; }
+@media (max-width: 560px) { .z-classroom .nivel-cr { min-width: 0; } }
