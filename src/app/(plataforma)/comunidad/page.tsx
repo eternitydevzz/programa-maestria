@@ -1,34 +1,32 @@
 import type { Metadata } from "next";
 import { CANDADOS, SoloCompleto } from "@/components/planes/SoloCompleto";
-import { accesoSeccion } from "@/lib/datos/secciones";
+import { accesoSeccion, esEquipo } from "@/lib/datos/secciones";
 import { Suspense } from "react";
-import { ProximoMini } from "@/components/calendario/Calendario";
 import { Avatar, Feed } from "@/components/comunidad/Feed";
+import { iniciales } from "@/lib/comunidad/comunidad";
+import { leerComunidad } from "@/lib/datos/comunidad";
 import { exigirSesion } from "@/lib/dal";
 import { LIDERES, MIEMBROS, PUBLICACIONES, type Autor } from "@/lib/demo";
 
 export const metadata: Metadata = { title: "Comunidad" };
 
-// Comunidad premium (maqueta comunidad-d.html, Cristian 2 nov). Las publicaciones, los líderes y el directo siguen siendo
-// los de demo (la comunidad real es una fase futura); quien escribe ya es el alumno de verdad (antes ponía «Jose»).
+// Comunidad premium (maqueta comunidad-d.html, Cristian 2 nov). Comunidad real (Jose, 3 nov): las publicaciones y los
+// comentarios de verdad van arriba (lib/datos/comunidad); las de demo, los miembros y los líderes siguen debajo de momento.
+// Sin la tarjeta «Próximo directo»: el Calendario está oculto por ahora (Jose, 3 nov).
 async function Contenido() {
   const yo = await exigirSesion("/comunidad");
   if ((await accesoSeccion(yo, "comunidad")) === "candado") return <SoloCompleto {...CANDADOS.comunidad} />;
-  const iniciales = yo.nombre.split(" ").filter(Boolean).slice(0, 2).map((p) => p[0]!.toUpperCase()).join("") || "·";
-  const autor: Autor = { nombre: yo.nombre, iniciales, nivel: 0, color: "" };
+  const autor: Autor = { nombre: yo.nombre, iniciales: iniciales(yo.nombre), nivel: 0, color: "" };
+  const reales = await leerComunidad(yo);
   return (
     <Feed
-      iniciales={PUBLICACIONES}
+      iniciales={[...reales, ...PUBLICACIONES]}
       yo={autor}
+      equipo={esEquipo(yo)}
       miembros={MIEMBROS}
       caras={LIDERES.slice(0, 4).map((l) => l.autor)}
       lateral={
         <>
-          <section className="pd-lienzo directo-c">
-            <div className="pd-aurora" aria-hidden="true"><i /><i /><i /></div>
-            <span className="pd-etiqueta">Próximo directo</span>
-            <div className="vivo-mini"><ProximoMini /></div>
-          </section>
           <section className="pd-vidrio lideres-c">
             <span className="pd-etiqueta">Líderes · 30 días</span>
             {LIDERES.map((l, i) => (

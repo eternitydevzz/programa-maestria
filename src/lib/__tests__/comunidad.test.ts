@@ -1,0 +1,89 @@
+// Comunidad real (Jose, 3 nov): validación al publicar y comentar, «hace cuánto», y filas de la base de datos → muro.
+import { describe, expect, it } from "vitest";
+import { aVista, esquemaComentar, esquemaPublicar, haceCuanto, iniciales, mensajeError, type FilaComentario, type FilaPublicacion } from "../comunidad/comunidad";
+
+const AHORA = new Date("2026-11-03T12:00:00Z");
+const hace = (min: number) => new Date(AHORA.getTime() - min * 60_000).toISOString();
+const ID = "00000000-0000-4000-8000-000000000001";
+
+const pub = (p: Partial<FilaPublicacion>): FilaPublicacion => ({
+  id: ID, autor_id: "alumno-1", autor_nombre: "Valentina Ríos", como_equipo: false, categoria: "General",
+  titulo: "Hola", texto: "", fijada: false, creada_en: hace(10), ...p,
+});
+const com = (c: Partial<FilaComentario>): FilaComentario => ({
+  id: "c1", publicacion_id: ID, autor_id: "alumno-2", autor_nombre: "Diego Fernández", como_equipo: false, texto: "¡Bienvenida!", creada_en: hace(5), ...c,
+});
+
+describe("validación", () => {
+  it("publicar: pide título, recorta espacios y no deja pasar de 200 caracteres", () => {
+    expect(esquemaPublicar.safeParse({ categoria: "General", titulo: "   ", texto: "", comoEquipo: false }).success).toBe(false);
+    expect(esquemaPublicar.parse({ categoria: "Victorias", titulo: "  Primer cliente  ", texto: " ok ", comoEquipo: false })).toMatchObject({ titulo: "Primer cliente", texto: "ok" });
+    expect(esquemaPublicar.safeParse({ categoria: "General", titulo: "a".repeat(201), texto: "", comoEquipo: false }).success).toBe(false);
+  });
+  it("publicar: solo categorías que existen", () => {
+    expect(esquemaPublicar.safeParse({ categoria: "Spam", titulo: "x", texto: "", comoEquipo: false }).success).toBe(false);
+  });
+  it("comentar: pide texto y un id válido", () => {
+    expect(esquemaComentar.safeParse({ publicacionId: ID, texto: " ", comoEquipo: false }).success).toBe(false);
+    expect(esquemaComentar.safeParse({ publicacionId: "p1", texto: "hola", comoEquipo: false }).success).toBe(false);
+    expect(esquemaComentar.safeParse({ publicacionId: ID, texto: "a".repeat(2001), comoEquipo: false }).success).toBe(false);
+    expect(esquemaComentar.parse({ publicacionId: ID, texto: " Bienvenido ", comoEquipo: true }).texto).toBe("Bienvenido");
+  });
+});
+
+describe("iniciales y hace cuánto", () => {
+  it("iniciales de las dos primeras palabras", () => {
+    expect(iniciales("valentina ríos pérez")).toBe("VR");
+    expect(iniciales("")).toBe("·");
+  });
+  it("ahora, minutos, horas, días y fecha", () => {
+    expect(haceCuanto(hace(0), AHORA)).toBe("ahora");
+    expect(haceCuanto(hace(5), AHORA)).toBe("hace 5 min");
+    expect(haceCuanto(hace(180), AHORA)).toBe("hace 3 h");
+    expect(haceCuanto(hace(60 * 24), AHORA)).toBe("hace 1 día");
+    expect(haceCuanto(hace(60 * 24 * 3), AHORA)).toBe("hace 3 días");
+    expect(haceCuanto(hace(60 * 24 * 10), AHORA)).toMatch(/\d+ \w+/);
+  });
+});
+
+describe("filas → muro", () => {
+  it("las fijadas primero y luego de la más nueva a la más vieja", () => {
+    const v = aVista({
+      publicaciones: [pub({ id: "vieja", creada_en: hace(100) }), pub({ id: "nueva", creada_en: hace(1) }), pub({ id: "fija", fijada: true, creada_en: hace(1000) })],
+      comentarios: [], meGusta: [],
+    }, { id: "yo", equipo: false }, AHORA);
+    expect(v.map((p) => p.id)).toEqual(["fija", "nueva", "vieja"]);
+  });
+  it("comentarios en orden, con su autor, y quién puede borrar", () => {
+    const [p] = aVista({
+      publicaciones: [pub({})],
+      comentarios: [com({ id: "c2", creada_en: hace(1), autor_id: "yo", autor_nombre: "Jose Gómez" }), com({ id: "c1" })],
+      meGusta: [],
+    }, { id: "yo", equipo: false }, AHORA);
+    expect(p.comentarios).toBe(2);
+    expect(p.real?.comentarios.map((c) => [c.id, c.autor.iniciales, c.puedoBorrar])).toEqual([["c1", "DF", false], ["c2", "JG", true]]);
+    expect(p.real?.puedoBorrar).toBe(false);
+    expect(p.real?.puedoFijar).toBe(false);
+  });
+  it("«Equipo Maestria» lleva su etiqueta; el equipo puede borrar y fijar todo", () => {
+    const [p] = aVista({ publicaciones: [pub({ como_equipo: true, autor_nombre: "Equipo Maestria" })], comentarios: [], meGusta: [] }, { id: "otro", equipo: true }, AHORA);
+    expect(p.autor).toMatchObject({ nombre: "Equipo Maestria", iniciales: "CM", rol: "Equipo" });
+    expect(p.real).toMatchObject({ puedoBorrar: true, puedoFijar: true });
+  });
+  it("me gusta: el muro suma el mío aparte para no contarlo dos veces", () => {
+    const [p] = aVista({
+      publicaciones: [pub({})], comentarios: [],
+      meGusta: [{ publicacion_id: ID, alumno_id: "yo" }, { publicacion_id: ID, alumno_id: "otro" }, { publicacion_id: "otra", alumno_id: "x" }],
+    }, { id: "yo", equipo: false }, AHORA);
+    expect(p.real?.meGustaYo).toBe(true);
+    expect(p.likes + 1).toBe(2);
+  });
+});
+
+describe("mensajes de error", () => {
+  it("dice qué pasa con palabras sencillas", () => {
+    expect(mensajeError("demasiadas")).toContain("Espera un rato");
+    expect(mensajeError("solo_equipo")).toContain("equipo");
+    expect(mensajeError(undefined)).toContain("No se ha podido guardar");
+  });
+});
