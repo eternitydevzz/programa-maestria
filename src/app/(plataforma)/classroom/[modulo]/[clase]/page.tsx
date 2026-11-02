@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { CANDADOS, SoloCompleto } from "@/components/planes/SoloCompleto";
+import { accesoSeccion } from "@/lib/datos/secciones";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { CabeceraClase, ClaseCerrada } from "@/components/clase/PartesClase";
@@ -38,6 +40,7 @@ export const metadata: Metadata = { title: "Clase" };
 async function Contenido({ params }: { params: Params }) {
   const { modulo, clase } = await params;
   const yo = await exigirSesion(`/classroom/${modulo}/${clase}`);
+  if ((await accesoSeccion(yo, "classroom")) === "candado") return <SoloCompleto {...CANDADOS.classroom} />;
   // El contenido se pide a la vez que el módulo (no después): si la clase está cerrada, RLS no lo da y aquí se descarta
   const contenido = idDeClase(yo, modulo, clase).then((id) => (id ? leerClaseCompleta(yo, id) : null));
   contenido.catch(() => undefined); // si la clase está cerrada o no existe no se espera: que su fallo no quede sin atender

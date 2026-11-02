@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { CANDADOS, SoloCompleto } from "@/components/planes/SoloCompleto";
+import { accesoSeccion } from "@/lib/datos/secciones";
 import { Suspense } from "react";
 import { ProximoMini } from "@/components/calendario/Calendario";
 import { Avatar, Feed } from "@/components/comunidad/Feed";
@@ -11,6 +13,7 @@ export const metadata: Metadata = { title: "Comunidad" };
 // los de demo (la comunidad real es una fase futura); quien escribe ya es el alumno de verdad (antes ponía «Jose»).
 async function Contenido() {
   const yo = await exigirSesion("/comunidad");
+  if ((await accesoSeccion(yo, "comunidad")) === "candado") return <SoloCompleto {...CANDADOS.comunidad} />;
   const iniciales = yo.nombre.split(" ").filter(Boolean).slice(0, 2).map((p) => p[0]!.toUpperCase()).join("") || "·";
   const autor: Autor = { nombre: yo.nombre, iniciales, nivel: 0, color: "" };
   return (

@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { CANDADOS, SoloCompleto } from "@/components/planes/SoloCompleto";
+import { accesoSeccion } from "@/lib/datos/secciones";
 import { Suspense } from "react";
 import { Modulos } from "@/components/classroom/Modulos";
 import { exigirSesion } from "@/lib/dal";
@@ -26,6 +28,7 @@ async function leerReglas(): Promise<ReglasPuntos> {
 
 async function Contenido() {
   const yo = await exigirSesion("/classroom");
+  if ((await accesoSeccion(yo, "classroom")) === "candado") return <SoloCompleto {...CANDADOS.classroom} />;
   // El plan y el día del alumno; si el equipo simula una semana, los simulados
   // Editor y admin editan desde aquí mismo (Cristian, 2 nov): les llega lo del panel (versión y si está visible)
   const equipo = yo.rol === "editor" || yo.rol === "admin";

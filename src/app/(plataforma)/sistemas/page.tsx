@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { Icon } from "@/components/Icon";
-import { CANDADO_SISTEMAS, SoloCompleto } from "@/components/planes/SoloCompleto";
-import { esClub, exigirSesion } from "@/lib/dal";
+import { CANDADOS, SoloCompleto } from "@/components/planes/SoloCompleto";
+import { accesoSeccion } from "@/lib/datos/secciones";
+import { exigirSesion } from "@/lib/dal";
 import { INTRO_SISTEMAS, leerProximamente, leerSistemas } from "@/lib/datos";
 import { clienteServidor } from "@/lib/supabase/servidor";
 import { GithubUsuario } from "@/components/sistemas/GithubUsuario";
@@ -14,7 +15,7 @@ export const metadata: Metadata = { title: "Sistemas" };
 // como «Próximamente» (sin enlace)
 async function Listado() {
   const yo = await exigirSesion("/sistemas");
-  if (esClub(yo)) return <SoloCompleto {...CANDADO_SISTEMAS} />;
+  if ((await accesoSeccion(yo, "sistemas")) === "candado") return <SoloCompleto {...CANDADOS.sistemas} />;
   const supabase = await clienteServidor();
   const [{ sistemas }, proximamente, { data: gh }] = await Promise.all([
     leerSistemas(),

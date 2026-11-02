@@ -9,6 +9,8 @@ import Anthropic from "@anthropic-ai/sdk";
 import { z } from "zod";
 import { leerSistemas } from "@/lib/datos";
 import { tieneAcceso, usuarioActual } from "@/lib/dal";
+import { esEquipo, leerSecciones } from "@/lib/datos/secciones";
+import { accesoA } from "@/lib/secciones/secciones";
 import { catalogoDe } from "@/lib/datos/comun";
 import { apuntarGeneracion } from "@/lib/ia/apunte";
 import { calcularCoste, esModeloConocido, type Modelo } from "@/lib/ia/precios";
@@ -44,6 +46,8 @@ export async function POST(req: Request): Promise<Response> {
   const yo = await usuarioActual();
   if (!yo) return new Response("Inicia sesión para hablar con Maestro.", { status: 401 });
   if (!tieneAcceso(yo)) return new Response("Tu acceso está pausado.", { status: 403 });
+  // Engranaje de secciones (2 nov): si el admin oculta Maestro o no es de su plan, tampoco responde por aquí
+  if (accesoA((await leerSecciones()).maestro, yo.plan, esEquipo(yo)) !== "ve") return new Response("Maestro no está disponible en tu plan.", { status: 403 });
   const cuerpo = await req.json().catch(() => null);
   const mensajes = validarMensajes(cuerpo);
   if (!mensajes) return new Response("Mensaje no válido.", { status: 400 });

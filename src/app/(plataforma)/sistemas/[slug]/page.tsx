@@ -5,8 +5,9 @@ import { Suspense } from "react";
 import { Icon } from "@/components/Icon";
 import { GuiaVisual } from "@/components/sistemas/GuiaVisual";
 import { GuiaHtml, Repo } from "@/components/sistemas/Repo";
-import { CANDADO_SISTEMAS, SoloCompleto } from "@/components/planes/SoloCompleto";
-import { esClub, exigirSesion } from "@/lib/dal";
+import { CANDADOS, SoloCompleto } from "@/components/planes/SoloCompleto";
+import { accesoSeccion } from "@/lib/datos/secciones";
+import { exigirSesion } from "@/lib/dal";
 import { leerGuia, leerGuiaComun, leerSistemas } from "@/lib/datos";
 
 type Params = Promise<{ slug: string }>;
@@ -15,7 +16,7 @@ export const metadata: Metadata = { title: "Sistemas" };
 
 async function Guia({ params }: { params: Params }) {
   const { slug } = await params;
-  if (esClub(await exigirSesion(`/sistemas/${slug}`))) return <SoloCompleto {...CANDADO_SISTEMAS} />;
+  if ((await accesoSeccion(await exigirSesion(`/sistemas/${slug}`), "sistemas")) === "candado") return <SoloCompleto {...CANDADOS.sistemas} />;
   const [{ sistemas }, guia, comun] = await Promise.all([leerSistemas(), leerGuia(slug), leerGuiaComun()]);
   const s = sistemas.find((x) => x.slug === slug);
   if (!s) notFound();

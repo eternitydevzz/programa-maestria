@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { SoloCompleto } from "@/components/planes/SoloCompleto";
+import { CANDADOS, SoloCompleto } from "@/components/planes/SoloCompleto";
+import { accesoSeccion } from "@/lib/datos/secciones";
 import { Simulador, type Llamada } from "@/components/simulador/Simulador";
-import { esClub, exigirSesion } from "@/lib/dal";
+import { exigirSesion } from "@/lib/dal";
 import { simuladorConectado } from "@/lib/simulador/claude";
 import type { Escenario, Evaluacion, Objetivo } from "@/lib/simulador/reglas";
 import { clienteServidor } from "@/lib/supabase/servidor";
@@ -12,9 +13,7 @@ export const metadata: Metadata = { title: "Simulador de ventas" };
 // Solo programa completo (§2.1): el Club ve el candado también por la URL (y la API le dice que no)
 async function Contenido() {
   const yo = await exigirSesion("/simulador");
-  if (esClub(yo)) {
-    return <SoloCompleto que="El Simulador de ventas" titulo="El Simulador está en el programa completo" texto="5 llamadas al día con dueños de negocio de EE. UU. simulados, y una evaluación en español después de cada una." />;
-  }
+  if ((await accesoSeccion(yo, "simulador")) === "candado") return <SoloCompleto {...CANDADOS.simulador} />;
   const supabase = await clienteServidor();
   const [esc, restantes, hist] = await Promise.all([
     supabase.from("simulador_escenarios").select("id, nombre, negocio, ciudad, dificultad, textos").eq("activo", true).order("orden"),

@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { CANDADOS, SoloCompleto } from "@/components/planes/SoloCompleto";
+import { accesoSeccion } from "@/lib/datos/secciones";
 import { Suspense } from "react";
 import { Maestro } from "@/components/maestro/Maestro";
 import { exigirSesion } from "@/lib/dal";
@@ -10,6 +12,7 @@ export const metadata: Metadata = { title: "Maestro" };
 // Con datos reales (Fase 6 · A3a): el nombre del alumno, los módulos y clases de su plan y sus usos de IA de hoy
 async function Contenido({ searchParams }: { searchParams: Promise<{ p?: string }> }) {
   const yo = await exigirSesion("/maestro");
+  if ((await accesoSeccion(yo, "maestro")) === "candado") return <SoloCompleto {...CANDADOS.maestro} />;
   const p = (await searchParams).p;
   const supabase = await clienteServidor();
   const [{ modulos, clases }, { data: usos }] = await Promise.all([catalogoDe(yo), supabase.rpc("usos_maestro_hoy")]);

@@ -134,3 +134,12 @@ button.m-item { border: 0; background: none; width: 100%; font: inherit; font-si
   backdrop-filter: blur(26px) saturate(180%); -webkit-backdrop-filter: blur(26px) saturate(180%);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .85), inset 0 -1px 0 rgba(255, 255, 255, .18), 0 18px 40px -20px rgba(10, 40, 110, .45); }
 :root:not([data-tema="oscuro"]) .cab .buscar, :root:not([data-tema="oscuro"]) .cab .redondo, :root:not([data-tema="oscuro"]) .cab .salir { background: rgba(255, 255, 255, .38); border-color: rgba(255, 255, 255, .65); }
+
+/* Engranaje de las secciones del menú, solo el admin (Cristian, 2 nov) */
+.m-fila { display: flex; align-items: flex-start; gap: 4px; }
+.m-fila > .m-item, .m-fila > .m-desp { flex: 1; min-width: 0; }
+.m-estado { flex: none; align-self: center; font: 600 10.5px var(--mono); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); padding: 2px 6px; border-radius: 999px; border: 1px solid var(--line); }
+.m-engranaje { flex: none; width: 28px; height: 28px; margin-top: 5px; display: grid; place-items: center; border-radius: 9px; border: 1px solid transparent; background: none; color: var(--muted); cursor: pointer; }
+.m-engranaje svg { width: 15px; height: 15px; }
+.m-engranaje:hover { color: var(--sky); border-color: var(--line); background: var(--glass-2); }
+.plegado .m-estado, .plegado .m-engranaje { display: none; }
