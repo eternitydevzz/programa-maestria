@@ -1,32 +1,33 @@
 /* Marca Código MaestrIA, copiada de la biblioteca (web/base.css + web/tema.css).
    Aquí el claro es el modo por defecto (pedido de Jose); el oscuro va con data-tema="oscuro". */
 :root {
-  --navy: #eef3fb;
+  /* Claro más azul (Cristian, 2 nov, variación C): antes #eef3fb, «muy blanco». Los textos, más oscuros para leerse bien */
+  --navy: #cfdff6;
   --navy-2: #ffffff;
   --blue: #0070f8;
   --sky: #0062d6;
-  --glow: #0058c4;
+  --glow: #004bb0;
   --ink: #0b1a33;
-  --muted: #55667f;
-  --line: rgba(0, 70, 160, .16);
-  --glass: rgba(255, 255, 255, .62);
-  --glass-2: rgba(255, 255, 255, .92);
+  --muted: #3d4f6b;
+  --line: rgba(0, 70, 160, .2);
+  --glass: rgba(255, 255, 255, .5);
+  --glass-2: rgba(255, 255, 255, .82);
   --sombra: inset 0 1px 0 rgba(255, 255, 255, .9), 0 14px 36px -18px rgba(10, 40, 90, .28);
   /* Fondo con 4 manchas, solo azules de la marca, como dashboard.eternity.llc (Cristian, 2 nov; maquetas/marca-v2.css) */
-  --mancha-1: rgba(0, 112, 248, .26);
-  --mancha-2: rgba(77, 163, 255, .26);
-  --mancha-3: rgba(0, 112, 248, .2);
-  --mancha-4: rgba(140, 198, 255, .14);
+  --mancha-1: rgba(0, 112, 248, .55);
+  --mancha-2: rgba(77, 163, 255, .52);
+  --mancha-3: rgba(0, 112, 248, .42);
+  --mancha-4: rgba(140, 198, 255, .4);
   --hundido: rgba(0, 50, 120, .05);
   --menu-fondo: rgba(255, 255, 255, .9);
-  --menu-flota: linear-gradient(180deg, rgba(214, 228, 255, .96), rgba(255, 255, 255, .92) 38%, rgba(255, 255, 255, .9));
+  --menu-flota: linear-gradient(180deg, rgba(196, 216, 252, .95), rgba(236, 243, 255, .9) 38%, rgba(236, 243, 255, .88));
   --radius: 22px;
-  --lectura: #2a3a53;
+  --lectura: #1f2e45;
   --hecho: linear-gradient(90deg, #1aa486, #2fd9a5);
   --hueco-bg: rgba(255, 200, 60, .2);
   --hueco-tx: #8a5a00;
-  --bandera-op: .4;
-  --bandera-velo: rgba(238, 243, 251, .55);
+  --bandera-op: .6;
+  --bandera-velo: rgba(200, 218, 246, .45);
   --sans: var(--font-inter), "Inter", system-ui, sans-serif;
   --mono: var(--font-mono), "JetBrains Mono", ui-monospace, monospace;
   color-scheme: light;
