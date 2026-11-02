@@ -1,47 +1,98 @@
-/* Classroom (lista de módulos): copiado de maquetas/classroom.html (§7.4) */
-.z-classroom .cabecera { display: grid; grid-template-columns: 1fr auto; gap: 18px; align-items: end; margin-top: 12px; }
+/* Classroom (lista de módulos): maquetas/classroom-v2.html, aprobada por Cristian el 2 nov. Sin fases ni buscador
+   propio; «Continúa donde lo dejaste», tarjetas con estado y los que llegan en lista con su fecha. */
+.z-classroom .cabecera { margin-top: 12px; }
 .z-classroom .cabecera h1 { font-size: clamp(32px, 4.2vw, 52px); line-height: 1.03; letter-spacing: -.035em; margin-top: 10px; }
 .z-classroom .cabecera p { color: var(--muted); margin-top: 8px; max-width: 620px; }
-.z-classroom .herr { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin: 26px 0 18px; }
-/* El buscador de sección (ui.css) en píldora, como .buscar-sec de la maqueta */
-.z-classroom .herr .buscar-seccion { margin: 0; min-width: 260px; }
-.z-classroom .herr .buscar input { padding: 10px 14px 10px 38px; border-radius: 999px; font-size: 14px; }
-.z-classroom .herr .buscar svg { left: 14px; width: 16px; height: 16px; }
 
+/* Continúa donde lo dejaste + Tu avance */
+.z-classroom .seguir { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 18px; margin-top: 26px; }
+.z-classroom .seguir.solo { grid-template-columns: minmax(0, 1fr); }
+.z-classroom .continuar { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 22px; align-items: center; padding: 18px; border-radius: 22px; color: #fff;
+  background: radial-gradient(120% 140% at 85% 20%, rgba(77, 163, 255, .45), transparent 55%), radial-gradient(90% 120% at 10% 110%, rgba(0, 112, 248, .6), transparent 60%), #040c2a;
+  border: 1px solid rgba(140, 198, 255, .35); box-shadow: 0 30px 70px -30px rgba(0, 112, 248, .55); transition: transform .2s; }
+.z-classroom .continuar:hover { transform: translateY(-3px); }
+.z-classroom .continuar .min { position: relative; border-radius: 14px; overflow: hidden; aspect-ratio: 16/9; }
+.z-classroom .continuar .min img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.z-classroom .continuar .play { position: absolute; inset: 0; margin: auto; width: 48px; height: 48px; border-radius: 50%; background: rgba(255, 255, 255, .92); color: #040c2a; display: grid; place-items: center; }
+.z-classroom .continuar .play svg { width: 20px; height: 20px; margin-left: 3px; }
+.z-classroom .continuar .mono { color: #8cc6ff; }
+.z-classroom .continuar h2 { font-size: 22px; letter-spacing: -.02em; line-height: 1.2; margin: 6px 0 4px; color: #fff; }
+.z-classroom .continuar p { color: #c7d6ee; font-size: 14px; }
+.z-classroom .continuar .fila { display: flex; align-items: center; gap: 12px; margin-top: 14px; flex-wrap: wrap; }
+.z-classroom .continuar .fila .barra { flex: 1; min-width: 120px; background: rgba(255, 255, 255, .14); }
+.z-classroom .continuar .fila small { font-size: 13px; color: #c7d6ee; }
+.z-classroom .continuar .btn.blanco { background: #fff; color: #030a22; box-shadow: 0 0 0 4px rgba(77, 163, 255, .35); }
+.z-classroom .resumen { padding: 20px 22px; display: grid; gap: 14px; align-content: center; }
+.z-classroom .resumen .dato { display: flex; align-items: center; gap: 12px; }
+.z-classroom .resumen .dato b { font-size: 30px; letter-spacing: -.04em; line-height: 1; }
+.z-classroom .resumen .dato > span:last-child { color: var(--muted); font-size: 14px; }
+.z-classroom .resumen .prox { display: flex; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 14px; background: rgba(0, 112, 248, .08); border: 1px solid var(--line); font-size: 13.5px; }
+
+.z-classroom .grupo-tit { margin: 40px 0 14px; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.z-classroom .grupo-tit h2 { font-size: 22px; letter-spacing: -.02em; }
+.z-classroom .grupo-tit p { color: var(--muted); font-size: 14px; }
+
+/* Tarjetas de los módulos abiertos */
 .z-classroom .rejilla { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 .z-classroom .mod { position: relative; display: flex; flex-direction: column; overflow: hidden; min-width: 0; }
-.z-classroom .mod .img { position: relative; aspect-ratio: 16/9; overflow: hidden; background: linear-gradient(135deg, #0a1f5c, #0070f8); }
-.z-classroom .mod .img img { width: 100%; height: 100%; object-fit: cover; }
+.z-classroom .mod .img { position: relative; aspect-ratio: 16/9; overflow: hidden; background: #040c2a; }
+.z-classroom .mod .img img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+.z-classroom a.mod:hover .img img { transform: scale(1.03); }
 .z-classroom .mod .img .etq { position: absolute; top: 12px; right: 12px; z-index: 3; }
-.z-classroom .mod .img .tipo.gris { background: rgba(3, 10, 34, .6); color: #fff; border-color: rgba(255, 255, 255, .3); }
-.z-classroom .mod .img .tipo.nuevo { background: #0070f8; color: #fff; border-color: #0070f8; }
-.z-classroom .mod .img .hecho { position: absolute; top: 12px; left: 12px; z-index: 3; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: #20c997; color: #fff; }
-.z-classroom .mod .img .hecho svg { width: 16px; height: 16px; }
-.z-classroom .mod .cuerpo { padding: 16px 18px 18px; display: grid; gap: 8px; flex: 1; align-content: start; }
+.z-classroom .estado { position: absolute; top: 12px; left: 12px; z-index: 3; display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px;
+  font: 600 10.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: #fff; background: rgba(3, 10, 34, .62); border: 1px solid rgba(255, 255, 255, .25); backdrop-filter: blur(8px); }
+.z-classroom .estado i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.z-classroom .estado.curso { background: var(--blue); border-color: var(--blue); }
+.z-classroom .estado.hecho { background: #1aa486; border-color: #1aa486; }
+.z-classroom .mod-caja .estado { left: 56px; }   /* el engranaje del equipo va arriba a la izquierda */
+.z-classroom .mod .cuerpo { padding: 16px 18px 18px; display: grid; gap: 6px; flex: 1; align-content: start; }
 .z-classroom .mod h3 { font-size: 17px; letter-spacing: -.01em; line-height: 1.25; }
 .z-classroom .mod .meta { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-.z-classroom .mod .pct { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--muted); margin-top: auto; }
-.z-classroom .mod .pct .barra { flex: 1; }
 .z-classroom .mod .incl { font-size: 13px; color: var(--muted); }
-.z-classroom .grupo-tit { margin: 40px 0 14px; display: flex; align-items: center; gap: 10px; }
-.z-classroom .grupo-tit p { color: var(--muted); font-size: 14px; }
-.z-classroom .grupo-tit .tipo { white-space: nowrap; flex: none; }
-.z-classroom .bonus { display: grid; grid-template-columns: 220px 1fr auto; gap: 18px; align-items: center; padding: 14px; margin-top: 18px; width: 100%; text-align: left; font: inherit; color: inherit; cursor: pointer; }
-.z-classroom .bonus h3 { font-size: 18px; margin-top: 4px; }
+.z-classroom .mod .pie { display: flex; align-items: center; gap: 10px; padding-top: 8px; font-size: 12.5px; color: var(--muted); }
+.z-classroom .mod .pie .barra { flex: 1; }
+.z-classroom .mod .pie b { color: var(--ink); font-weight: 700; }
+.z-classroom .mod .ir { display: flex; justify-content: space-between; align-items: center; margin-top: 4px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 13.5px; font-weight: 700; color: var(--sky); }
+.z-classroom .mod .ir svg { width: 16px; height: 16px; transition: transform .2s; }
+.z-classroom .mod:hover .ir svg { transform: translateX(3px); }
+
+/* Próximas semanas: una fila por módulo con la fecha en que se abre */
+.z-classroom .lista-mods { display: grid; gap: 10px; }
+.z-classroom .fila-mod { flex: 1; display: grid; grid-template-columns: 112px minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 10px 16px 10px 10px; border-radius: 18px; min-width: 0; }
+.z-classroom .fila-mod .min { position: relative; border-radius: 10px; overflow: hidden; aspect-ratio: 16/9; background: #040c2a; }
+.z-classroom .fila-mod .min img { width: 100%; height: 100%; object-fit: cover; filter: blur(3px) grayscale(.5); opacity: .65; transform: scale(1.08); }
+.z-classroom .fila-mod .min svg { position: absolute; inset: 0; margin: auto; width: 18px; height: 18px; color: #fff; }
+.z-classroom .fila-mod h3 { font-size: 15.5px; letter-spacing: -.01em; }
+.z-classroom .fila-mod .meta { font-family: var(--mono); font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 3px; }
+.z-classroom .fila-mod .cuando { text-align: right; font-size: 13px; color: var(--muted); white-space: nowrap; }
+.z-classroom .fila-mod .cuando b { display: block; color: var(--ink); font-size: 14px; text-transform: capitalize; }
+.z-classroom .fila-mod.siguiente { border-color: rgba(77, 163, 255, .55); box-shadow: 0 0 0 3px rgba(0, 112, 248, .12); }
+.z-classroom .fila-mod.siguiente .cuando b { color: var(--sky); }
+.z-classroom .mod-caja .fila-mod { padding-left: 56px; }
+.z-classroom .ver-mas { margin-top: 12px; display: flex; justify-content: center; }
+
+/* Bonus */
+.z-classroom .bonus { display: grid; grid-template-columns: 260px minmax(0, 1fr) auto; gap: 22px; align-items: center; padding: 14px; margin-top: 34px; width: 100%; text-align: left; font: inherit; color: inherit; cursor: pointer; }
+.z-classroom .bonus h3 { font-size: 19px; margin-top: 4px; letter-spacing: -.01em; }
+.z-classroom .bonus p { color: var(--muted); font-size: 14px; margin-top: 4px; }
 .z-classroom .b1-img { position: relative; aspect-ratio: 16/9; border-radius: 14px; overflow: hidden; }
 .z-classroom .b1-img img { width: 100%; height: 100%; object-fit: cover; }
-@media (max-width: 900px) { .z-classroom .rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+@media (max-width: 1100px) { .z-classroom .seguir { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 900px) { .z-classroom .rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); } .z-classroom .continuar { grid-template-columns: 200px minmax(0, 1fr); } }
 @media (max-width: 560px) {
-  /* Por debajo de 560 px, carruseles (§4.3): cada grupo se desliza en horizontal */
+  /* Por debajo de 560 px, los abiertos en carrusel (§4.3) */
   .z-classroom .rejilla { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 16px; gap: 12px; margin-inline: -16px; padding: 4px 16px 10px; }
   .z-classroom .rejilla > * { flex: 0 0 82%; scroll-snap-align: start; }
-  .z-classroom .cabecera { grid-template-columns: 1fr; }
-  .z-classroom .herr .buscar-seccion { min-width: 0; width: 100%; }
-  .z-classroom .herr .chips { flex-wrap: nowrap; overflow-x: auto; width: 100%; }
-  .z-classroom .herr .chip { flex: none; }
+  .z-classroom .continuar { grid-template-columns: minmax(0, 1fr); padding: 14px; }
+  .z-classroom .continuar h2 { font-size: 19px; }
+  .z-classroom .fila-mod { grid-template-columns: 76px minmax(0, 1fr); gap: 12px; padding: 10px; }
+  .z-classroom .fila-mod .cuando { grid-column: 2; text-align: left; }
+  .z-classroom .fila-mod .cuando b { display: inline; margin-right: 6px; }
   .z-classroom .bonus { grid-template-columns: 1fr; }
   .z-classroom .tarjeta { border-radius: 18px; }
 }
+@media (prefers-reduced-motion: reduce) { .z-classroom .continuar, .z-classroom .mod .img img, .z-classroom .mod .ir svg { transition: none; } }
 
 /* ---------- Página de clase ---------- */
 .z-classroom .clase-cab { position: relative; overflow: hidden; border-radius: 26px; padding: 26px clamp(20px, 3vw, 34px); color: #fff; isolation: isolate; }

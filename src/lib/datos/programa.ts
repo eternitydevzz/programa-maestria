@@ -46,12 +46,13 @@ export type ModuloTarjeta = {
   clasesTotal: number;
   hechas: number;
   primeraClase: string | null; // la que abre la tarjeta: la primera sin candado de plan (como el redirect de /classroom/[modulo])
+  siguienteClase: { num: string; titulo: string } | null; // la primera de su plan sin ver («Continúa donde lo dejaste»)
   borrador: boolean;            // solo lo ve el equipo («Ver borradores»)
   desbloqueo: Desbloqueo | null; // engranaje del equipo; null para el alumno
 };
 export type Desbloqueo = { club: number; completo: number; fecha: string | null; oculto: boolean };
 
-export type ClaseLista = { id: string; num: string; titulo: string; tipo: string; soloCompleto: boolean; grupo: string; hecha: boolean; candado: Candado; borrador: boolean };
+export type ClaseLista = { id: string; num: string; titulo: string; tipo: string; soloCompleto: boolean; grupo: string; hecha: boolean; candado: Candado; borrador: boolean; duracion: number | null };
 
 
 type Apertura = { modulo_id: string; abierto: boolean; abre: string | null };
@@ -103,6 +104,7 @@ export async function leerClassroom(yo: Perfil): Promise<ModuloTarjeta[]> {
       hechas: delPlan.filter((c) => hechas.has(c.id)).length,
       // La tarjeta enlaza directo a la clase: sin pasar por /classroom/[modulo], que solo redirige (un viaje menos, 1 nov)
       primeraClase: (delPlan[0] ?? suyas[0])?.num ?? null,
+      siguienteClase: ((c) => (c ? { num: c.num, titulo: c.titulo } : null))(delPlan.find((c) => !hechas.has(c.id))),
       borrador: m.estado === "borrador",
       desbloqueo: desbloqueoDe(drip.get(m.id)),
     };
@@ -132,6 +134,7 @@ export async function leerModulo(yo: Perfil, slug: string): Promise<{ modulo: Mo
     // Misma regla que motivo_candado() en la base de datos: plan primero, después el tiempo
     candado: club && c.solo_completo ? { motivo: "plan" } : !abierto && ap?.abre ? { motivo: "tiempo", abre: ap.abre } : null,
     borrador: c.estado === "borrador",
+    duracion: c.duracion_min ?? null,
   }));
   const delPlan = lista.filter((c) => !(club && c.soloCompleto));
   return {
@@ -140,6 +143,7 @@ export async function leerModulo(yo: Perfil, slug: string): Promise<{ modulo: Mo
       esBonus: m.es_bonus, enlace: m.enlace, abierto, abre: ap?.abre ?? null,
       clasesPlan: delPlan.length, clasesTotal: lista.length, hechas: delPlan.filter((c) => c.hecha).length,
       primeraClase: (lista.find((c) => !c.candado) ?? lista[0])?.num ?? null,
+      siguienteClase: ((c) => (c ? { num: c.num, titulo: c.titulo } : null))(delPlan.find((c) => !c.hecha)),
       borrador: m.estado === "borrador", desbloqueo: desbloqueoDe(drip.get(m.id)),
     },
     clases: lista,

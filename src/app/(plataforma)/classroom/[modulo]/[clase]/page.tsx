@@ -23,13 +23,15 @@ async function Contenido({ params }: { params: Params }) {
   if (!actual) notFound();
   const m = datos.modulo;
 
-  const cabecera = <CabeceraClase m={m} num={actual.num} total={datos.clases.length} />;
+  const cabecera = (extra?: { duracion: number | null; activo: string | null }) => (
+    <CabeceraClase m={m} num={actual.num} total={datos.clases.length} titulo={actual.titulo} grupo={actual.grupo} {...extra} />
+  );
 
   // Clase cerrada: su contenido no se enseña (y RLS tampoco lo da)
   if (actual.candado) {
     return (
       <>
-        {cabecera}
+        {cabecera()}
         <ClaseCerrada motivo={actual.candado.motivo} abre={actual.candado.motivo === "tiempo" ? actual.candado.abre : undefined} />
       </>
     );
@@ -38,7 +40,7 @@ async function Contenido({ params }: { params: Params }) {
   if (!todo) notFound();
   return (
     <>
-      {cabecera}
+      {cabecera({ duracion: todo.duracion, activo: todo.activo })}
       <VistaClase modulo={m} clases={datos.clases} actual={actual} club={v.plan === "membresia"} {...todo}
         entregable={<Suspense fallback={null}><Entregable claseId={actual.id} /></Suspense>} />
     </>

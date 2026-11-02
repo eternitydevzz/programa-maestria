@@ -4,18 +4,25 @@ import { Icon } from "@/components/Icon";
 import { CandadoPlan } from "@/components/planes/PopupSubirPlan";
 import type { ModuloTarjeta } from "@/lib/datos/programa";
 
-export function CabeceraClase({ m, num, total }: { m: ModuloTarjeta; num: string; total: number }) {
+// Arriba, el título de la CLASE; debajo, en una sola línea, la ruta, la sección, la duración y el activo
+// (maquetas/clase-v2.html, Cristian 2 nov). Antes iba el título del módulo en una franja oscura.
+type Cabecera = { m: ModuloTarjeta; num: string; total: number; titulo: string; grupo?: string; duracion?: number | null; activo?: string | null };
+
+export function CabeceraClase({ m, num, total, titulo, grupo, duracion, activo }: Cabecera) {
   return (
-    <section className="cabeza aparece">
-      {m.portada && (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={m.portada} alt="" />
-      )}
-      <Link href="/classroom">
-        <Icon nombre="izquierda" /> Volver al Classroom
-      </Link>
-      <span className="mono">{[m.codigo, m.fase === null ? null : `Fase ${m.fase}`, `Clase ${num} de ${total}`].filter(Boolean).join(" · ")}</span>
-      <h1>{m.titulo}</h1>
+    <section className="titulo-clase aparece">
+      <h1>{titulo}</h1>
+      <nav className="ruta" aria-label="Estás en">
+        <Link href="/classroom">Classroom</Link>
+        <i aria-hidden="true">›</i>
+        <span>{m.codigo} · {m.titulo}</span>
+        <i aria-hidden="true">›</i>
+        <b>Clase {num} de {String(total).padStart(2, "0")}</b>
+        {(grupo || duracion || activo) && <span className="sep" aria-hidden="true" />}
+        {grupo && <span className="tipo">{grupo}</span>}
+        {!!duracion && <span className="tipo"><Icon nombre="play" /> {duracion} min</span>}
+        {activo && <span className="tipo">Activo: {activo}</span>}
+      </nav>
     </section>
   );
 }

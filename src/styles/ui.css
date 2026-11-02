@@ -55,3 +55,9 @@
 .btn-blanco:disabled { opacity: .6; cursor: wait; }
 .btn-blanco svg { width: 16px; height: 16px; }
 @media (prefers-reduced-motion: reduce) { .btn-blanco { transition: none; } .btn-blanco:hover { transform: none; } }
+
+/* Icono en placa azul para las cifras (Classroom, 2 nov): solo azules de la marca */
+.ico-c { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; flex: none; color: rgb(var(--c)); background: rgba(var(--c), .14); --c: 0, 112, 248; }
+.ico-c svg { width: 18px; height: 18px; }
+.ico-c.cielo { --c: 0, 98, 214; } .ico-c.brillo { --c: 0, 88, 196; }
+[data-tema="oscuro"] .ico-c.cielo { --c: 77, 163, 255; } [data-tema="oscuro"] .ico-c.brillo { --c: 140, 198, 255; }
