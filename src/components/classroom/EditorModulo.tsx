@@ -23,6 +23,9 @@ export function EditorModulo({ m, edicion }: { m: ModuloTarjeta; edicion: Edicio
   const [ocupado, empezar] = useTransition();
   if (!info) return null;
   const visible = info.publicado && !info.oculto;
+  // El bonus B01 tiene los mismos ajustes (Cristian, 2 nov), salvo moverlo (va siempre el último de «Abiertos») y
+  // borrarlo (sin él, las grabaciones de los directos no tendrían dónde ir)
+  const esBonus = edicion.bonus.includes(m.id);
   // Se mueve entre los módulos de la rejilla: el bonus va aparte y no cuenta como vecino
   const rejilla = edicion.orden.filter((id) => !edicion.bonus.includes(id));
   const pos = rejilla.indexOf(m.id);
@@ -91,20 +94,20 @@ export function EditorModulo({ m, edicion }: { m: ModuloTarjeta; edicion: Edicio
             <span><b>Visible para los alumnos</b><small>{visible ? "Lo ven los alumnos de sus planes, cuando les toca." : "Oculto: solo lo ve el equipo."}</small></span>
           </label>
 
-          <div className="campo">
+          {!esBonus && <div className="campo">
             <span>Posición</span>
             <div className="fila">
               <button type="button" className="btn-sec" disabled={ocupado || pos <= 0} onClick={() => mover(-1)}><Icon nombre="izquierda" /> Antes</button>
               <button type="button" className="btn-sec" disabled={ocupado || pos < 0 || pos >= rejilla.length - 1} onClick={() => mover(1)}>Después <Icon nombre="derecha" /></button>
             </div>
             <small>Al moverlo cambia también la semana en que se abre.</small>
-          </div>
+          </div>}
 
           {aviso && <p className="login-error" role="alert">{aviso}</p>}
 
           <div className="pie-editor">
             <Link className="btn-sec" href={`/admin/contenido?modulo=${m.id}`}>Desbloqueo y planes en el panel <Icon nombre="derecha" /></Link>
-            {seguro ? (
+            {esBonus ? null : seguro ? (
               <span className="fila">
                 <button type="button" className="btn peligro" disabled={ocupado} onClick={() => hacer(() => borrarModulo(m.id, info.version), true)}>Sí, borrar con sus {m.clasesTotal} clases</button>
                 <button type="button" className="btn-sec" onClick={() => setSeguro(false)}>No</button>

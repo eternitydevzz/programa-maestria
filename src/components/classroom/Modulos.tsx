@@ -186,9 +186,9 @@ export function Modulos({ modulos, club, hoy, edicion, nivel = null, reglas = {}
             {abiertos.map((m, i) => (
               <Tarjeta key={m.slug} m={m} club={club} hoy={hoy} indice={i} edicion={edicion} />
             ))}
-            {/* El bonus, el último y sin el engranaje: no se mueve entre los módulos (EditorModulo lo deja aparte) */}
+            {/* El bonus, el último, con su engranaje (sin mover ni borrar: EditorModulo lo deja aparte) */}
             {bonus.map((m, i) => (
-              <Tarjeta key={m.slug} m={m} club={club} hoy={hoy} indice={abiertos.length + i} />
+              <Tarjeta key={m.slug} m={m} club={club} hoy={hoy} indice={abiertos.length + i} edicion={edicion} />
             ))}
             {edicion && <NuevoModulo />}
           </section>
