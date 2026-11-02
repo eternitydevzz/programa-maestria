@@ -11,16 +11,16 @@ import { useSubirPlan } from "@/components/planes/PopupSubirPlan";
 import { BarraProgreso } from "@/components/ui/BarraProgreso";
 import { Candado } from "@/components/ui/Candado";
 import { EditorModulo, NuevoModulo, type Edicion } from "./EditorModulo";
+import { SubirNivel, type NivelResumen } from "./SubirNivel";
 import { Etiqueta } from "@/components/ui/Etiqueta";
 import type { ModuloTarjeta } from "@/lib/datos/programa";
 
-type Props = { modulos: ModuloTarjeta[]; club: boolean; hoy: string; edicion?: Edicion | null };
+type Props = { modulos: ModuloTarjeta[]; club: boolean; hoy: string; edicion?: Edicion | null; nivel?: NivelResumen };
 
 const dia = (f: string) => new Date(`${f}T00:00:00`);
 const diasEntre = (desde: string, hasta: string) => Math.round((dia(hasta).getTime() - dia(desde).getTime()) / 86_400_000);
 // «dom 8 nov» → «Dom 8 nov» (solo la primera letra en mayúscula: los meses van en minúscula)
 const fechaCorta = (f: string) => dia(f).toLocaleDateString("es-ES", { weekday: "short", day: "numeric", month: "short" }).replace(/\./g, "").replace(",", "").replace(/^./, (l) => l.toUpperCase());
-const fechaLarga = (f: string) => dia(f).toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long" });
 const enDias = (n: number) => (n <= 0 ? "hoy" : n === 1 ? "mañana" : `en ${n} días`);
 const pctDe = (m: ModuloTarjeta) => (m.clasesPlan ? Math.round((m.hechas / m.clasesPlan) * 100) : 0);
 const enlaceClase = (m: ModuloTarjeta, num: string | null) => `/classroom/${m.slug}${num ? `/${num}` : ""}`;
@@ -162,7 +162,7 @@ function Bonus({ m, club }: { m: ModuloTarjeta; club: boolean }) {
 
 const FILAS_AL_ENTRAR = 5;
 
-export function Modulos({ modulos, club, hoy, edicion }: Props) {
+export function Modulos({ modulos, club, hoy, edicion, nivel = null }: Props) {
   const [todas, setTodas] = useState(false);
   const normales = modulos.filter((m) => !m.esBonus);
   const cerrado = (m: ModuloTarjeta) => !m.abierto && m.clasesTotal > 0;
@@ -172,7 +172,6 @@ export function Modulos({ modulos, club, hoy, edicion }: Props) {
 
   const hechas = normales.reduce((n, m) => n + (m.abierto ? m.hechas : 0), 0);
   const total = normales.reduce((n, m) => n + m.clasesPlan, 0);
-  const prox = cerrados.find((m) => m.abre);
 
   return (
     <>
@@ -185,15 +184,15 @@ export function Modulos({ modulos, club, hoy, edicion }: Props) {
           </h1>
           <p>Cada semana se abre un módulo nuevo y te avisamos por email cuando llega.</p>
         </div>
-        <div className="avance-cr" aria-label="Tu avance">
-          <span className="mono">Tu avance</span>
+        <div className="avance-cr" aria-label="Tu nivel y tu avance">
+          {/* El nivel en lugar de «Tu avance» (Cristian, 2 nov) */}
+          <span className="mono">{nivel ? `Nivel · ${nivel.nombre ?? "Sin nivel todavía"} · ${nivel.puntos} pts` : "Equipo · sin nivel"}</span>
           <div className="cifras">
             <div><span className="ico"><Icon nombre="classroom" /></span><b>{hechas}</b><small>de {total} clases vistas</small></div>
             <div><span className="ico"><Icon nombre="capas" /></span><b>{abiertos.length}</b><small>{abiertos.length === 1 ? "módulo abierto" : "módulos abiertos"}{cerrados.length ? ` · ${cerrados.length} por llegar` : ""}</small></div>
           </div>
-          {prox?.abre && (
-            <p className="prox"><Icon nombre="calendario" /><span><b>{prox.codigo} · {prox.titulo}</b> se abre el {fechaLarga(prox.abre)} ({enDias(diasEntre(hoy, prox.abre))})</span></p>
-          )}
+          {/* En lugar de «M02 se abre el…» (Cristian, 2 nov): sus puntos, su nivel y los tests */}
+          <SubirNivel nivel={nivel} />
         </div>
       </section>
 

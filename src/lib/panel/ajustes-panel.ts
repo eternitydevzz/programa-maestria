@@ -57,6 +57,7 @@ export const MOTIVOS_PUNTOS = [
   { clave: "entregable_aprobado", texto: "Entregable aprobado" },
   { clave: "directo", texto: "Entrar a un directo" },
   { clave: "comentario", texto: "Comentario en la comunidad" },
+  { clave: "test", texto: "Aprobar el test de un módulo" },
 ] as const;
 export const esquemaPuntos = z.object(Object.fromEntries(MOTIVOS_PUNTOS.map((m) => [m.clave, entero(1000)])) as Record<(typeof MOTIVOS_PUNTOS)[number]["clave"], ReturnType<typeof entero>>);
 export type Puntos = z.infer<typeof esquemaPuntos>;

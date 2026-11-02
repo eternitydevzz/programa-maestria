@@ -215,3 +215,31 @@
 .btn.peligro { background: #c62828; box-shadow: 0 0 20px rgba(198, 40, 40, .35); }
 [data-tema="oscuro"] .btn-sec.peligro { color: #ff8f8f; }
 @media (prefers-reduced-motion: reduce) { .z-classroom .editar-boton { transition: none; } }
+
+/* «Subir de nivel» (Cristian, 2 nov): botón blanco en la tarjeta azul y popup con nivel, puntos y tests */
+.z-classroom .avance-cr .subir-nivel { justify-self: start; display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px; border-radius: 999px; border: 0; cursor: pointer;
+  font: 700 14px var(--sans); background: #fff; color: #030a22; box-shadow: 0 0 0 4px rgba(77, 163, 255, .35); transition: transform .2s; }
+.z-classroom .avance-cr .subir-nivel:hover { transform: translateY(-1px); }
+.z-classroom .avance-cr .subir-nivel svg { width: 17px; height: 17px; color: var(--blue); }
+.nivel-pop .nivel-cifras { display: grid; gap: 8px; }
+.nivel-pop .nivel-cifras p, .nivel-pop .ayuda { font-size: 14.5px; color: var(--muted); }
+.nivel-pop .nivel-cifras b { color: var(--ink); }
+.nivel-pop .lista-tests { list-style: none; padding: 0; display: grid; gap: 8px; }
+.nivel-pop .lista-tests li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 10px; align-items: center; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--glass); }
+.nivel-pop .lista-tests li.de-nivel { border-color: rgba(77, 163, 255, .55); background: rgba(0, 112, 248, .07); }
+.nivel-pop .lista-tests b { display: block; font-size: 14.5px; }
+.nivel-pop .lista-tests small { color: var(--muted); font-size: 12.5px; }
+.nivel-pop .tipo.verde { color: #0f7a3f; background: rgba(26, 164, 134, .14); border-color: rgba(26, 164, 134, .4); }
+.nivel-pop .test { display: grid; gap: 14px; }
+.nivel-pop .test ol { display: grid; gap: 16px; padding-left: 22px; max-height: min(60vh, 560px); overflow-y: auto; }
+.nivel-pop .test li > p { font-weight: 600; margin-bottom: 8px; }
+.nivel-pop .opciones { display: grid; gap: 6px; }
+.nivel-pop .opciones label { display: flex; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--glass); cursor: pointer; font-size: 14.5px; }
+.nivel-pop .opciones label.si { border-color: var(--sky); background: rgba(0, 112, 248, .1); }
+.nivel-pop .opciones input { accent-color: var(--blue); width: 16px; height: 16px; }
+.nivel-pop .resultado { display: grid; gap: 10px; text-align: center; }
+.nivel-pop .resultado .nota { font-size: 18px; color: var(--muted); }
+.nivel-pop .resultado .nota b { font-size: 48px; letter-spacing: -.04em; color: var(--ink); }
+.nivel-pop .resultado .ganados { justify-self: center; padding: 8px 16px; border-radius: 999px; font-weight: 800; color: #fff; background: var(--blue); box-shadow: 0 0 24px rgba(0, 112, 248, .45); }
+@media (max-width: 560px) { .nivel-pop .lista-tests li { grid-template-columns: minmax(0, 1fr) auto; } .nivel-pop .lista-tests li .btn, .nivel-pop .lista-tests li .btn-sec { grid-column: 1 / -1; } }
+@media (prefers-reduced-motion: reduce) { .z-classroom .avance-cr .subir-nivel { transition: none; } }
