@@ -66,8 +66,14 @@ async function dripEquipo(v: Vista): Promise<Map<string, Drip>> {
   return new Map(((data ?? []) as Drip[]).map((d) => [d.id, d]));
 }
 
+// El equipo (admin, editor y revisor: los únicos sin plan) sin «Ver como alumno» lo ve todo abierto, como un alumno del
+// completo (Cristian, 2 nov): sin plan ni fecha de alta, apertura_modulos() le daba casi todo cerrado. Con «Ver como
+// alumno» ve el drip simulado.
+const todoAbierto = (v: Vista) => !v.sim && v.plan === null;
+
 // Abierto o no, y cuándo abre: el de la base de datos (apertura_modulos) o, si el equipo simula, el simulado
 async function aperturas(v: Vista, drip: Map<string, Drip>): Promise<Map<string, Apertura>> {
+  if (todoAbierto(v)) return new Map();
   if (v.sim) {
     const s = v.sim;
     return new Map([...drip.values()].map((d) => [d.id, { modulo_id: d.id, ...aperturaSimulada(d, s, v.hoyReal) }]));
@@ -98,8 +104,8 @@ export async function leerClassroom(yo: Perfil): Promise<ModuloTarjeta[]> {
     return {
       id: m.id, slug: m.slug, codigo: m.codigo, titulo: m.titulo, fase: m.fase, portada: m.portada, orden: m.orden,
       esBonus: m.es_bonus, enlace: m.enlace,
-      abierto: m.es_bonus ? true : Boolean(ap?.abierto),
-      abre: m.es_bonus ? null : (ap?.abre ?? null),
+      abierto: m.es_bonus || todoAbierto(v) ? true : Boolean(ap?.abierto),
+      abre: m.es_bonus || todoAbierto(v) ? null : (ap?.abre ?? null),
       clasesPlan: delPlan.length, clasesTotal: suyas.length,
       hechas: delPlan.filter((c) => hechas.has(c.id)).length,
       // La tarjeta enlaza directo a la clase: sin pasar por /classroom/[modulo], que solo redirige (un viaje menos, 1 nov)
@@ -127,7 +133,7 @@ export async function leerModulo(yo: Perfil, slug: string): Promise<{ modulo: Mo
   if (!m) return null;
   const club = v.plan === "membresia";
   const ap = aps.get(m.id);
-  const abierto = Boolean(ap?.abierto);
+  const abierto = todoAbierto(v) || Boolean(ap?.abierto);
   const lista: ClaseLista[] = cat.clases.filter((c) => c.modulo_id === m.id).map((c) => ({
     id: c.id, num: c.num, titulo: c.titulo, tipo: c.tipo, soloCompleto: c.solo_completo, grupo: c.grupo,
     hecha: hechas.has(c.id),
