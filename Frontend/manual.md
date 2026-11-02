@@ -17,8 +17,8 @@
 | 2 | Planes y pagar (con la casilla de desistimiento) | `maquetas/planes.html` | Aprobada (30 oct) |
 | 3 | Bienvenida (con "¿Mago o Maga?") | `maquetas/bienvenida.html` (`?paso=1…5`) | Aprobada (30 oct) |
 | 4 | Inicio (como la Biblioteca: bienvenida + clase destacada, "01 · Tu nivel" con las 5 insignias —sustituye a las 4 tarjetas pequeñas—, "Empieza por aquí", tu ruta, esta semana y aviso "Nueva clase") | `maquetas/inicio.html` | Aprobada (30 oct) |
-| 5 | Classroom (21 módulos, candados de tiempo y de plan) | `maquetas/classroom.html` | Aprobada (30 oct) |
-| 6 | Clase (anchos corregidos: lista al lado desde 1.440 px) | `maquetas/clase.html` | Aprobada (30 oct) |
+| 5 | Classroom: «Continúa donde lo dejaste» y «Tu avance», tarjetas con estado y «x de y», próximas semanas en lista con su fecha; sin fases ni buscador propio | `maquetas/classroom-v2.html` (antes `classroom.html`, 30 oct) | Aprobada (2 nov) |
+| 6 | Clase: título de la clase y, debajo, una línea con ruta, sección, duración y activo; vídeo y lista lado a lado desde 1.100 px (duración y anillo); anterior/siguiente; contenido en pestañas; barra fija en móvil | `maquetas/clase-v2.html` (antes `clase.html`, 30 oct) | Aprobada (2 nov) |
 | 7 | Sistemas y guía de un sistema (con usuario de GitHub) | `maquetas/sistemas.html` y `sistema.html` | Aprobada (30 oct) |
 | 8 | Calendario, popup "¿Qué te gustaría ver en esta clase?" y grabaciones | `maquetas/calendario.html` (`?directo=1`) | Aprobada (30 oct) |
 | 9 | Maestro | `maquetas/maestro.html` | Aprobada (30 oct) |
@@ -33,7 +33,7 @@
 | 18 | Biblioteca dentro de Programa (las 10 secciones de §7.20) | `maquetas/biblioteca.html` + grupo plegable "Biblioteca" en el menú | Aprobada (30 oct) |
 | 19 | Insignias de los 5 niveles (game-icons.net, CC BY 3.0: Lorc y Delapouite) | `maquetas/insignias.js` (se ven en Inicio) | Aprobadas (30 oct) |
 
-**Para todas:** menú lateral más fino y elegante que el de la Biblioteca (§3 del plan): **224 px** (plegado 72 px), iconos de 18 px y texto de 13,5 px, ya puesto en `marca.css` (30 oct), aprobado.
+**Para todas:** menú lateral más fino y elegante que el de la Biblioteca (§3 del plan): **224 px** (plegado 72 px), iconos de 18 px y texto de 13,5 px, ya puesto en `marca.css` (30 oct), aprobado. **Desde el 2 nov** (`maquetas/marca-v2.css`, como dashboard.eternity.llc): en escritorio el menú es una tarjeta de cristal flotante (12 px del borde, radio 24 px) y el fondo lleva 4 manchas, **solo azules de la marca** (nada de rojo), con la bandera de EE. UU. encima (Cristian).
 
 **Lo que tiene hoy la app** (todas hechas):
 
@@ -98,7 +98,7 @@ Origen: `branding.md` + los CSS leídos. **Tema claro por defecto**, con botón 
   - tarjeta de siguiente paso `150deg`;
   - barras de progreso `90deg` (`--blue → --glow`).
 - **Luces:**
-  - fondo con dos manchas desenfocadas (`blur(110px)`): azul `.35` arriba a la izquierda y cielo `.18` a la derecha (en claro, `.14` y `.12`);
+  - fondo con cuatro manchas (`radial-gradient` en `.fondo`, 2 nov): `--blue` .26 arriba a la izquierda, `--sky` .26 arriba a la derecha, `--blue` .20 abajo y `--glow` .14 en el centro (en oscuro, .34 / .20 / .20 / .06). Solo azules de la marca;
   - CTA con dos `radial-gradient` (85% 20% y 10% 110%) sobre `#040c2a`.
 - **Cristal:** `backdrop-filter: blur(18px) saturate(140%)`, borde `--line`, sombra `inset 0 1px 0 rgba(255,255,255,.08), 0 20px 50px -20px rgba(0,0,0,.6)` (en claro: `inset … .9, 0 14px 36px -18px rgba(10,40,90,.28)`).
 - **Movimiento:** 0,2–0,3 s. Las tarjetas suben 4 px y el borde pasa a `rgba(77,163,255,.5)`; los botones suben 1 px. Con `prefers-reduced-motion` no hay animaciones.
