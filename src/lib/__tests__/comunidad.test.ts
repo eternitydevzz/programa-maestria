@@ -54,6 +54,13 @@ describe("filas → muro", () => {
     }, { id: "yo", equipo: false }, AHORA);
     expect(v.map((p) => p.id)).toEqual(["fija", "nueva", "vieja"]);
   });
+  it("entre las fijadas, el Anuncio (la bienvenida) va primero aunque sea la más vieja", () => {
+    const v = aVista({
+      publicaciones: [pub({ id: "general", fijada: true, creada_en: hace(1) }), pub({ id: "bienvenida", fijada: true, categoria: "Anuncios", creada_en: hace(500) }), pub({ id: "normal", creada_en: hace(0) })],
+      comentarios: [], meGusta: [],
+    }, { id: "yo", equipo: false }, AHORA);
+    expect(v.map((p) => p.id)).toEqual(["bienvenida", "general", "normal"]);
+  });
   it("comentarios en orden, con su autor, y quién puede borrar", () => {
     const [p] = aVista({
       publicaciones: [pub({})],

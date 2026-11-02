@@ -49,14 +49,16 @@ export type PublicacionVista = Publicacion & {
 
 const autorDe = (nombre: string, comoEquipo: boolean): Autor => ({ nombre, iniciales: comoEquipo ? "CM" : iniciales(nombre), nivel: 0, color: "", ...(comoEquipo ? { rol: "Equipo" } : {}) });
 
-// Filas de la base de datos → lo que pinta el muro. Las fijadas primero; después, de la más nueva a la más vieja.
+// Filas de la base de datos → lo que pinta el muro. Las fijadas primero (y entre ellas, los Anuncios: la bienvenida va la
+// primera); después, de la más nueva a la más vieja.
+const peso = (p: FilaPublicacion) => (p.fijada ? (p.categoria === "Anuncios" ? 2 : 1) : 0);
 export function aVista(
   filas: { publicaciones: FilaPublicacion[]; comentarios: FilaComentario[]; meGusta: FilaMeGusta[] },
   yo: { id: string; equipo: boolean },
   ahora: Date = new Date(),
 ): PublicacionVista[] {
   return [...filas.publicaciones]
-    .sort((a, b) => Number(b.fijada) - Number(a.fijada) || b.creada_en.localeCompare(a.creada_en))
+    .sort((a, b) => peso(b) - peso(a) || b.creada_en.localeCompare(a.creada_en))
     .map((p) => {
       const comentarios = filas.comentarios
         .filter((c) => c.publicacion_id === p.id)
