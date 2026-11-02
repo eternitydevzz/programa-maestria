@@ -30,7 +30,7 @@ async function Contenido() {
   // El plan y el día del alumno; si el equipo simula una semana, los simulados
   // Editor y admin editan desde aquí mismo (Cristian, 2 nov): les llega lo del panel (versión y si está visible)
   const equipo = yo.rol === "editor" || yo.rol === "admin";
-  const [modulos, v, arbol, nivel, reglas] = await Promise.all([leerClassroom(yo), vistaDe(yo), equipo ? leerArbol() : null, yo.rol === "alumno" ? leerNivel(yo.tratamiento === "femenino") : null, leerReglas()]);
+  const [modulos, v, arbol, nivel, reglas] = await Promise.all([leerClassroom(yo), vistaDe(yo), equipo ? leerArbol() : null, leerNivel(yo.tratamiento === "femenino")   /* también el equipo: se ve igual que un alumno (Cristian, 2 nov) */, leerReglas()]);
   const edicion = arbol && {
     orden: arbol.map((m) => m.id),
     bonus: arbol.filter((m) => m.esBonus).map((m) => m.id),
