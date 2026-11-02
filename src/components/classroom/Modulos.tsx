@@ -132,32 +132,36 @@ function Fila({ m, hoy, primera, edicion }: { m: ModuloTarjeta; hoy: string; pri
   );
 }
 
-// Bonus (grabaciones de los directos): tarjeta ancha con portada, texto y botón. En el Club, candado de plan y popup.
-function Bonus({ m, club }: { m: ModuloTarjeta; club: boolean }) {
+// Bonus (grabaciones de los directos): una tarjeta más de la rejilla, la última de «Abiertos», con el mismo estilo que
+// los módulos (Cristian, 2 nov; antes, tarjeta ancha aparte). No cuenta en «N módulos». En el Club, candado de plan y popup.
+function TarjetaBonus({ m, club, indice }: { m: ModuloTarjeta; club: boolean; indice: number }) {
   const { abrir } = useSubirPlan();
-  const dentro = (
+  const contenido = (
     <>
-      <div className={`b1-img${club ? " con-candado" : ""}`}>
+      <div className={`img${club ? " con-candado" : ""}`}>
         {m.portada ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={m.portada} alt="" loading="lazy" width={640} height={360} />
         ) : (
           <div className="portada-texto">{m.titulo}</div>
         )}
+        {!club && <span className="estado"><i />Bonus</span>}
         {club && <Candado motivo="plan" />}
       </div>
-      <div>
-        <span className="mono">Bonus · {m.codigo}</span>
+      <div className="cuerpo">
+        <span className="meta">Bonus · {m.codigo}</span>
         <h3>{m.titulo}</h3>
-        <p>Todos los directos grabados, por tipo y por módulo.</p>
+        <p className="incl">Todos los directos grabados, por tipo y por módulo.</p>
+        <span className="ir">{club ? "Ver qué incluye" : "Ver grabaciones"}<Icon nombre="derecha" /></span>
       </div>
-      <span className={club ? "btn" : "btn-sec"}>{club ? "Ver qué incluye →" : "Ver grabaciones →"}</span>
     </>
   );
+  const clase = "mod glass tarjeta aparece";
+  const estilo = { animationDelay: `${indice * 35}ms` };
   return club ? (
-    <button type="button" className="bonus glass tarjeta" onClick={() => abrir(m.titulo)}>{dentro}</button>
+    <button type="button" className={clase} style={estilo} onClick={() => abrir(m.titulo)}>{contenido}</button>
   ) : (
-    <Link href={m.enlace ?? "/calendario"} className="bonus glass tarjeta">{dentro}</Link>
+    <Link href={m.enlace ?? "/calendario"} className={clase} style={estilo}>{contenido}</Link>
   );
 }
 
@@ -206,12 +210,15 @@ export function Modulos({ modulos, club, hoy, edicion, nivel = null, reglas = {}
         </div>
       </section>
 
-      {abiertos.length > 0 && (
+      {abiertos.length + bonus.length > 0 && (
         <>
           <div className="grupo-tit"><h2>Abiertos</h2><p>{abiertos.length} {abiertos.length === 1 ? "módulo" : "módulos"}</p></div>
           <section className="rejilla">
             {abiertos.map((m, i) => (
               <Tarjeta key={m.slug} m={m} club={club} hoy={hoy} indice={i} edicion={edicion} />
+            ))}
+            {bonus.map((m, i) => (
+              <TarjetaBonus key={m.slug} m={m} club={club} indice={abiertos.length + i} />
             ))}
             {edicion && <NuevoModulo />}
           </section>
@@ -232,9 +239,6 @@ export function Modulos({ modulos, club, hoy, edicion, nivel = null, reglas = {}
         </>
       )}
 
-      {bonus.map((m) => (
-        <Bonus key={m.slug} m={m} club={club} />
-      ))}
     </>
   );
 }
