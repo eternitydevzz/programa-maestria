@@ -235,12 +235,12 @@
 .z-clase .nav-clase svg, .z-clase .barra-movil svg { width: 15px; height: 15px; }
 
 /* Pestañas del contenido */
-.z-clase .pestanas { position: sticky; top: 76px; z-index: 15; display: flex; gap: 4px; padding: 6px; border-radius: 16px; overflow-x: auto; scrollbar-width: none; }
-.z-clase .pestanas::-webkit-scrollbar { display: none; }
-.z-clase .pestanas button { flex: none; border: 0; background: none; padding: 9px 14px; border-radius: 11px; font: 600 13.5px var(--sans); color: var(--muted); cursor: pointer; display: inline-flex; gap: 6px; align-items: center; transition: background .2s, color .2s; }
-.z-clase .pestanas button:hover { color: var(--ink); background: var(--glass-2); }
-.z-clase .pestanas button[aria-selected="true"] { background: var(--blue); color: #fff; box-shadow: 0 0 18px rgba(0, 112, 248, .4); }
-.z-clase .pestanas button span { font: 600 10.5px var(--mono); opacity: .75; }
+.z-clase .lectura > .pestanas { position: sticky; top: 76px; z-index: 15; display: flex; gap: 4px; padding: 6px; border-radius: 16px; overflow-x: auto; scrollbar-width: none; }
+.z-clase .lectura > .pestanas::-webkit-scrollbar { display: none; }
+.z-clase .lectura > .pestanas button { flex: none; border: 0; background: none; padding: 9px 14px; border-radius: 11px; font: 600 13.5px var(--sans); color: var(--muted); cursor: pointer; display: inline-flex; gap: 6px; align-items: center; transition: background .2s, color .2s; }
+.z-clase .lectura > .pestanas button:hover { color: var(--ink); background: var(--glass-2); }
+.z-clase .lectura > .pestanas button[aria-selected="true"] { background: var(--blue); color: #fff; box-shadow: 0 0 18px rgba(0, 112, 248, .4); }
+.z-clase .lectura > .pestanas button span { font: 600 10.5px var(--mono); opacity: .75; }
 .z-clase .bloque { display: grid; gap: 14px; }
 .z-clase .bloque h2 { margin: 6px 0 0; }
 
@@ -249,11 +249,22 @@
 @media (max-width: 720px) {
   .z-clase .titulo-clase h1 { font-size: 24px; }
   .z-clase .nav-clase { display: none; }
-  .z-clase .pestanas { top: 56px; }
+  .z-clase .lectura > .pestanas { top: 56px; }
   .z-clase .barra-movil { display: grid; grid-template-columns: 1fr 1.4fr; gap: 10px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
     padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: var(--menu-fondo); border-top: 1px solid var(--line); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
   .z-clase .barra-movil .btn, .z-clase .barra-movil .btn-sec { justify-content: center; }
   .z-clase .zona { padding-bottom: 76px; }
   body:has(.z-clase .barra-movil) .flota-maestro { bottom: 84px; }
 }
-@media (prefers-reduced-motion: reduce) { .z-clase .pestanas button { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .z-clase .lectura > .pestanas button { transition: none; } }
+
+/* Barra del equipo en la clase (Cristian, 2 nov): editar, nueva clase y entregables. Las ventanas van en <body>. */
+.z-clase .admin-clase { max-width: 1320px; margin: 14px auto 0; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 12px; border-radius: 16px; border: 1px dashed rgba(0, 112, 248, .4); background: rgba(0, 112, 248, .06); }
+.z-clase .admin-clase .btn, .z-clase .admin-clase .btn-sec { display: inline-flex; align-items: center; gap: 6px; }
+.z-clase .admin-clase svg { width: 15px; height: 15px; }
+.lista-entregables { list-style: none; display: grid; gap: 8px; padding: 0; }
+.lista-entregables li { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--glass); }
+.lista-entregables li b { flex: 1; }
+.lista-entregables small { color: var(--muted); }
+/* Pestaña vacía (solo la ve el equipo): para saber qué falta por rellenar */
+.z-clase .vacia { color: var(--muted); font-size: 14.5px; }

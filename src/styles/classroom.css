@@ -179,20 +179,43 @@
 /* Tarjeta con candado de plan (Club): es un botón que abre el popup; se ve igual que las demás */
 .z-classroom button.mod { width: 100%; padding: 0; text-align: left; font: inherit; color: inherit; cursor: pointer; }
 
-/* Equipo (Fase 3 · entrega 4): engranaje con el desbloqueo y etiqueta «Borrador». Sin maqueta propia: el botón redondo
-   es el «Cerrar» del popup (popup.css) y el panel, el cristal de las tarjetas; «Borrador» en naranja, como en el panel.
-   Arriba a la izquierda: abajo tapaba el título de las portadas sin imagen (medido en el tramo 2). */
+/* Equipo: etiqueta «Borrador» en naranja, como en el panel; el botón de editar va arriba a la izquierda */
 .z-classroom .mod-caja { position: relative; display: flex; min-width: 0; }
 .z-classroom .mod-caja > .mod { flex: 1; min-width: 0; }
-.z-classroom .engranaje-boton { position: absolute; z-index: 3; top: 12px; left: 12px; width: 36px; height: 36px; border-radius: 999px; display: grid; place-items: center; border: 1px solid rgba(255, 255, 255, .25); background: rgba(3, 10, 34, .55); color: #fff; cursor: pointer; backdrop-filter: blur(8px); transition: transform .2s, border-color .2s; }
-.z-classroom .engranaje-boton:hover, .z-classroom .engranaje-boton[aria-expanded="true"] { transform: translateY(-1px); border-color: rgba(77, 163, 255, .7); }
-.z-classroom .engranaje-boton svg { width: 18px; height: 18px; }
-.z-classroom .engranaje-panel { position: absolute; z-index: 4; top: 56px; left: 12px; right: 12px; border-radius: 16px; padding: 14px; display: grid; gap: 8px; font-size: 13.5px; background: var(--navy-2); }
-.z-classroom .engranaje-panel .mono { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--glow); }
-.z-classroom .engranaje-panel > .btn-sec { justify-self: start; display: inline-flex; align-items: center; gap: 6px; }
-.z-classroom .engranaje-panel svg { width: 14px; height: 14px; }
 .z-classroom .tipo.gris { color: var(--muted); background: var(--glass); border-color: var(--line); }
 .z-classroom .tipo.borrador { color: #a24b00; background: rgba(255, 154, 60, .15); border-color: rgba(255, 154, 60, .4); }
 [data-tema="oscuro"] .z-classroom .tipo.borrador { color: #ffb36b; }
 .z-classroom .mod .img .tipo.borrador { top: auto; bottom: 12px; color: #fff; background: #d9731f; border-color: #ff9a3c; }
-@media (prefers-reduced-motion: reduce) { .z-classroom .engranaje-boton { transition: none; } }
+
+/* Editar desde el Classroom (editor y admin, Cristian 2 nov): botón en cada tarjeta, ventana de edición y «+ Nuevo módulo» */
+.z-classroom .editar-boton { position: absolute; z-index: 3; top: 12px; left: 12px; width: 36px; height: 36px; border-radius: 999px; display: grid; place-items: center; border: 1px solid rgba(255, 255, 255, .3); background: rgba(3, 10, 34, .6); color: #fff; cursor: pointer; backdrop-filter: blur(8px); transition: transform .2s, border-color .2s; }
+.z-classroom .editar-boton:hover { transform: translateY(-1px); border-color: rgba(77, 163, 255, .8); }
+.z-classroom .editar-boton svg { width: 18px; height: 18px; }
+.z-classroom .mod-caja .fila-mod + .editar-boton { top: 50%; margin-top: -18px; left: 14px; }
+.z-classroom .nuevo-mod { min-height: 260px; display: grid; place-content: center; justify-items: center; gap: 6px; padding: 24px; border: 2px dashed rgba(0, 112, 248, .35); background: rgba(255, 255, 255, .25); text-align: center; cursor: pointer; font: inherit; color: var(--ink); }
+.z-classroom .nuevo-mod:hover { border-color: var(--sky); background: rgba(0, 112, 248, .08); }
+.z-classroom .nuevo-mod .mas { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; font-size: 30px; font-weight: 300; color: #fff; background: var(--blue); box-shadow: 0 0 24px rgba(0, 112, 248, .45); }
+.z-classroom .nuevo-mod b { font-size: 16px; }
+.z-classroom .nuevo-mod small { color: var(--muted); font-size: 13px; }
+
+.editor-mod { display: grid; gap: 16px; padding: 14px 12px 8px; }
+.editor-mod h2 { font-size: 22px; letter-spacing: -.02em; padding-right: 40px; }
+.editor-mod .campo { display: grid; gap: 8px; }
+.editor-mod .campo > span { font-size: 13px; font-weight: 700; }
+.editor-mod .campo small, .editor-mod .interruptor small { color: var(--muted); font-size: 12.5px; }
+.editor-mod .fila { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.editor-mod input:not([type]), .editor-mod input[type="text"] { flex: 1; min-width: 200px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--glass-2); color: var(--ink); font: 16px var(--sans); }
+.editor-mod input:focus { outline: none; border-color: var(--sky); box-shadow: 0 0 0 4px rgba(0, 112, 248, .12); }
+.editor-mod .portada img, .editor-mod .sin-portada { width: 192px; aspect-ratio: 16/9; object-fit: cover; border-radius: 12px; border: 1px solid var(--line); }
+.editor-mod .sin-portada { display: grid; place-items: center; color: var(--muted); font-size: 13px; background: var(--hundido); }
+.editor-mod label.btn-sec { cursor: pointer; }
+.editor-mod .interruptor { display: flex; gap: 12px; align-items: flex-start; padding: 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--glass); cursor: pointer; }
+.editor-mod .interruptor input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--blue); }
+.editor-mod .interruptor b { display: block; font-size: 14.5px; }
+.editor-mod .btn-sec svg, .editor-mod .btn svg { width: 15px; height: 15px; }
+.editor-mod .btn-sec { display: inline-flex; align-items: center; gap: 6px; }
+.editor-mod .pie-editor { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding-top: 12px; border-top: 1px solid var(--line); }
+.btn-sec.peligro { color: #c62828; border-color: rgba(198, 40, 40, .35); }
+.btn.peligro { background: #c62828; box-shadow: 0 0 20px rgba(198, 40, 40, .35); }
+[data-tema="oscuro"] .btn-sec.peligro { color: #ff8f8f; }
+@media (prefers-reduced-motion: reduce) { .z-classroom .editar-boton { transition: none; } }

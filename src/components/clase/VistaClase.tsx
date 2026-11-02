@@ -33,6 +33,7 @@ type Props = {
   nota: string;
   vistaPrevia?: boolean;   // panel: se ve igual, pero marcar, los pasos y las notas no se guardan
   entregable?: ReactNode;  // formulario del entregable (Fase 4, de servidor: llega de la página; null en el Club y el equipo)
+  equipo?: boolean;        // editor y admin: todas las pestañas, aunque estén vacías, para rellenarlas (Cristian, 2 nov)
 };
 
 const tamano = (b: number) => (b < 1024 * 1024 ? `${Math.max(1, Math.round(b / 1024))} KB` : `${(b / 1024 / 1024).toFixed(1).replace(".", ",")} MB`);
@@ -156,15 +157,17 @@ export function VistaClase(p: Props) {
   const grupos = [...new Set(p.clases.map((x) => x.grupo))];
   const enlace = (x: ClaseLista) => `/classroom/${p.modulo.slug}/${x.num}`;
 
+  const e = p.equipo;   // el equipo ve también las pestañas vacías
   const pestanas = useMemo(() => [
-    (c?.resumen || c?.checklist.length || c?.diagrama) && { id: "resumen", etq: "Resumen", n: c?.checklist.length ? `${c.checklist.length} pasos` : "" },
-    (c?.prompts.length || p.skills.length) && { id: "prompts", etq: "Prompts", n: String((c?.prompts.length ?? 0) + p.skills.length) },
-    p.archivos.length && { id: "archivos", etq: "Archivos", n: String(p.archivos.length) },
-    (p.activo || c?.tu_tarea) && { id: "tarea", etq: "Tu tarea", n: "" },
-    RECURSOS_LISTOS && p.relacionados.length && { id: "leer", etq: "Sigue leyendo", n: String(p.relacionados.length) },
-    c?.transcripcion && { id: "transcripcion", etq: "Transcripción", n: "" },
+    (e || c?.resumen || c?.checklist.length || c?.diagrama) && { id: "resumen", etq: "Resumen", n: c?.checklist.length ? `${c.checklist.length} pasos` : "" },
+    (e || c?.prompts.length || p.skills.length) && { id: "prompts", etq: "Prompts", n: (c?.prompts.length ?? 0) + p.skills.length ? String((c?.prompts.length ?? 0) + p.skills.length) : "" },
+    (e || p.archivos.length) && { id: "archivos", etq: "Archivos", n: p.archivos.length ? String(p.archivos.length) : "" },
+    (e || p.activo || c?.tu_tarea) && { id: "tarea", etq: "Tu tarea", n: "" },
+    RECURSOS_LISTOS && (e || p.relacionados.length) && { id: "leer", etq: "Sigue leyendo", n: p.relacionados.length ? String(p.relacionados.length) : "" },
+    (e || c?.transcripcion) && { id: "transcripcion", etq: "Transcripción", n: "" },
     { id: "notas", etq: "Mis notas", n: "" },
-  ].filter(Boolean) as { id: Pestana; etq: string; n: string }[], [c, p.skills.length, p.archivos.length, p.activo, p.relacionados.length]);
+  ].filter(Boolean) as { id: Pestana; etq: string; n: string }[], [e, c, p.skills.length, p.archivos.length, p.activo, p.relacionados.length]);
+  const vacia = <p className="vacia">Vacía: los alumnos no ven esta pestaña. Rellénala con «Editar clase».</p>;
   const [pestana, setPestana] = useState<Pestana>(pestanas[0].id);
   const ver = (id: Pestana) => pestana !== id;   // para hidden={ver("…")}
 
@@ -295,6 +298,7 @@ export function VistaClase(p: Props) {
           {c?.resumen && (<><span className="mono">En corto</span><p className="resumen">{c.resumen}</p></>)}
           {!!c?.checklist.length && (<><h2>Pasos de esta clase</h2><Pasos pasos={c.checklist} hechos={pasos} onAlternar={alternarPaso} /></>)}
           {c?.diagrama && (<><h2>Cómo encaja</h2><DiagramaClase d={c.diagrama} /></>)}
+          {!c?.resumen && !c?.checklist.length && !c?.diagrama && vacia}
         </section>
 
         <section className="bloque glass" role="tabpanel" id="panel-prompts" aria-labelledby="pest-prompts" hidden={ver("prompts")}>
@@ -323,10 +327,12 @@ export function VistaClase(p: Props) {
               ))}
             </>
           )}
+          {!c?.prompts.length && !p.skills.length && vacia}
         </section>
 
         <section className="bloque glass" role="tabpanel" id="panel-archivos" aria-labelledby="pest-archivos" hidden={ver("archivos")}>
           <span className="mono">Archivos</span>
+          {!p.archivos.length && vacia}
           <div className="archivos">
             {p.archivos.map((a) => (
               <div key={a.id} className="archivo">
@@ -340,6 +346,7 @@ export function VistaClase(p: Props) {
 
         <section className="bloque glass" role="tabpanel" id="panel-tarea" aria-labelledby="pest-tarea" hidden={ver("tarea")}>
           <span className="mono">Activo que te llevas</span>
+          {!p.activo && !c?.tu_tarea && vacia}
           {p.activo && (
             <div className="activo-card">
               <i><Icon nombre="estrella" /></i>
@@ -357,6 +364,7 @@ export function VistaClase(p: Props) {
         <section className="bloque glass" role="tabpanel" id="panel-leer" aria-labelledby="pest-leer" hidden={ver("leer")}>
           <span className="mono">Recursos relacionados</span>
           <h2>Sigue leyendo</h2>
+          {!p.relacionados.length && vacia}
           <div className="relacionados">
             {p.relacionados.map((r) => (
               <Link key={r.slug} href={`/recursos/${r.slug}`} className="rel glass"><span className="tipo">{r.tipo}</span><h3>{r.titulo}</h3></Link>
@@ -366,7 +374,7 @@ export function VistaClase(p: Props) {
 
         <section className="bloque glass" role="tabpanel" id="panel-transcripcion" aria-labelledby="pest-transcripcion" hidden={ver("transcripcion")}>
           <span className="mono">Transcripción</span>
-          {c?.transcripcion && <Transcripcion texto={c.transcripcion} />}
+          {c?.transcripcion ? <Transcripcion texto={c.transcripcion} /> : vacia}
         </section>
 
         <section className="bloque glass" role="tabpanel" id="panel-notas" aria-labelledby="pest-notas" hidden={ver("notas")}>

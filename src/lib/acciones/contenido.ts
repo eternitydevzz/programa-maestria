@@ -4,6 +4,7 @@
 // queda en auditoria con el antes y el después. Si otra persona cambió lo mismo antes, «conflicto» (actualizado_en).
 // Todas caducan la caché del catálogo (updateTag('contenido'), plan técnico §6) para que el alumno vea el cambio ya.
 import { updateTag } from "next/cache";
+import sharp from "sharp";
 import { z } from "zod";
 import { perfilParaAccion, type Perfil } from "@/lib/dal";
 import type { EstructuraModulo } from "@/lib/contenido/arbol";
@@ -36,12 +37,14 @@ const esquemaModulo = z.object({
   dripMembresia: semana.optional(),
   dripCompleto: semana.optional(),
   desbloqueoFecha: z.union([z.iso.date(), z.null()]).optional(),
+  publicado: z.boolean().optional(),   // estado publicada / borrador (Classroom del admin, 2 nov)
 }).strict();
 export type CambiosModulo = z.infer<typeof esquemaModulo>;
 
 const COLUMNA: Record<keyof CambiosModulo, string> = {
   titulo: "titulo", oculto: "oculto", enMembresia: "en_membresia", enCompleto: "en_completo",
   dripMembresia: "drip_membresia_semana", dripCompleto: "drip_completo_semana", desbloqueoFecha: "desbloqueo_fecha",
+  publicado: "estado",
 };
 
 export async function guardarModulo(id: string, ver: string, cambios: CambiosModulo): Promise<Resultado<{ version: string }>> {
@@ -49,7 +52,9 @@ export async function guardarModulo(id: string, ver: string, cambios: CambiosMod
   if (!yo) return fallo("sin_permiso", SIN_PERMISO);
   const datos = z.object({ id: uuid, ver: version, cambios: esquemaModulo }).safeParse({ id, ver, cambios });
   if (!datos.success) return fallo("datos", datos.error.issues[0]?.message ?? NO_GUARDADO);
-  const fila = Object.fromEntries(Object.entries(datos.data.cambios).map(([k, v]) => [COLUMNA[k as keyof CambiosModulo], v]));
+  const fila = Object.fromEntries(Object.entries(datos.data.cambios).map(([k, v]) => [
+    COLUMNA[k as keyof CambiosModulo], k === "publicado" ? (v ? "publicada" : "borrador") : v,
+  ]));
   if (!Object.keys(fila).length) return { ok: true, datos: { version: ver } };
 
   const supabase = await clienteServidor();
@@ -176,4 +181,105 @@ export async function deshacerPublicarModulo(moduloId: string, claseIds: string[
   if (error) return fallo("error", NO_GUARDADO);
   await auditar(yo, "deshacer_publicar_modulo", `modulo:${moduloId}`, { estado: "publicada" }, { clases_a_borrador: datos.data.ids, modulo_a_borrador: datos.data.aBorrador });
   return { ok: true, datos: await versionesTras(moduloId, datos.data.ids, datos.data.aBorrador) };
+}
+
+// ---------------------------------------------------------------------------------------------------------
+// Editar desde el propio Classroom, sin ir al panel (Cristian, 2 nov): crear y borrar módulos, su portada y clases nuevas.
+const aSlug = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60) || "modulo";
+
+// Módulo nuevo: en borrador (los alumnos no lo ven hasta «Visible»), al final, con el siguiente código M.. y un grupo
+// «Clases» para poder añadirle clases. Abre una semana después del último en los dos planes.
+export async function crearModulo(tituloNuevo: string): Promise<Resultado<{ id: string }>> {
+  const yo = await perfilParaAccion("editor", "admin");
+  if (!yo) return fallo("sin_permiso", SIN_PERMISO);
+  const datos = titulo.safeParse(tituloNuevo);
+  if (!datos.success) return fallo("datos", datos.error.issues[0]?.message ?? NO_GUARDADO);
+  const supabase = await clienteServidor();
+  const { data: mods } = await supabase.from("modulos").select("slug, codigo, orden, drip_membresia_semana, drip_completo_semana");
+  const lista = mods ?? [];
+  const n = Math.max(0, ...lista.map((m) => Number(/^M(\d+)$/.exec(m.codigo as string)?.[1] ?? 0))) + 1;
+  const base = aSlug(datos.data);
+  let slug = base;
+  for (let i = 2; lista.some((m) => m.slug === slug); i++) slug = `${base}-${i}`;
+  const fila = {
+    slug, codigo: `M${String(n).padStart(2, "0")}`, titulo: datos.data, estado: "borrador",
+    orden: Math.max(0, ...lista.map((m) => m.orden as number)) + 1,
+    drip_membresia_semana: Math.max(1, ...lista.map((m) => m.drip_membresia_semana as number)) + 1,
+    drip_completo_semana: Math.max(1, ...lista.map((m) => m.drip_completo_semana as number)) + 1,
+  };
+  const { data, error } = await supabase.from("modulos").insert(fila).select("id").single();
+  if (error || !data) return fallo("error", NO_GUARDADO);
+  await supabase.from("grupos").insert({ modulo_id: data.id, nombre: "Clases", orden: 1 });
+  await auditar(yo, "crear_modulo", `modulo:${data.id}`, null, fila);
+  return { ok: true, datos: { id: data.id as string } };
+}
+
+// Borrar un módulo y, en cascada, sus clases (con su contenido, progreso y notas). Si alguna clase tiene entregables
+// de alumnos, no se borra: se avisa (la base de datos tampoco lo dejaría).
+export async function borrarModulo(id: string, ver: string): Promise<Resultado> {
+  const yo = await perfilParaAccion("editor", "admin");
+  if (!yo) return fallo("sin_permiso", SIN_PERMISO);
+  if (!z.object({ id: uuid, ver: version }).safeParse({ id, ver }).success) return fallo("datos", NO_GUARDADO);
+  const supabase = await clienteServidor();
+  const { data: antes } = await supabase.from("modulos").select("*").eq("id", id).maybeSingle();
+  if (!antes) return fallo("no_existe", "Ese módulo ya no existe.");
+  const { data: clases } = await supabase.from("clases").select("id, num, titulo").eq("modulo_id", id);
+  const ids = (clases ?? []).map((c) => c.id as string);
+  if (ids.length) {
+    const { count } = await clienteAdmin().from("entregables").select("id", { count: "exact", head: true }).in("clase_id", ids);
+    if (count) return fallo("con_entregables", `No se puede borrar: sus clases tienen ${count} ${count === 1 ? "entregable" : "entregables"} de alumnos. Ocúltalo en su lugar.`);
+  }
+  const { data, error } = await supabase.from("modulos").delete().eq("id", id).eq("actualizado_en", ver).select("id");
+  if (error) return fallo("error", NO_GUARDADO);
+  if (!data?.length) return fallo("conflicto", CONFLICTO);
+  await auditar(yo, "borrar_modulo", `modulo:${id}`, { ...antes, clases }, null);
+  return { ok: true, datos: undefined };
+}
+
+// Portada del módulo: la imagen que suba el equipo se pasa a WebP 1280×720 (bucket público «portadas», solo WebP de
+// hasta 1 MB) y se guarda su URL. El nombre lleva la hora para que el navegador no enseñe la vieja de la caché.
+export async function subirPortada(id: string, form: FormData): Promise<Resultado<{ portada: string }>> {
+  const yo = await perfilParaAccion("editor", "admin");
+  if (!yo) return fallo("sin_permiso", SIN_PERMISO);
+  const archivo = form.get("portada");
+  if (!uuid.safeParse(id).success || !(archivo instanceof File)) return fallo("datos", NO_GUARDADO);
+  if (!archivo.type.startsWith("image/")) return fallo("datos", "Sube una imagen (JPG, PNG o WebP).");
+  if (archivo.size > 5 * 1024 * 1024) return fallo("datos", "La imagen pesa más de 5 MB.");
+  let webp: Buffer;
+  try {
+    webp = await sharp(Buffer.from(await archivo.arrayBuffer())).rotate().resize(1280, 720, { fit: "cover" }).webp({ quality: 82 }).toBuffer();
+  } catch {
+    return fallo("datos", "No hemos podido leer esa imagen. Prueba con otra.");
+  }
+  const ruta = `modulos/${id}-${Date.now()}.webp`;
+  const admin = clienteAdmin();
+  const { error: e1 } = await admin.storage.from("portadas").upload(ruta, webp, { contentType: "image/webp", upsert: true });
+  if (e1) return fallo("error", NO_GUARDADO);
+  const portada = admin.storage.from("portadas").getPublicUrl(ruta).data.publicUrl;
+  const supabase = await clienteServidor();
+  const { data: antes } = await supabase.from("modulos").select("portada").eq("id", id).maybeSingle();
+  const { error } = await supabase.from("modulos").update({ portada }).eq("id", id);
+  if (error) return fallo("error", NO_GUARDADO);
+  await auditar(yo, "portada_modulo", `modulo:${id}`, antes, { portada });
+  return { ok: true, datos: { portada } };
+}
+
+// Clase nueva al final del módulo (en su último grupo), en borrador y sin contenido: se rellena después en su página.
+export async function crearClase(moduloId: string, tituloNuevo: string): Promise<Resultado<{ num: string }>> {
+  const yo = await perfilParaAccion("editor", "admin");
+  if (!yo) return fallo("sin_permiso", SIN_PERMISO);
+  const datos = z.object({ moduloId: uuid, titulo }).safeParse({ moduloId, titulo: tituloNuevo });
+  if (!datos.success) return fallo("datos", datos.error.issues[0]?.message ?? NO_GUARDADO);
+  const supabase = await clienteServidor();
+  let { data: grupo } = await supabase.from("grupos").select("id").eq("modulo_id", moduloId).order("orden", { ascending: false }).limit(1).maybeSingle();
+  if (!grupo) ({ data: grupo } = await supabase.from("grupos").insert({ modulo_id: moduloId, nombre: "Clases", orden: 1 }).select("id").single());
+  if (!grupo) return fallo("error", NO_GUARDADO);
+  const { data: clases } = await supabase.from("clases").select("num, orden").eq("modulo_id", moduloId);
+  const lista = clases ?? [];
+  const num = String(Math.max(0, ...lista.map((c) => Number(c.num) || 0)) + 1).padStart(2, "0");
+  const fila = { modulo_id: moduloId, grupo_id: grupo.id, num, titulo: datos.data.titulo, tipo: "grabada", estado: "borrador", orden: Math.max(0, ...lista.map((c) => c.orden as number)) + 1 };
+  const { data, error } = await supabase.from("clases").insert(fila).select("id").single();
+  if (error || !data) return fallo("error", NO_GUARDADO);
+  await auditar(yo, "crear_clase", `clase:${data.id}`, null, fila);
+  return { ok: true, datos: { num } };
 }

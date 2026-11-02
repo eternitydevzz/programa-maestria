@@ -2,12 +2,36 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { CabeceraClase, ClaseCerrada } from "@/components/clase/PartesClase";
+import { AdminClase, type EntregableClase } from "@/components/clase/AdminClase";
 import { VistaClase } from "@/components/clase/VistaClase";
 import { Entregable } from "@/components/entregables/Entregable";
 import { exigirSesion } from "@/lib/dal";
 import { idDeClase, leerClaseCompleta, leerModulo, vistaDe } from "@/lib/datos/programa";
 
+import { leerArbol } from "@/lib/datos/contenido";
+import { clienteServidor } from "@/lib/supabase/servidor";
+
 type Params = Promise<{ modulo: string; clase: string }>;
+
+// Editor y admin editan desde la propia clase (Cristian, 2 nov): el árbol de su módulo para el editor del panel y, al
+// admin (RLS: revisor y admin leen), los entregables que han enviado los alumnos en esta clase.
+async function datosEquipo(moduloId: string, claseId: string, admin: boolean) {
+  const [arbol, entregables] = await Promise.all([
+    leerArbol().then((a) => a.filter((x) => x.id === moduloId)),
+    admin ? leerEntregables(claseId) : Promise.resolve(null),
+  ]);
+  return { arbol, entregables };
+}
+
+async function leerEntregables(claseId: string): Promise<EntregableClase[]> {
+  const supabase = await clienteServidor();
+  const { data } = await supabase.from("entregables").select("id, alumno_id, estado, creado_en").eq("clase_id", claseId).order("creado_en", { ascending: false }).limit(200);
+  const filas = data ?? [];
+  const ids = [...new Set(filas.map((e) => e.alumno_id as string))];
+  const { data: perfiles } = ids.length ? await supabase.from("perfiles").select("id, nombre").in("id", ids) : { data: [] };
+  const nombre = new Map((perfiles ?? []).map((p) => [p.id as string, p.nombre as string]));
+  return filas.map((e) => ({ id: e.id as string, alumno: nombre.get(e.alumno_id as string) ?? "Alumno", estado: e.estado as string, fecha: e.creado_en as string }));
+}
 
 export const metadata: Metadata = { title: "Clase" };
 
@@ -36,12 +60,14 @@ async function Contenido({ params }: { params: Params }) {
       </>
     );
   }
-  const todo = await contenido;
+  const equipo = yo.rol === "editor" || yo.rol === "admin";
+  const [todo, eq] = await Promise.all([contenido, equipo ? datosEquipo(m.id, actual.id, yo.rol === "admin") : null]);
   if (!todo) notFound();
   return (
     <>
       {cabecera({ duracion: todo.duracion, activo: todo.activo })}
-      <VistaClase modulo={m} clases={datos.clases} actual={actual} club={v.plan === "membresia"} {...todo}
+      {eq && <AdminClase arbol={eq.arbol} claseId={actual.id} moduloSlug={m.slug} moduloId={m.id} entregables={eq.entregables} />}
+      <VistaClase modulo={m} clases={datos.clases} actual={actual} club={v.plan === "membresia"} {...todo} equipo={equipo && !v.sim}
         entregable={<Suspense fallback={null}><Entregable claseId={actual.id} /></Suspense>} />
     </>
   );

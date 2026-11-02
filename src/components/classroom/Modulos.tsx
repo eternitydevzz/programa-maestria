@@ -10,11 +10,11 @@ import { Icon } from "@/components/Icon";
 import { useSubirPlan } from "@/components/planes/PopupSubirPlan";
 import { BarraProgreso } from "@/components/ui/BarraProgreso";
 import { Candado } from "@/components/ui/Candado";
-import { Engranaje } from "./Engranaje";
+import { EditorModulo, NuevoModulo, type Edicion } from "./EditorModulo";
 import { Etiqueta } from "@/components/ui/Etiqueta";
 import type { ModuloTarjeta } from "@/lib/datos/programa";
 
-type Props = { modulos: ModuloTarjeta[]; club: boolean; hoy: string };
+type Props = { modulos: ModuloTarjeta[]; club: boolean; hoy: string; edicion?: Edicion | null };
 
 const dia = (f: string) => new Date(`${f}T00:00:00`);
 const diasEntre = (desde: string, hasta: string) => Math.round((dia(hasta).getTime() - dia(desde).getTime()) / 86_400_000);
@@ -25,7 +25,7 @@ const enDias = (n: number) => (n <= 0 ? "hoy" : n === 1 ? "mañana" : `en ${n} d
 const pctDe = (m: ModuloTarjeta) => (m.clasesPlan ? Math.round((m.hechas / m.clasesPlan) * 100) : 0);
 const enlaceClase = (m: ModuloTarjeta, num: string | null) => `/classroom/${m.slug}${num ? `/${num}` : ""}`;
 
-function Tarjeta({ m, club, hoy, indice }: { m: ModuloTarjeta; club: boolean; hoy: string; indice: number }) {
+function Tarjeta({ m, club, hoy, indice, edicion }: { m: ModuloTarjeta; club: boolean; hoy: string; indice: number; edicion?: Edicion | null }) {
   const { abrir } = useSubirPlan();
   const sistemas = m.slug === "maestria-systems";
   const proximamente = m.clasesTotal === 0;
@@ -34,7 +34,9 @@ function Tarjeta({ m, club, hoy, indice }: { m: ModuloTarjeta; club: boolean; ho
   const nuevo = m.abre && diasEntre(m.abre, hoy) >= 0 && diasEntre(m.abre, hoy) < 7 && m.orden > 6;
   const href = candadoPlan ? undefined : enlaceClase(m, m.siguienteClase?.num ?? m.primeraClase);
   const meta = proximamente ? "Nuevo módulo" : [m.codigo, `${m.clasesTotal} clases`].filter(Boolean).join(" · ");
-  const estado = proximamente ? null
+  const oculto = edicion?.modulos[m.id]?.oculto;
+  const estado = oculto ? <span className="estado"><i />Oculto</span>
+    : proximamente ? null
     : candadoPlan ? null
     : pct === 100 ? <span className="estado hecho"><i />Completado</span>
     : m.hechas > 0 ? <span className="estado curso"><i />En curso</span>
@@ -86,18 +88,18 @@ function Tarjeta({ m, club, hoy, indice }: { m: ModuloTarjeta; club: boolean; ho
   ) : (
     <div className={clase} style={estilo}>{contenido}</div>
   );
-  // El equipo ve además el engranaje (fuera del enlace: un botón no puede ir dentro de otro enlace)
-  if (!m.desbloqueo) return tarjeta;
+  // El equipo (editor y admin) ve además el botón de editar (fuera del enlace: un botón no puede ir dentro de otro)
+  if (!edicion) return tarjeta;
   return (
     <div className="mod-caja">
       {tarjeta}
-      <Engranaje moduloId={m.id} titulo={m.titulo} d={m.desbloqueo} borrador={m.borrador} />
+      <EditorModulo m={m} edicion={edicion} />
     </div>
   );
 }
 
 // Módulo que todavía no se ha abierto: una fila con su fecha (sustituye a la tarjeta con solo el candado del 30 oct)
-function Fila({ m, hoy, primera }: { m: ModuloTarjeta; hoy: string; primera: boolean }) {
+function Fila({ m, hoy, primera, edicion }: { m: ModuloTarjeta; hoy: string; primera: boolean; edicion?: Edicion | null }) {
   const dias = m.abre ? diasEntre(hoy, m.abre) : null;
   const fila = (
     <div className={`fila-mod glass tarjeta${primera ? " siguiente" : ""}`}>
@@ -120,11 +122,11 @@ function Fila({ m, hoy, primera }: { m: ModuloTarjeta; hoy: string; primera: boo
       </div>
     </div>
   );
-  if (!m.desbloqueo) return fila;
+  if (!edicion) return fila;
   return (
     <div className="mod-caja">
       {fila}
-      <Engranaje moduloId={m.id} titulo={m.titulo} d={m.desbloqueo} borrador={m.borrador} />
+      <EditorModulo m={m} edicion={edicion} />
     </div>
   );
 }
@@ -160,7 +162,7 @@ function Bonus({ m, club }: { m: ModuloTarjeta; club: boolean }) {
 
 const FILAS_AL_ENTRAR = 5;
 
-export function Modulos({ modulos, club, hoy }: Props) {
+export function Modulos({ modulos, club, hoy, edicion }: Props) {
   const [todas, setTodas] = useState(false);
   const normales = modulos.filter((m) => !m.esBonus);
   const cerrado = (m: ModuloTarjeta) => !m.abierto && m.clasesTotal > 0;
@@ -227,8 +229,9 @@ export function Modulos({ modulos, club, hoy }: Props) {
           <div className="grupo-tit"><h2>Abiertos</h2><p>{abiertos.length} {abiertos.length === 1 ? "módulo" : "módulos"}</p></div>
           <section className="rejilla">
             {abiertos.map((m, i) => (
-              <Tarjeta key={m.slug} m={m} club={club} hoy={hoy} indice={i} />
+              <Tarjeta key={m.slug} m={m} club={club} hoy={hoy} indice={i} edicion={edicion} />
             ))}
+            {edicion && <NuevoModulo />}
           </section>
         </>
       )}
@@ -238,7 +241,7 @@ export function Modulos({ modulos, club, hoy }: Props) {
           <div className="grupo-tit"><h2>Próximas semanas</h2><p>{cerrados.length} {cerrados.length === 1 ? "módulo" : "módulos"} · se abre uno cada semana</p></div>
           <section className="lista-mods">
             {(todas ? cerrados : cerrados.slice(0, FILAS_AL_ENTRAR)).map((m, i) => (
-              <Fila key={m.slug} m={m} hoy={hoy} primera={i === 0} />
+              <Fila key={m.slug} m={m} hoy={hoy} primera={i === 0} edicion={edicion} />
             ))}
           </section>
           {!todas && cerrados.length > FILAS_AL_ENTRAR && (

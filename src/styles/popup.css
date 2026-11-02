@@ -47,3 +47,6 @@
   .pop .pieza .firma { font-size: 12px; left: 20px; bottom: 18px; gap: 8px; }
   .pop-botones { grid-template-columns: 1fr; }
 }
+
+/* Variante ancha (editor de la clase dentro del Classroom, 2 nov) */
+.pop.ancho { width: min(1180px, 100%); }
