@@ -266,5 +266,7 @@
 .lista-entregables li { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--glass); }
 .lista-entregables li b { flex: 1; }
 .lista-entregables small { color: var(--muted); }
-/* Pestaña vacía (solo la ve el equipo): para saber qué falta por rellenar */
-.z-clase .vacia { color: var(--muted); font-size: 14.5px; }
+/* Equipo: «Editar» / «+ Añadir» en cada pestaña; vacía, con su aviso (los alumnos no la ven) */
+.z-clase .editar-pestana { display: flex; justify-content: flex-end; align-items: center; gap: 12px; flex-wrap: wrap; }
+.z-clase .editar-pestana.vacia { justify-content: space-between; padding: 14px 16px; border-radius: 14px; border: 1px dashed rgba(0, 112, 248, .4); background: rgba(0, 112, 248, .05); }
+.z-clase .editar-pestana p { color: var(--muted); font-size: 14.5px !important; margin: 0; }

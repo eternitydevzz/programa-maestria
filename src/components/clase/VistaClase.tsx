@@ -10,6 +10,8 @@ import { useSubirPlan } from "@/components/planes/PopupSubirPlan";
 import { guardarNota, marcarClase, marcarPaso } from "@/lib/acciones/progreso";
 import { BloquePrompt, BotonCopiar, copiarTexto } from "@/components/ui/BloquePrompt";
 import { ReproductorBunny } from "@/components/clase/ReproductorBunny";
+import { abrirEditorEn } from "@/components/clase/eventos";
+import type { Pestana as PestanaEditor } from "@/components/panel/contenido/EditorClase";
 import { Pasos } from "@/components/ui/Pasos";
 import { nivelesDiagrama, textoParaClaude, type ContenidoClase, type Diagrama } from "@/lib/clase/contenido";
 import type { ArchivoClase, ClaseLista, ModuloTarjeta, RecursoRel, SkillClase } from "@/lib/datos/programa";
@@ -167,7 +169,13 @@ export function VistaClase(p: Props) {
     (e || c?.transcripcion) && { id: "transcripcion", etq: "Transcripción", n: "" },
     { id: "notas", etq: "Mis notas", n: "" },
   ].filter(Boolean) as { id: Pestana; etq: string; n: string }[], [e, c, p.skills.length, p.archivos.length, p.activo, p.relacionados.length]);
-  const vacia = <p className="vacia">Vacía: los alumnos no ven esta pestaña. Rellénala con «Editar clase».</p>;
+  // El equipo: en cada pestaña, «Editar» (o «+ Añadir» si está vacía) abre el editor justo en esa parte (Cristian, 2 nov)
+  const editar = (en: PestanaEditor, estaVacia: boolean, que: string) => e ? (
+    <div className={`editar-pestana${estaVacia ? " vacia" : ""}`}>
+      {estaVacia && <p>Vacía: los alumnos no ven esta pestaña hasta que tenga algo.</p>}
+      <button type="button" className={estaVacia ? "btn" : "btn-sec peque"} onClick={() => abrirEditorEn(en)}>{estaVacia ? `+ Añadir ${que}` : `Editar ${que}`}</button>
+    </div>
+  ) : null;
   const [pestana, setPestana] = useState<Pestana>(pestanas[0].id);
   const ver = (id: Pestana) => pestana !== id;   // para hidden={ver("…")}
 
@@ -298,7 +306,7 @@ export function VistaClase(p: Props) {
           {c?.resumen && (<><span className="mono">En corto</span><p className="resumen">{c.resumen}</p></>)}
           {!!c?.checklist.length && (<><h2>Pasos de esta clase</h2><Pasos pasos={c.checklist} hechos={pasos} onAlternar={alternarPaso} /></>)}
           {c?.diagrama && (<><h2>Cómo encaja</h2><DiagramaClase d={c.diagrama} /></>)}
-          {!c?.resumen && !c?.checklist.length && !c?.diagrama && vacia}
+          {editar("resumen", !c?.resumen && !c?.checklist.length && !c?.diagrama, "resumen")}
         </section>
 
         <section className="bloque glass" role="tabpanel" id="panel-prompts" aria-labelledby="pest-prompts" hidden={ver("prompts")}>
@@ -327,12 +335,12 @@ export function VistaClase(p: Props) {
               ))}
             </>
           )}
-          {!c?.prompts.length && !p.skills.length && vacia}
+          {editar("prompts", !c?.prompts.length && !p.skills.length, "prompts")}
         </section>
 
         <section className="bloque glass" role="tabpanel" id="panel-archivos" aria-labelledby="pest-archivos" hidden={ver("archivos")}>
           <span className="mono">Archivos</span>
-          {!p.archivos.length && vacia}
+          {editar("archivos", !p.archivos.length, "archivos")}
           <div className="archivos">
             {p.archivos.map((a) => (
               <div key={a.id} className="archivo">
@@ -346,7 +354,7 @@ export function VistaClase(p: Props) {
 
         <section className="bloque glass" role="tabpanel" id="panel-tarea" aria-labelledby="pest-tarea" hidden={ver("tarea")}>
           <span className="mono">Activo que te llevas</span>
-          {!p.activo && !c?.tu_tarea && vacia}
+          {editar("rubrica", !p.activo && !c?.tu_tarea, "la tarea")}
           {p.activo && (
             <div className="activo-card">
               <i><Icon nombre="estrella" /></i>
@@ -364,7 +372,7 @@ export function VistaClase(p: Props) {
         <section className="bloque glass" role="tabpanel" id="panel-leer" aria-labelledby="pest-leer" hidden={ver("leer")}>
           <span className="mono">Recursos relacionados</span>
           <h2>Sigue leyendo</h2>
-          {!p.relacionados.length && vacia}
+          {editar("relacionados", !p.relacionados.length, "recursos")}
           <div className="relacionados">
             {p.relacionados.map((r) => (
               <Link key={r.slug} href={`/recursos/${r.slug}`} className="rel glass"><span className="tipo">{r.tipo}</span><h3>{r.titulo}</h3></Link>
@@ -374,7 +382,8 @@ export function VistaClase(p: Props) {
 
         <section className="bloque glass" role="tabpanel" id="panel-transcripcion" aria-labelledby="pest-transcripcion" hidden={ver("transcripcion")}>
           <span className="mono">Transcripción</span>
-          {c?.transcripcion ? <Transcripcion texto={c.transcripcion} /> : vacia}
+          {c?.transcripcion && <Transcripcion texto={c.transcripcion} />}
+          {editar("transcripcion", !c?.transcripcion, "la transcripción")}
         </section>
 
         <section className="bloque glass" role="tabpanel" id="panel-notas" aria-labelledby="pest-notas" hidden={ver("notas")}>

@@ -6,31 +6,39 @@
 // clase tienen otro estilo.
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
 import { createPortal } from "react-dom";
 import { Icon } from "@/components/Icon";
-import { EditorClase } from "@/components/panel/contenido/EditorClase";
+import { EditorClase, type Pestana } from "@/components/panel/contenido/EditorClase";
 import { usePanel } from "@/components/panel/contenido/usePanel";
 import { Modal } from "@/components/ui/Modal";
-import { crearClase } from "@/lib/acciones/contenido";
+import { crearClase, subirPortada } from "@/lib/acciones/contenido";
+import { EVENTO_EDITAR } from "./eventos";
 import type { ModuloArbol } from "@/lib/contenido/arbol";
 
 export type EntregableClase = { id: string; alumno: string; estado: string; fecha: string };
 
 const ESTADO: Record<string, string> = { enviado: "Por revisar", aprobado: "Aprobado", a_corregir: "A corregir" };
 
-function Editor({ arbol, claseId }: { arbol: ModuloArbol[]; claseId: string }) {
+function Editor({ arbol, claseId, pestana }: { arbol: ModuloArbol[]; claseId: string; pestana: Pestana }) {
   const panel = usePanel(arbol);
   return (
     <div className="z-panel">
-      <div className="pcont"><EditorClase claseId={claseId} panel={panel} /></div>
+      <div className="pcont"><EditorClase claseId={claseId} panel={panel} pestanaInicial={pestana} /></div>
     </div>
   );
 }
 
+
 export function AdminClase({ arbol, claseId, moduloSlug, moduloId, entregables }: { arbol: ModuloArbol[]; claseId: string; moduloSlug: string; moduloId: string; entregables: EntregableClase[] | null }) {
   const router = useRouter();
   const [ventana, setVentana] = useState<"" | "editar" | "nueva" | "entregables">("");
+  const [pestana, setPestana] = useState<Pestana>("datos");
+  useEffect(() => {
+    const abrir = (e: Event) => { setPestana((e as CustomEvent<Pestana>).detail); setVentana("editar"); };
+    addEventListener(EVENTO_EDITAR, abrir);
+    return () => removeEventListener(EVENTO_EDITAR, abrir);
+  }, []);
   const [titulo, setTitulo] = useState("");
   const [aviso, setAviso] = useState("");
   const [ocupado, empezar] = useTransition();
@@ -52,13 +60,31 @@ export function AdminClase({ arbol, claseId, moduloSlug, moduloId, entregables }
   return (
     <div className="admin-clase">
       <span className="mono">Equipo</span>
-      <button type="button" className="btn" onClick={() => setVentana("editar")}><Icon nombre="engranaje" /> Editar clase</button>
+      <button type="button" className="btn" onClick={() => { setPestana("datos"); setVentana("editar"); }}><Icon nombre="engranaje" /> Editar clase</button>
+      {/* Miniatura del módulo (la que sale en el vídeo y en la lista): la misma que «Cambiar portada» del Classroom */}
+      <label className="btn-sec">
+        {ocupado ? "Subiendo…" : "Cambiar miniatura"}
+        <input type="file" accept="image/*" hidden disabled={ocupado} onChange={(e) => {
+          const f = e.target.files?.[0];
+          e.target.value = "";
+          if (!f) return;
+          const datos = new FormData();
+          datos.set("portada", f);
+          empezar(async () => {
+            const r = await subirPortada(moduloId, datos);
+            if (!r.ok) return setAviso(r.error.mensaje);
+            setAviso("");
+            router.refresh();
+          });
+        }} />
+      </label>
       <button type="button" className="btn-sec" onClick={() => { setAviso(""); setVentana("nueva"); }}>+ Nueva clase</button>
       {entregables && <button type="button" className="btn-sec" onClick={() => setVentana("entregables")}>Entregables ({entregables.length})</button>}
+      {aviso && !ventana && <span className="login-error" role="alert">{aviso}</span>}
 
       {ventana === "editar" && enBody(
         <Modal abierto onCerrar={cerrar} ancho>
-          <Editor arbol={arbol} claseId={claseId} />
+          <Editor arbol={arbol} claseId={claseId} pestana={pestana} />
         </Modal>,
       )}
 

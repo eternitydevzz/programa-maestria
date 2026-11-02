@@ -76,10 +76,10 @@ const actualParaIA = (f: Formulario): ContenidoActual => ({
   resumen: f.resumen, tu_tarea: f.tu_tarea, checklist: lineas(f.checklist), rubrica: lineas(f.rubrica), prompts: f.prompts, diagrama: f.diagrama,
 });
 
-export function EditorClase({ claseId, panel }: { claseId: string; panel: Panel }) {
+export function EditorClase({ claseId, panel, pestanaInicial = "datos" }: { claseId: string; panel: Panel; pestanaInicial?: Pestana }) {
   const [datos, setDatos] = useState<DatosEditor | null>(null);
   const [error, setError] = useState("");
-  const [pestana, setPestana] = useState<Pestana>("datos");
+  const [pestana, setPestana] = useState<Pestana>(pestanaInicial);
   const [como, setComo] = useState<"club" | "completo">("club");
   const [form, setForm] = useState<Formulario | null>(null);
   const [original, setOriginal] = useState<Formulario | null>(null);
