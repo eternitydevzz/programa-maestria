@@ -219,12 +219,12 @@
 /* Cabecera de la lista: portada, módulo, «x de y clases · total» y anillo de avance */
 .z-clase .lista summary { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto auto; gap: 12px; align-items: center; padding: 14px 16px; border-bottom: 1px solid transparent; }
 .z-clase .lista[open] summary { border-bottom-color: var(--line); }
-.z-clase .lista summary img { width: 64px; aspect-ratio: 16/9; object-fit: cover; border-radius: 8px; }
+.z-clase .lista summary img { width: 64px; height: auto; aspect-ratio: 16/9; object-fit: cover; border-radius: 8px; }
 .z-clase .lista-tit b { display: block; font-size: 14.5px; letter-spacing: -.01em; }
 .z-clase .lista-tit small { color: var(--muted); font-size: 12.5px; font-weight: 500; }
 .z-clase .anillo { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font: 700 11px var(--sans); color: var(--ink);
   background: radial-gradient(closest-side, var(--navy-2) 76%, transparent 78% 100%), conic-gradient(var(--blue) var(--p), rgba(0, 112, 248, .15) 0); }
-.z-clase .ep .t { flex: 1; min-width: 0; }
+.z-clase .ep .ep-t { flex: 1; min-width: 0; }
 .z-clase .ep small.min { flex: none; color: var(--muted); font-size: 11.5px; font-weight: 500; }
 .z-clase .lista .g { color: var(--glow); }
 
@@ -254,6 +254,6 @@
     padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: var(--menu-fondo); border-top: 1px solid var(--line); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
   .z-clase .barra-movil .btn, .z-clase .barra-movil .btn-sec { justify-content: center; }
   .z-clase .zona { padding-bottom: 76px; }
-  .contenido:has(.z-clase .barra-movil) .flota-maestro { bottom: 84px; }
+  body:has(.z-clase .barra-movil) .flota-maestro { bottom: 84px; }
 }
 @media (prefers-reduced-motion: reduce) { .z-clase .pestanas button { transition: none; } }

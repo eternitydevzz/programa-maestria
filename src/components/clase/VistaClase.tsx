@@ -222,7 +222,7 @@ export function VistaClase(p: Props) {
               const contenido = (
                 <>
                   <span className="n">{ok ? <Icon nombre="check" /> : x.num}</span>
-                  <span className="t">{x.titulo}</span>
+                  <span className="ep-t">{x.titulo}</span>
                   {x.borrador && <Etiqueta className="borrador">Borrador</Etiqueta>}
                   {x.candado ? (
                     <span className="cand" aria-label={x.candado.motivo === "plan" ? "Incluido en el programa completo" : "Todavía cerrada"}><Icon nombre="candado" /></span>

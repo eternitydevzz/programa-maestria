@@ -18,7 +18,8 @@ type Props = { modulos: ModuloTarjeta[]; club: boolean; hoy: string };
 
 const dia = (f: string) => new Date(`${f}T00:00:00`);
 const diasEntre = (desde: string, hasta: string) => Math.round((dia(hasta).getTime() - dia(desde).getTime()) / 86_400_000);
-const fechaCorta = (f: string) => dia(f).toLocaleDateString("es-ES", { weekday: "short", day: "numeric", month: "short" }).replace(/\./g, "");
+// «dom 8 nov» → «Dom 8 nov» (solo la primera letra en mayúscula: los meses van en minúscula)
+const fechaCorta = (f: string) => dia(f).toLocaleDateString("es-ES", { weekday: "short", day: "numeric", month: "short" }).replace(/\./g, "").replace(",", "").replace(/^./, (l) => l.toUpperCase());
 const fechaLarga = (f: string) => dia(f).toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long" });
 const enDias = (n: number) => (n <= 0 ? "hoy" : n === 1 ? "mañana" : `en ${n} días`);
 const pctDe = (m: ModuloTarjeta) => (m.clasesPlan ? Math.round((m.hechas / m.clasesPlan) * 100) : 0);
