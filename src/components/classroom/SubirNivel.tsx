@@ -27,6 +27,7 @@ export function SubirNivel({ nivel, formas }: { nivel: NivelResumen; formas: For
   const [tests, setTests] = useState<TestLista[] | null>(null);
   const [test, setTest] = useState<TestParaHacer | null>(null);
   const [resp, setResp] = useState<(number | null)[]>([]);
+  const [paso, setPaso] = useState(0);   // la pregunta que se ve (una cada vez; Cristian, 2 nov)
   const [nota, setNota] = useState<Correccion | null>(null);
   const [aviso, setAviso] = useState("");
   const [ocupado, empezar] = useTransition();
@@ -43,6 +44,7 @@ export function SubirNivel({ nivel, formas }: { nivel: NivelResumen; formas: For
     if (!r.ok) return setAviso(r.error.mensaje);
     setTest(r.datos);
     setResp(r.datos.preguntas.map(() => null));
+    setPaso(0);
     setNota(null);
   });
   const corregir = () => test && empezar(async () => {
@@ -107,31 +109,40 @@ export function SubirNivel({ nivel, formas }: { nivel: NivelResumen; formas: For
             </>
           )}
 
-          {test && !nota && (
-            <form onSubmit={(e) => { e.preventDefault(); corregir(); }} className="test">
-              <span className="mono">{test.titulo}</span>
-              <h2 id="subir-nivel">Responde las {test.preguntas.length} preguntas</h2>
-              <ol>
-                {test.preguntas.map((q, i) => (
-                  <li key={i}>
-                    <p>{q.p}</p>
-                    <div className="opciones">
-                      {q.o.map((o, j) => (
-                        <label key={j} className={resp[i] === j ? "si" : ""}>
-                          <input type="radio" name={`p${i}`} checked={resp[i] === j} onChange={() => setResp((r) => r.map((x, k) => (k === i ? j : x)))} />
-                          <span>{o}</span>
-                        </label>
-                      ))}
-                    </div>
-                  </li>
-                ))}
-              </ol>
-              <div className="pie-editor">
-                <button type="button" className="btn-sec" onClick={volver}><Icon nombre="izquierda" /> Volver</button>
-                <button type="submit" className="btn" disabled={ocupado || resp.some((x) => x === null)}>{ocupado ? "Corrigiendo…" : `Corregir (${resp.filter((x) => x !== null).length}/${resp.length})`}</button>
+          {test && !nota && (() => {
+            const total = test.preguntas.length;
+            const q = test.preguntas[paso];
+            const ultima = paso === total - 1;
+            const elegir = (j: number) => {
+              setResp((r) => r.map((x, k) => (k === paso ? j : x)));
+              if (!ultima) setTimeout(() => setPaso((n) => Math.min(n + 1, total - 1)), 350);   // pasa sola a la siguiente
+            };
+            return (
+              <div className="test">
+                <div className="test-cab">
+                  <span className="mono">{test.titulo}</span>
+                  <span className="contador">Pregunta {paso + 1} de {total}</span>
+                </div>
+                <BarraProgreso valor={((paso + (resp[paso] !== null ? 1 : 0)) / total) * 100} etiqueta="Progreso del test" />
+                <h2 id="subir-nivel" key={paso} className="pregunta">{q.p}</h2>
+                <div className="opciones" role="radiogroup" aria-labelledby="subir-nivel">
+                  {q.o.map((o, j) => (
+                    <button key={`${paso}-${j}`} type="button" role="radio" aria-checked={resp[paso] === j} className={resp[paso] === j ? "si" : ""} onClick={() => elegir(j)}>
+                      <span className="letra">{"ABCD"[j]}</span><span>{o}</span>
+                    </button>
+                  ))}
+                </div>
+                <div className="pie-editor">
+                  {paso === 0
+                    ? <button type="button" className="btn-sec" onClick={volver}><Icon nombre="izquierda" /> Salir</button>
+                    : <button type="button" className="btn-sec" onClick={() => setPaso(paso - 1)}><Icon nombre="izquierda" /> Anterior</button>}
+                  {ultima
+                    ? <button type="button" className="btn" disabled={ocupado || resp.some((x) => x === null)} onClick={corregir}>{ocupado ? "Corrigiendo…" : "Corregir"}</button>
+                    : <button type="button" className="btn-sec" disabled={resp[paso] === null} onClick={() => setPaso(paso + 1)}>Siguiente <Icon nombre="derecha" /></button>}
+                </div>
               </div>
-            </form>
-          )}
+            );
+          })()}
 
           {test && nota && (
             <div className="resultado">
