@@ -11,12 +11,12 @@ import { useSubirPlan } from "@/components/planes/PopupSubirPlan";
 import { BarraProgreso } from "@/components/ui/BarraProgreso";
 import { Candado } from "@/components/ui/Candado";
 import { EditorModulo, NuevoModulo, type Edicion } from "./EditorModulo";
-import { SubirNivel, type NivelResumen } from "./SubirNivel";
+import { SubirNivel, type FormasDeGanar, type NivelResumen } from "./SubirNivel";
 import { Insignia } from "@/components/niveles/Insignia";
 import { Etiqueta } from "@/components/ui/Etiqueta";
 import type { ModuloTarjeta } from "@/lib/datos/programa";
 
-type Props = { modulos: ModuloTarjeta[]; club: boolean; hoy: string; edicion?: Edicion | null; nivel?: NivelResumen };
+type Props = { modulos: ModuloTarjeta[]; club: boolean; hoy: string; edicion?: Edicion | null; nivel?: NivelResumen; reglas?: FormasDeGanar["reglas"] };
 
 const dia = (f: string) => new Date(`${f}T00:00:00`);
 const diasEntre = (desde: string, hasta: string) => Math.round((dia(hasta).getTime() - dia(desde).getTime()) / 86_400_000);
@@ -163,13 +163,17 @@ function Bonus({ m, club }: { m: ModuloTarjeta; club: boolean }) {
 
 const FILAS_AL_ENTRAR = 5;
 
-export function Modulos({ modulos, club, hoy, edicion, nivel = null }: Props) {
+export function Modulos({ modulos, club, hoy, edicion, nivel = null, reglas = {} }: Props) {
   const [todas, setTodas] = useState(false);
   const normales = modulos.filter((m) => !m.esBonus);
   const cerrado = (m: ModuloTarjeta) => !m.abierto && m.clasesTotal > 0;
   const abiertos = normales.filter((m) => !cerrado(m));
   const cerrados = normales.filter(cerrado).sort((a, b) => (a.abre ?? "9").localeCompare(b.abre ?? "9") || a.orden - b.orden);
   const bonus = modulos.filter((m) => m.esBonus);
+  // «Continuar viendo» del popup: el primer módulo empezado y sin terminar; si no hay, el primero con clases
+  const conClases = abiertos.filter((m) => m.siguienteClase && !(club && m.slug === "maestria-systems")).sort((a, b) => a.orden - b.orden);
+  const seguir = conClases.find((m) => m.hechas > 0) ?? conClases[0];
+  const formas: FormasDeGanar = { reglas, continuar: seguir ? enlaceClase(seguir, seguir.siguienteClase?.num ?? null) : null, club };
 
 
   return (
@@ -198,7 +202,7 @@ export function Modulos({ modulos, club, hoy, edicion, nivel = null }: Props) {
           ) : (
             <span className="mono">Equipo · sin nivel</span>
           )}
-          <SubirNivel nivel={nivel} />
+          <SubirNivel nivel={nivel} formas={formas} />
         </div>
       </section>
 

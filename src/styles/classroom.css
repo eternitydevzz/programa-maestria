@@ -244,3 +244,15 @@
 .nivel-pop .nivel-cab { display: flex; gap: 14px; align-items: center; }
 .nivel-pop .nivel-cab h2 { margin-top: 4px; }
 @media (max-width: 560px) { .z-classroom .nivel-cr { min-width: 0; } }
+
+/* «Formas de ganar puntos» del popup (Cristian, 2 nov): cada una con sus puntos y su botón */
+.nivel-pop .formas { list-style: none; padding: 0; display: grid; gap: 8px; }
+.nivel-pop .formas li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--glass); }
+.nivel-pop .formas li.de-nivel { border-color: rgba(77, 163, 255, .55); background: rgba(0, 112, 248, .07); }
+.nivel-pop .formas .ico { width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; color: var(--blue); background: rgba(0, 112, 248, .12); }
+.nivel-pop .formas .ico svg { width: 18px; height: 18px; }
+.nivel-pop .formas b { display: block; font-size: 14.5px; }
+.nivel-pop .formas small { color: var(--muted); font-size: 12.5px; }
+.nivel-pop .formas .btn, .nivel-pop .formas .btn-sec { white-space: nowrap; }
+.nivel-pop .formas .cargando-tests { display: block; }
+@media (max-width: 560px) { .nivel-pop .formas li { grid-template-columns: auto minmax(0, 1fr); } .nivel-pop .formas li > .btn, .nivel-pop .formas li > .btn-sec { grid-column: 1 / -1; justify-content: center; } }

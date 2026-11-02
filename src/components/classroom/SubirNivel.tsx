@@ -2,6 +2,7 @@
 // «Subir de nivel» del Classroom (Cristian, 2 nov): popup con el nivel, los puntos, cuánto falta para el siguiente y los
 // tests que tiene a mano. El test se hace aquí mismo: 10 preguntas de 4 respuestas, se aprueba con el 80 %. Corrige la
 // base de datos (las respuestas correctas no llegan al navegador); al aprobar suma los puntos y la página se recarga.
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { createPortal } from "react-dom";
@@ -10,12 +11,17 @@ import { BarraProgreso } from "@/components/ui/BarraProgreso";
 import { Modal } from "@/components/ui/Modal";
 import { Insignia } from "@/components/niveles/Insignia";
 import type { ClaveInsignia } from "@/lib/niveles/insignias";
+import type { ReglasPuntos } from "@/lib/ranking";
 import { empezarTest, enviarTest, misTests, type Correccion, type TestLista, type TestParaHacer } from "@/lib/acciones/tests";
 
 // nombre: siempre con nombre (por debajo de 300 puntos, «Curioso» / «Curiosa»: el nivel de entrada; Cristian, 2 nov)
 export type NivelResumen = { clave: ClaveInsignia; nombre: string; puntos: number; siguiente: string | null; siguientePuntos: number | null; faltan: number } | null;
 
-export function SubirNivel({ nivel }: { nivel: NivelResumen }) {
+// Lo que necesita el popup para enseñar cómo ganar puntos (Cristian, 2 nov): los puntos de cada acción (ajustes), la
+// clase por la que seguir y si es del Club (sin entregables ni directos)
+export type FormasDeGanar = { reglas: ReglasPuntos; continuar: string | null; club: boolean };
+
+export function SubirNivel({ nivel, formas }: { nivel: NivelResumen; formas: FormasDeGanar }) {
   const router = useRouter();
   const [abierto, setAbierto] = useState(false);
   const [tests, setTests] = useState<TestLista[] | null>(null);
@@ -66,24 +72,37 @@ export function SubirNivel({ nivel }: { nivel: NivelResumen }) {
                   <BarraProgreso valor={pct} etiqueta="Progreso hacia el siguiente nivel" />
                 </div>
               )}
-              <p className="ayuda">Sumas puntos con cada clase, módulo, entregable, directo y test. Aprueba un test con 8 de 10 para sumar; el test de nivel te sube al instante.</p>
-              <span className="mono">Tests</span>
-              {tests === null ? <p className="ayuda">Cargando…</p> : tests.length === 0 ? (
-                <p className="ayuda">Todavía no tienes tests disponibles. Te avisaremos cuando salgan.</p>
-              ) : (
-                <ul className="lista-tests">
-                  {tests.map((t) => (
-                    <li key={t.id} className={t.tipo === "nivel" ? "de-nivel" : ""}>
-                      <div>
-                        <b>{t.titulo}</b>
-                        <small>{t.tipo === "nivel" ? "Test de nivel · te sube al instante" : `${t.modulo} · ${t.preguntas} preguntas`}{t.borrador ? " · borrador (solo el equipo)" : ""}</small>
-                      </div>
-                      {t.aprobado ? <span className="tipo verde">Aprobado</span> : <span className="tipo">+{t.puntos} pts</span>}
-                      <button type="button" className={t.aprobado ? "btn-sec" : "btn"} disabled={ocupado} onClick={() => hacer(t.id)}>{t.aprobado ? "Repetir" : "Hacer test"}</button>
-                    </li>
-                  ))}
-                </ul>
-              )}
+              <span className="mono">Formas de ganar puntos</span>
+              <ul className="formas">
+                {!!formas.reglas.clase && (
+                  <li><span className="ico"><Icon nombre="play" /></span>
+                    <div><b>Gana {formas.reglas.clase} puntos viendo un episodio</b>{!!formas.reglas.modulo && <small>y {formas.reglas.modulo} más al terminar un módulo</small>}</div>
+                    {formas.continuar && <Link className="btn" href={formas.continuar} onClick={() => setAbierto(false)}>Continuar viendo</Link>}</li>
+                )}
+                {!!formas.reglas.comentario && (
+                  <li><span className="ico"><Icon nombre="comunidad" /></span>
+                    <div><b>Gana {formas.reglas.comentario} puntos comentando</b><small>En la comunidad</small></div>
+                    <Link className="btn-sec" href="/comunidad" onClick={() => setAbierto(false)}>Comentar</Link></li>
+                )}
+                {!formas.club && !!formas.reglas.entregable_enviado && (
+                  <li><span className="ico"><Icon nombre="enviar" /></span>
+                    <div><b>Gana {formas.reglas.entregable_enviado} puntos enviando un entregable</b>{!!formas.reglas.entregable_aprobado && <small>y {formas.reglas.entregable_aprobado} más si lo aprueban</small>}</div>
+                    {formas.continuar && <Link className="btn-sec" href={formas.continuar} onClick={() => setAbierto(false)}>Hacer la tarea</Link>}</li>
+                )}
+                {!formas.club && !!formas.reglas.directo && (
+                  <li><span className="ico"><Icon nombre="video" /></span>
+                    <div><b>Gana {formas.reglas.directo} puntos entrando a un directo</b><small>Lunes, miércoles y viernes</small></div>
+                    <Link className="btn-sec" href="/calendario" onClick={() => setAbierto(false)}>Ver directos</Link></li>
+                )}
+                {tests === null ? <li className="cargando-tests"><small>Cargando tests…</small></li> : tests.map((t) => (
+                  <li key={t.id} className={t.tipo === "nivel" ? "de-nivel" : ""}><span className="ico"><Icon nombre={t.tipo === "nivel" ? "trofeo" : "check"} /></span>
+                    <div>
+                      <b>{t.aprobado ? `${t.titulo}: aprobado` : t.tipo === "nivel" ? `Sube al instante aprobando «${t.titulo}»` : `Gana ${t.puntos} puntos aprobando el test de ${t.modulo}`}</b>
+                      <small>{t.preguntas} preguntas · aprueba con 8 de 10{t.borrador ? " · borrador (solo el equipo)" : ""}</small>
+                    </div>
+                    <button type="button" className={t.aprobado ? "btn-sec" : "btn"} disabled={ocupado} onClick={() => hacer(t.id)}>{t.aprobado ? "Repetir" : "Hacer test"}</button></li>
+                ))}
+              </ul>
             </>
           )}
 
