@@ -4,6 +4,7 @@
 export type ModuloComun = {
   id: string; slug: string; codigo: string; titulo: string; fase: number | null; portada: string | null; orden: number;
   es_bonus: boolean; enlace: string | null; estado: string; oculto: boolean; en_membresia: boolean; en_completo: boolean;
+  proximamente?: boolean;   // «Próximamente» a mano (202611020003): se ve la tarjeta, pero no se abre
 };
 export type ClaseComun = {
   id: string; modulo_id: string; num: string; titulo: string; tipo: string; solo_completo: boolean; orden: number;

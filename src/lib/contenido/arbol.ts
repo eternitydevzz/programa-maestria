@@ -6,7 +6,7 @@ export type GrupoArbol = { id: string; nombre: string; clases: ClaseArbol[] };
 export type ModuloArbol = {
   id: string; slug: string; codigo: string; titulo: string; version: string; esBonus: boolean; estado?: string;
   oculto: boolean; enMembresia: boolean; enCompleto: boolean;
-  dripMembresia: number; dripCompleto: number; desbloqueoFecha: string | null;
+  dripMembresia: number; dripCompleto: number; desbloqueoFecha: string | null; proximamente?: boolean;
   grupos: GrupoArbol[];
 };
 // Lo que recibe guardar_estructura() en la base de datos

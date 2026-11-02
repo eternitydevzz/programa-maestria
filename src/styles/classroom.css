@@ -194,6 +194,40 @@
 .editor-mod .btn-sec svg, .editor-mod .btn svg { width: 15px; height: 15px; }
 .editor-mod .btn-sec { display: inline-flex; align-items: center; gap: 6px; }
 .editor-mod .pie-editor { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding-top: 12px; border-top: 1px solid var(--line); }
+/* Engranaje: qué ve el alumno, quién lo ve y cuándo se abre (Cristian, 2 nov: más visual que el panel) */
+.editor-mod { max-height: min(86vh, 900px); overflow-y: auto; }
+.editor-mod .opciones-ed { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.editor-mod .opciones-ed.dos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.editor-mod .opcion-ed { display: grid; gap: 4px; justify-items: start; text-align: left; padding: 14px; border-radius: 16px; border: 1.5px solid var(--line); background: var(--glass);
+  color: var(--ink); font: inherit; cursor: pointer; transition: border-color .15s, background .15s; }
+.editor-mod .opcion-ed i { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--muted); }
+.editor-mod .opcion-ed b { font-size: 14.5px; }
+.editor-mod .opcion-ed small { color: var(--muted); font-size: 12.5px; line-height: 1.35; }
+.editor-mod .opcion-ed:hover:not(:disabled) { border-color: var(--sky); }
+.editor-mod .opcion-ed:disabled { cursor: wait; }
+.editor-mod .opcion-ed[aria-checked="true"], .editor-mod .opcion-ed[aria-pressed="true"] { border-color: var(--blue); background: rgba(0, 112, 248, .1); box-shadow: 0 0 0 3px rgba(0, 112, 248, .14); }
+.editor-mod .opcion-ed[aria-checked="true"] i, .editor-mod .opcion-ed[aria-pressed="true"] i { border-color: var(--blue); background: var(--blue); }
+.editor-mod .opcion-ed.proximamente[aria-checked="true"] i { border-color: #4da3ff; background: #4da3ff; }
+.editor-mod .opcion-ed.oculto[aria-checked="true"] { border-color: var(--muted); background: var(--glass-2); box-shadow: none; }
+.editor-mod .opcion-ed.oculto[aria-checked="true"] i { border-color: var(--muted); background: var(--muted); }
+.editor-mod .aviso-ed { color: #a24b00; }
+[data-tema="oscuro"] .editor-mod .aviso-ed { color: #ffb36b; }
+.editor-mod .seg-ed { justify-self: start; display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; border: 1px solid var(--line); background: var(--glass); }
+.editor-mod .seg-ed button { border: 0; background: none; padding: 8px 16px; border-radius: 999px; font: 600 13.5px var(--sans); color: var(--muted); cursor: pointer; }
+.editor-mod .seg-ed button[aria-pressed="true"] { background: var(--blue); color: #fff; }
+.editor-mod .semanas-ed { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.editor-mod .semana-ed { display: grid; gap: 8px; padding: 14px; border-radius: 16px; border: 1px solid var(--line); background: var(--glass); }
+.editor-mod .semana-ed b { font-size: 14px; }
+.editor-mod .paso-sem { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.editor-mod .paso-sem span { font: 700 17px var(--sans); }
+.editor-mod .paso-sem button { width: 38px; height: 38px; border-radius: 12px; border: 1px solid var(--line); background: var(--glass-2); color: var(--ink); font: 700 20px var(--sans); cursor: pointer; }
+.editor-mod .paso-sem button:hover:not(:disabled) { border-color: var(--sky); color: var(--sky); }
+.editor-mod .paso-sem button:disabled { opacity: .4; cursor: default; }
+.editor-mod .fecha-ed { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 14px; }
+.editor-mod .fecha-ed input { padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--glass-2); color: var(--ink); font: 15px var(--sans); }
+@media (max-width: 560px) {
+  .editor-mod .opciones-ed, .editor-mod .semanas-ed { grid-template-columns: 1fr; }
+}
 .btn-sec.peligro { color: #c62828; border-color: rgba(198, 40, 40, .35); }
 .btn.peligro { background: #c62828; box-shadow: 0 0 20px rgba(198, 40, 40, .35); }
 [data-tema="oscuro"] .btn-sec.peligro { color: #ff8f8f; }

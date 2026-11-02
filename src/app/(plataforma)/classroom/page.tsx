@@ -33,7 +33,10 @@ async function Contenido() {
   const edicion = arbol && {
     orden: arbol.map((m) => m.id),
     bonus: arbol.filter((m) => m.esBonus).map((m) => m.id),
-    modulos: Object.fromEntries(arbol.map((m) => [m.id, { version: m.version, oculto: m.oculto, publicado: m.estado === "publicada" }])),
+    modulos: Object.fromEntries(arbol.map((m) => [m.id, {
+      version: m.version, oculto: m.oculto, publicado: m.estado === "publicada", proximamente: Boolean(m.proximamente),
+      enMembresia: m.enMembresia, enCompleto: m.enCompleto, dripMembresia: m.dripMembresia, dripCompleto: m.dripCompleto, desbloqueoFecha: m.desbloqueoFecha,
+    }])),
   };
   return <Modulos modulos={modulos} club={v.plan === "membresia"} hoy={v.hoy} edicion={edicion} nivel={nivel} reglas={reglas} />;
 }

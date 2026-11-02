@@ -41,6 +41,7 @@ export type ModuloTarjeta = {
   esBonus: boolean;
   enlace: string | null;
   abierto: boolean;
+  proximamente: boolean;        // «Próximamente» a mano: la tarjeta se ve, pero no se abre (al equipo sí)
   abre: string | null;          // fecha de apertura según su drip (null si es bonus)
   clasesPlan: number;           // clases que cuenta su plan (sin las «solo completo» en el Club)
   clasesTotal: number;
@@ -56,13 +57,13 @@ export type ClaseLista = { id: string; num: string; titulo: string; tipo: string
 
 
 type Apertura = { modulo_id: string; abierto: boolean; abre: string | null };
-type Drip = { id: string; es_bonus: boolean; drip_membresia_semana: number; drip_completo_semana: number; desbloqueo_fecha: string | null; oculto: boolean };
+type Drip = { id: string; es_bonus: boolean; proximamente: boolean; drip_membresia_semana: number; drip_completo_semana: number; desbloqueo_fecha: string | null; oculto: boolean };
 
 // El drip de cada módulo, solo para el equipo (engranaje y simulación): RLS le deja leer todos
 async function dripEquipo(v: Vista): Promise<Map<string, Drip>> {
   if (!v.equipo) return new Map();
   const supabase = await clienteServidor();
-  const { data } = await supabase.from("modulos").select("id, es_bonus, drip_membresia_semana, drip_completo_semana, desbloqueo_fecha, oculto");
+  const { data } = await supabase.from("modulos").select("id, es_bonus, proximamente, drip_membresia_semana, drip_completo_semana, desbloqueo_fecha, oculto");
   return new Map(((data ?? []) as Drip[]).map((d) => [d.id, d]));
 }
 
@@ -103,8 +104,8 @@ export async function leerClassroom(yo: Perfil): Promise<ModuloTarjeta[]> {
     const ap = aps.get(m.id);
     return {
       id: m.id, slug: m.slug, codigo: m.codigo, titulo: m.titulo, fase: m.fase, portada: m.portada, orden: m.orden,
-      esBonus: m.es_bonus, enlace: m.enlace,
-      abierto: m.es_bonus || todoAbierto(v) ? true : Boolean(ap?.abierto),
+      esBonus: m.es_bonus, enlace: m.enlace, proximamente: Boolean(m.proximamente),
+      abierto: todoAbierto(v) ? true : m.proximamente ? false : m.es_bonus ? true : Boolean(ap?.abierto),
       abre: m.es_bonus || todoAbierto(v) ? null : (ap?.abre ?? null),
       clasesPlan: delPlan.length, clasesTotal: suyas.length,
       hechas: delPlan.filter((c) => hechas.has(c.id)).length,
@@ -130,7 +131,8 @@ export async function leerModulo(yo: Perfil, slug: string): Promise<{ modulo: Mo
   const drip = await dripEquipo(v);
   const [cat, aps, hechas] = await Promise.all([catalogoVista(yo, v), aperturas(v, drip), hechasDe(yo)]);
   const m = cat.modulos.find((x) => x.slug === slug);
-  if (!m) return null;
+  // «Próximamente»: el alumno no entra ni por la URL (RLS tampoco le da sus clases); el equipo sí, para prepararlo
+  if (!m || (m.proximamente && !todoAbierto(v))) return null;
   const club = v.plan === "membresia";
   const ap = aps.get(m.id);
   const abierto = todoAbierto(v) || Boolean(ap?.abierto);
@@ -146,7 +148,7 @@ export async function leerModulo(yo: Perfil, slug: string): Promise<{ modulo: Mo
   return {
     modulo: {
       id: m.id, slug: m.slug, codigo: m.codigo, titulo: m.titulo, fase: m.fase, portada: m.portada, orden: m.orden,
-      esBonus: m.es_bonus, enlace: m.enlace, abierto, abre: ap?.abre ?? null,
+      esBonus: m.es_bonus, enlace: m.enlace, proximamente: Boolean(m.proximamente), abierto, abre: ap?.abre ?? null,
       clasesPlan: delPlan.length, clasesTotal: lista.length, hechas: delPlan.filter((c) => c.hecha).length,
       primeraClase: (lista.find((c) => !c.candado) ?? lista[0])?.num ?? null,
       siguienteClase: ((c) => (c ? { num: c.num, titulo: c.titulo } : null))(delPlan.find((c) => !c.hecha)),
@@ -195,7 +197,7 @@ export async function leerAvance(yo: Perfil): Promise<Avance> {
   const total = normales.reduce((n, m) => n + m.clasesPlan, 0);
   const hechas = normales.reduce((n, m) => n + m.hechas, 0);
   const hoy = new Date(`${v.hoy}T00:00:00`);   // el día del alumno (o el simulado)
-  const siguiente = normales.filter((m) => !m.abierto && m.abre).sort((a, b) => a.abre!.localeCompare(b.abre!))[0];
+  const siguiente = normales.filter((m) => !m.abierto && !m.proximamente && m.abre).sort((a, b) => a.abre!.localeCompare(b.abre!))[0];
   const proximo = siguiente
     ? { codigo: siguiente.codigo, dias: Math.max(1, Math.round((new Date(`${siguiente.abre}T00:00:00`).getTime() - hoy.getTime()) / 86_400_000)) }
     : null;

@@ -11,14 +11,14 @@ const conVideo = (cc: unknown) => (Array.isArray(cc) ? cc[0] : cc as { bunny_vid
 export async function leerArbol(): Promise<ModuloArbol[]> {
   const supabase = await clienteServidor();
   const [{ data: mods }, { data: grupos }, { data: clases }] = await Promise.all([
-    supabase.from("modulos").select("id, slug, codigo, titulo, oculto, en_membresia, en_completo, drip_membresia_semana, drip_completo_semana, desbloqueo_fecha, es_bonus, estado, actualizado_en").order("orden"),
+    supabase.from("modulos").select("id, slug, codigo, titulo, oculto, en_membresia, en_completo, drip_membresia_semana, drip_completo_semana, desbloqueo_fecha, es_bonus, estado, proximamente, actualizado_en").order("orden"),
     supabase.from("grupos").select("id, modulo_id, nombre").order("orden"),
     supabase.from("clases").select("id, grupo_id, num, titulo, estado, estado_produccion, solo_completo, actualizado_en, clases_contenido(bunny_video_id)").order("orden").limit(2000),
   ]);
   return (mods ?? []).map((m) => ({
     id: m.id, slug: m.slug, codigo: m.codigo, titulo: m.titulo, version: m.actualizado_en, esBonus: m.es_bonus, estado: m.estado,
     oculto: m.oculto, enMembresia: m.en_membresia, enCompleto: m.en_completo,
-    dripMembresia: m.drip_membresia_semana, dripCompleto: m.drip_completo_semana, desbloqueoFecha: m.desbloqueo_fecha,
+    dripMembresia: m.drip_membresia_semana, dripCompleto: m.drip_completo_semana, desbloqueoFecha: m.desbloqueo_fecha, proximamente: m.proximamente,
     grupos: (grupos ?? []).filter((g) => g.modulo_id === m.id).map((g) => ({
       id: g.id, nombre: g.nombre,
       clases: (clases ?? []).filter((c) => c.grupo_id === g.id).map((c) => ({

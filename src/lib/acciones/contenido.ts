@@ -38,13 +38,14 @@ const esquemaModulo = z.object({
   dripCompleto: semana.optional(),
   desbloqueoFecha: z.union([z.iso.date(), z.null()]).optional(),
   publicado: z.boolean().optional(),   // estado publicada / borrador (Classroom del admin, 2 nov)
+  proximamente: z.boolean().optional(), // se ve la tarjeta, pero no se abre (engranaje, 2 nov)
 }).strict();
 export type CambiosModulo = z.infer<typeof esquemaModulo>;
 
 const COLUMNA: Record<keyof CambiosModulo, string> = {
   titulo: "titulo", oculto: "oculto", enMembresia: "en_membresia", enCompleto: "en_completo",
   dripMembresia: "drip_membresia_semana", dripCompleto: "drip_completo_semana", desbloqueoFecha: "desbloqueo_fecha",
-  publicado: "estado",
+  publicado: "estado", proximamente: "proximamente",
 };
 
 export async function guardarModulo(id: string, ver: string, cambios: CambiosModulo): Promise<Resultado<{ version: string }>> {

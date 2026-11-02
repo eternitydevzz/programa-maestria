@@ -32,9 +32,10 @@ export function fechaMas(fecha: string, dias: number): string {
 
 export const hoySimulado = (hoy: string, s: Simulacion) => fechaMas(hoy, (s.semana - 1) * 7);
 
-export type DripModulo = { es_bonus: boolean; drip_membresia_semana: number; drip_completo_semana: number; desbloqueo_fecha: string | null };
+export type DripModulo = { es_bonus: boolean; proximamente?: boolean; drip_membresia_semana: number; drip_completo_semana: number; desbloqueo_fecha: string | null };
 
 export function aperturaSimulada(m: DripModulo, s: Simulacion, hoy: string): { abierto: boolean; abre: string | null } {
+  if (m.proximamente) return { abierto: false, abre: null };
   if (m.es_bonus) return { abierto: true, abre: null };
   if (m.desbloqueo_fecha) return { abierto: hoySimulado(hoy, s) >= m.desbloqueo_fecha, abre: m.desbloqueo_fecha };
   const semana = s.plan === "membresia" ? m.drip_membresia_semana : m.drip_completo_semana;

@@ -21,7 +21,7 @@ export async function leerCatalogo(): Promise<Catalogo> {
   if (process.env.MEDIR_TIEMPOS === "1") console.log(JSON.stringify({ medir: "cache:catalogo:FALLO", filtros: "", ini: Date.now(), ms: 0 }));
   const supabase = clienteAdmin();
   const [mods, clases] = await Promise.all([
-    supabase.from("modulos").select("id, slug, codigo, titulo, fase, portada, orden, es_bonus, enlace, estado, oculto, en_membresia, en_completo").order("orden"),
+    supabase.from("modulos").select("id, slug, codigo, titulo, fase, portada, orden, es_bonus, enlace, estado, oculto, en_membresia, en_completo, proximamente").order("orden"),
     supabase.from("clases").select("id, modulo_id, num, titulo, tipo, solo_completo, orden, estado, activo, duracion_min, grupos(nombre, orden)").order("orden").limit(5000),
   ]);
   // Un fallo no se guarda en la caché: mejor un error ahora que una lista vacía para siempre

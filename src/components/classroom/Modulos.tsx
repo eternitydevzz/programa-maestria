@@ -29,17 +29,19 @@ const enlaceClase = (m: ModuloTarjeta, num: string | null) => `/classroom/${m.sl
 function Tarjeta({ m, club, hoy, indice, edicion }: { m: ModuloTarjeta; club: boolean; hoy: string; indice: number; edicion?: Edicion | null }) {
   const { abrir } = useSubirPlan();
   const sistemas = m.slug === "maestria-systems";
-  const proximamente = m.clasesTotal === 0;
+  // «Próximamente»: sin clases todavía, o puesto a mano en el engranaje (el equipo sí puede entrar, para prepararlo)
+  const proximamente = m.clasesTotal === 0 || (m.proximamente && !edicion);
   // El bonus B01 (las grabaciones de los directos) es un módulo más (Cristian, 2 nov); como los directos, solo del completo
   const candadoPlan = club && (sistemas || m.esBonus);
   const pct = pctDe(m);
   const nuevo = m.abre && diasEntre(m.abre, hoy) >= 0 && diasEntre(m.abre, hoy) < 7 && m.orden > 6;
   const href = candadoPlan ? undefined : enlaceClase(m, m.siguienteClase?.num ?? m.primeraClase);
   const meta = m.esBonus ? ["Bonus", m.codigo, !proximamente && `${m.clasesTotal} ${m.clasesTotal === 1 ? "grabación" : "grabaciones"}`].filter(Boolean).join(" · ")
-    : proximamente ? "Nuevo módulo" : [m.codigo, `${m.clasesTotal} clases`].filter(Boolean).join(" · ");
+    : m.clasesTotal === 0 ? "Nuevo módulo" : [m.codigo, `${m.clasesTotal} clases`].filter(Boolean).join(" · ");
   const oculto = edicion?.modulos[m.id]?.oculto;
   const estado = oculto ? <span className="estado"><i />Oculto</span>
     : proximamente ? null
+    : m.proximamente ? <span className="estado"><i />Próximamente</span>
     : candadoPlan ? null
     : pct === 100 ? <span className="estado hecho"><i />Completado</span>
     : m.hechas > 0 ? <span className="estado curso"><i />En curso</span>
@@ -139,7 +141,7 @@ const FILAS_AL_ENTRAR = 5;
 export function Modulos({ modulos, club, hoy, edicion, nivel = null, reglas = {} }: Props) {
   const [todas, setTodas] = useState(false);
   const normales = modulos.filter((m) => !m.esBonus);
-  const cerrado = (m: ModuloTarjeta) => !m.abierto && m.clasesTotal > 0;
+  const cerrado = (m: ModuloTarjeta) => !m.abierto && m.clasesTotal > 0 && !m.proximamente;
   const abiertos = normales.filter((m) => !cerrado(m));
   const cerrados = normales.filter(cerrado).sort((a, b) => (a.abre ?? "9").localeCompare(b.abre ?? "9") || a.orden - b.orden);
   const bonus = modulos.filter((m) => m.esBonus);
