@@ -2,6 +2,7 @@
 // (el alumno, solo los suyos; revisor y admin, todos; la pre-revisión de la IA, solo revisor y admin).
 import "server-only";
 import type { EstadoEntregable, Prerevision } from "@/lib/entregables/reglas";
+import { miMundo } from "@/lib/datos/mundo";
 import { clienteServidor } from "@/lib/supabase/servidor";
 
 export type MiEntregable = { id: string; texto: string | null; enlace: string | null; estado: EstadoEntregable; feedback: string | null; creado_en: string; revisado_en: string | null };
@@ -56,12 +57,16 @@ const nombreClase = (c: FilaBD["clases"]) => (c ? `${c.modulos?.codigo ?? "—"}
 // Bandeja: las pendientes, las más viejas primero; las revisadas, las más nuevas primero (máx. 200)
 export async function leerBandeja(estado: EstadoEntregable): Promise<{ filas: FilaBandeja[]; cuenta: Record<EstadoEntregable, number> }> {
   const supabase = await clienteServidor();
-  const contar = (e: EstadoEntregable) => supabase.from("entregables").select("id", { count: "exact", head: true }).eq("estado", e);
+  // Solo los del mismo mundo: el revisor real no ve los entregables de las cuentas de prueba
+  const mundo = await miMundo(supabase);
+  const contar = (e: EstadoEntregable) => supabase.from("entregables").select("id, perfiles!entregables_alumno_id_fkey!inner(es_prueba)", { count: "exact", head: true })
+    .eq("estado", e).eq("perfiles.es_prueba", mundo);
   const [lista, enviado, aprobado, aCorregir] = await Promise.all([
     supabase
       .from("entregables")
-      .select("id, estado, creado_en, perfiles!entregables_alumno_id_fkey(nombre), clases(num, titulo, modulos(codigo))")
+      .select("id, estado, creado_en, perfiles!entregables_alumno_id_fkey!inner(nombre, es_prueba), clases(num, titulo, modulos(codigo))")
       .eq("estado", estado)
+      .eq("perfiles.es_prueba", mundo)
       .order("creado_en", { ascending: estado === "enviado" })
       .limit(200),
     contar("enviado"),
@@ -114,6 +119,8 @@ export async function leerEntregableRevisor(id: string): Promise<EntregableRevis
 // Para el contador del menú del Panel (lo coloca el director)
 export async function pendientesEntregables(): Promise<number> {
   const supabase = await clienteServidor();
-  const { count } = await supabase.from("entregables").select("id", { count: "exact", head: true }).eq("estado", "enviado");
+  const mundo = await miMundo(supabase);
+  const { count } = await supabase.from("entregables").select("id, perfiles!entregables_alumno_id_fkey!inner(es_prueba)", { count: "exact", head: true })
+    .eq("estado", "enviado").eq("perfiles.es_prueba", mundo);
   return count ?? 0;
 }

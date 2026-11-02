@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es" data-tema="oscuro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ranking G · Código Maestria</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="marca.css">
+<link rel="stylesheet" href="marca-v2.css">
+<link rel="stylesheet" href="marca-v3.css">
+<link rel="stylesheet" href="tema-g.css">
+<style>
+/* Ranking en TEMA G · App espacial: los niveles son astros que crecen (de la luna Curioso al sol Gran Maestro) con tu nave
+   en el tuyo; la tripulación del mes como lista de mando y los puntos como combustible. */
+@keyframes estela { from { stroke-dashoffset: 40; } to { stroke-dashoffset: 0; } }
+.cab-g { margin-top: 24px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px; align-items: end; }
+.cab-g p { color: #a9bddc; font-size: 16px; margin-top: 12px; max-width: 560px; }
+.seg-g { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; border: 1px solid rgba(140,198,255,.25); }
+.seg-g a { padding: 8px 16px; border-radius: 999px; font: 600 13px Inter; color: #8ea3c4; }
+.seg-g a.si { background: #bfe0ff; color: #01040f; }
+.escala { margin-top: 22px; padding: 30px 28px 24px; overflow: hidden; }
+.camino-g { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 230px; padding: 10px 0 0; }
+.camino-g svg { position: absolute; left: 0; right: 0; top: 50%; width: 100%; height: 60px; margin-top: -30px; overflow: visible; }
+.camino-g svg path { stroke: rgba(140,198,255,.35); stroke-width: 1.5; fill: none; stroke-dasharray: 4 6; animation: estela 2s linear infinite; }
+.astro-n { position: relative; z-index: 1; display: grid; justify-items: center; gap: 10px; text-align: center; }
+.astro-n .planeta { display: grid; place-items: center; }
+.astro-n .planeta .insignia { opacity: .9; }
+.astro-n b { font-size: 15px; color: #fff; } .astro-n small { font: 600 11px "JetBrains Mono", monospace; color: #4f6894; }
+.astro-n.tu small { color: #8cc6ff; }
+.astro-n .nave-tu { position: absolute; top: -34px; display: inline-flex; gap: 6px; align-items: center; padding: 4px 10px; border-radius: 999px; font: 700 10.5px "JetBrains Mono", monospace; letter-spacing: .1em; color: #01040f; background: #bfe0ff; box-shadow: 0 0 20px rgba(140,198,255,.8); animation: flotar-g 3s ease-in-out infinite; white-space: nowrap; }
+.pie-escala { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(140,198,255,.12); font: 600 12px "JetBrains Mono", monospace; color: #8ea3c4; }
+.pie-escala b { color: #bfe0ff; }
+.dos-g { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 14px; margin-top: 14px; }
+.tripulacion { display: grid; gap: 6px; margin-top: 14px; }
+.tripulacion .f { display: grid; grid-template-columns: 44px 40px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 12px 14px; border-radius: 14px; border: 1px solid rgba(140,198,255,.1); }
+.tripulacion .f.yo { border-color: rgba(140,198,255,.45); background: radial-gradient(120% 200% at 0% 50%, rgba(77,163,255,.2), transparent 60%); box-shadow: 0 0 30px -12px rgba(140,198,255,.8); }
+.tripulacion .pos { font: 700 18px "JetBrains Mono", monospace; color: #8cc6ff; }
+.tripulacion .planeta { width: 34px; height: 34px; display: grid; place-items: center; font: 800 12px Inter; color: #01040f; }
+.tripulacion b { color: #fff; font-size: 15px; } .tripulacion small { display: block; color: #8ea3c4; font-size: 12.5px; }
+.tripulacion .pts { font: 700 18px "JetBrains Mono", monospace; color: #fff; }
+.tripulacion .f.vacio { border-style: dashed; color: #4f6894; } .tripulacion .f.vacio .pos { color: #34497a; }
+.tanque { display: grid; gap: 10px; margin-top: 14px; }
+.tanque .c { display: grid; grid-template-columns: minmax(0, 1fr) 54px; gap: 12px; align-items: center; font-size: 14px; color: #dce7f7; }
+.tanque .c div { display: grid; gap: 6px; }
+.tanque .c .indicador { height: 6px; border-radius: 6px; background: rgba(140,198,255,.1); overflow: hidden; }
+.tanque .c .indicador i { display: block; height: 100%; background: linear-gradient(90deg, #0070f8, #bfe0ff); box-shadow: 0 0 10px #4da3ff; }
+.tanque .c b { font: 700 16px "JetBrains Mono", monospace; color: #8cc6ff; text-align: right; }
+.tanque p { font-size: 12.5px; color: #8ea3c4; margin-top: 4px; }
+@media (max-width: 1100px) { .dos-g { grid-template-columns: 1fr; } .cab-g { grid-template-columns: 1fr; } }
+@media (max-width: 760px) { .camino-g { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 40px; padding-top: 34px; } .camino-g svg { display: none; } .escala { padding: 24px 16px; } }
+</style>
+</head>
+<body class="g">
+<div class="estrellas-g"></div>
+<aside class="menu" id="menu" aria-label="Menú principal"></aside>
+<div class="velo-menu"></div>
+<div class="pagina">
+  <header class="cab glass" id="cab"></header>
+  <main>
+    <section class="cab-g">
+      <div><span class="mono" style="color:#8cc6ff;letter-spacing:.2em">Mapa estelar · últimos 30 días</span><h1 class="titulo-g" style="margin-top:12px">De la luna <em>al sol</em></h1>
+        <p>Cada nivel es un astro más grande. Estás en la luna Curioso: 250 puntos más y aterrizas en Aprendiz.</p></div>
+      <nav class="seg-g"><a href="#">7 días</a><a class="si" href="#">30 días</a><a href="#">Siempre</a></nav>
+    </section>
+
+    <section class="nave escala">
+      <div class="cabe"><span>Escala de niveles</span><span>Un certificado en cada astro desde Aprendiz</span></div>
+      <div class="camino-g" id="camino"></div>
+      <div class="pie-escala"><span>Posición: <b>Curioso · 50 / 300 pts</b></span><span>Distancia a Aprendiz: <b>250 pts</b></span><button class="boton-g" type="button" style="padding:9px 16px">Subir de nivel</button></div>
+    </section>
+
+    <section class="dos-g">
+      <div class="nave"><div class="cabe"><span>Tripulación · ranking</span><span>1 alumno con puntos</span></div>
+        <div class="tripulacion">
+          <div class="f yo"><span class="pos">01</span><span class="planeta">A</span><div><b>Tú</b><small>Curioso/a · capitán del mes</small></div><span class="pts">50</span></div>
+          <div class="f vacio"><span class="pos">02</span><span class="planeta apagado"></span><div>Puesto libre<small>El próximo alumno que sume puntos</small></div><span class="pts">—</span></div>
+          <div class="f vacio"><span class="pos">03</span><span class="planeta apagado"></span><div>Puesto libre<small>—</small></div><span class="pts">—</span></div>
+        </div></div>
+      <div class="nave"><div class="cabe"><span>Combustible · cómo se ganan puntos</span><span>pts</span></div>
+        <div class="tanque" id="tanque"></div><div class="tanque"><p>Maestro y Gran Maestro piden además 5 y 10 entregables aprobados.</p></div></div>
+    </section>
+
+    <p class="nota-boceto"><b>Tema G · App espacial.</b> Los niveles como astros que crecen de la luna (Curioso) al sol (Gran Maestro), unidos por una estela que se mueve, con tu nave en el tuyo; la tripulación del mes (los puestos libres porque hoy solo «Alumno Prueba» tiene puntos) y los puntos como depósitos de combustible (la barra es el tamaño del premio, no tu progreso). Siempre oscuro (⚠️ va contra «tema claro por defecto»). Datos de hoy.</p>
+  </main>
+</div>
+<script src="marca.js"></script>
+<script src="insignias.js"></script>
+<script src="marca-v3.js"></script>
+<script>
+iniciar('ranking');
+document.documentElement.dataset.tema = 'oscuro';
+const miles = (x) => String(x).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+const tam = [54, 70, 86, 104, 124, 150];
+document.getElementById('camino').innerHTML = '<svg viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M2 5 C 20 0, 30 10, 50 5 S 80 0, 98 5"/></svg>'
+  + NIVELES.map((n, i) => `<div class="astro-n ${i === 0 ? 'tu' : ''}">${i === 0 ? '<span class="nave-tu">▲ TU NAVE</span>' : ''}
+    <span class="planeta ${i ? 'apagado' : ''} ${i === 3 ? 'anillo' : ''}" style="width:${tam[i]}px;height:${tam[i]}px">${i === 0 ? insignia(n.clave, Math.round(tam[i] * .5)) : ""}</span><b>${n.m}</b><small>${miles(n.puntos)} pts</small></div>`).join('');
+document.getElementById('tanque').innerHTML = [['Clase completada', 10], ['Test de módulo aprobado', 50], ['Módulo completo', 50], ['Entregable enviado', 20], ['Entregable aprobado', 30], ['Entrar a un directo', 20]]
+  .map(([t, p]) => `<div class="c"><div>${t}<span class="indicador"><i style="width:${p * 2}%"></i></span></div><b>+${p}</b></div>`).join('');
+</script>
+</body>
+</html>

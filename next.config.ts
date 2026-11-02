@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { withSentryConfig } from "@sentry/nextjs/config";
 
 // Cabeceras de seguridad (Fase 9, plan técnico §9 y §16). CSP sin nonces (guía de Next «Without Nonces»): con Cache
 // Components las páginas tienen partes estáticas y un nonce obligaría a pintarlas en cada petición. Por eso script-src
@@ -25,7 +26,7 @@ const csp = [
   "style-src 'self' 'unsafe-inline'",
   `img-src 'self' blob: data: ${supabase} https://i.ytimg.com https://*.b-cdn.net`,
   "font-src 'self'",
-  `connect-src 'self' ${supabase}${produccion ? "" : " ws: wss:"}`,
+  `connect-src 'self' ${supabase} https://video.bunnycdn.com${produccion ? "" : " ws: wss:"}`, // Bunny: subida TUS desde el panel
   "media-src 'self' blob:",
   "frame-src 'self' https://iframe.mediadelivery.net https://api.leadconnectorhq.com",
   "object-src 'none'",
@@ -61,4 +62,15 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+// Sentry: sube los source maps (para ver la línea exacta del error) solo si hay SENTRY_AUTH_TOKEN, y los borra del
+// build después. Los avisos del navegador entran por /monitoring (fuera del proxy, ver su matcher).
+export default withSentryConfig(nextConfig, {
+  org: process.env.SENTRY_ORG,
+  project: process.env.SENTRY_PROJECT,
+  authToken: process.env.SENTRY_AUTH_TOKEN,
+  tunnelRoute: "/monitoring",
+  suppressOnRouterTransitionStartWarning: true, // ese aviso es para las trazas de navegación, que están apagadas
+  widenClientFileUpload: true,
+  silent: !process.env.CI,
+  telemetry: false,
+});

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comunidad A · Código Maestria</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="marca.css">
+<link rel="stylesheet" href="marca-v2.css">
+<link rel="stylesheet" href="marca-v3.css">
+<style>
+/* BOCETO A de Comunidad (2 nov): fiel al Classroom. Portada azul con las cifras de la comunidad y «Publicar» a la derecha;
+   debajo, el muro como hoy (escribir, filtros y publicaciones con su categoría como etiqueta de estado) y la columna de la derecha. */
+.dos { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 16px; align-items: start; margin-top: 22px; }
+.col { display: grid; gap: 14px; min-width: 0; }
+.escribir { display: flex; gap: 12px; align-items: center; padding: 14px 16px; }
+.escribir .campo-falso { flex: 1; padding: 12px 16px; border-radius: 999px; background: var(--glass-2); border: 1px solid var(--line); color: var(--muted); font-size: 15px; }
+.av { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 14px; color: #fff; background: #0070f8; flex: none; }
+.av.c2 { background: #0058c4; } .av.c3 { background: #4da3ff; } .av.c4 { background: #003f8f; }
+.post { padding: 20px 22px; display: grid; gap: 10px; }
+.post .cab-p { display: flex; gap: 12px; align-items: center; }
+.post .cab-p b { font-size: 15px; } .post .cab-p small { display: block; color: var(--muted); font-size: 12.5px; }
+.post .cab-p .estado { margin-left: auto; }
+.post h3 { font-size: 18px; letter-spacing: -.01em; }
+.post p { color: var(--lectura, var(--ink)); font-size: 15px; }
+.post .pie { display: flex; gap: 8px; align-items: center; padding-top: 10px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+.post .pie span { display: inline-flex; gap: 6px; align-items: center; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--glass); color: var(--ink); font-weight: 600; }
+.post .pie em { margin-left: auto; color: var(--muted); font-size: 12.5px; }
+.post.fijada { border-color: rgba(77,163,255,.6); box-shadow: 0 0 0 3px rgba(0,112,248,.12), var(--sombra); }
+.enlace-mod { justify-self: start; display: inline-flex; gap: 6px; align-items: center; padding: 6px 12px; border-radius: 10px; font-size: 13px; font-weight: 600; color: var(--sky); background: rgba(0,112,248,.08); border: 1px solid rgba(77,163,255,.3); }
+.lideres { display: grid; gap: 8px; }
+.lideres div { display: flex; gap: 10px; align-items: center; font-size: 14px; }
+.lideres div .pos { width: 18px; color: var(--muted); font-weight: 700; }
+.lideres div .av { width: 30px; height: 30px; font-size: 11px; }
+.lideres div b { margin-left: auto; color: var(--sky); font-size: 13px; }
+@media (max-width: 1000px) { .dos { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="fondo"></div>
+<div class="bandera"><img src="assets/bandera.png" alt=""></div>
+<aside class="menu" id="menu" aria-label="Menú principal"></aside>
+<div class="velo-menu"></div>
+<div class="pagina">
+  <header class="cab glass" id="cab"></header>
+  <main>
+    <section class="portada">
+      <div class="texto">
+        <span class="mono pildora">Comunidad Maestria</span>
+        <h1>Avances, dudas y <em>victorias</em></h1>
+        <p>Comparte tu entregable, pregunta lo que te atasca y celebra tus clientes cerrados con el resto de alumnos.</p>
+        <div class="botones"><a class="btn-blanco" href="#"><span id="mas"></span>Publicar</a><a class="btn-cristal" href="#">Normas de la comunidad</a></div>
+      </div>
+      <div class="der" style="min-width:320px">
+        <div class="cifras"><div class="cifra"><b>74</b><span>Miembros</span></div><div class="cifra"><b>21</b><span>En línea</span></div><div class="cifra"><b>4</b><span>Admins</span></div></div>
+        <div class="nivel-caja" style="min-width:0"><span id="ins"></span><div><span class="mono">Comentar suma puntos</span><b style="font-size:18px">Nivel Curioso</b><small>50 puntos · te faltan 250</small></div></div>
+      </div>
+    </section>
+
+    <section class="dos">
+      <div class="col">
+        <div class="escribir glass tarjeta"><span class="av">A</span><span class="campo-falso">Escribe algo, Alumno…</span></div>
+        <div class="chips"><button class="chip" aria-pressed="true">Todas 8</button><button class="chip">Anuncios 1</button><button class="chip">Entregables 2</button><button class="chip">Preguntas 2</button><button class="chip">Victorias 2</button><button class="chip">General 1</button></div>
+        <article class="post glass tarjeta fijada">
+          <div class="cab-p"><span class="av c4">CM</span><div><b>Equipo Maestria</b><small>hace 3 h · Admin</small></div><span class="estado curso"><i></i>Fijada · Anuncio</span></div>
+          <h3>Esta semana: directo especial de cierre de ventas</h3>
+          <p>El viernes a las 7 pm hacemos preguntas y respuestas con casos reales de alumnos. Trae tu duda concreta (con números) y la resolvemos en vivo.</p>
+          <div class="pie"><span>♡ 19</span><span>💬 6</span><em>Último comentario hace 3 h</em></div>
+        </article>
+        <article class="post glass tarjeta">
+          <div class="cab-p"><span class="av c3">VR</span><div><b>Valentina Ríos</b><small>hace 1 h</small></div><span class="estado hecho"><i></i>Victoria</span></div>
+          <h3>¡Primer cliente cerrado! $1.200 por un agente de WhatsApp</h3>
+          <p>Seguí el guion de M16 al pie de la letra. El diagnóstico de M04 fue lo que cambió todo.</p>
+          <a class="enlace-mod" href="#">M16 · Ventas y Cierre Maestria</a>
+          <div class="pie"><span>♡ 24</span><span>💬 9</span><em>Último comentario hace 1 h</em></div>
+        </article>
+        <article class="post glass tarjeta">
+          <div class="cab-p"><span class="av c2">DF</span><div><b>Diego Fernández</b><small>hace 2 h</small></div><span class="estado suave"><i></i>Pregunta</span></div>
+          <h3>¿Make o n8n para un cliente que está empezando?</h3>
+          <p>Tengo una clínica dental que quiere automatizar recordatorios y seguimiento. Volumen bajo (unos 300 pacientes)…</p>
+          <div class="pie"><span>♡ 7</span><span>💬 4</span></div>
+        </article>
+      </div>
+      <aside class="col">
+        <div class="t glass"><span class="mono">Próximo directo</span><b style="font-size:17px">Consigue más clientes</b><p style="color:var(--muted);font-size:14px">Lunes 2 nov · 7:00 PM NY</p><a class="btn sec" href="calendario.html">Ver calendario</a></div>
+        <div class="t glass"><span class="mono">Tabla de líderes · 30 días</span><div class="lideres" id="lideres"></div><a href="ranking-a.html" style="color:var(--sky);font-weight:700;font-size:14px">Ver el ranking →</a></div>
+      </aside>
+    </section>
+
+    <p class="nota-boceto"><b>Boceto A · fiel al Classroom.</b> Portada azul con las cifras y «Publicar»; tu nivel a la derecha (comentar suma puntos); la categoría de cada publicación como etiqueta (Victoria en verde, como «Completado»); la columna derecha más limpia. Las publicaciones son las mismas de ejemplo que hay hoy (no cambio el contenido; los ♡ y 💬 de Diego son de relleno). ⚠️ «Comentar suma puntos»: el popup de «Subir de nivel» ya lo enseña como forma de ganar puntos.</p>
+  </main>
+</div>
+<script src="marca.js"></script>
+<script src="insignias.js"></script>
+<script src="marca-v3.js"></script>
+<script>
+iniciar('comunidad');
+document.getElementById('mas').innerHTML = '<svg class="icono-svg" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>';
+document.getElementById('ins').innerHTML = insignia('curioso', 48);
+document.getElementById('lideres').innerHTML = [['CH', 'Camila Herrera', 412], ['VR', 'Valentina Ríos', 368], ['LM', 'Laura Méndez', 291], ['DF', 'Diego Fernández', 210], ['AG', 'Andrés Gutiérrez', 134]]
+  .map(([i, n, p], k) => `<div><span class="pos">${k + 1}</span><span class="av c${(k % 3) + 2}">${i}</span>${n}<b>+${p}</b></div>`).join('');
+</script>
+</body>
+</html>

@@ -5,9 +5,9 @@
 // desplaza la hoja; y si sale el teclado, la hoja sube justo encima de él.
 import { useEffect, useRef, type ReactNode } from "react";
 
-type Props = { abierto: boolean; onCerrar: () => void; etiquetadoPor?: string; children: ReactNode };
+type Props = { abierto: boolean; onCerrar: () => void; etiquetadoPor?: string; ancho?: boolean; children: ReactNode };
 
-export function Modal({ abierto, onCerrar, etiquetadoPor, children }: Props) {
+export function Modal({ abierto, onCerrar, etiquetadoPor, ancho, children }: Props) {
   const velo = useRef<HTMLDivElement>(null);
   const caja = useRef<HTMLDivElement>(null);
   const cerrar = useRef(onCerrar);
@@ -72,7 +72,7 @@ export function Modal({ abierto, onCerrar, etiquetadoPor, children }: Props) {
   if (!abierto) return null;
   return (
     <div className="velo-pop" ref={velo} onClick={(e) => e.target === e.currentTarget && onCerrar()}>
-      <div className="pop" ref={caja} role="dialog" aria-modal="true" aria-labelledby={etiquetadoPor}>
+      <div className={ancho ? "pop ancho" : "pop"} ref={caja} role="dialog" aria-modal="true" aria-labelledby={etiquetadoPor}>
         <button type="button" className="pop-cerrar" aria-label="Cerrar" onClick={onCerrar}>
           ✕
         </button>

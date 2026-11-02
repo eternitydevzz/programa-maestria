@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clase · Código Maestria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="marca.css">
+<link rel="stylesheet" href="marca-v2.css">
+<style>
+/* PROPUESTA v2 (2 nov) de la clase, para comparar con clase.html (aprobada el 30 oct). Sin aprobar.
+   Cambios: 1) el título de la CLASE como titular y debajo, en una línea, la ruta, la sección, la duración y el activo,
+   2) el vídeo y la lista del módulo lado a lado desde 1.100 px (antes desde 1.440), con avance en anillo y duración,
+   3) barra con anterior / siguiente pegada al vídeo, 4) el contenido en pestañas en vez de 10 bloques seguidos,
+   5) en móvil, barra fija abajo con anterior / siguiente. */
+main { max-width: 1280px; }
+.titulo { margin: 18px 0 20px; }
+.titulo h1 { font-size: clamp(26px, 3.2vw, 40px); letter-spacing: -.03em; line-height: 1.1; max-width: 1000px; }
+.ruta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; font-size: 13.5px; color: var(--muted); }
+.ruta a { color: var(--muted); text-decoration: none; }
+.ruta a:hover { color: var(--sky); }
+.ruta i { font-style: normal; opacity: .6; }
+.ruta b { color: var(--ink); font-weight: 600; }
+.ruta .sep { width: 1px; height: 16px; background: var(--line); margin: 0 4px; }
+
+.zona { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 22px; align-items: start; }
+.video { position: relative; border-radius: 22px; overflow: hidden; aspect-ratio: 16/9; background: #040c2a; box-shadow: 0 30px 70px -30px rgba(0,30,90,.6); }
+.video img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: .9; }
+.video .play { position: absolute; inset: 0; margin: auto; width: 76px; height: 76px; border-radius: 50%; background: rgba(255,255,255,.95); color: #040c2a; display: grid; place-items: center; box-shadow: 0 0 0 10px rgba(255,255,255,.18); }
+.video .play svg { width: 30px; height: 30px; margin-left: 4px; }
+.acciones { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 14px; padding: 10px; border-radius: 18px; }
+.acciones .sp { flex: 1; }
+.marcar i { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--muted); display: inline-block; }
+.nav-clase { display: flex; gap: 8px; }
+
+/* Pestañas */
+.pestanas { position: sticky; top: 74px; z-index: 5; display: flex; gap: 4px; margin-top: 22px; padding: 6px; border-radius: 16px; overflow-x: auto; scrollbar-width: none; }
+.pestanas button { flex: none; border: 0; background: none; padding: 9px 14px; border-radius: 11px; font: 600 13.5px Inter, sans-serif; color: var(--muted); cursor: pointer; display: inline-flex; gap: 6px; align-items: center; }
+.pestanas button[aria-selected="true"] { background: var(--blue); color: #fff; box-shadow: 0 0 18px rgba(0,112,248,.4); }
+.pestanas button span { font: 600 10.5px "JetBrains Mono", monospace; opacity: .75; }
+.panel { margin-top: 16px; padding: 24px; border-radius: 22px; display: grid; gap: 18px; }
+.panel[hidden] { display: none; }
+.panel h2 { font-size: 20px; letter-spacing: -.02em; }
+.resumen { font-size: 16.5px; line-height: 1.7; }
+.resumen em { font-style: normal; color: var(--sky); }
+.pasos { list-style: none; display: grid; gap: 8px; padding: 0; }
+.pasos li { display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--glass); font-size: 15px; cursor: pointer; }
+.pasos li i { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--line); flex: none; display: grid; place-items: center; font-style: normal; font-size: 12px; color: #fff; }
+.pasos li.hecho i { background: #1aa486; border-color: #1aa486; }
+.pasos li.hecho span { color: var(--muted); text-decoration: line-through; }
+.prompt-card { border: 1px dashed rgba(77,163,255,.45); border-radius: 18px; overflow: hidden; }
+.prompt-card header { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; border-bottom: 1px dashed rgba(77,163,255,.35); }
+.prompt-card pre { margin: 0; padding: 16px; font: 13px/1.7 "JetBrains Mono", monospace; white-space: pre-wrap; }
+.hueco { background: rgba(255,200,60,.2); color: #8a5a00; padding: 0 4px; border-radius: 4px; }
+.archivo { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--glass); }
+.archivo div { flex: 1; } .archivo small { color: var(--muted); }
+.activo-card { display: flex; gap: 14px; align-items: center; padding: 16px; border-radius: 16px; background: rgba(0,112,248,.08); border: 1px solid rgba(77,163,255,.35); }
+.activo-card i { width: 42px; height: 42px; border-radius: 12px; background: var(--blue); color: #fff; display: grid; place-items: center; font-style: normal; font-size: 20px; }
+textarea { width: 100%; min-height: 120px; padding: 14px 16px; border-radius: 14px; font: 16px Inter, sans-serif; color: var(--ink); background: var(--glass); border: 1px solid var(--line); resize: vertical; }
+
+/* Lista del módulo */
+.modulo { position: sticky; top: 86px; border-radius: 22px; overflow: hidden; }
+.modulo .cab-mod { display: grid; grid-template-columns: 64px 1fr auto; gap: 12px; align-items: center; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+.modulo .cab-mod img { width: 64px; aspect-ratio: 16/9; object-fit: cover; border-radius: 8px; }
+.modulo .cab-mod b { font-size: 14.5px; display: block; letter-spacing: -.01em; }
+.modulo .cab-mod small { color: var(--muted); font-size: 12.5px; }
+.anillo { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font: 700 11px Inter, sans-serif;
+  background: radial-gradient(closest-side, var(--navy-2) 76%, transparent 78% 100%), conic-gradient(var(--blue) var(--p), rgba(0,112,248,.15) 0); }
+.modulo .eps { max-height: calc(100vh - 210px); overflow-y: auto; padding: 8px; scrollbar-width: none; }
+.modulo .g { font: 600 10.5px "JetBrains Mono", monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--glow); padding: 12px 10px 6px; }
+.ep { display: grid; grid-template-columns: 26px 1fr auto; gap: 10px; align-items: center; padding: 9px 10px; border-radius: 12px; text-decoration: none; color: var(--ink); font-size: 13.5px; line-height: 1.35; }
+.ep:hover { background: rgba(0,112,248,.08); }
+.ep .n { width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; font: 600 10.5px "JetBrains Mono", monospace; color: var(--muted); }
+.ep.hecha .n { background: #1aa486; border-color: #1aa486; color: #fff; }
+.ep.actual { background: rgba(0,112,248,.12); box-shadow: inset 0 0 0 1px rgba(77,163,255,.55); font-weight: 600; }
+.ep.actual .n { border-color: var(--blue); color: var(--blue); }
+.ep small { color: var(--muted); font-size: 11.5px; }
+
+.barra-movil { display: none; }
+.nota-prop { margin-top: 26px; padding: 14px 16px; border-radius: 16px; font-size: 13px; color: var(--muted); border: 1px dashed var(--line); }
+@media (max-width: 1100px) {
+  .zona { grid-template-columns: minmax(0, 1fr); }
+  .modulo { position: static; }
+  .modulo .eps { max-height: 340px; }
+}
+@media (max-width: 560px) {
+  .titulo h1 { font-size: 24px; }
+  .video { border-radius: 16px; margin-inline: -4px; }
+  .acciones .nav-clase { display: none; }
+  .pestanas { top: 56px; }
+  .panel { padding: 18px; }
+  .barra-movil { display: grid; grid-template-columns: 1fr 1.4fr; gap: 10px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+    background: var(--glass-2); border-top: 1px solid var(--line); backdrop-filter: blur(18px); }
+  .barra-movil .btn { justify-content: center; }
+  main { padding-bottom: 110px; }
+}
+</style>
+</head>
+<body>
+<div class="fondo"></div>
+<div class="bandera"><img src="assets/bandera.png" alt=""></div>
+<aside class="menu" id="menu" aria-label="Menú principal"></aside>
+<div class="velo-menu"></div>
+
+<div class="pagina">
+  <header class="cab glass" id="cab"></header>
+  <main>
+    <section class="titulo">
+      <h1>Qué herramienta vamos a usar y por qué</h1>
+      <!-- Todo en una línea debajo del título (Cristian, 2 nov): ruta, sección, duración y activo -->
+      <nav class="ruta" aria-label="Estás en"><a href="classroom-v2.html">Classroom</a><i>›</i><a href="classroom-v2.html">M13 · Creación de Apps con IA</a><i>›</i><b>Clase 01 de 18</b>
+        <span class="sep"></span><span class="tipo">Introducción</span><span class="tipo">▶ 18 min</span><span class="tipo">Activo: Stack elegido</span></nav>
+    </section>
+
+    <div class="zona">
+      <div>
+        <div class="video"><img src="assets/portadas/m13.webp" alt=""><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>
+        <div class="acciones glass">
+          <button class="btn sec marcar" type="button"><i></i>Marcar completada</button>
+          <button class="btn sec" type="button">Copiar para Claude</button>
+          <span class="sp"></span>
+          <div class="nav-clase"><a class="btn sec" href="#">← Anterior</a><a class="btn prin" href="#">Siguiente clase →</a></div>
+        </div>
+
+        <div class="pestanas glass" role="tablist" id="pestanas"></div>
+
+        <section class="panel glass" data-p="resumen">
+          <span class="mono">En corto</span>
+          <p class="resumen">Antes de construir nada, eliges <em>una sola herramienta</em> para crear tus apps con IA y entiendes por qué esa y no otra: qué te deja hacer, cuánto cuesta y cómo encaja con lo que vas a vender.</p>
+          <h2>Pasos de esta clase</h2>
+          <ol class="pasos">
+            <li class="hecho"><i>✓</i><span>Ver la clase entera</span></li>
+            <li class="hecho"><i>✓</i><span>Apuntar qué tipo de app quieres construir primero</span></li>
+            <li><i></i><span>Comparar las 3 herramientas con el prompt</span></li>
+            <li><i></i><span>Elegir una y crear tu cuenta</span></li>
+            <li><i></i><span>Escribir tu stack en Mis notas</span></li>
+          </ol>
+          <div style="display:flex;gap:12px;align-items:center;font-size:13px;color:var(--muted)">2 de 5 hechos<div class="barra" style="flex:1"><i style="width:40%"></i></div></div>
+        </section>
+
+        <section class="panel glass" data-p="prompts" hidden>
+          <span class="mono">Prompts</span>
+          <div class="prompt-card"><header><b>Comparar herramientas</b><button class="btn prin" type="button">Copiar prompt</button></header>
+<pre>Quiero construir una <span class="hueco">[TIPO DE APP]</span> para negocios de <span class="hueco">[NICHO]</span> en EE. UU.
+Compara Claude Code, Lovable y Bolt para mi caso: qué puedo hacer con cada una,
+cuánto me cuesta al mes y cuál me recomiendas si mi nivel es <span class="hueco">[NIVEL]</span>.</pre></div>
+        </section>
+
+        <section class="panel glass" data-p="archivos" hidden>
+          <span class="mono">Archivos</span>
+          <div class="archivo">📄<div>Comparativa de herramientas<br><small>PDF · 420 KB</small></div><a class="btn sec" href="#">Descargar</a></div>
+          <div class="archivo">📊<div>Plantilla de costes<br><small>Hoja de cálculo · 38 KB</small></div><a class="btn sec" href="#">Descargar</a></div>
+        </section>
+
+        <section class="panel glass" data-p="tarea" hidden>
+          <span class="mono">Tu tarea</span>
+          <div class="activo-card"><i>★</i><div><b>Stack elegido</b><p style="font-size:14px;color:var(--muted)">La herramienta con la que vas a construir todo el módulo</p></div></div>
+          <p style="font-size:16px">Escribe qué herramienta elegiste, por qué, y la primera app que vas a construir con ella.</p>
+          <textarea placeholder="Tu entregable: escribe aquí o pega un enlace (https://…)"></textarea>
+          <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button class="btn prin" type="button">Enviar entregable →</button><span style="font-size:13px;color:var(--muted)">+20 puntos al enviarlo, +30 si se aprueba.</span></div>
+        </section>
+
+        <section class="panel glass" data-p="transcripcion" hidden>
+          <span class="mono">Transcripción</span>
+          <p class="resumen" style="font-size:15.5px">Hoy vamos a ver con qué herramienta construimos las apps de este módulo y por qué…</p>
+        </section>
+
+        <section class="panel glass" data-p="notas" hidden>
+          <span class="mono">Mis notas</span>
+          <textarea>Me quedo con Claude Code: ya lo uso y me deja construir sin límites de plantilla.</textarea>
+          <small style="color:#1aa486;font-weight:600">Guardado ✓</small>
+        </section>
+
+        <p class="nota-prop">Propuesta v2 (2 nov), sin aprobar. Contenido de ejemplo del M13 (el mismo que clase.html). Las pestañas que no tienen contenido no salen (hoy, en academy, casi todas las clases solo tienen vídeo). Compara con <a href="clase.html?plan=completo" style="color:var(--sky)">clase.html</a> (la aprobada).</p>
+      </div>
+
+      <aside class="modulo glass" aria-label="Contenido del módulo">
+        <div class="cab-mod"><img src="assets/portadas/m13.webp" alt=""><div><b>Creación de Apps con IA</b><small>1 de 18 clases · 4 h 25 en total</small></div><span class="anillo" style="--p:6%">6%</span></div>
+        <div class="eps" id="eps"></div>
+      </aside>
+    </div>
+  </main>
+</div>
+<div class="barra-movil"><a class="btn sec" href="#">← Anterior</a><a class="btn prin" href="#">Siguiente →</a></div>
+<script src="marca.js"></script>
+<script>
+iniciar('classroom');
+const pest = [['resumen', 'Resumen', '5 pasos'], ['prompts', 'Prompts', '1'], ['archivos', 'Archivos', '2'], ['tarea', 'Tu tarea', ''], ['transcripcion', 'Transcripción', ''], ['notas', 'Mis notas', '']];
+const barra = document.getElementById('pestanas');
+barra.innerHTML = pest.map(([id, t, n], i) => `<button role="tab" aria-selected="${i === 0}" data-ir="${id}">${t}${n ? `<span>${n}</span>` : ''}</button>`).join('');
+barra.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  barra.querySelectorAll('button').forEach((x) => x.setAttribute('aria-selected', x === b));
+  document.querySelectorAll('.panel').forEach((p) => (p.hidden = p.dataset.p !== b.dataset.ir));
+});
+const M13 = [{"g":"Introducción","c":[["01","Qué herramienta vamos a usar y por qué",18],["02","Qué podemos construir: 10 casos de negocio con IA",22],["03","Las partes de una WebApp",12],["04","Fases de la creación de una WebApp",15]]},{"g":"1. Software con IA","c":[["05","Encuentra tu stack y configúralo",20],["06","Fundamentos del prompting para construir software",16],["07","GPT como cofundador técnico",11],["08","El plano para crear software con IA",14]]},{"g":"2. Idea y marca","c":[["09","Interés × Mercado × Utilidad",13],["10","Itera: encuentra el producto correcto",12],["11","Nombres, dominio y marca",9],["12","Inspiración de UI, plantillas y guía de estilo",17]]},{"g":"3. MVP","c":[["13","Diseño frontend conectado a tu guía de estilo",19],["14","Configura tu sistema y tus datos",21],["15","Características clave e interacciones",18],["16","Pulir diseño y experiencia",10],["17","Prueba final y publicación",8]]},{"g":"Negocio","c":[["18","Cómo vender una app como activo dentro del sistema",14]]}];
+document.getElementById('eps').innerHTML = M13.map((g) => `<div class="g">${g.g}</div>` + g.c.map(([n, t, min]) =>
+  `<a class="ep ${n === '01' ? 'actual' : ''} ${['02'].includes(n) ? 'hecha' : ''}" href="#"><span class="n">${['02'].includes(n) ? '✓' : n}</span><span>${t}</span><small>${min} min</small></a>`).join('')).join('');
+</script>
+</body>
+</html>

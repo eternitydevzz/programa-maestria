@@ -19,7 +19,7 @@ export type AjustesPanel = {
   popup: PopupSubirPlan;
 };
 
-const PUNTOS_POR_DEFECTO: Puntos = { clase: 10, modulo: 50, entregable_enviado: 20, entregable_aprobado: 30, directo: 20, comentario: 5 };
+const PUNTOS_POR_DEFECTO: Puntos = { clase: 10, modulo: 50, entregable_enviado: 20, entregable_aprobado: 30, directo: 20, comentario: 5, test: 50 };
 
 // Con la sesión del admin (RLS «equipo lee ajustes»); si falta una clave, sale el valor del plan
 export async function leerAjustesPanel(): Promise<AjustesPanel> {

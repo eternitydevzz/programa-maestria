@@ -6,6 +6,7 @@ import { destacarClase, type DatosEditor } from "@/lib/acciones/editor-clase";
 import type { PromptClase } from "@/lib/clase/contenido";
 import { buscarClase, moverClase, moverClasePaso } from "@/lib/contenido/arbol";
 import { ESTADOS_PRODUCCION, NOMBRE_ESTADO } from "@/lib/contenido/editor";
+import { SubirVideo } from "./SubirVideo";
 import type { usePanel } from "./usePanel";
 
 type Panel = ReturnType<typeof usePanel>;
@@ -123,13 +124,14 @@ export function PestanaDatos({ claseId, panel, datos, alCambiarDatos, alDestacar
   );
 }
 
-export function PestanaVideo({ valor, alCambiar }: { valor: string; alCambiar: (v: string) => void }) {
+export function PestanaVideo({ valor, titulo, alCambiar }: { valor: string; titulo: string; alCambiar: (v: string) => void }) {
   return (
     <div className="ed-campos">
+      <SubirVideo titulo={titulo} alSubido={alCambiar} />
       <label className="campo-ed">ID del vídeo en Bunny Stream
-        <input value={valor} maxLength={64} spellCheck={false} placeholder="Pega aquí el ID del vídeo" onChange={(e) => alCambiar(e.target.value)} />
+        <input value={valor} maxLength={64} spellCheck={false} placeholder="Se rellena al subir, o pega aquí el ID" onChange={(e) => alCambiar(e.target.value)} />
       </label>
-      <p className="ayuda-ed">Vacío = en la clase sale «Vídeo pendiente de subir». Subir el vídeo desde aquí y «Probar el reproductor» llegan cuando se conecte la cuenta de Bunny (Fase C).</p>
+      <p className="ayuda-ed">Vacío = en la clase sale «Vídeo pendiente de subir». Para probarlo, guarda y abre la clase con «Ver como alumno».</p>
     </div>
   );
 }

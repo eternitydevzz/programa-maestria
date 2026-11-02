@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es" data-tema="oscuro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inicio G · Código Maestria</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="marca.css">
+<link rel="stylesheet" href="marca-v2.css">
+<link rel="stylesheet" href="marca-v3.css">
+<link rel="stylesheet" href="tema-g.css">
+<style>
+/* Inicio en TEMA G · App espacial: bitácora a la izquierda y, a la derecha, tu sistema solar: tú en el centro y los módulos
+   como planetas en tres órbitas (abiertos cerca y brillantes, los que llegan lejos y apagados). Telemetría y transmisión. */
+@keyframes onda { 0%, 100% { transform: scaleY(.3); } 50% { transform: scaleY(1); } }
+.puente { margin-top: 18px; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 20px; align-items: center; }
+.bitacora { display: grid; gap: 20px; }
+.bitacora .sub { color: #a9bddc; font-size: 16px; line-height: 1.55; max-width: 480px; }
+.rumbo { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 16px; align-items: center; }
+.rumbo img { width: 120px; aspect-ratio: 16/10; object-fit: cover; border-radius: 12px; border: 1px solid rgba(140,198,255,.25); }
+.rumbo b { display: block; font-size: 16px; color: #fff; letter-spacing: -.01em; line-height: 1.3; margin: 6px 0 8px; }
+.rumbo .barra { height: 3px; background: rgba(140,198,255,.15); }
+.rumbo small { font: 600 11px "JetBrains Mono", monospace; color: #8cc6ff; letter-spacing: .08em; }
+.botones-g { display: flex; gap: 10px; flex-wrap: wrap; }
+
+.sistema { position: relative; width: 560px; height: 560px; margin: 0 auto; max-width: 100%; overflow: hidden; }
+.sistema .ajuste { position: absolute; left: 50%; top: 50%; width: 560px; height: 560px; margin: -280px 0 0 -280px; transform: scale(var(--k, 1)); }
+.orbita-g { position: absolute; left: 50%; top: 50%; border-radius: 50%; border: 1px dashed rgba(140,198,255,.18); animation: orbitar var(--t, 80s) linear infinite; }
+.orbita-g.o1 { width: 300px; height: 300px; margin: -150px; --t: 70s; border-style: solid; border-color: rgba(140,198,255,.28); }
+.orbita-g.o2 { width: 420px; height: 420px; margin: -210px; --t: 110s; }
+.orbita-g.o3 { width: 540px; height: 540px; margin: -270px; --t: 160s; border-color: rgba(140,198,255,.1); }
+.orbita-g .astro { position: absolute; left: 50%; top: 50%; display: grid; justify-items: center; gap: 4px; }
+.orbita-g .astro .giro { display: grid; justify-items: center; gap: 4px; animation: contra var(--t) linear infinite; }
+.orbita-g .astro small { font: 700 9.5px "JetBrains Mono", monospace; letter-spacing: .08em; color: #bfe0ff; white-space: nowrap; }
+.orbita-g.o3 .astro small { color: #4f6894; }
+.sol { position: absolute; left: 50%; top: 50%; width: 130px; height: 130px; margin: -65px; border-radius: 50%; display: grid; place-items: center;
+  background: radial-gradient(circle, rgba(191,224,255,.35), rgba(77,163,255,.12) 50%, transparent 70%); }
+.sol::before { content: ""; position: absolute; inset: 20px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #8cc6ff 45%, #0070f8); box-shadow: 0 0 60px rgba(140,198,255,.9), 0 0 120px rgba(77,163,255,.6); }
+.sol span { position: relative; z-index: 1; }
+.sol .tu { position: absolute; bottom: -30px; z-index: 1; text-align: center; font: 700 10.5px "JetBrains Mono", monospace; letter-spacing: .14em; color: #fff; white-space: nowrap; }
+.sol .tu small { display: block; color: #8cc6ff; letter-spacing: .08em; }
+
+.telemetria { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 20px; }
+.telemetria .nave { display: grid; gap: 8px; }
+.telemetria .valor { font-size: 34px; color: #fff; line-height: 1; }
+.telemetria .valor small { font-size: 13px; color: #8cc6ff; letter-spacing: 0; }
+.telemetria p { font-size: 13px; color: #8ea3c4; }
+.indicador { height: 4px; border-radius: 4px; background: rgba(140,198,255,.12); overflow: hidden; }
+.indicador i { display: block; height: 100%; background: linear-gradient(90deg, #4da3ff, #bfe0ff); box-shadow: 0 0 10px #4da3ff; }
+.dos-g { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 14px; margin-top: 14px; }
+.transmision { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px; align-items: center; }
+.transmision h3 { font-size: 24px; letter-spacing: -.03em; color: #fff; margin: 8px 0 6px; }
+.transmision p { color: #8ea3c4; font-size: 14px; }
+.ondas { display: flex; gap: 4px; align-items: center; height: 60px; }
+.ondas i { width: 4px; height: 100%; border-radius: 4px; background: linear-gradient(180deg, #bfe0ff, #0070f8); animation: onda 1.2s ease-in-out infinite; }
+.ruta-g { display: grid; gap: 2px; margin-top: 10px; }
+.ruta-g a { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid rgba(140,198,255,.1); font-size: 14px; color: #dce7f7; }
+.ruta-g a .planeta { width: 14px; height: 14px; }
+.ruta-g a small { font: 600 10.5px "JetBrains Mono", monospace; color: #4f6894; }
+@media (prefers-reduced-motion: reduce) { .ondas i { animation: none !important; } }
+@media (max-width: 1100px) { .puente { grid-template-columns: minmax(0, 1fr); } .telemetria { grid-template-columns: 1fr 1fr; } .dos-g { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .sistema { height: 360px; } .sistema .ajuste { --k: .62; } .rumbo { grid-template-columns: 90px minmax(0, 1fr); } .rumbo img { width: 90px; } .telemetria .valor { font-size: 26px; } .transmision { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="g">
+<div class="estrellas-g"></div>
+<aside class="menu" id="menu" aria-label="Menú principal"></aside>
+<div class="velo-menu"></div>
+<div class="pagina">
+  <header class="cab glass" id="cab"></header>
+  <main>
+    <section class="puente">
+      <div class="bitacora">
+        <span class="mono" style="color:#8cc6ff;letter-spacing:.2em">Bitácora · semana 1 · Alumno</span>
+        <h1 class="titulo-g">Tu viaje empieza en <em>Primer paso</em></h1>
+        <p class="sub">21 planetas por explorar. 6 ya están a tu alcance; cada semana aparece uno nuevo en tu radar.</p>
+        <a class="nave rumbo" href="clase-v2.html"><img src="assets/portadas/m1.webp" alt=""><div><span class="cabe" style="display:block">Rumbo actual · M01 · 01/05</span><b>Bienvenida: por qué Maestria y por qué ahora</b><div class="indicador"><i style="width:0%"></i></div></div></a>
+        <div class="botones-g"><a class="boton-g" href="clase-v2.html">Despegar: continuar <span id="f1"></span></a><button class="boton-g sec" type="button">Subir de nivel</button></div>
+      </div>
+      <div class="sistema"><div class="ajuste" id="sistema"></div></div>
+    </section>
+
+    <section class="telemetria">
+      <div class="nave"><div class="cabe"><span>Nivel</span><span>Curioso</span></div><div class="valor lectura">17<small>%</small></div><div class="indicador"><i style="width:17%"></i></div><p>50 de 300 pts para Aprendiz</p></div>
+      <div class="nave"><div class="cabe"><span>Puntos</span><span>30 días</span></div><div class="valor lectura">50<small> pts</small></div><p>Cada clase suma +10</p></div>
+      <div class="nave"><div class="cabe"><span>Ranking</span><span>Liga</span></div><div class="valor lectura">#1</div><p>Vas primero de la tripulación</p></div>
+      <div class="nave"><div class="cabe"><span>Próximo planeta</span><span>M02</span></div><div class="valor lectura">6<small> días</small></div><p>Mentalidad del Instalador</p></div>
+    </section>
+
+    <section class="dos-g">
+      <div class="nave transmision"><div><div class="cabe"><span>Próxima transmisión en vivo</span><span>Hoy · 7 PM NY</span></div><h3>Directo: Consigue más clientes</h3><p>Preguntas y respuestas con el equipo. Conectarte suma +20.</p></div><div class="ondas" id="ondas"></div></div>
+      <div class="nave"><div class="cabe"><span>Plan de vuelo · M01</span><span>Siguientes</span></div>
+        <div class="ruta-g"><a href="#"><span class="planeta"></span>Presentación del Método Maestria 2X<small>03</small></a><a href="#"><span class="planeta"></span>Cómo usar la plataforma y la comunidad<small>04</small></a><a href="#"><span class="planeta"></span>Ritual de estudio semanal<small>05</small></a></div></div>
+    </section>
+
+    <p class="nota-boceto"><b>Tema G · App espacial.</b> Campo de estrellas que titila y nebulosas azules; tu sistema solar: tú en el centro (con tu insignia) y los módulos como planetas en tres órbitas que giran despacio (los 6 abiertos cerca y brillantes, M02 en la segunda, los 14 que llegan lejos y apagados); telemetría (nivel, puntos, ranking, próximo planeta), transmisión del directo con ondas y plan de vuelo. Siempre oscuro (⚠️ va contra «tema claro por defecto»). Datos de «Alumno Prueba».</p>
+  </main>
+</div>
+<script src="marca.js"></script>
+<script src="insignias.js"></script>
+<script src="marca-v3.js"></script>
+<script>
+iniciar('inicio');
+document.documentElement.dataset.tema = 'oscuro';
+document.getElementById('f1').innerHTML = '<svg class="icono-svg" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>';
+document.getElementById('ondas').innerHTML = Array.from({ length: 14 }, (_, i) => `<i style="animation-delay:${(i * 0.09).toFixed(2)}s"></i>`).join('');
+const anillo = (clase, lista, r, tam, apagado) => `<div class="orbita-g ${clase}">${lista.map(([c, anilloP], i) => { const a = (i / lista.length) * 2 * Math.PI;
+  return `<div class="astro" style="transform:translate(calc(-50% + ${Math.round(Math.cos(a) * r)}px), calc(-50% + ${Math.round(Math.sin(a) * r)}px))"><div class="giro"><span class="planeta ${apagado ? 'apagado' : ''} ${anilloP ? 'anillo' : ''}" style="width:${tam}px;height:${tam}px"></span><small>${c}</small></div></div>`; }).join('')}</div>`;
+document.getElementById('sistema').innerHTML =
+  anillo('o3', ['M03', 'M04', 'M05', 'M06', 'M07', 'M08', 'M09', 'M10', 'M11', 'M13', 'M14', 'M15', 'M16', 'M17'].map((c) => [c]), 270, 14, true)
+  + anillo('o2', [['M02 · 6 días', true]], 210, 26, false)
+  + anillo('o1', [['M01', true], ['M18'], ['M19'], ['M20'], ['M12'], ['M21']], 150, 24, false)
+  + `<div class="sol"><span id="ins"></span><span class="tu">TÚ<small>CURIOSO · 50 PTS</small></span></div>`;
+document.getElementById('ins').innerHTML = insignia('curioso', 54);
+</script>
+</body>
+</html>

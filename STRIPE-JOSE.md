@@ -1,5 +1,21 @@
 # Plan para José: conectar Stripe (modo prueba) en Programa Maestría
 
+## 🚀 Para el lanzamiento (2 nov) — lo primero que hay que hacer
+> Lo prepara Claude el 1 nov. **Decisiones de Cristian:** cuenta de Stripe **compartida** (TrudSales LLC), cobrar **siempre en USD**, nombre público **«Código Maestria»**. Nada de claves en el repo ni en el chat.
+
+Hoy en academy el pago dice **«Los pagos todavía no están activados»**: el proyecto de Vercel nuevo (Pro, equipo «Eternity Group») **no tiene las claves de Stripe**.
+
+1. **Precios en modo real:** crear en modo real los mismos 7 precios del §4.1 (USD) y poner sus ID en `ajustes.precios.real` (como el §4.5, cambiando `{prueba}` por `{real}`). **Hoy los 7 están a `null`** (comprobado el 1 nov): con `sk_live_` y sin esto, nadie puede pagar.
+2. **Webhook de producción** en modo real: `https://academy.codigomaestria.com/api/webhooks/stripe`, los 5 eventos del §4.3 y **API `2026-10-28.endive`** (la de la cuenta es `2024-10-28.acacia`: hay que fijarla). Mientras academy tenga la protección de Vercel, la URL lleva `?x-vercel-protection-bypass=…` con el secreto del **Pro** (el viejo del Hobby ya no sirve); al quitar la protección (Cristian dice «lanza»), sin él.
+3. **Claves en Vercel Pro** (proyecto `programa-maestria` del equipo Eternity Group): `STRIPE_SECRET_KEY` (`sk_live_…`) y `STRIPE_WEBHOOK_SECRET` (el `whsec_` del webhook real) en **Production**; las de prueba (`sk_test_` y su `whsec_`) en **Preview**. Por la entrada estándar (§4.4) y **redesplegar** producción.
+4. **Mirar el webhook de prueba** `we_1UWhYS…`: si acumula errores desde el 31 oct (la URL lleva el bypass viejo), ponle el secreto del Pro o desactívalo.
+5. **Cobrar siempre en USD:** desactivar **Adaptive Pricing** (hoy en España sale en EUR).
+6. **Nombre público** «Código Maestria» (hoy «TrudSales LLC») y en el **portal** «Código Maestria» (hoy «Código MaestrIA»).
+7. **Smart Retries a 7 días** y **recibos de pago** activados (solo se cambian en modo real).
+8. **Un pago real pequeño** (Club mensual) con tarjeta propia → entra en la app → **reembolsarlo** y cancelar la suscripción. Comprobar en el Checkout el aviso legal de abajo del botón («Al pagar aceptas los Términos…», añadido el 1 nov) y que los enlaces `/terminos` y `/privacidad` abren.
+9. **Cancelar lo que quede de las pruebas** (modo prueba): `jose-club-mensual@test.dev`, Club anual de `+anual`, schedule de `+plazos` (§ «Queda para José»). Y comprobar que no queda **ningún cobro activo del Club antiguo** (`club.codigomaestria.com`).
+10. Avisar a Cristian: «Stripe listo», con cada punto OK/KO.
+
 > Rama de trabajo: **`Jose`** (sale de `desarrollo`, commit `0aa7dca`). Fecha: 31 oct 2026. Lo prepara Claude para Cristian.
 > Todo en **modo prueba** de Stripe (`sk_test_…`). No toca cobros reales. Producción con `sk_live_` va en el lanzamiento, no ahora.
 
@@ -171,7 +187,9 @@ Anota en cada caso: qué hiciste, qué salió y la captura si algo falla.
 
 ## Queda para José
 - ~~**Stripe (modo prueba):** cancelar la suscripción colgada de `jose-club-mensual@test.dev` (`cus_VXnN8oa6jLDOoG`) y las de `jsegomeez+club` y `+anual`~~ **Hecho (José, 31 oct, 20:22 UTC):** canceladas `jose-club-mensual@test.dev`, `+anual` y también **`+plazos`** (faltaba en la lista; tenía un 2.º cobro de prueba el 30 nov; se canceló su schedule). `+club` ya estaba cancelada desde la subida de plan. Los 3 `customer.subscription.deleted` llegaron «ignorado» (200). Queda el reintento de Stripe del checkout de `jose-club-mensual@test.dev` (`evt_1UWhmsBNRNIy6KElBCxiemum`): sigue dando error (ahora con el motivo de Supabase) hasta que Stripe deje de reintentar (3 días).
-- Rama `Jose` sincronizada con `desarrollo` (revert de `770eda5`, un arreglo de la cancelación que duplicaba el de `8e1a027`). Código idéntico a `desarrollo`.
+- **Portal de Stripe:** el título dice «Código MaestrIA»; la marca escrita es «Código Maestria» (solo el logo lleva «IA» en azul). Cambiarlo en la configuración del portal.
+- **Sin probar en academy:** el paso a «pausado» del cron `accesos` (4.6.3; en local sí, caso E). Claude puede lanzarlo con `CRON_SECRET` cuando haya una cuenta de prueba en impago.
+- **Datos que quedan:** `eventos_stripe` guarda los eventos de tus pruebas con tus emails dentro: se quedan como registro (Cristian, 31 oct).
 - **Secretos:** rotar el `whsec_` del webhook. El secreto de bypass cambia solo con el paso a Vercel Pro de Eternity; entonces hay que poner la URL nueva en el webhook y las 2 claves de Stripe en el proyecto nuevo.
 - **Lanzamiento:** Smart Retries a 7 días y recibos (solo en modo real), nombre público «TrudSales LLC» → Código Maestria, Adaptive Pricing (EUR) y métodos de pago extra; o una cuenta de Stripe solo para esto. Decide Cristian.
-- **No arreglado aún:** el Perfil tarda unos segundos en «Cargando…» en academy (en local no pasa; Vercel y Supabase están en la misma región, iad1 / East US). Se mide después del cambio a Vercel Pro.
+- **No arreglado aún:** el Perfil tarda unos segundos en «Cargando…» en academy. **Sin medir** (ni en local ni en academy). Lo único comprobado: Vercel y Supabase están en la misma región (iad1 / East US), así que no es eso. Se mide después del cambio a Vercel Pro.

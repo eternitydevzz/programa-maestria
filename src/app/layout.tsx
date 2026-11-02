@@ -14,6 +14,7 @@ import "@/styles/planes.css";
 import "@/styles/popup.css";
 import "@/styles/clase.css";
 import "@/styles/ui.css";
+import "@/styles/premium.css";
 import "@/styles/inicio.css";
 import "@/styles/ranking.css";
 import "@/styles/notificaciones.css";
@@ -27,6 +28,7 @@ import "@/styles/calendario-b.css";
 import "@/styles/simulador.css";
 import "@/styles/notas.css";
 import "@/styles/avisos.css";
+import "@/styles/legal.css";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 const mono = JetBrains_Mono({ variable: "--font-mono", subsets: ["latin"], weight: ["500", "600", "700"] });

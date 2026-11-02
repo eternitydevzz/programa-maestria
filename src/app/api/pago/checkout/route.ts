@@ -83,6 +83,8 @@ export async function POST(req: Request): Promise<Response> {
     success_url: `${SITE_URL}/pago-hecho?s={CHECKOUT_SESSION_ID}`,
     cancel_url: `${SITE_URL}/planes`,
     locale: "es",
+    // Recordatorio en la página de Stripe de lo que aceptó en /planes (textos legales, Cristian 1 nov)
+    custom_text: { submit: { message: `Al pagar aceptas los Términos y la Privacidad de Código Maestria (Eternity Group) y renuncias al derecho de desistimiento: el acceso empieza ya y no hay reembolsos. ${SITE_URL}/terminos` } },
   });
 
   const h = await headers();

@@ -48,7 +48,12 @@ export function FichaAlumno({ f, esAdmin, certificados }: { f: Ficha; esAdmin: b
         <Mini f={a} grande />
         <div><b>{a.nombre}</b><p>{a.email}{f.whatsapp ? ` · ${f.whatsapp}` : ""}</p></div>
       </div>
-      {a.email_rebota && <p className="aviso-ficha">Sus emails rebotan: revisa su dirección.</p>}
+      {a.email_rebota && <p className="aviso-ficha">No se le envían emails (su email rebotó o los desactivaste). En la app le sale «Tu email no es válido» con el botón para cambiarlo.</p>}
+      {esAdmin && a.rol === "alumno" && (
+        <label className="campo">
+          <span><input type="checkbox" checked={!a.email_rebota} disabled={haciendo} onChange={(e) => hacer("emails", { enviar: e.target.checked })} /> Enviarle emails</span>
+        </label>
+      )}
       <dl>
         <dt>Plan</dt><dd>{f.suscripcion ? OPCION[f.suscripcion.opcion] ?? PLAN[a.plan ?? ""] : a.plan ? PLAN[a.plan] : "—"}</dd>
         <dt>Alta</dt><dd>{fechaCorta(a.fecha_alta)}{a.semana ? ` · semana ${a.semana}` : ""}</dd>

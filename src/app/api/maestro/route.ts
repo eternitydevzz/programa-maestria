@@ -3,15 +3,18 @@
 // 2) sin ANTHROPIC_API_KEY: aviso «no conectado» (Cristian, 30 oct: Anthropic es app externa → Fase C, sin simulador);
 // 3) uso del día (consumir_mensaje_maestro: Club 2, completo 10); si no quedan, aviso de límite;
 // 4) Claude con el mapa del programa real (Supabase) según el plan, en streaming; se apunta el gasto.
+//    Si Claude falla o se niega, se devuelve el uso del día (devolver_mensaje_maestro) y se avisa al alumno.
 // Cabeceras para la pantalla: X-Fuente (guardada | ia | limite | sin_ia | tope), X-Pregunta (para 👍 / 👎) y X-Usos-Restantes.
 import Anthropic from "@anthropic-ai/sdk";
 import { z } from "zod";
 import { leerSistemas } from "@/lib/datos";
 import { tieneAcceso, usuarioActual } from "@/lib/dal";
+import { esEquipo, leerSecciones } from "@/lib/datos/secciones";
+import { accesoA } from "@/lib/secciones/secciones";
 import { catalogoDe } from "@/lib/datos/comun";
 import { apuntarGeneracion } from "@/lib/ia/apunte";
 import { calcularCoste, esModeloConocido, type Modelo } from "@/lib/ia/precios";
-import { mapaDelPrograma, textoGuardada, validarMensajes } from "@/lib/maestro/maestro";
+import { avisoUsoDevuelto, mapaDelPrograma, textoGuardada, validarMensajes } from "@/lib/maestro/maestro";
 import { clienteAdmin } from "@/lib/supabase/admin";
 import { mismoOrigen } from "@/lib/pagos/origen";
 import { clienteServidor } from "@/lib/supabase/servidor";
@@ -43,6 +46,8 @@ export async function POST(req: Request): Promise<Response> {
   const yo = await usuarioActual();
   if (!yo) return new Response("Inicia sesión para hablar con Maestro.", { status: 401 });
   if (!tieneAcceso(yo)) return new Response("Tu acceso está pausado.", { status: 403 });
+  // Engranaje de secciones (2 nov): si el admin oculta Maestro o no es de su plan, tampoco responde por aquí
+  if (accesoA((await leerSecciones()).maestro, yo.plan, esEquipo(yo)) !== "ve") return new Response("Maestro no está disponible en tu plan.", { status: 403 });
   const cuerpo = await req.json().catch(() => null);
   const mensajes = validarMensajes(cuerpo);
   if (!mensajes) return new Response("Mensaje no válido.", { status: 400 });
@@ -95,15 +100,30 @@ export async function POST(req: Request): Promise<Response> {
     messages: mensajes,
   });
 
+  // Si Claude falla o se niega, se devuelve el uso del día (Cristian, 1 nov); si el alumno cierra la página, no.
+  // Solo se le dice que no se descontó si la base lo confirma.
+  const devolverUso = async (motivo: string) => {
+    const { error } = await admin.rpc("devolver_mensaje_maestro", { p_alumno: yo.id });
+    if (error) console.error("Maestro: no se pudo devolver el uso", error);
+    return error ? `\n\n${motivo}` : avisoUsoDevuelto(motivo);
+  };
+  let cancelado = false;
+
   const codificador = new TextEncoder();
   const salida = new ReadableStream<Uint8Array>({
     async start(control) {
       try {
+        let escrito = false;
         for await (const evento of stream)
-          if (evento.type === "content_block_delta" && evento.delta.type === "text_delta") control.enqueue(codificador.encode(evento.delta.text));
+          if (evento.type === "content_block_delta" && evento.delta.type === "text_delta" && evento.delta.text) {
+            escrito = true;
+            control.enqueue(codificador.encode(evento.delta.text));
+          }
         const final = await stream.finalMessage();
         if (final.stop_reason === "refusal")
-          control.enqueue(codificador.encode("\n\nNo puedo responder a eso. Prueba a reformular la pregunta o llévala al directo del viernes."));
+          control.enqueue(codificador.encode(await devolverUso("No puedo responder a eso. Prueba a reformular la pregunta o llévala al directo del viernes.")));
+        else if (!escrito) // respuesta vacía sin error: tampoco cuenta (Cristian, 1 nov)
+          control.enqueue(codificador.encode(await devolverUso("Maestro no devolvió respuesta. Prueba de nuevo en un momento.")));
         // El gasto ya está hecho: se apunta (generaciones_ia, para el panel) y se guarda en la pregunta
         const servido = esModeloConocido(final.model) ? final.model : modelo;
         const u = final.usage;
@@ -111,14 +131,16 @@ export async function POST(req: Request): Promise<Response> {
         await apuntarGeneracion({ herramienta: "maestro", modelo: servido, uso, alumnoId: yo.id });
         if (fila) await admin.from("preguntas_maestro").update({ tokens_in: uso.tokensIn, tokens_out: uso.tokensOut, coste: calcularCoste(servido, uso) }).eq("id", fila.id);
       } catch (error) {
-        const detalle = error instanceof Anthropic.APIError ? `(${error.status ?? "sin conexión"})` : "";
+        if (cancelado) return; // el alumno cerró la página: no es un fallo nuestro y no hay a quién escribir
+        const detalle = error instanceof Anthropic.APIError ? ` (${error.status ?? "sin conexión"})` : "";
         console.error("Maestro: fallo al llamar a Claude", error);
-        control.enqueue(codificador.encode(`\n\nMaestro no pudo responder ahora ${detalle}. Prueba de nuevo en un momento.`));
+        control.enqueue(codificador.encode(await devolverUso(`Maestro no pudo responder ahora${detalle}. Prueba de nuevo en un momento.`)));
       } finally {
-        control.close();
+        if (!cancelado) control.close();
       }
     },
     cancel() {
+      cancelado = true;
       stream.abort();
     },
   });

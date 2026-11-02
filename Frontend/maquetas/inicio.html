@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inicio · Código Maestria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="marca.css">
+<style>
+/* Inicio como el de la Biblioteca (web/recursos.html + biblioteca.css), §7.3 del plan principal.
+   Bento de 4 columnas → 2 (≤ 900 px); en móvil, bienvenida y vídeo a lo ancho y las 4 tarjetas de 2 en 2. */
+.bento { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.b { border-radius: 22px; padding: 22px; position: relative; overflow: hidden; }
+.b-hero { grid-column: span 2; grid-row: span 2; min-height: 300px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
+.b-hero h1 { font-size: clamp(26px, 2.5vw, 36px); line-height: 1.15; letter-spacing: -.025em; margin-top: 14px; }
+.b-hero h1 em { font-style: normal; color: var(--sky); }
+.b-hero p { color: var(--muted); margin-top: 12px; }
+.b-hero .btn { align-self: flex-start; }
+
+/* Clase destacada: la portada entera (1280×720, trae su título dibujado) y el texto debajo, sobre oscuro (Cristian, 30 oct) */
+.b-video { grid-column: span 2; grid-row: span 2; padding: 0; display: flex; flex-direction: column; color: #fff; background: #040c2a; border: 1px solid rgba(140, 198, 255, .22); }
+.b-video .portada { position: relative; }
+.b-video img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; }
+.b-video .txt { padding: 14px 20px 18px; }
+.b-video h3 { font-size: 20px; letter-spacing: -.02em; margin-top: 8px; }
+.b-video .txt small { display: block; margin-top: 4px; color: #c9d6ea; font-size: 13px; }
+.b-video .play { position: absolute; z-index: 1; top: 50%; left: 50%; translate: -50% -50%; width: 66px; height: 66px; border-radius: 50%; display: grid; place-items: center; background: rgba(0, 112, 248, .85); box-shadow: 0 0 40px var(--blue); transition: scale .3s; }
+.b-video:hover .play { scale: 1.08; }
+.b-video .play svg { width: 26px; }
+.b-video .tipo { color: #8cc6ff; background: rgba(0, 112, 248, .3); }
+
+.camino .barra i { background: linear-gradient(90deg, rgb(106, 43, 217), rgb(164, 107, 255)); }
+
+section.sec { margin-top: 64px; }
+.tit { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 22px; }
+.tit h2 { font-size: clamp(26px, 3.4vw, 38px); letter-spacing: -.025em; }
+.tit .mono { display: block; margin-bottom: 8px; }
+.tit .ver { color: var(--sky); font-weight: 700; font-size: 14px; white-space: nowrap; }
+
+/* 01 · Empieza por aquí: portadas grandes, como las clases en vídeo de la Biblioteca */
+.clases { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.clase { border-radius: 22px; overflow: hidden; display: block; }
+.clase .img { position: relative; background: #0b1a33; }
+.clase img { aspect-ratio: 16/9; object-fit: cover; width: 100%; display: block; }
+.clase .img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 40%, rgba(3, 10, 34, .9)); }
+.clase .play { position: absolute; left: 14px; bottom: 12px; z-index: 1; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--blue); color: #fff; box-shadow: 0 0 20px var(--blue); }
+.clase .play svg { width: 16px; }
+.clase .hecha { position: absolute; right: 12px; bottom: 14px; z-index: 1; color: #4be38a; background: rgba(3, 10, 34, .8); }
+.clase div.pie { padding: 14px 16px 18px; }
+.clase h3 { font-size: 15px; line-height: 1.35; margin-top: 6px; }
+
+/* 02 · Tu nivel: las 5 insignias (game-icons.net) con la barra hacia la siguiente */
+.camino { border-radius: 22px; padding: 22px; display: grid; grid-template-columns: auto 1fr; gap: 22px; align-items: center; }
+.camino-txt h3 { font-size: 22px; letter-spacing: -.02em; }
+.camino-txt p { color: var(--muted); font-size: 14px; margin-top: 4px; }
+.camino-txt .barra { height: 10px; margin-top: 12px; }
+.niveles { display: flex; gap: 10px; }
+.niveles figure { display: grid; justify-items: center; gap: 6px; text-align: center; }
+.niveles figcaption { font: 600 10px "JetBrains Mono", monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.niveles figure.ahora figcaption { color: rgb(106, 43, 217); }
+[data-tema="oscuro"] .niveles figure.ahora figcaption { color: #c9a8ff; }
+.niveles figure.ahora .insignia { outline: 3px solid rgba(164, 107, 255, .45); outline-offset: 3px; }
+.credito { margin-top: 10px; font-size: 11.5px; color: var(--muted); }
+.credito a { color: inherit; text-decoration: underline; }
+
+/* 03 · Tu ruta */
+.ruta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.paso { display: flex; align-items: center; gap: 14px; padding: 18px; border-radius: 18px; }
+.paso > b { flex: none; width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; background: rgba(0, 112, 248, .14); color: var(--glow); font-size: 16px; }
+.paso h3 { font-size: 15px; line-height: 1.35; margin-top: 4px; }
+.paso .mono { color: var(--muted); }
+.paso .flecha { margin-left: auto; color: var(--sky); font-weight: 700; }
+
+/* 04 · Esta semana: directo (o lo que le falta al Club), ranking y anuncio */
+.semana { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.t { border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 10px; }
+.t h3 { font-size: 17px; letter-spacing: -.01em; line-height: 1.25; }
+.t p { color: var(--muted); font-size: 14px; }
+.t-oscura { color: #fff; border: 1px solid rgba(140, 198, 255, .22);
+  background: radial-gradient(85% 70% at 85% 20%, rgba(0, 112, 248, .55), transparent 70%), radial-gradient(60% 60% at 10% 110%, rgba(77, 163, 255, .35), transparent 70%), #040c2a; }
+.t-oscura .mono { color: #8cc6ff; }
+.t-oscura p { color: #c9d6ea; }
+.cuenta { display: flex; gap: 8px; }
+.cuenta div { flex: 1; text-align: center; padding: 8px 4px; border-radius: 12px; background: rgba(255, 255, 255, .08); }
+.cuenta b { display: block; font-size: 22px; letter-spacing: -.04em; }
+.cuenta small { font: 600 9px "JetBrains Mono", monospace; letter-spacing: .08em; color: #8ea3c4; }
+.vivo { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #ff3b5c; box-shadow: 0 0 10px #ff3b5c; margin-right: 6px; }
+.ranking ol { list-style: none; display: grid; gap: 4px; }
+.ranking li { display: flex; align-items: center; gap: 10px; font-size: 14px; padding: 5px 8px; border-radius: 10px; }
+.ranking li > b { width: 14px; color: var(--muted); font-size: 12px; }
+.ranking li small { margin-left: auto; color: var(--muted); font-size: 12px; }
+.ranking li.yo { background: rgba(0, 112, 248, .12); border: 1px solid rgba(77, 163, 255, .4); }
+.estado { display: flex; align-items: center; gap: 8px; }
+
+/* Aviso «Nueva clase» abajo a la derecha, como el «New video» de la Biblioteca (base.css .nuevo) */
+.nuevo { position: fixed; right: 20px; bottom: 20px; z-index: 45; width: 300px; border-radius: 20px; padding: 12px;
+  display: grid; grid-template-columns: 96px 1fr; gap: 12px; align-items: center; translate: 0 140%; transition: translate .6s cubic-bezier(.2, .9, .2, 1); }
+.nuevo.ver { translate: 0 0; }
+.sin-animar .nuevo { transition: none; }
+body:not(.captura) .nuevo { bottom: 64px; }   /* deja sitio a los botones de la maqueta */
+.nuevo img { width: 96px; aspect-ratio: 16/9; object-fit: cover; border-radius: 10px; }
+.nuevo strong { display: block; font-size: 13px; margin: 4px 0 2px; line-height: 1.3; }
+.nuevo small { color: var(--muted); font-size: 12px; }
+.nuevo .cerrar { position: absolute; top: -8px; right: -8px; width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--line); background: var(--navy-2); color: var(--ink); cursor: pointer; }
+
+@media (max-width: 1180px) { .camino { grid-template-columns: 1fr; } }
+@media (max-width: 900px) {
+  .bento { grid-template-columns: repeat(2, 1fr); }
+  .clases { grid-template-columns: repeat(2, 1fr); }
+  .ruta, .semana { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .bento { gap: 10px; }
+  .b { padding: 18px; border-radius: 18px; }
+  /* Portada compacta, como la Biblioteca en móvil */
+  .b-hero { min-height: 0; gap: 12px; padding: 14px 16px; }
+  .b-hero p { display: none; }   /* la etiqueta se queda: lleva el saludo con el nivel */
+  .b-hero h1 { font-size: 21px; font-weight: 600; letter-spacing: -.02em; line-height: 1.15; margin-top: 6px; }
+  .b-hero .btn { padding: 8px 14px; font-size: 12.5px; }
+  .b-video { padding: 0; }   /* el .b de móvil le ponía 18 px y encogía la portada */
+  .b-video .txt { padding: 12px 16px 14px; }
+  .b-video h3 { font-size: 17px; }
+  .b-video .txt small { display: none; }
+  .b-video .play { width: 52px; height: 52px; }
+  section.sec { margin-top: 48px; }
+  .tit h2 { font-size: 26px; font-weight: 600; }
+  /* Carrusel, como el Classroom en móvil */
+  .clases { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: -16px; padding-inline: 16px; }
+  .clases .clase { flex: 0 0 78%; scroll-snap-align: start; border-radius: 18px; }
+  .niveles { justify-content: space-between; gap: 4px; }
+  .niveles figcaption { font-size: 8.5px; letter-spacing: .02em; }
+  .camino, .t { padding: 18px; border-radius: 18px; }
+  .nuevo { left: 16px; right: 16px; width: auto; bottom: 12px; grid-template-columns: 72px 1fr; padding: 10px; gap: 10px; border-radius: 16px; }
+  body:not(.captura) .nuevo { bottom: 96px; }
+  .nuevo img { width: 72px; }
+  .nuevo strong { font-size: 12.5px; margin: 2px 0 0; }
+  .nuevo small { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="fondo"></div>
+<div class="bandera"><img src="assets/bandera.png" alt=""></div>
+<aside class="menu" id="menu" aria-label="Menú principal"></aside>
+<div class="velo-menu"></div>
+
+<div class="pagina">
+  <header class="cab glass" id="cab"></header>
+
+  <main>
+    <section class="bento" aria-label="Inicio">
+      <!-- Bienvenida: copia del hero de la Biblioteca, con el ángulo de Programa (§4.4) -->
+      <div class="b b-hero glass">
+        <div>
+          <span class="mono" id="hola-nivel">Hola, Ana · Maga</span>
+          <h1>Bienvenida a Código Maestria: aquí tienes todo lo que necesitas para <em>Vender Sistemas IA en USA</em>.</h1>
+          <p>No veas 1.000 horas de vídeo: dale 1.000 horas de trabajo a la IA.</p>
+        </div>
+        <a class="btn prin" href="clase.html">Continuar: M13 · Clase 01 →</a>
+      </div>
+
+      <!-- Clase destacada: la elige el admin en el panel (Cristian, 30 oct) -->
+      <a class="b b-video" href="clase.html">
+        <div class="portada"><img src="assets/portadas/m13.webp" alt="">
+        <span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>
+        <div class="txt"><span class="tipo">Clase destacada</span><h3>Qué herramienta vamos a usar y por qué</h3><small>M13 · Creación de Apps con IA · Clase 01</small></div>
+      </a>
+
+    </section>
+
+    <!-- 01 · Tu nivel: insignias de game-icons.net (Cristian, 30 oct) -->
+    <section class="sec" id="nivel">
+      <div class="tit"><div><span class="mono">01 · Tu nivel</span><h2>Sube de nivel como en un juego</h2></div><a class="ver" href="#">Ver el ranking →</a></div>
+      <div class="camino glass">
+        <div class="camino-txt" id="camino-txt"></div>
+        <div class="niveles" id="niveles"></div>
+      </div>
+      <p class="credito">Insignias: iconos de <a href="https://game-icons.net" target="_blank" rel="noopener">game-icons.net</a> de Lorc y Delapouite, con licencia CC BY 3.0, recoloreados.</p>
+    </section>
+
+    <!-- 02 · Empieza por aquí: la primera clase de 4 módulos abiertos (títulos reales de la demo) -->
+    <section class="sec">
+      <div class="tit"><div><span class="mono">02 · Clases en vídeo</span><h2>Empieza por aquí</h2></div><a class="ver" href="classroom.html">Ver el Classroom →</a></div>
+      <div class="clases">
+        <a class="clase glass tarjeta" href="clase.html"><div class="img"><img src="assets/portadas/m1.webp" alt=""><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="tipo verde hecha">Vista</span></div>
+          <div class="pie"><span class="mono">Primer paso Maestria · 01</span><h3>Bienvenida: por qué MaestrIA y por qué ahora</h3></div></a>
+        <a class="clase glass tarjeta" href="clase.html"><div class="img"><img src="assets/portadas/m2.webp" alt=""><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="tipo verde hecha">Vista</span></div>
+          <div class="pie"><span class="mono">M02 · 01</span><h3>El Pacto: reglas del programa y del alumno</h3></div></a>
+        <a class="clase glass tarjeta" href="clase.html"><div class="img"><img src="assets/portadas/m3.webp" alt=""><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="tipo verde hecha">Vista</span></div>
+          <div class="pie"><span class="mono">M03 · 01</span><h3>Introducción a los fundamentos</h3></div></a>
+        <a class="clase glass tarjeta" href="clase.html"><div class="img"><img src="assets/portadas/m12.webp" alt=""><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>
+          <div class="pie"><span class="mono">Contenido y clones con IA · 01</span><h3>Introducción a los clones: qué se puede y qué no</h3></div></a>
+      </div>
+    </section>
+
+
+    <!-- 03 · Tu ruta -->
+    <section class="sec">
+      <div class="tit"><div><span class="mono">03 · Tu ruta</span><h2>Lo siguiente para ti</h2></div></div>
+      <div class="ruta">
+        <a class="paso glass tarjeta" href="clase.html"><b>1</b><div><span class="mono">M13 · Clase 01</span><h3>Qué herramienta vamos a usar y por qué</h3></div><span class="flecha">→</span></a>
+        <a class="paso glass tarjeta" href="clase.html"><b>2</b><div><span class="mono">M13 · Clase 02</span><h3>Qué podemos construir: 10 casos de negocio con IA</h3></div><span class="flecha">→</span></a>
+        <a class="paso glass tarjeta" href="clase.html"><b>3</b><div><span class="mono">M13 · Clase 03</span><h3>Las partes de una WebApp</h3></div><span class="flecha">→</span></a>
+      </div>
+    </section>
+
+    <!-- 04 · Esta semana -->
+    <section class="sec">
+      <div class="tit"><div><span class="mono">04 · Esta semana</span><h2>Lo que pasa en Código Maestria</h2></div></div>
+      <div class="semana">
+        <a class="t t-oscura tarjeta" href="#" data-solo="club">
+          <span class="mono">Programa completo</span>
+          <h3>Lo que te falta en el programa completo →</h3>
+          <p>Directos L · X · V, entregables revisados, Sistemas, Simulador de ventas y 10 usos de Maestro al día.</p>
+        </a>
+        <article class="t t-oscura" data-solo="completo">
+          <span class="mono"><span class="vivo"></span>Próximo directo · hoy, viernes</span>
+          <h3>Preguntas y respuestas</h3>
+          <div class="cuenta"><div><b>00</b><small>DÍAS</small></div><div><b>08</b><small>HORAS</small></div><div><b>27</b><small>MIN</small></div></div>
+          <p>6:00 PM en tu hora (Ciudad de México)</p>
+        </article>
+
+        <article class="t glass ranking">
+          <span class="mono">Ranking · 30 días</span>
+          <ol id="ranking"></ol>
+        </article>
+
+        <article class="t glass" data-solo="club">
+          <span class="mono">Anuncio</span>
+          <h3>Nuevo módulo en camino: Director AI</h3>
+          <p>Las primeras clases llegan esta semana.</p>
+        </article>
+        <a class="t glass tarjeta" href="#" data-solo="completo">
+          <span class="mono">Tu último entregable</span>
+          <h3>Diagnóstico de un negocio real (M04 · Clase 5)</h3>
+          <div class="estado"><span class="tipo verde">Aprobado</span><span style="color:var(--muted);font-size:13px">+30 puntos</span></div>
+          <p style="margin-top:auto">Anuncio: nuevo módulo en camino, Director AI.</p>
+        </a>
+      </div>
+    </section>
+
+    <p style="margin-top:28px;color:var(--muted);font-size:12px">Maqueta con datos de ejemplo: Ana, alta el lunes 2 nov; hoy es viernes 22 ene (semana 12, 81 días). Los títulos de módulos y clases son los reales de la demo.</p>
+  </main>
+</div>
+
+<!-- Aviso «Nueva clase»: la última clase subida (Cristian, 30 oct) -->
+<a class="nuevo glass" id="nuevo" href="clase.html">
+  <img src="assets/portadas/m13.webp" alt="">
+  <div><span class="mono"><span class="vivo"></span>Nueva clase</span><strong>M13 · Clase 16 · Pulir diseño y experiencia</strong><small>Ver la clase →</small></div>
+  <button class="cerrar" aria-label="Cerrar">×</button>
+</a>
+
+<script src="marca.js"></script>
+<script src="insignias.js"></script>
+<script>
+iniciar('inicio');
+if (URLP.has('captura')) document.body.classList.add('captura');
+
+// Ana: 1.420 puntos, Maga, hacia Maestra (1.800). En el completo pide además 5 entregables aprobados (tiene 2).
+const PUNTOS = 1420, ACTUAL = 'mago', SIGUIENTE = 'maestro';
+const fem = (n) => NIVELES.find((x) => x.clave === n).f;
+const pct = ((PUNTOS - 1000) / (1800 - 1000) * 100).toFixed(1);
+const falta = esClub() ? 'te faltan <b>380 puntos</b>' : 'te faltan <b>380 puntos</b> y <b>3 entregables aprobados</b>';
+
+document.getElementById('camino-txt').innerHTML = `
+  <h3>Eres ${fem(ACTUAL)} · 1.420 puntos</h3>
+  <p>1.420 / 1.800 · ${falta} para <b>${fem(SIGUIENTE)}</b>.</p>
+  <div class="barra" role="progressbar" aria-valuemin="1000" aria-valuemax="1800" aria-valuenow="1420"><i style="width:${pct}%"></i></div>`;
+
+const orden = NIVELES.map((n) => n.clave);
+document.getElementById('niveles').innerHTML = NIVELES.map((n, i) => {
+  const hecho = i <= orden.indexOf(ACTUAL);
+  return `<figure class="${n.clave === ACTUAL ? 'ahora' : ''}">${insignia(n.clave, 58, !hecho)}<figcaption>${n.f}<br>${fmt(n.puntos)}</figcaption></figure>`;
+}).join('');
+
+const filas = [['Carla', 2140, 'maestro', '#0070f8'], ['Diego', 1980, 'maestro', '#20c997'], ['Marta', 1610, 'mago', '#ff9a3c'], ['Tú', 1420, 'mago', '#a46bff'], ['Jorge', 1300, 'mago', '#ff5fa2']];
+document.getElementById('ranking').innerHTML = filas.map(([n, p, nv], i) =>
+  `<li class="${n === 'Tú' ? 'yo' : ''}"><b>${i + 1}</b>${insignia(nv, 26)}${n}<small>${fmt(p)}</small></li>`).join('');
+
+const nuevo = document.getElementById('nuevo');
+nuevo.querySelector('.cerrar').addEventListener('click', (e) => { e.preventDefault(); nuevo.classList.remove('ver'); });
+// En móvil sale al bajar un poco, para no tapar nada al entrar (Cristian, 30 oct); en escritorio, a los 1,2 s
+const enMovil = matchMedia('(max-width: 560px)').matches;
+if (URLP.has('captura')) { if (!enMovil) nuevo.classList.add('ver'); }   // en la captura de móvil no sale: en la app aparece al bajar
+else if (!enMovil) setTimeout(() => nuevo.classList.add('ver'), 1200);
+else addEventListener('scroll', function mostrar() {
+  if (scrollY < 400) return;
+  nuevo.classList.add('ver');
+  removeEventListener('scroll', mostrar);
+}, { passive: true });
+</script>
+</body>
+</html>

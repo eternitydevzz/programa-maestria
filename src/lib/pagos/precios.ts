@@ -32,4 +32,4 @@ export const dolares = (centimos: number): string =>
   `$${(centimos / 100).toLocaleString("en-US", { minimumFractionDigits: centimos % 100 ? 2 : 0, maximumFractionDigits: 2 }).replace(/,/g, ".")}`;
 
 // Versión del texto de la casilla de renuncia al desistimiento (cambia cuando el abogado dé el texto final)
-export const VERSION_TEXTO_DESISTIMIENTO = "provisional-2026-10-30";
+export const VERSION_TEXTO_DESISTIMIENTO = "provisional-2026-11-01";

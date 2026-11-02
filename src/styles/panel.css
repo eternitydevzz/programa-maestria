@@ -183,3 +183,9 @@
 .pcont.presp .presp-preg { font-size: 14px; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
 .pcont.presp .presp-fila .mono { font-size: 11px; color: var(--sky); }
 .pcont.presp .presp-fila .tipo.rojo { font-size: 11px; }
+/* Panel → Sistemas → «Esperan acceso a GitHub» (1 nov) */
+.panel-bloque { border-radius: 22px; padding: 18px 20px; margin-bottom: 18px; display: grid; gap: 10px; }
+.panel-bloque h3 { font-size: 17px; letter-spacing: -.01em; }
+.lista-github { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.lista-github li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-size: 14px; }
+.lista-github li > span { flex: 1 1 260px; min-width: 0; overflow-wrap: anywhere; }

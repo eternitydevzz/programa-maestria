@@ -1,10 +1,9 @@
 "use client";
 // Calendario de directos (plan §7.8, maqueta calendario.html): próximo directo con cuenta atrás y «Unirme» (popup «¿Qué es lo
-// que te gustaría ver en esta clase?» → +20 una vez), la semana tipo, la vista Mes / Lista y las grabaciones (B01) con
-// filtros. Las horas se programan en Nueva York y aquí se pintan en la zona del navegador del alumno.
+// que te gustaría ver en esta clase?» → +20 una vez), la semana tipo y la vista Mes / Lista. Las grabaciones ya no
+// van aquí: cada una es una clase del bonus B01 en el Classroom (Cristian, 2 nov). Las horas se programan en Nueva York y aquí se pintan en la zona del navegador del alumno.
 import { useMemo, useState, useSyncExternalStore, type CSSProperties } from "react";
 import { Icon } from "@/components/Icon";
-import { Chip, Chips } from "@/components/ui/Chips";
 import { Modal } from "@/components/ui/Modal";
 import type { DirectoAlumno } from "@/lib/datos/directos";
 import { enlaceGoogle, enZona, serie, ventana, type ConfigDirectos } from "@/lib/directos/horario";
@@ -157,50 +156,6 @@ function Lista({ directos, ahora, zona, onElegir }: { directos: DirectoAlumno[];
   );
 }
 
-function Grabaciones({ directos, zona }: { directos: DirectoAlumno[]; zona: string }) {
-  const [tipo, setTipo] = useState<"todas" | "semanal" | "especial">("todas");
-  const [modulo, setModulo] = useState("");
-  const todas = directos.filter((d) => d.grabacion).reverse();
-  const modulos = [...new Map(todas.filter((d) => d.modulo).map((d) => [d.modulo!.codigo, d.modulo!])).values()];
-  const vista = todas.filter((d) => (tipo === "todas" || d.tipo === tipo) && (!modulo || d.modulo?.codigo === modulo));
-  return (
-    <section className="grab-sec">
-      <div className="titulo-sec">
-        <div><span className="mono">B01 · Grabaciones</span><h2>Directos grabados</h2></div>
-      </div>
-      <div className="grab-filtros">
-        <Chips etiqueta="Tipo de directo">
-          <Chip activo={tipo === "todas"} contador={todas.length} onClick={() => setTipo("todas")}>Todas</Chip>
-          <Chip activo={tipo === "semanal"} contador={todas.filter((d) => d.tipo === "semanal").length} onClick={() => setTipo("semanal")}>Semanales</Chip>
-          <Chip activo={tipo === "especial"} contador={todas.filter((d) => d.tipo === "especial").length} onClick={() => setTipo("especial")}>Especiales</Chip>
-        </Chips>
-        {/* «Módulo ▾» como un chip más (maqueta): un select con la forma de .chip */}
-        <select className="chip chip-modulo" value={modulo} onChange={(e) => setModulo(e.target.value)} aria-label="Filtrar por módulo" data-activo={modulo ? "" : undefined}>
-          <option value="">Módulo ▾</option>
-          {modulos.map((m) => <option key={m.codigo} value={m.codigo}>{m.codigo} · {m.titulo}</option>)}
-        </select>
-      </div>
-      {vista.length ? (
-        <div className="lista-grab">
-          {vista.map((d) => {
-            const z = enZona(d.inicio, zona);
-            return (
-              <article key={d.id} className="grab glass" style={{ "--c": color(d) } as CSSProperties}>
-                <i><Icon nombre="video" /></i>
-                <div>
-                  <strong>{d.titulo}</strong>
-                  <small>{z.dia}{d.modulo ? ` · ${d.modulo.codigo}` : ""}{d.tipo === "especial" ? " · Especial" : ""}</small>
-                </div>
-                <span className="tipo gris" title="El reproductor llega con Bunny (Fase C)">Vídeo pronto</span>
-              </article>
-            );
-          })}
-        </div>
-      ) : <p className="vacio">Las grabaciones aparecen aquí después de cada sesión.</p>}
-    </section>
-  );
-}
-
 export function Calendario({ directos, config }: { directos: DirectoAlumno[]; config: ConfigDirectos }) {
   const ahora = useAhora();
   const zona = useZona();
@@ -243,8 +198,6 @@ export function Calendario({ directos, config }: { directos: DirectoAlumno[]; co
         </div>
         {vista === "mes" ? <Mes directos={directos} ahora={ahora} zona={zona} onElegir={setElegido} /> : <Lista directos={directos} ahora={ahora} zona={zona} onElegir={setElegido} />}
       </section>
-
-      <Grabaciones directos={directos.filter((d) => ventana(d.inicio, d.duracion_min, ahora.getTime()) === "terminado")} zona={zona} />
 
       {elegido && (
         <Modal abierto onCerrar={() => setElegido(null)} etiquetadoPor="detalle-titulo">

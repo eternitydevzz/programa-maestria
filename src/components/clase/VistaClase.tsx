@@ -1,7 +1,7 @@
 "use client";
-// Página de clase completa (§7.5 del plan, diseño de maquetas/clase.html). Cada bloque vacío no sale, ni en «Ir directo a».
-// Anchos: lectura fluida (máx. 820 px); lista al lado desde 1.440 px y desplegable por debajo; índice desde 1.680 px.
-// En móvil la clase va primero y la lista después.
+// Página de clase completa (§7.5 del plan; diseño de maquetas/clase-v2.html, Cristian 2 nov): vídeo y lista del módulo
+// lado a lado desde 1.100 px, el contenido en pestañas (una pestaña vacía no sale) y, en móvil, anterior y siguiente
+// abajo. En móvil la clase va primero y la lista después.
 import Link from "next/link";
 import { useEffect, useMemo, useOptimistic, useRef, useState, useTransition, type ReactNode } from "react";
 import { Icon } from "@/components/Icon";
@@ -9,8 +9,9 @@ import { Etiqueta } from "@/components/ui/Etiqueta";
 import { useSubirPlan } from "@/components/planes/PopupSubirPlan";
 import { guardarNota, marcarClase, marcarPaso } from "@/lib/acciones/progreso";
 import { BloquePrompt, BotonCopiar, copiarTexto } from "@/components/ui/BloquePrompt";
-import { IndiceFijo } from "@/components/ui/IndiceFijo";
-import { IrDirectoA } from "@/components/ui/IrDirectoA";
+import { ReproductorBunny } from "@/components/clase/ReproductorBunny";
+import { abrirEditorEn } from "@/components/clase/eventos";
+import type { Pestana as PestanaEditor } from "@/components/panel/contenido/EditorClase";
 import { Pasos } from "@/components/ui/Pasos";
 import { nivelesDiagrama, textoParaClaude, type ContenidoClase, type Diagrama } from "@/lib/clase/contenido";
 import type { ArchivoClase, ClaseLista, ModuloTarjeta, RecursoRel, SkillClase } from "@/lib/datos/programa";
@@ -34,6 +35,7 @@ type Props = {
   nota: string;
   vistaPrevia?: boolean;   // panel: se ve igual, pero marcar, los pasos y las notas no se guardan
   entregable?: ReactNode;  // formulario del entregable (Fase 4, de servidor: llega de la página; null en el Club y el equipo)
+  equipo?: boolean;        // editor y admin: todas las pestañas, aunque estén vacías, para rellenarlas (Cristian, 2 nov)
 };
 
 const tamano = (b: number) => (b < 1024 * 1024 ? `${Math.max(1, Math.round(b / 1024))} KB` : `${(b / 1024 / 1024).toFixed(1).replace(".", ",")} MB`);
@@ -125,6 +127,10 @@ function Transcripcion({ texto }: { texto: string }) {
   );
 }
 
+// Pestañas (maquetas/clase-v2.html, Cristian 2 nov): el contenido en pestañas en vez de 10 bloques seguidos. Una
+// pestaña sin nada no sale. Todas se pintan y solo se esconden: las notas y el entregable no pierden lo escrito.
+type Pestana = "resumen" | "prompts" | "archivos" | "tarea" | "leer" | "transcripcion" | "notas";
+
 export function VistaClase(p: Props) {
   const { abrir } = useSubirPlan();
   const c = p.contenido;
@@ -134,10 +140,10 @@ export function VistaClase(p: Props) {
   const [, empezar] = useTransition();
   const [aviso, setAviso] = useState("");
   const [copiado, setCopiado] = useState(false);
-  // La lista va abierta al lado desde 1.440 px; por debajo, plegada al entrar
+  // La lista va abierta al lado desde 1.100 px; por debajo, plegada al entrar
   const refLista = useRef<HTMLDetailsElement>(null);
   useEffect(() => {
-    const ajustar = () => { if (refLista.current && innerWidth >= 1440) refLista.current.open = true; };
+    const ajustar = () => { if (refLista.current && innerWidth >= 1100) refLista.current.open = true; };
     ajustar();
     addEventListener("resize", ajustar);
     return () => removeEventListener("resize", ajustar);
@@ -146,24 +152,32 @@ export function VistaClase(p: Props) {
   const delPlan = p.clases.filter((x) => !(p.club && x.soloCompleto));
   const indice = delPlan.findIndex((x) => x.id === p.actual.id);
   const siguiente = delPlan.slice(indice + 1).find((x) => !x.candado);
+  const anterior = delPlan.slice(0, Math.max(indice, 0)).reverse().find((x) => !x.candado);
   const hechas = delPlan.filter((x) => (x.id === p.actual.id ? hechaVista : x.hecha)).length;
   const pct = delPlan.length ? Math.round((hechas / delPlan.length) * 100) : 0;
+  const minutos = delPlan.reduce((n, x) => n + (x.duracion ?? 0), 0);
   const grupos = [...new Set(p.clases.map((x) => x.grupo))];
+  const enlace = (x: ClaseLista) => `/classroom/${p.modulo.slug}/${x.num}`;
 
-  // Bloques que existen (los vacíos no salen ni en «Ir directo a»)
-  const bloques = useMemo(() => [
-    c?.resumen && { id: "en-corto", etq: "En corto" },
-    c?.checklist.length && { id: "checklist", etq: "Checklist" },
-    c?.diagrama && { id: "diagrama", etq: "Diagrama" },
-    c?.prompts.length && { id: "prompts", etq: "Prompts" },
-    p.skills.length && { id: "skills", etq: "Skills" },
-    p.archivos.length && { id: "archivos", etq: "Archivos" },
-    (p.activo || c?.tu_tarea) && { id: "activo", etq: "Activo" },
-    RECURSOS_LISTOS && p.relacionados.length && { id: "relacionados", etq: "Sigue leyendo" },
-    c?.transcripcion && { id: "transcripcion", etq: "Transcripción" },
-    { id: "notas", etq: "Mis notas" },
-  ].filter(Boolean) as { id: string; etq: string }[], [c, p.skills.length, p.archivos.length, p.activo, p.relacionados.length]);
-  const num = (id: string) => String(bloques.findIndex((b) => b.id === id) + 1).padStart(2, "0");
+  const e = p.equipo;   // el equipo ve también las pestañas vacías
+  const pestanas = useMemo(() => [
+    (e || c?.resumen || c?.checklist.length || c?.diagrama) && { id: "resumen", etq: "Resumen", n: c?.checklist.length ? `${c.checklist.length} pasos` : "" },
+    (e || c?.prompts.length || p.skills.length) && { id: "prompts", etq: "Prompts", n: (c?.prompts.length ?? 0) + p.skills.length ? String((c?.prompts.length ?? 0) + p.skills.length) : "" },
+    (e || p.archivos.length) && { id: "archivos", etq: "Archivos", n: p.archivos.length ? String(p.archivos.length) : "" },
+    (e || p.activo || c?.tu_tarea) && { id: "tarea", etq: "Tu tarea", n: "" },
+    RECURSOS_LISTOS && (e || p.relacionados.length) && { id: "leer", etq: "Sigue leyendo", n: p.relacionados.length ? String(p.relacionados.length) : "" },
+    (e || c?.transcripcion) && { id: "transcripcion", etq: "Transcripción", n: "" },
+    { id: "notas", etq: "Mis notas", n: "" },
+  ].filter(Boolean) as { id: Pestana; etq: string; n: string }[], [e, c, p.skills.length, p.archivos.length, p.activo, p.relacionados.length]);
+  // El equipo: en cada pestaña, «Editar» (o «+ Añadir» si está vacía) abre el editor justo en esa parte (Cristian, 2 nov)
+  const editar = (en: PestanaEditor, estaVacia: boolean, que: string) => e ? (
+    <div className={`editar-pestana${estaVacia ? " vacia" : ""}`}>
+      {estaVacia && <p>Vacía: los alumnos no ven esta pestaña hasta que tenga algo.</p>}
+      <button type="button" className={estaVacia ? "btn" : "btn-sec peque"} onClick={() => abrirEditorEn(en)}>{estaVacia ? `+ Añadir ${que}` : `Editar ${que}`}</button>
+    </div>
+  ) : null;
+  const [pestana, setPestana] = useState<Pestana>(pestanas[0].id);
+  const ver = (id: Pestana) => pestana !== id;   // para hidden={ver("…")}
 
   const alternarHecha = () =>
     empezar(async () => {
@@ -199,27 +213,39 @@ export function VistaClase(p: Props) {
   const lista = (
     <details className="lista glass" ref={refLista}>
       <summary>
-        Contenido del módulo ({delPlan.length})<span className="pctm">{hechas} de {delPlan.length} · {pct}%</span>
+        {p.modulo.portada && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={p.modulo.portada} alt="" width={128} height={72} />
+        )}
+        <span className="lista-tit">
+          <b>{p.modulo.titulo}</b>
+          <small>{hechas} de {delPlan.length} clases{minutos ? ` · ${minutos >= 60 ? `${Math.floor(minutos / 60)} h ${minutos % 60}` : `${minutos} min`} en total` : ""}</small>
+        </span>
+        <span className="anillo" style={{ "--p": `${pct}%` } as React.CSSProperties} role="img" aria-label={`${pct}% del módulo`}>{pct}%</span>
         <span className="flecha"><Icon nombre="abajo" /></span>
       </summary>
       <div className="grupos">
         {grupos.map((g) => (
           <div key={g}>
-            <div className="g mono">{g}</div>
+            {g && <div className="g mono">{g}</div>}
             {p.clases.filter((x) => x.grupo === g).map((x) => {
               const ok = x.id === p.actual.id ? hechaVista : x.hecha;
               const contenido = (
                 <>
                   <span className="n">{ok ? <Icon nombre="check" /> : x.num}</span>
-                  <span>{x.titulo}</span>
+                  <span className="ep-t">{x.titulo}</span>
                   {x.borrador && <Etiqueta className="borrador">Borrador</Etiqueta>}
-                  {x.candado && <span className="cand" aria-label={x.candado.motivo === "plan" ? "Incluido en el programa completo" : "Todavía cerrada"}><Icon nombre="candado" /></span>}
+                  {x.candado ? (
+                    <span className="cand" aria-label={x.candado.motivo === "plan" ? "Incluido en el programa completo" : "Todavía cerrada"}><Icon nombre="candado" /></span>
+                  ) : (
+                    !!x.duracion && <small className="min">{x.duracion} min</small>
+                  )}
                 </>
               );
               const clase = `ep${ok ? " hecho" : ""}${x.id === p.actual.id ? " actual" : ""}${x.candado ? " bloq" : ""}`;
               if (x.candado?.motivo === "plan") return <button key={x.id} type="button" className={clase} onClick={() => abrir(`El episodio ${x.num}`)}>{contenido}</button>;
               if (x.candado) return <span key={x.id} className={clase}>{contenido}</span>;
-              return <Link key={x.id} href={`/classroom/${p.modulo.slug}/${x.num}`} className={clase} aria-current={x.id === p.actual.id ? "page" : undefined}>{contenido}</Link>;
+              return <Link key={x.id} href={enlace(x)} className={clase} aria-current={x.id === p.actual.id ? "page" : undefined}>{contenido}</Link>;
             })}
           </div>
         ))}
@@ -229,23 +255,31 @@ export function VistaClase(p: Props) {
 
   return (
     <div className="zona">
-      <IndiceFijo atajos={bloques} />
-
       <div className="lectura">
-        <div className="video">
-          {p.modulo.portada && (
+        {c?.bunny_video_id ? (
+          <ReproductorBunny
+            key={p.actual.id}
+            claseId={p.actual.id}
+            titulo={p.actual.titulo}
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={p.modulo.portada} alt="" />
-          )}
-          <span className="play"><Icon nombre={p.actual.tipo === "recurso" ? "descarga" : "play"} /></span>
-          <div className="pie">
-            <span>{p.actual.tipo === "recurso" ? "Recurso" : "Clase grabada"}{p.duracion ? ` · ${p.duracion} min` : ""}</span>
-            <span>{c?.bunny_video_id ? "Bunny Stream" : p.actual.tipo === "recurso" ? "Archivo pendiente de subir" : "Vídeo pendiente de subir"}</span>
+            portada={p.modulo.portada ? <img src={p.modulo.portada} alt="" /> : null}
+            pie={<div className="pie"><span>Clase grabada{p.duracion ? ` · ${p.duracion} min` : ""}</span><span>Cargando el vídeo…</span></div>}
+          />
+        ) : (
+          <div className="video">
+            {p.modulo.portada && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={p.modulo.portada} alt="" />
+            )}
+            <span className="play"><Icon nombre={p.actual.tipo === "recurso" ? "descarga" : "play"} /></span>
+            <div className="pie">
+              <span>{p.actual.tipo === "recurso" ? "Recurso" : "Clase grabada"}{p.duracion ? ` · ${p.duracion} min` : ""}</span>
+              <span>{p.actual.tipo === "recurso" ? "Archivo pendiente de subir" : "Vídeo pendiente de subir"}</span>
+            </div>
           </div>
-        </div>
+        )}
 
         {p.actual.borrador && <Etiqueta className="borrador">Borrador · solo lo ve el equipo</Etiqueta>}
-        <h1 className="clase-titulo">{p.actual.titulo}</h1>
 
         <div className="acciones glass">
           <button type="button" className={`btn-sec marcar${hechaVista ? " hecha" : ""}`} onClick={alternarHecha} aria-pressed={hechaVista}>
@@ -253,130 +287,112 @@ export function VistaClase(p: Props) {
           </button>
           <button type="button" className="btn-sec" onClick={copiarClaude}><Icon nombre={copiado ? "check" : "copiar"} /> {copiado ? "Copiado" : "Copiar para Claude"}</button>
           <span className="sp" />
-          {siguiente && <Link href={`/classroom/${p.modulo.slug}/${siguiente.num}`} className="btn">Siguiente clase <Icon nombre="derecha" /></Link>}
+          <div className="nav-clase">
+            {anterior && <Link href={enlace(anterior)} className="btn-sec"><Icon nombre="izquierda" /> Anterior</Link>}
+            {siguiente && <Link href={enlace(siguiente)} className="btn">Siguiente clase <Icon nombre="derecha" /></Link>}
+          </div>
         </div>
         {aviso && <p className="login-error" role="alert">{aviso}</p>}
 
-        {c?.resumen && (
-          <section className="bloque glass" id="en-corto">
-            <span className="mono">{num("en-corto")} · En corto</span>
-            <p className="resumen">{c.resumen}</p>
-            {bloques.length > 2 && <IrDirectoA atajos={bloques.filter((b) => b.id !== "en-corto")} />}
-          </section>
-        )}
+        <div className="pestanas glass" role="tablist" aria-label="Contenido de la clase">
+          {pestanas.map((t) => (
+            <button key={t.id} type="button" role="tab" id={`pest-${t.id}`} aria-controls={`panel-${t.id}`} aria-selected={pestana === t.id} onClick={() => setPestana(t.id)}>
+              {t.etq}{t.n && <span>{t.n}</span>}
+            </button>
+          ))}
+        </div>
 
-        {!!c?.checklist.length && (
-          <section className="bloque glass" id="checklist">
-            <span className="mono">{num("checklist")} · Checklist</span>
-            <h2>Pasos de esta clase</h2>
-            <Pasos pasos={c.checklist} hechos={pasos} onAlternar={alternarPaso} />
-          </section>
-        )}
+        <section className="bloque glass" role="tabpanel" id="panel-resumen" aria-labelledby="pest-resumen" hidden={ver("resumen")}>
+          {c?.resumen && (<><span className="mono">En corto</span><p className="resumen">{c.resumen}</p></>)}
+          {!!c?.checklist.length && (<><h2>Pasos de esta clase</h2><Pasos pasos={c.checklist} hechos={pasos} onAlternar={alternarPaso} /></>)}
+          {c?.diagrama && (<><h2>Cómo encaja</h2><DiagramaClase d={c.diagrama} /></>)}
+          {editar("resumen", !c?.resumen && !c?.checklist.length && !c?.diagrama, "resumen")}
+        </section>
 
-        {c?.diagrama && (
-          <section className="bloque glass" id="diagrama">
-            <span className="mono">{num("diagrama")} · Diagrama</span>
-            <h2>Cómo encaja</h2>
-            <DiagramaClase d={c.diagrama} />
-          </section>
-        )}
-
-        {!!c?.prompts.length && (
-          <section className="bloque glass" id="prompts">
-            <span className="mono">{num("prompts")} · Prompts</span>
-            <h2>{c.prompts.length === 1 ? "Prompt de la clase" : "Prompts de la clase"}</h2>
-            {c.prompts.map((pr, i) => <BloquePrompt key={i} titulo={pr.titulo} texto={pr.texto} />)}
-          </section>
-        )}
-
-        {!!p.skills.length && (
-          <section className="bloque glass" id="skills">
-            <span className="mono">{num("skills")} · Skills</span>
-            <h2>Skills para Claude</h2>
-            {p.skills.map((s) => (
-              <BloquePrompt
-                key={s.id}
-                titulo={s.nombre}
-                acciones={
-                  <>
-                    {s.texto_pegar && <BotonCopiar texto={s.texto_pegar} etiqueta="Copiar texto" />}
-                    {s.skill_md && (
-                      <a className="btn-sec peque" download="SKILL.md" href={`data:text/markdown;charset=utf-8,${encodeURIComponent(s.skill_md)}`}>
-                        <Icon nombre="descarga" /> Descargar SKILL.md
-                      </a>
-                    )}
-                  </>
-                }
-              >
-                {s.descripcion && <p className="skill-desc">{s.descripcion}</p>}
-                {s.skill_md && <p className="skill-desc">Cómo instalarla: guarda el archivo en <code>~/.claude/skills/{s.nombre.toLowerCase().replace(/[^a-z0-9]+/g, "-")}/SKILL.md</code> y abre Claude Code.</p>}
-              </BloquePrompt>
-            ))}
-          </section>
-        )}
-
-        {!!p.archivos.length && (
-          <section className="bloque glass" id="archivos">
-            <span className="mono">{num("archivos")} · Archivos</span>
-            <h2>Para descargar</h2>
-            <div className="archivos">
-              {p.archivos.map((a) => (
-                <div key={a.id} className="archivo">
-                  <Icon nombre="descarga" />
-                  <div>{a.nombre}<br /><small>{a.tipo} · {tamano(a.tamano)}</small></div>
-                  <a className="btn-sec peque" href={`/api/archivos/${a.id}`}>Descargar</a>
-                </div>
+        <section className="bloque glass" role="tabpanel" id="panel-prompts" aria-labelledby="pest-prompts" hidden={ver("prompts")}>
+          {!!c?.prompts.length && (<><span className="mono">Prompts</span><h2>{c.prompts.length === 1 ? "Prompt de la clase" : "Prompts de la clase"}</h2>{c.prompts.map((pr, i) => <BloquePrompt key={i} titulo={pr.titulo} texto={pr.texto} />)}</>)}
+          {!!p.skills.length && (
+            <>
+              <h2>Skills para Claude</h2>
+              {p.skills.map((s) => (
+                <BloquePrompt
+                  key={s.id}
+                  titulo={s.nombre}
+                  acciones={
+                    <>
+                      {s.texto_pegar && <BotonCopiar texto={s.texto_pegar} etiqueta="Copiar texto" />}
+                      {s.skill_md && (
+                        <a className="btn-sec peque" download="SKILL.md" href={`data:text/markdown;charset=utf-8,${encodeURIComponent(s.skill_md)}`}>
+                          <Icon nombre="descarga" /> Descargar SKILL.md
+                        </a>
+                      )}
+                    </>
+                  }
+                >
+                  {s.descripcion && <p className="skill-desc">{s.descripcion}</p>}
+                  {s.skill_md && <p className="skill-desc">Cómo instalarla: guarda el archivo en <code>~/.claude/skills/{s.nombre.toLowerCase().replace(/[^a-z0-9]+/g, "-")}/SKILL.md</code> y abre Claude Code.</p>}
+                </BloquePrompt>
               ))}
-            </div>
-          </section>
-        )}
+            </>
+          )}
+          {editar("prompts", !c?.prompts.length && !p.skills.length, "prompts")}
+        </section>
 
-        {(p.activo || c?.tu_tarea) && (
-          <section className="bloque glass" id="activo">
-            <span className="mono">{num("activo")} · Activo que te llevas</span>
-            {p.activo && (
-              <div className="activo-card">
-                <i><Icon nombre="estrella" /></i>
-                <div><span className="mono">Activo</span><strong>{p.activo}</strong></div>
+        <section className="bloque glass" role="tabpanel" id="panel-archivos" aria-labelledby="pest-archivos" hidden={ver("archivos")}>
+          <span className="mono">Archivos</span>
+          {editar("archivos", !p.archivos.length, "archivos")}
+          <div className="archivos">
+            {p.archivos.map((a) => (
+              <div key={a.id} className="archivo">
+                <Icon nombre="descarga" />
+                <div>{a.nombre}<br /><small>{a.tipo} · {tamano(a.tamano)}</small></div>
+                <a className="btn-sec peque" href={`/api/archivos/${a.id}`}>Descargar</a>
               </div>
-            )}
-            {c?.tu_tarea && (
-              <div className="tarea"><span className="mono">Tu tarea</span><p>{c.tu_tarea}</p></div>
-            )}
-            {/* Rúbrica y entregable: solo programa completo (en el Club sale «Tu tarea» sin ellos, decisión 12) */}
-            {!p.club && !!c?.rubrica.length && (
-              <div className="rubrica"><span className="mono">Lo que miramos al revisar</span><ul>{c.rubrica.map((r, i) => <li key={i}>{r}</li>)}</ul></div>
-            )}
-            {p.entregable}
-          </section>
-        )}
+            ))}
+          </div>
+        </section>
 
-        {RECURSOS_LISTOS && !!p.relacionados.length && (
-          <section className="bloque glass" id="relacionados">
-            <span className="mono">{num("relacionados")} · Recursos relacionados</span>
-            <h2>Sigue leyendo</h2>
-            <div className="relacionados">
-              {p.relacionados.map((r) => (
-                <Link key={r.slug} href={`/recursos/${r.slug}`} className="rel glass"><span className="tipo">{r.tipo}</span><h3>{r.titulo}</h3></Link>
-              ))}
+        <section className="bloque glass" role="tabpanel" id="panel-tarea" aria-labelledby="pest-tarea" hidden={ver("tarea")}>
+          <span className="mono">Activo que te llevas</span>
+          {editar("rubrica", !p.activo && !c?.tu_tarea, "la tarea")}
+          {p.activo && (
+            <div className="activo-card">
+              <i><Icon nombre="estrella" /></i>
+              <div><span className="mono">Activo</span><strong>{p.activo}</strong></div>
             </div>
-          </section>
-        )}
+          )}
+          {c?.tu_tarea && <div className="tarea"><span className="mono">Tu tarea</span><p>{c.tu_tarea}</p></div>}
+          {/* Rúbrica y entregable: solo programa completo (en el Club sale «Tu tarea» sin ellos, decisión 12) */}
+          {!p.club && !!c?.rubrica.length && (
+            <div className="rubrica"><span className="mono">Lo que miramos al revisar</span><ul>{c.rubrica.map((r, i) => <li key={i}>{r}</li>)}</ul></div>
+          )}
+          {p.entregable}
+        </section>
 
-        {c?.transcripcion && (
-          <section className="bloque glass" id="transcripcion">
-            <span className="mono">{num("transcripcion")} · Transcripción</span>
-            <Transcripcion texto={c.transcripcion} />
-          </section>
-        )}
+        <section className="bloque glass" role="tabpanel" id="panel-leer" aria-labelledby="pest-leer" hidden={ver("leer")}>
+          <span className="mono">Recursos relacionados</span>
+          <h2>Sigue leyendo</h2>
+          {editar("relacionados", !p.relacionados.length, "recursos")}
+          <div className="relacionados">
+            {p.relacionados.map((r) => (
+              <Link key={r.slug} href={`/recursos/${r.slug}`} className="rel glass"><span className="tipo">{r.tipo}</span><h3>{r.titulo}</h3></Link>
+            ))}
+          </div>
+        </section>
 
-        <section className="bloque glass" id="notas">
-          <span className="mono">{num("notas")} · Mis notas</span>
+        <section className="bloque glass" role="tabpanel" id="panel-transcripcion" aria-labelledby="pest-transcripcion" hidden={ver("transcripcion")}>
+          <span className="mono">Transcripción</span>
+          {c?.transcripcion && <Transcripcion texto={c.transcripcion} />}
+          {editar("transcripcion", !c?.transcripcion, "la transcripción")}
+        </section>
+
+        <section className="bloque glass" role="tabpanel" id="panel-notas" aria-labelledby="pest-notas" hidden={ver("notas")}>
+          <span className="mono">Mis notas</span>
           <Notas claseId={p.actual.id} inicial={p.nota} vistaPrevia={p.vistaPrevia} />
         </section>
 
         {siguiente && (
-          <Link href={`/classroom/${p.modulo.slug}/${siguiente.num}`} className="siguiente">
+          <Link href={enlace(siguiente)} className="siguiente">
             <div><span className="mono">Siguiente</span><h3>{siguiente.titulo}</h3></div>
             <b aria-hidden="true">→</b>
           </Link>
@@ -384,6 +400,14 @@ export function VistaClase(p: Props) {
       </div>
 
       {lista}
+
+      {/* Móvil: anterior y siguiente siempre a mano, abajo */}
+      {(anterior || siguiente) && (
+        <div className="barra-movil">
+          {anterior ? <Link href={enlace(anterior)} className="btn-sec"><Icon nombre="izquierda" /> Anterior</Link> : <span />}
+          {siguiente && <Link href={enlace(siguiente)} className="btn">Siguiente <Icon nombre="derecha" /></Link>}
+        </div>
+      )}
     </div>
   );
 }

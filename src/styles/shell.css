@@ -29,7 +29,7 @@
 .avance strong small { font-size: 13px; color: var(--muted); font-weight: 500; }
 .avance p { font-size: 12px; color: var(--muted); }
 
-.contenido { position: relative; padding-left: 224px; min-height: 100vh; transition: padding .2s; }
+.contenido { position: relative; padding-left: 224px; min-height: 100vh; transition: padding .2s; display: flow-root; }  /* flow-root: el margen de la cabecera no se escapa hacia arriba (dejaba una franja clara de 12 px) */
 .cab {
   position: sticky; top: 12px; z-index: 30; max-width: 1200px; margin: 12px auto 0; padding: 8px 10px 8px 16px;
   display: flex; align-items: center; gap: 10px; border-radius: 999px;
@@ -114,3 +114,32 @@ button.m-item { border: 0; background: none; width: 100%; font: inherit; font-si
 .cab .der { flex: none; }
 /* En móvil la cabecera de la maqueta no lleva título: no cabe junto a los iconos y salía cortado («Inici…») */
 @media (max-width: 480px) { .cab h1 { display: none; } }
+
+/* Menú en tarjeta de cristal flotante, como dashboard.eternity.llc (Cristian, 2 nov; maquetas/marca-v2.css). Solo en
+   escritorio: por debajo de 1.024 px sigue siendo el cajón. El botón de plegar va dentro (fuera tapaba el logo). */
+@media (min-width: 1024px) {
+  .menu { top: 12px; bottom: 12px; left: 12px; border: 1px solid var(--line); border-radius: 24px; background: var(--menu-flota);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), 0 20px 50px -24px rgba(10, 40, 90, .35); }
+  [data-tema="oscuro"] .menu { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 20px 50px -24px rgba(0, 0, 0, .6); }
+  .contenido { padding-left: 248px; }
+  .plegado .contenido { padding-left: 96px; }
+  .menu .marca { padding-right: 34px; }
+  .plegar { top: 18px; right: 10px; }
+  .plegado .plegar { position: static; margin: -6px auto 0; }
+  .plegado .menu .marca { padding-right: 6px; justify-content: center; }
+}
+
+/* Cabecera de arriba más de cristal en claro (Cristian, 2 nov): más transparente, más desenfoque y borde de luz */
+:root:not([data-tema="oscuro"]) .cab.glass { background: linear-gradient(135deg, rgba(255, 255, 255, .42), rgba(255, 255, 255, .14)); border: 1px solid rgba(255, 255, 255, .6);
+  backdrop-filter: blur(26px) saturate(180%); -webkit-backdrop-filter: blur(26px) saturate(180%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .85), inset 0 -1px 0 rgba(255, 255, 255, .18), 0 18px 40px -20px rgba(10, 40, 110, .45); }
+:root:not([data-tema="oscuro"]) .cab .buscar, :root:not([data-tema="oscuro"]) .cab .redondo, :root:not([data-tema="oscuro"]) .cab .salir { background: rgba(255, 255, 255, .38); border-color: rgba(255, 255, 255, .65); }
+
+/* Engranaje de las secciones del menú, solo el admin (Cristian, 2 nov) */
+.m-fila { display: flex; align-items: flex-start; gap: 4px; }
+.m-fila > .m-item, .m-fila > .m-desp { flex: 1; min-width: 0; }
+.m-estado { flex: none; align-self: center; font: 600 10.5px var(--mono); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); padding: 2px 6px; border-radius: 999px; border: 1px solid var(--line); }
+.m-engranaje { flex: none; width: 28px; height: 28px; margin-top: 5px; display: grid; place-items: center; border-radius: 9px; border: 1px solid transparent; background: none; color: var(--muted); cursor: pointer; }
+.m-engranaje svg { width: 15px; height: 15px; }
+.m-engranaje:hover { color: var(--sky); border-color: var(--line); background: var(--glass-2); }
+.plegado .m-estado, .plegado .m-engranaje { display: none; }

@@ -7,23 +7,28 @@ import { Icon, type NombreIcono } from "@/components/Icon";
 import { Buscador } from "@/components/buscar/Buscador";
 import { Campanita } from "@/components/notificaciones/Campanita";
 import { ProveedorSubirPlan, useSubirPlan } from "@/components/planes/PopupSubirPlan";
+import { ProveedorReproductor } from "@/components/video/ReproductorGlobal";
+import { EngranajeSeccion, etiquetaSeccion } from "@/components/EngranajeSeccion";
 import { salir } from "@/lib/acciones/acceso";
+import type { Plan } from "@/lib/dal";
+import { accesoA, porDefecto, type Acceso, type AjustesSecciones, type Seccion } from "@/lib/secciones/secciones";
 
-// soloCompleto: en el Club sale con candado y abre el popup de subir de plan (§7.17)
-type Item = { href: string; label: string; icono: NombreIcono; vivo?: boolean; soloCompleto?: boolean };
+// seccion: la decide el engranaje del admin (ajustes.secciones): oculta, o para el Club, el completo o los dos. Si el
+// Club no la tiene y el completo sí, le sale con candado y abre el popup de subir de plan (§7.17). Inicio, siempre.
+type Item = { href: string; label: string; icono: NombreIcono; vivo?: boolean; seccion?: Seccion };
 
 const PRINCIPAL: Item[] = [
   { href: "/inicio", label: "Inicio", icono: "inicio" },
-  { href: "/classroom", label: "Classroom", icono: "classroom" },
-  { href: "/comunidad", label: "Comunidad", icono: "comunidad" },
-  { href: "/ranking", label: "Ranking", icono: "trofeo" },
-  { href: "/calendario", label: "Calendario", icono: "calendario", vivo: true, soloCompleto: true },
-  { href: "/sistemas", label: "Sistemas", icono: "sistemas", soloCompleto: true },
-  { href: "/notas", label: "Mis notas", icono: "libro" },
+  { href: "/classroom", label: "Classroom", icono: "classroom", seccion: "classroom" },
+  { href: "/comunidad", label: "Comunidad", icono: "comunidad", seccion: "comunidad" },
+  { href: "/ranking", label: "Ranking", icono: "trofeo", seccion: "ranking" },
+  { href: "/calendario", label: "Calendario", icono: "calendario", vivo: true, seccion: "calendario" },
+  { href: "/sistemas", label: "Sistemas", icono: "sistemas", seccion: "sistemas" },
+  { href: "/notas", label: "Mis notas", icono: "libro", seccion: "notas" },
 ];
 const HERRAMIENTAS: Item[] = [
-  { href: "/maestro", label: "Maestro", icono: "maestro" },
-  { href: "/simulador", label: "Simulador de ventas", icono: "herramienta", soloCompleto: true },
+  { href: "/maestro", label: "Maestro", icono: "maestro", seccion: "maestro" },
+  { href: "/simulador", label: "Simulador de ventas", icono: "herramienta", seccion: "simulador" },
 ];
 // Menú propio del Panel (§8, maqueta marca.js): solo las secciones que ya existen, cada una para sus roles
 type Rol = "alumno" | "editor" | "revisor" | "admin";
@@ -64,21 +69,36 @@ function cambiarTema() {
 
 function MenuItem({ item, activo, club, onClick }: { item: Item; activo: boolean; club: boolean; onClick: () => void }) {
   const { abrir } = useSubirPlan();
-  if (club && item.soloCompleto) {
-    return (
-      <button type="button" className="m-item" onClick={() => { onClick(); abrir(item.label); }}>
-        <Icon nombre={item.icono} />
-        <span>{item.label}</span>
-        <span className="cand" aria-label="Incluido en el programa completo"><Icon nombre="candado" /></span>
-      </button>
-    );
-  }
-  return (
+  const vista = useSyncExternalStore(suscribirVista, () => vistaActual, () => null);
+  const acceso = accesoDe(item, vista, club);
+  if (acceso === "no_existe") return null;
+  const enlace = acceso === "candado" ? (
+    <button type="button" className="m-item" onClick={() => { onClick(); abrir(item.label); }}>
+      <Icon nombre={item.icono} />
+      <span>{item.label}</span>
+      <span className="cand" aria-label="Incluido en el programa completo"><Icon nombre="candado" /></span>
+    </button>
+  ) : (
     <Link href={item.href} className={`m-item${activo ? " activo" : ""}`} onClick={onClick} title={item.label}>
       <Icon nombre={item.icono} />
       <span>{item.label}</span>
       {item.vivo && <i className="vivo" aria-label="Sesiones en directo" />}
     </Link>
+  );
+  return <ConEngranaje item={item} vista={vista}>{enlace}</ConEngranaje>;
+}
+
+// El admin ve, al lado de cada sección, su engranaje y cómo está si no es lo normal («Oculta», «Solo Club»…)
+function ConEngranaje({ item, vista, children }: { item: Pick<Item, "label" | "seccion">; vista: Vista | null; children: ReactNode }) {
+  if (!item.seccion || !vista?.admin) return children;
+  const ajuste = vista.ajustes[item.seccion];
+  const etiqueta = etiquetaSeccion(ajuste);
+  return (
+    <div className="m-fila">
+      {children}
+      {etiqueta && <span className="m-estado">{etiqueta}</span>}
+      <EngranajeSeccion seccion={item.seccion} nombre={item.label} ajuste={ajuste} />
+    </div>
   );
 }
 
@@ -95,9 +115,22 @@ const SECCIONES_BIBLIOTECA: [string, string, number][] = [
   ["skills", "Skills y plugins", 66], ["mcp", "MCP", 19], ["herramientas", "Herramientas", 66], ["posts", "De mis posts", 20], ["repos", "Mapa de repos", 64],
 ];
 // La ruta llega de NavegacionActiva (dentro de Suspense): aquí no se lee la URL, porque el menú de carga va fuera
-function MenuBiblioteca({ onNavegar, ruta }: { onNavegar: () => void; ruta?: string }) {
+function MenuBiblioteca({ onNavegar, ruta, club }: { onNavegar: () => void; ruta?: string; club: boolean }) {
+  const { abrir } = useSubirPlan();
+  const vista = useSyncExternalStore(suscribirVista, () => vistaActual, () => null);
+  const item = { label: "Biblioteca", seccion: "biblioteca" as const };
+  const acceso = accesoDe(item, vista, club);
   const dentro = !!ruta && (ruta.startsWith("/biblioteca") || ruta.startsWith("/recursos"));
+  if (acceso === "no_existe") return null;
+  if (acceso === "candado") return (
+    <button type="button" className="m-item" onClick={() => { onNavegar(); abrir("Biblioteca"); }}>
+      <Icon nombre="libro" />
+      <span>Biblioteca</span>
+      <span className="cand" aria-label="Incluido en el programa completo"><Icon nombre="candado" /></span>
+    </button>
+  );
   return (
+    <ConEngranaje item={item} vista={vista}>
     <details className="m-desp" open={dentro || undefined}>
       <summary className={`m-item${dentro ? " activo" : ""}`}>
         <Icon nombre="libro" />
@@ -110,6 +143,7 @@ function MenuBiblioteca({ onNavegar, ruta }: { onNavegar: () => void; ruta?: str
         ))}
       </div>
     </details>
+    </ConEngranaje>
   );
 }
 
@@ -131,7 +165,7 @@ function Navegacion({ onNavegar, activa, club, rol, enPanel, ruta }: { onNavegar
       {PRINCIPAL.map((item) => (
         <MenuItem key={item.href} item={item} activo={activa === item.href} club={club} onClick={onNavegar} />
       ))}
-      <MenuBiblioteca onNavegar={onNavegar} ruta={ruta} />
+      <MenuBiblioteca onNavegar={onNavegar} ruta={ruta} club={club} />
       <div className="m-etq">Herramientas IA</div>
       {HERRAMIENTAS.map((item) => (
         <MenuItem key={item.href} item={item} activo={activa === item.href} club={club} onClick={onNavegar} />
@@ -161,7 +195,9 @@ function TituloPagina() {
 
 function BotonMaestro() {
   const { ruta } = useActual();
-  if (ruta.startsWith("/maestro")) return null;
+  const club = useSyncExternalStore(suscribirPlan, () => clubActual, () => false);
+  const vista = useSyncExternalStore(suscribirVista, () => vistaActual, () => null);
+  if (ruta.startsWith("/maestro") || accesoDe({ seccion: "maestro" }, vista, club) !== "ve") return null;
   return (
     <Link href="/maestro" className="flota-maestro">
       <Icon nombre="maestro" />
@@ -214,6 +250,28 @@ export function FijarRol({ rol }: { rol: Rol }) {
   }, [rol]);
   return null;
 }
+// Los ajustes de las secciones y quién mira (plan, equipo, admin), fijados igual desde el servidor
+type Vista = { ajustes: AjustesSecciones; plan: Plan | null; equipo: boolean; admin: boolean };
+let vistaActual: Vista | null = null;
+const avisosVista = new Set<() => void>();
+const suscribirVista = (aviso: () => void) => {
+  avisosVista.add(aviso);
+  return () => avisosVista.delete(aviso);
+};
+export function FijarSecciones({ ajustes, plan, equipo, admin }: Vista) {
+  useEffect(() => {
+    vistaActual = { ajustes, plan, equipo, admin };
+    avisosVista.forEach((a) => a());
+  }, [ajustes, plan, equipo, admin]);
+  return null;
+}
+// Hasta que llega del servidor: lo de siempre (el Club ya sabe que es Club por FijarPlan)
+function accesoDe(item: { seccion?: Seccion }, vista: Vista | null, club: boolean): Acceso {
+  if (!item.seccion) return "ve";
+  if (!vista) return club ? accesoA(porDefecto(item.seccion), "membresia", false) : "ve";
+  return accesoA(vista.ajustes[item.seccion], vista.plan, vista.equipo);
+}
+
 export function FijarPlan({ club }: { club: boolean }) {
   useEffect(() => {
     clubActual = club;
@@ -225,9 +283,11 @@ export function FijarPlan({ club }: { club: boolean }) {
 export function Shell({ children, avance, usuario }: { children: ReactNode; avance: ReactNode; usuario: ReactNode }) {
   return (
     <ProveedorSubirPlan>
-      <Marco avance={avance} usuario={usuario}>
-        {children}
-      </Marco>
+      <ProveedorReproductor>
+        <Marco avance={avance} usuario={usuario}>
+          {children}
+        </Marco>
+      </ProveedorReproductor>
     </ProveedorSubirPlan>
   );
 }

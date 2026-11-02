@@ -1,18 +1,20 @@
-// Enlace de los emails 1 (crear contraseña) y 2 (recuperar): verifica el token_hash, deja la sesión en cookies
-// HttpOnly y lleva a /crear-clave. inviteUserByEmail no admite PKCE (comprobado en auth-js), por eso se usa token_hash.
+// Enlace de los emails 1 (crear contraseña), 2 (recuperar) y cambiar email: verifica el token_hash, deja la sesión en
+// cookies HttpOnly y lleva a /crear-clave (o al perfil, si cambió el email). inviteUserByEmail no admite PKCE (comprobado en auth-js), por eso se usa token_hash.
 import { NextResponse, type NextRequest } from "next/server";
 import { clienteServidor } from "@/lib/supabase/servidor";
 
-const TIPOS = new Set(["invite", "recovery"]);
+// Adónde va cada enlace: crear la contraseña (1 y 2) o el perfil con el email ya cambiado (cambiar email, 1 nov)
+const DESTINO: Record<string, string> = { invite: "/crear-clave", recovery: "/crear-clave", email_change: "/perfil?email=cambiado#email" };
 
 export async function GET(request: NextRequest) {
   const url = request.nextUrl;
   const tokenHash = url.searchParams.get("token_hash");
   const tipo = url.searchParams.get("type");
-  if (tokenHash && tipo && TIPOS.has(tipo)) {
+  if (tokenHash && tipo && Object.hasOwn(DESTINO, tipo)) {
     const supabase = await clienteServidor();
-    const { error } = await supabase.auth.verifyOtp({ type: tipo as "invite" | "recovery", token_hash: tokenHash });
-    if (!error) return NextResponse.redirect(new URL("/crear-clave", request.url));
+    const { error } = await supabase.auth.verifyOtp({ type: tipo as "invite" | "recovery" | "email_change", token_hash: tokenHash });
+    if (!error) return NextResponse.redirect(new URL(DESTINO[tipo], request.url));
   }
-  return NextResponse.redirect(new URL("/recuperar?enlace=caducado", request.url));
+  const caducado = tipo === "email_change" ? "/perfil?email=caducado#email" : "/recuperar?enlace=caducado";
+  return NextResponse.redirect(new URL(caducado, request.url));
 }

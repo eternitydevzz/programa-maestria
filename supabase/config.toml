@@ -211,7 +211,7 @@ web3 = 30
 enable_signup = true
 # If enabled, a user will be required to confirm any email change on both the old, and new email
 # addresses. If disabled, only the new email is required to confirm.
-double_confirm_changes = true
+double_confirm_changes = false   # cambiar el email: solo se confirma en el nuevo (Cristian, 1 nov; el viejo puede rebotar)
 # If enabled, users need to confirm their email address before signing in.
 enable_confirmations = false
 # If enabled, users will need to reauthenticate or have logged in recently to change their password.
@@ -241,6 +241,11 @@ content_path = "./supabase/templates/invitacion.html"
 [auth.email.template.recovery]
 subject = "Crea una contraseña nueva para Código Maestria"
 content_path = "./supabase/templates/recuperar.html"
+
+# Cambiar el email desde el perfil (1 nov): enlace al email nuevo. En el proyecto real, por la API de gestión.
+[auth.email.template.email_change]
+subject = "Confirma tu email nuevo en Código Maestria"
+content_path = "./supabase/templates/cambiar-email.html"
 
 # Uncomment to customize notification email template
 # [auth.email.notification.password_changed]

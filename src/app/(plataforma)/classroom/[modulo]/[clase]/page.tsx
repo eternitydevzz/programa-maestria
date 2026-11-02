@@ -1,41 +1,76 @@
 import type { Metadata } from "next";
+import { CANDADOS, SoloCompleto } from "@/components/planes/SoloCompleto";
+import { accesoSeccion } from "@/lib/datos/secciones";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { CabeceraClase, ClaseCerrada } from "@/components/clase/PartesClase";
+import { AdminClase, type EntregableClase } from "@/components/clase/AdminClase";
 import { VistaClase } from "@/components/clase/VistaClase";
 import { Entregable } from "@/components/entregables/Entregable";
 import { exigirSesion } from "@/lib/dal";
-import { leerClaseCompleta, leerModulo, vistaDe } from "@/lib/datos/programa";
+import { idDeClase, leerClaseCompleta, leerModulo, vistaDe } from "@/lib/datos/programa";
+
+import { leerArbol } from "@/lib/datos/contenido";
+import { clienteServidor } from "@/lib/supabase/servidor";
 
 type Params = Promise<{ modulo: string; clase: string }>;
+
+// Editor y admin editan desde la propia clase (Cristian, 2 nov): el árbol de su módulo para el editor del panel y, al
+// admin (RLS: revisor y admin leen), los entregables que han enviado los alumnos en esta clase.
+async function datosEquipo(moduloId: string, claseId: string, admin: boolean) {
+  const [arbol, entregables] = await Promise.all([
+    leerArbol().then((a) => a.filter((x) => x.id === moduloId)),
+    admin ? leerEntregables(claseId) : Promise.resolve(null),
+  ]);
+  return { arbol, entregables };
+}
+
+async function leerEntregables(claseId: string): Promise<EntregableClase[]> {
+  const supabase = await clienteServidor();
+  const { data } = await supabase.from("entregables").select("id, alumno_id, estado, creado_en").eq("clase_id", claseId).order("creado_en", { ascending: false }).limit(200);
+  const filas = data ?? [];
+  const ids = [...new Set(filas.map((e) => e.alumno_id as string))];
+  const { data: perfiles } = ids.length ? await supabase.from("perfiles").select("id, nombre").in("id", ids) : { data: [] };
+  const nombre = new Map((perfiles ?? []).map((p) => [p.id as string, p.nombre as string]));
+  return filas.map((e) => ({ id: e.id as string, alumno: nombre.get(e.alumno_id as string) ?? "Alumno", estado: e.estado as string, fecha: e.creado_en as string }));
+}
 
 export const metadata: Metadata = { title: "Clase" };
 
 async function Contenido({ params }: { params: Params }) {
   const { modulo, clase } = await params;
   const yo = await exigirSesion(`/classroom/${modulo}/${clase}`);
-  const datos = await leerModulo(yo, modulo);
+  if ((await accesoSeccion(yo, "classroom")) === "candado") return <SoloCompleto {...CANDADOS.classroom} />;
+  // El contenido se pide a la vez que el módulo (no después): si la clase está cerrada, RLS no lo da y aquí se descarta
+  const contenido = idDeClase(yo, modulo, clase).then((id) => (id ? leerClaseCompleta(yo, id) : null));
+  contenido.catch(() => undefined); // si la clase está cerrada o no existe no se espera: que su fallo no quede sin atender
+  const [datos, v] = await Promise.all([leerModulo(yo, modulo), vistaDe(yo)]);
   if (!datos) notFound();
   const actual = datos.clases.find((c) => c.num === clase);
   if (!actual) notFound();
   const m = datos.modulo;
 
-  const cabecera = <CabeceraClase m={m} num={actual.num} total={datos.clases.length} />;
+  const cabecera = (extra?: { duracion: number | null; activo: string | null }) => (
+    <CabeceraClase m={m} num={actual.num} total={datos.clases.length} titulo={actual.titulo} grupo={actual.grupo} {...extra} />
+  );
 
-  // El contenido protegido no se pide si la clase está cerrada (y RLS tampoco lo daría)
+  // Clase cerrada: su contenido no se enseña (y RLS tampoco lo da)
   if (actual.candado) {
     return (
       <>
-        {cabecera}
+        {cabecera()}
         <ClaseCerrada motivo={actual.candado.motivo} abre={actual.candado.motivo === "tiempo" ? actual.candado.abre : undefined} />
       </>
     );
   }
-  const [todo, v] = await Promise.all([leerClaseCompleta(yo, actual.id), vistaDe(yo)]);
+  const equipo = yo.rol === "editor" || yo.rol === "admin";
+  const [todo, eq] = await Promise.all([contenido, equipo ? datosEquipo(m.id, actual.id, yo.rol === "admin") : null]);
+  if (!todo) notFound();
   return (
     <>
-      {cabecera}
-      <VistaClase modulo={m} clases={datos.clases} actual={actual} club={v.plan === "membresia"} {...todo}
+      {cabecera({ duracion: todo.duracion, activo: todo.activo })}
+      {eq && <AdminClase arbol={eq.arbol} claseId={actual.id} moduloSlug={m.slug} moduloId={m.id} entregables={eq.entregables} />}
+      <VistaClase modulo={m} clases={datos.clases} actual={actual} club={v.plan === "membresia"} {...todo} equipo={equipo && !v.sim}
         entregable={<Suspense fallback={null}><Entregable claseId={actual.id} /></Suspense>} />
     </>
   );

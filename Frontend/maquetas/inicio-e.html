@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inicio E · Código Maestria</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="marca.css">
+<link rel="stylesheet" href="marca-v2.css">
+<link rel="stylesheet" href="marca-v3.css">
+<link rel="stylesheet" href="tema-e.css">
+<style>
+/* Inicio en TEMA E · Editorial de lujo: portada de revista, foto grande con pie, «en este número» a tres columnas,
+   cita destacada e índice del programa con puntos guía, como el sumario de una revista. */
+.portada-e { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: 50px; align-items: end; margin-top: 38px; }
+.portada-e .lado { display: grid; gap: 26px; padding-bottom: 10px; }
+.nivel-linea { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-items: center; padding-top: 22px; border-top: 1px solid var(--raya); }
+.nivel-linea b { font-size: 15px; } .nivel-linea small { display: block; color: var(--gris-e); font-size: 13px; }
+.nivel-linea .barra { height: 2px; margin-top: 8px; }
+.gran-foto { margin-top: 46px; }
+.gran-foto .foto { aspect-ratio: 21/8; border-radius: 4px; }
+.gran-foto .play { position: absolute; left: 34px; bottom: 30px; display: flex; gap: 16px; align-items: center; color: #fff; z-index: 1; }
+.gran-foto .play span { width: 70px; height: 70px; border-radius: 50%; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.7); backdrop-filter: blur(8px); background: rgba(255,255,255,.12); }
+.gran-foto .play svg { width: 22px; height: 22px; margin-left: 3px; }
+.gran-foto .play b { font: 400 30px "Instrument Serif", serif; font-style: italic; text-shadow: 0 2px 20px rgba(0,0,0,.5); }
+.gran-foto .foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(3,10,34,.7), transparent 50%); }
+.numero { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
+.numero > div { padding: 26px 30px 10px; display: grid; gap: 14px; align-content: start; }
+.numero > div + div { border-left: 1px solid var(--raya); }
+.numero > div:first-child { padding-left: 0; } .numero > div:last-child { padding-right: 0; }
+.numero h3 { font-size: 24px; letter-spacing: -.035em; line-height: 1.05; }
+.lista-e { display: grid; }
+.lista-e a { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--raya); font-size: 15px; line-height: 1.35; transition: padding .3s; }
+.lista-e a:hover { padding-left: 6px; }
+.gigante { font-size: 120px; font-weight: 800; letter-spacing: -.07em; line-height: .8; }
+.gigante .serif { font-size: 36px; font-style: italic; letter-spacing: 0; color: var(--azul-e); font-weight: 400; }
+.numero p { color: var(--gris-e); font-size: 14.5px; line-height: 1.55; }
+.evento { display: grid; gap: 4px; padding: 14px 0; border-bottom: 1px solid var(--raya); }
+.evento small { font: 600 10.5px "JetBrains Mono", monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--azul-e); }
+.evento b { font-size: 17px; letter-spacing: -.02em; }
+.bloque-cita { margin-top: 80px; display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 18px; }
+.bloque-cita .comillas { font: 400 130px/0.7 "Instrument Serif", serif; color: var(--azul-e); }
+.bloque-cita small { display: block; margin-top: 18px; font: 600 11px "JetBrains Mono", monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--gris-e); }
+.sumario { columns: 2; column-gap: 60px; margin-top: 10px; }
+.sumario a { break-inside: avoid; display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 12px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--raya); font-size: 16px; }
+.sumario a .c { font: 400 18px "Instrument Serif", serif; font-style: italic; color: var(--azul-e); }
+.sumario a .t { display: flex; gap: 8px; align-items: baseline; min-width: 0; }
+.sumario a .t::after { content: ""; flex: 1; border-bottom: 1px dotted var(--raya); transform: translateY(-4px); min-width: 20px; }
+.sumario a .e2 { font: 600 11px "JetBrains Mono", monospace; letter-spacing: .06em; color: var(--gris-e); white-space: nowrap; }
+.sumario a.abierto .e2 { color: var(--azul-e); }
+.sumario a.cerrado { color: var(--gris-e); }
+@media (max-width: 1000px) { .portada-e { grid-template-columns: 1fr; gap: 26px; } .numero { grid-template-columns: 1fr; } .numero > div { padding: 24px 0 !important; border-left: 0 !important; border-top: 1px solid var(--raya); } .sumario { columns: 1; } }
+@media (max-width: 640px) { .gran-foto .foto { aspect-ratio: 4/3; } .gran-foto .play { left: 18px; bottom: 18px; } .gran-foto .play b { font-size: 22px; } .bloque-cita { grid-template-columns: 1fr; } .bloque-cita .comillas { font-size: 90px; } .gigante { font-size: 96px; } }
+</style>
+</head>
+<body class="e">
+<div class="bandera"><img src="assets/bandera.png" alt=""></div>
+<aside class="menu" id="menu" aria-label="Menú principal"></aside>
+<div class="velo-menu"></div>
+<div class="pagina">
+  <header class="cab glass" id="cab"></header>
+  <main>
+    <div class="kicker"><span>Código Maestria · Edición nº 1 · Semana 1</span><span>Lunes, 2 de noviembre de 2026</span></div>
+
+    <section class="portada-e">
+      <h1 class="mega">Hoy empiezas a <span class="serif">vender</span> sistemas IA.</h1>
+      <div class="lado">
+        <p class="entradilla">Hola, Alumno. No veas 1.000 horas de vídeo: dale 1.000 horas de trabajo a la IA. Tu primera clase te espera.</p>
+        <div><a class="boton-e" href="clase-v2.html">Continuar: M01 · Clase 01 →</a></div>
+        <div class="nivel-linea"><span id="ins"></span><div><b>Nivel Curioso · 50 de 300 puntos</b><small>250 para Aprendiz y tu primer certificado · <a href="#" style="color:var(--azul-e);font-weight:700">Subir de nivel →</a></small><div class="barra"><i style="width:17%"></i></div></div></div>
+      </div>
+    </section>
+
+    <figure class="gran-foto">
+      <a class="foto" href="clase-v2.html" style="display:block"><img src="assets/portadas/m1.webp" alt=""><span class="play"><span id="play"></span><b>Bienvenida: por qué Maestria y por qué ahora</b></span></a>
+      <figcaption class="pie-foto"><span>M01 · Primer paso Maestria · Clase 01 de 05</span><span>Sin empezar</span></figcaption>
+    </figure>
+
+    <div class="titulo-sec-e"><span class="num">Nº 01</span><h2>En este <span class="serif">número</span></h2><a class="enlace-e" href="classroom-v2.html">Todo el Classroom →</a></div>
+    <section class="numero">
+      <div><span class="num">Tu ruta</span><h3>Lo siguiente en M01</h3>
+        <nav class="lista-e"><a href="#"><span class="num">03</span>Presentación del Método Maestria 2X (los 8 pasos)</a><a href="#"><span class="num">04</span>Cómo usar la plataforma y la comunidad</a><a href="#"><span class="num">05</span>Cómo sacarle el máximo provecho: ritual de estudio semanal</a></nav></div>
+      <div><span class="num">Tu marcador</span><div class="gigante">1.º <span class="serif">del ranking</span></div><p>50 puntos en los últimos 30 días. De momento nadie te sigue: es tu momento de sacar ventaja.</p><a class="enlace-e" href="ranking-e.html">Ver el ranking →</a></div>
+      <div><span class="num">Esta semana</span>
+        <div class="evento"><small>Hoy · 7 PM Nueva York</small><b>Directo: Consigue más clientes</b></div>
+        <div class="evento"><small>En 6 días</small><b>Se abre M02 · Mentalidad del Instalador</b></div>
+        <div class="evento"><small>Con M04</small><b>Tu primer entregable</b></div></div>
+    </section>
+
+    <section class="bloque-cita"><span class="comillas">“</span><div><p class="cita">No veas 1.000 horas de vídeo: dale 1.000 horas de trabajo a la IA.</p><small>La regla de Código Maestria</small></div></section>
+
+    <div class="titulo-sec-e"><span class="num">Nº 02</span><h2>Sumario del <span class="serif">programa</span></h2><span class="num">21 módulos · 6 abiertos</span></div>
+    <nav class="sumario" id="sumario"></nav>
+
+    <p class="nota-boceto"><b>Tema E · Editorial de lujo.</b> Como una revista premium: portada con titular enorme y una serif de acento (<i>Instrument Serif</i>, nueva: hoy la marca solo usa Inter), foto grande con pie, «en este número» a tres columnas con rayas finas, cita destacada y el programa como sumario con puntos guía. Casi sin cajas ni sombras. ⚠️ Añade una tipografía a la marca. Datos de «Alumno Prueba».</p>
+  </main>
+</div>
+<script src="marca.js"></script>
+<script src="insignias.js"></script>
+<script src="marca-v3.js"></script>
+<script>
+iniciar('inicio');
+document.getElementById('ins').innerHTML = insignia('curioso', 46);
+document.getElementById('play').innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+const mods = [['01', 'Primer paso Maestria', 'En curso · 1 de 5'], ['18', 'Director AI', 'Abierto'], ['19', '¿Cómo vender en USA?', 'Próximamente'], ['20', 'Maestria Systems', 'Abierto'], ['12', 'Contenido y clones con IA', 'Abierto'], ['21', 'Gestión de clientes', 'Próximamente'],
+  ['02', 'Mentalidad del Instalador', 'En 6 días'], ['03', 'Fundamentos de IA y Prompt Engineering', 'Semana 3'], ['04', 'Diagnóstico Maestria', 'Semana 4'], ['05', 'Asistentes GPT para ventas', 'Semana 5'], ['06', 'Infraestructura con GoHighLevel', 'Semana 6'],
+  ['07', 'Embudos que Duplican (2X)', 'Semana 7'], ['08', 'Tráfico y Ads para el sistema', 'Semana 8'], ['09', 'Automatizaciones en Make', 'Semana 9'], ['10', 'Automatizaciones avanzadas en n8n', 'Semana 10'], ['11', 'Agentes de venta conversacionales', 'Semana 11'],
+  ['13', 'Creación de Apps con IA', 'Semana 12'], ['14', 'Claude Code y consultoría técnica', 'Semana 13'], ['15', 'Agencia Maestria', 'Semana 14'], ['16', 'Ventas y Cierre Maestria', 'Semana 15'], ['17', 'Certificación y Portafolio', 'Semana 16']];
+document.getElementById('sumario').innerHTML = mods.map(([c, t, e], i) => `<a class="${i < 6 ? 'abierto' : 'cerrado'}" href="#"><span class="c">M${c}</span><span class="t">${t}</span><span class="e2">${e}</span></a>`).join('');
+</script>
+</body>
+</html>

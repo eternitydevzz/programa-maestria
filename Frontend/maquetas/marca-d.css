@@ -1,0 +1,77 @@
+/* Versión D del branding (2 nov): mezcla de B y C con acabado premium. Encima de marca.css, marca-v2.css y marca-v3.css.
+   Piezas: lienzo azul noche con aurora lenta y grano, bordes de luz (degradado de 1 px), etiquetas con raya,
+   titulares grandes y apretados, cifras en mono, botón con destello. Solo azules de la marca. */
+@keyframes aurora { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(6%, -4%) scale(1.12); } 100% { transform: translate(0, 0) scale(1); } }
+@keyframes destello { from { transform: translateX(-120%) skewX(-20deg); } to { transform: translateX(220%) skewX(-20deg); } }
+@keyframes aparecer { from { opacity: 0; transform: translateY(16px); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes girar { to { transform: rotate(360deg); } }
+@keyframes respirar { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+
+:root { --grano: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --luz-borde: linear-gradient(140deg, rgba(191, 224, 255, .9), rgba(77, 163, 255, .25) 35%, rgba(0, 112, 248, .08) 60%, rgba(140, 198, 255, .55)); }
+
+.entra { animation: aparecer .8s cubic-bezier(.2, .8, .2, 1) both; }
+.entra.d1 { animation-delay: .08s; } .entra.d2 { animation-delay: .16s; } .entra.d3 { animation-delay: .24s; } .entra.d4 { animation-delay: .32s; }
+
+/* Lienzo azul noche */
+.lienzo { position: relative; isolation: isolate; overflow: hidden; border-radius: 30px; color: #fff; background: #040b26;
+  box-shadow: 0 40px 90px -40px rgba(0, 50, 160, .75), 0 1px 0 rgba(255, 255, 255, .06) inset; }
+.lienzo::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; background: var(--luz-borde); pointer-events: none; z-index: 3;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+.lienzo::after { content: ""; position: absolute; inset: 0; background-image: var(--grano); opacity: .07; mix-blend-mode: overlay; pointer-events: none; z-index: 1; }
+.lienzo > * { position: relative; z-index: 2; }
+.lienzo .aurora { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.lienzo .aurora i { position: absolute; border-radius: 50%; filter: blur(60px); animation: aurora 18s ease-in-out infinite; }
+.lienzo .aurora i:nth-child(1) { width: 60%; height: 90%; left: -10%; top: -30%; background: rgba(0, 112, 248, .55); }
+.lienzo .aurora i:nth-child(2) { width: 50%; height: 80%; right: -12%; top: -20%; background: rgba(77, 163, 255, .4); animation-duration: 22s; animation-direction: reverse; }
+.lienzo .aurora i:nth-child(3) { width: 45%; height: 70%; left: 30%; bottom: -45%; background: rgba(0, 88, 196, .5); animation-duration: 26s; }
+.lienzo .rejilla-luz { position: absolute; inset: 0; z-index: 0; opacity: .18; pointer-events: none;
+  background-image: linear-gradient(rgba(140, 198, 255, .25) 1px, transparent 1px), linear-gradient(90deg, rgba(140, 198, 255, .25) 1px, transparent 1px); background-size: 56px 56px;
+  -webkit-mask: radial-gradient(70% 80% at 70% 30%, #000, transparent 75%); mask: radial-gradient(70% 80% at 70% 30%, #000, transparent 75%); }
+
+/* Cristal con borde de luz */
+.vidrio { position: relative; border-radius: 24px; background: linear-gradient(160deg, var(--glass-2), var(--glass)); box-shadow: var(--sombra);
+  backdrop-filter: blur(20px) saturate(150%); -webkit-backdrop-filter: blur(20px) saturate(150%); transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s; }
+.vidrio::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: linear-gradient(150deg, rgba(255, 255, 255, .95), rgba(77, 163, 255, .35) 40%, rgba(0, 70, 160, .12) 70%, rgba(77, 163, 255, .4));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+[data-tema="oscuro"] .vidrio::before { background: linear-gradient(150deg, rgba(140, 198, 255, .45), rgba(77, 163, 255, .1) 40%, rgba(0, 70, 160, .05) 70%, rgba(77, 163, 255, .3)); }
+a.vidrio:hover, .vidrio.flota:hover { transform: translateY(-4px); box-shadow: var(--sombra), 0 30px 60px -30px rgba(0, 80, 200, .45); }
+
+/* Tipografía */
+.etiqueta { display: inline-flex; align-items: center; gap: 10px; font: 600 10.5px "JetBrains Mono", monospace; letter-spacing: .16em; text-transform: uppercase; color: var(--sky); }
+.etiqueta::before { content: ""; width: 22px; height: 1px; background: currentColor; opacity: .7; }
+.lienzo .etiqueta { color: #8cc6ff; }
+.titular { font-size: clamp(34px, 4.4vw, 60px); line-height: .98; letter-spacing: -.05em; font-weight: 800; }
+.titular em { font-style: normal; background: linear-gradient(100deg, #8cc6ff, #4da3ff 45%, #bfe0ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.lienzo .sub { color: #b9cbe6; font-size: 16px; line-height: 1.55; max-width: 520px; }
+.cifra-mono { font: 700 1em "JetBrains Mono", monospace; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.seccion-d { display: flex; align-items: end; gap: 16px; flex-wrap: wrap; margin: 46px 0 16px; }
+.seccion-d h2 { font-size: clamp(22px, 2.4vw, 30px); letter-spacing: -.035em; line-height: 1.05; }
+.seccion-d p { color: var(--muted); font-size: 14px; }
+.seccion-d .ver { margin-left: auto; color: var(--sky); font-weight: 700; font-size: 14px; }
+
+/* Botones */
+.boton-luz { position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; border-radius: 999px; border: 0; cursor: pointer;
+  font: 700 14.5px Inter, sans-serif; color: #030a22; background: linear-gradient(180deg, #fff, #e3efff); white-space: nowrap;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .6) inset, 0 10px 30px -10px rgba(77, 163, 255, .9), 0 0 0 5px rgba(77, 163, 255, .16); transition: transform .25s; }
+.boton-luz::after { content: ""; position: absolute; top: 0; bottom: 0; width: 40%; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .9), transparent); transform: translateX(-120%) skewX(-20deg); }
+.boton-luz:hover { transform: translateY(-2px); } .boton-luz:hover::after { animation: destello .9s ease; }
+.boton-luz svg { width: 17px; height: 17px; color: #0070f8; }
+.boton-fino { display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px; border-radius: 999px; font: 600 14px Inter, sans-serif; color: #dbeaff; white-space: nowrap;
+  background: rgba(255, 255, 255, .04); border: 1px solid rgba(140, 198, 255, .3); transition: background .25s; }
+.boton-fino:hover { background: rgba(255, 255, 255, .1); }
+
+/* Anillo de nivel */
+.anillo-d { --p: 17; position: relative; width: 168px; height: 168px; display: grid; place-items: center; flex: none; }
+.anillo-d .pista, .anillo-d .lleno { position: absolute; inset: 0; border-radius: 50%; -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 7px), #000 calc(100% - 6px)); mask: radial-gradient(farthest-side, transparent calc(100% - 7px), #000 calc(100% - 6px)); }
+.anillo-d .pista { background: rgba(255, 255, 255, .1); }
+.anillo-d .lleno { background: conic-gradient(from -90deg, #bfe0ff, #4da3ff calc(var(--p) * 1%), transparent 0); filter: drop-shadow(0 0 8px rgba(77, 163, 255, .9)); }
+.anillo-d .orbita { position: absolute; inset: -14px; border-radius: 50%; border: 1px solid rgba(140, 198, 255, .14); animation: girar 40s linear infinite; }
+.anillo-d .orbita::after { content: ""; position: absolute; top: 50%; left: -3px; width: 6px; height: 6px; border-radius: 50%; background: #bfe0ff; box-shadow: 0 0 10px #4da3ff; }
+
+.punto-vivo { width: 8px; height: 8px; border-radius: 50%; background: #4da3ff; box-shadow: 0 0 0 4px rgba(77, 163, 255, .2), 0 0 12px #4da3ff; animation: respirar 1.8s infinite; flex: none; }
+.separador-luz { height: 1px; background: linear-gradient(90deg, transparent, rgba(140, 198, 255, .45), transparent); border: 0; }
+.nota-boceto em { color: var(--sky); }
+@media (prefers-reduced-motion: reduce) { .entra, .lienzo .aurora i, .anillo-d .orbita, .punto-vivo { animation: none !important; } .boton-luz:hover::after { animation: none; } }
+.etiqueta.sin-raya::before { display: none; }

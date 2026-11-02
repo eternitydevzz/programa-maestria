@@ -10,6 +10,8 @@ select pg_temp.ok(not has_function_privilege('authenticated', 'public.gastar_ayu
   and not has_function_privilege('anon', 'public.ocupar_llamada_simulador(uuid,uuid)', 'execute'), 'ayudas y ocupar la llamada: solo el servidor');
 select pg_temp.ok(not has_function_privilege('authenticated', 'public.limpiar_tablas()', 'execute')
   and not has_function_privilege('authenticated', 'public.sumar_uso_respuesta(uuid)', 'execute'), 'limpieza y usos de respuestas: solo el servidor');
+select pg_temp.ok(not has_function_privilege('authenticated', 'public.devolver_mensaje_maestro(uuid)', 'execute')
+  and not has_function_privilege('anon', 'public.devolver_mensaje_maestro(uuid)', 'execute'), 'devolver el uso de Maestro: solo el servidor');
 select pg_temp.ok(has_function_privilege('authenticated', 'public.contar_guardada_maestro()', 'execute')
   and not has_function_privilege('anon', 'public.contar_guardada_maestro()', 'execute'), 'el tope de guardadas: con sesión, nunca anon');
 
@@ -126,6 +128,33 @@ select pg_temp.ok((select count(*) from pg_indexes where schemaname = 'public'
 select pg_temp.ok((select proconfig from pg_proc where oid = 'public.custom_access_token_hook'::regproc) @> array['search_path=""'], 'el hook del JWT lleva search_path vacío');
 select pg_temp.ok((public.custom_access_token_hook(jsonb_build_object('user_id', '00000000-0000-0000-0000-00000000000d', 'claims', '{}'::jsonb)) #>> '{claims,user_role}') = 'editor',
   'el hook sigue poniendo el rol en el JWT');
+
+-- Cambiar el email (Cristian, 1 nov): cuando Auth confirma el email nuevo, perfiles lo copia y quita email_rebota
+select pg_temp.yo_mismo();
+update public.perfiles set email_rebota = true where id = '00000000-0000-0000-0000-00000000000a';
+update auth.users set email = 'club-nuevo@test.dev' where id = '00000000-0000-0000-0000-00000000000a';
+select pg_temp.ok((select email = 'club-nuevo@test.dev' and not email_rebota from public.perfiles where id = '00000000-0000-0000-0000-00000000000a'),
+  'al confirmar el email nuevo en Auth, perfiles lo copia y quita la marca de rebote');
+update public.perfiles set email_rebota = true where id = '00000000-0000-0000-0000-00000000000a';
+update auth.users set last_sign_in_at = now() where id = '00000000-0000-0000-0000-00000000000a';
+select pg_temp.ok((select email_rebota from public.perfiles where id = '00000000-0000-0000-0000-00000000000a'),
+  'otros cambios en Auth (entrar) NO quitan la marca de rebote');
+select pg_temp.como('00000000-0000-0000-0000-00000000000a');
+select pg_temp.falla($$update public.perfiles set email = 'otro@test.dev' where id = '00000000-0000-0000-0000-00000000000a'$$, 'el alumno sigue sin poder cambiar perfiles.email a mano');
+select pg_temp.yo_mismo();
+
+-- Interruptor «Enviarle emails» de la ficha (Cristian, 1 nov): el admin lo cambia; el alumno no
+insert into auth.users (id, email) values ('00000000-0000-0000-0000-000000000011', 'admin-emails@test.dev');
+insert into public.perfiles (id, nombre, email, rol, plan, estado, origen, es_prueba, fecha_alta) values
+  ('00000000-0000-0000-0000-000000000011', 'Admin emails', 'admin-emails@test.dev', 'admin', null, 'activo', 'manual', true, now());
+select pg_temp.como('00000000-0000-0000-0000-000000000011');
+update public.perfiles set email_rebota = true where id = '00000000-0000-0000-0000-00000000000b';
+select pg_temp.ok((select email_rebota from public.perfiles where id = '00000000-0000-0000-0000-00000000000b'), 'el admin desactiva los emails de un alumno');
+update public.perfiles set email_rebota = false where id = '00000000-0000-0000-0000-00000000000b';
+select pg_temp.ok((select not email_rebota from public.perfiles where id = '00000000-0000-0000-0000-00000000000b'), 'el admin los vuelve a activar');
+select pg_temp.como('00000000-0000-0000-0000-00000000000b');
+select pg_temp.falla($$update public.perfiles set email_rebota = true where id = '00000000-0000-0000-0000-00000000000b'$$, 'el alumno NO toca su interruptor de emails');
+select pg_temp.yo_mismo();
 
 select 'RLS seguridad (L3 y L4): ' || count(*) || ' comprobaciones OK' from resultados;
 rollback;

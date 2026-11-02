@@ -36,7 +36,7 @@ export function AvisoCookies() {
   return (
     <div className="aviso-cookies glass" role="region" aria-label="Aviso de cookies">
       <p>
-        <b>Solo cookies técnicas.</b> Usamos las cookies necesarias para mantener tu sesión abierta. Sin publicidad ni analítica.
+        <b>Solo cookies técnicas.</b> Usamos las cookies necesarias para mantener tu sesión abierta. Sin publicidad ni analítica. <a href="/privacidad#cookies">Más información</a>
       </p>
       <button type="button" className="btn" onClick={entendido}>Entendido</button>
     </div>

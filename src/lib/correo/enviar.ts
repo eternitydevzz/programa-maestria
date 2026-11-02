@@ -4,7 +4,9 @@
 import "server-only";
 import { entorno } from "@/lib/entorno";
 import { clienteAdmin } from "@/lib/supabase/admin";
+import { cuerpoResend } from "./cuerpo-resend";
 import { componer, PLANTILLAS, type Textos, type TipoEmail } from "./plantillas";
+import { asuntoPrueba, MARCA_PRUEBA } from "./prueba";
 
 const TIMEOUT_MS = 5000;
 const MAX_INTENTOS = 2;
@@ -38,7 +40,7 @@ export async function enviarUno(id: string, secretos?: Datos): Promise<boolean> 
       return false;
     }
   }
-  const { SITE_URL, RESEND_API_KEY, RESEND_FROM } = entorno();
+  const { SITE_URL, RESEND_API_KEY, RESEND_FROM, RESEND_REPLY_TO } = entorno();
   if (!PLANTILLAS[fila.tipo as TipoEmail]) {
     await admin.from("emails_salida").update({ estado: "error", error: `plantilla ${fila.tipo} no existe` }).eq("id", id);
     return false;
@@ -47,6 +49,7 @@ export async function enviarUno(id: string, secretos?: Datos): Promise<boolean> 
   const { data: ajuste } = await admin.from("ajustes").select("valor").eq("clave", "textos_emails").maybeSingle();
   const textos = ((ajuste?.valor ?? {}) as Record<string, Textos>)[String(fila.tipo)] ?? null;
   const email = componer(fila.tipo as TipoEmail, SITE_URL, { ...(fila.datos as Datos), ...secretos }, textos);
+  if ((fila.datos as Datos)[MARCA_PRUEBA]) email.asunto = asuntoPrueba(email.asunto);
 
   if (!RESEND_API_KEY) {
     if (process.env.NODE_ENV === "production") throw new Error("Falta RESEND_API_KEY en producción");
@@ -59,7 +62,7 @@ export async function enviarUno(id: string, secretos?: Datos): Promise<boolean> 
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${RESEND_API_KEY}`, "Content-Type": "application/json", "Idempotency-Key": id },
-      body: JSON.stringify({ from: RESEND_FROM, to: [fila.para], subject: email.asunto, html: email.html, text: email.texto }),
+      body: JSON.stringify(cuerpoResend({ from: RESEND_FROM, replyTo: RESEND_REPLY_TO, para: fila.para, asunto: email.asunto, html: email.html, texto: email.texto })),
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });
     const cuerpo = (await res.json().catch(() => ({}))) as { id?: string; message?: string };

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ranking B · Código Maestria</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="marca.css">
+<link rel="stylesheet" href="marca-v2.css">
+<link rel="stylesheet" href="marca-v3.css">
+<style>
+/* BOCETO B de Ranking (2 nov): más atrevido. Podio de los 3 primeros dentro de la portada azul y, debajo, el camino de
+   niveles como un mapa de juego (Curioso → Gran Maestro) con «Estás aquí». */
+.portada.podio-p { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
+.podio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: end; }
+.peldano { display: grid; justify-items: center; gap: 8px; text-align: center; }
+.peldano .cara { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 22px; color: #fff; background: #0070f8; border: 3px solid #bfe0ff; box-shadow: 0 0 0 6px rgba(77,163,255,.25); }
+.peldano.libre .cara { background: rgba(255,255,255,.08); border: 2px dashed rgba(140,198,255,.5); box-shadow: none; color: #8cc6ff; font-size: 18px; }
+.peldano b { font-size: 15px; } .peldano small { color: #c7d6ee; font-size: 12.5px; }
+.peldano .base { width: 100%; border-radius: 16px 16px 6px 6px; display: grid; place-items: center; font: 800 30px Inter; color: #fff;
+  background: linear-gradient(180deg, rgba(77,163,255,.5), rgba(0,112,248,.15)); border: 1px solid rgba(140,198,255,.45); }
+.peldano.p1 .base { height: 130px; background: linear-gradient(180deg, #4da3ff, rgba(0,112,248,.35)); box-shadow: 0 0 40px rgba(77,163,255,.5); }
+.peldano.p2 .base { height: 92px; } .peldano.p3 .base { height: 70px; }
+.peldano.libre .base { color: rgba(255,255,255,.5); }
+.portada .seg { margin-top: 18px; background: rgba(255,255,255,.08); border-color: rgba(140,198,255,.35); }
+.portada .seg a { color: #c7d6ee; } .portada .seg a.si { background: #fff; color: #030a22; }
+
+.mapa { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; padding: 28px 20px 22px; border-radius: 26px; }
+.mapa::before { content: ""; position: absolute; left: 8%; right: 8%; top: 62px; height: 4px; border-radius: 4px; background: linear-gradient(90deg, #0070f8 0 4%, var(--line) 4%); }
+.parada { position: relative; display: grid; justify-items: center; gap: 6px; text-align: center; }
+.parada b { font-size: 14.5px; } .parada .cnt { font-size: 12px; color: var(--muted); }
+.parada .aqui { position: absolute; top: -26px; }
+.dos { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+.tabla tr.yo td { background: rgba(0,112,248,.1); } .tabla .pts { text-align: right; font-weight: 700; } .tabla .mini { background: #0070f8; }
+.vacio { padding: 14px 12px; color: var(--muted); font-size: 13px; text-align: center; border-top: 1px dashed var(--line); }
+.fichas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.ficha { padding: 14px; border-radius: 16px; background: var(--glass); border: 1px solid var(--line); display: grid; gap: 6px; }
+.ficha b { font-size: 24px; letter-spacing: -.03em; color: var(--sky); line-height: 1; }
+.ficha span { font-size: 13px; color: var(--muted); }
+@media (max-width: 1100px) { .portada.podio-p, .dos { grid-template-columns: 1fr; } }
+@media (max-width: 700px) {
+  .mapa { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 34px; padding-top: 34px; } .mapa::before { display: none; }
+  .peldano .cara { width: 50px; height: 50px; font-size: 18px; } .peldano.p1 .base { height: 100px; } .peldano.p2 .base { height: 72px; } .peldano.p3 .base { height: 56px; }
+  .peldano b { font-size: 13px; }
+}
+</style>
+</head>
+<body>
+<div class="fondo"></div>
+<div class="bandera"><img src="assets/bandera.png" alt=""></div>
+<aside class="menu" id="menu" aria-label="Menú principal"></aside>
+<div class="velo-menu"></div>
+<div class="pagina">
+  <header class="cab glass" id="cab"></header>
+  <main>
+    <section class="portada podio-p">
+      <div class="texto">
+        <span class="mono pildora">Ranking · últimos 30 días</span>
+        <h1>¿Quién sube <em>más rápido</em>?</h1>
+        <p>Vas el 1.º con 50 puntos. Los dos huecos del podio esperan al siguiente alumno que sume puntos.</p>
+        <div class="seg"><a href="#">7 días</a><a class="si" href="#">30 días</a><a href="#">Siempre</a></div>
+        <div class="botones"><button class="btn-blanco" type="button"><span id="copa"></span>Subir de nivel</button></div>
+      </div>
+      <div class="podio">
+        <div class="peldano p2 libre"><span class="cara">?</span><b>Libre</b><small>—</small><div class="base">2</div></div>
+        <div class="peldano p1"><span class="cara">A</span><b>Tú</b><small>50 puntos</small><div class="base">1</div></div>
+        <div class="peldano p3 libre"><span class="cara">?</span><b>Libre</b><small>—</small><div class="base">3</div></div>
+      </div>
+    </section>
+
+    <div class="grupo-tit"><h2>Tu camino</h2><p>Curioso → Gran Maestro · un certificado en cada nivel desde Aprendiz</p></div>
+    <section class="mapa glass" id="mapa"></section>
+
+    <div class="grupo-tit"><h2>Tabla completa</h2></div>
+    <section class="dos">
+      <div class="envoltura-tabla glass">
+        <table class="tabla"><thead><tr><th>#</th><th>Alumno</th><th>Nivel</th><th style="text-align:right">Puntos</th></tr></thead>
+          <tbody><tr class="yo"><td class="pos">1</td><td><span class="nombre-av"><span class="mini">A</span>Tú</span></td><td><span class="nombre-av" id="nivtu"></span></td><td class="pts">50</td></tr></tbody></table>
+        <p class="vacio">Aún no hay más alumnos con puntos este mes.</p>
+      </div>
+      <div class="t glass"><span class="mono">Cómo se ganan los puntos</span><div class="fichas" id="fichas"></div>
+        <p style="font-size:12.5px;color:var(--muted)">Maestro y Gran Maestro piden además 5 y 10 entregables aprobados.</p></div>
+    </section>
+
+    <p class="nota-boceto"><b>Boceto B · más atrevido.</b> Podio en la portada (con los huecos libres, porque hoy solo «Alumno Prueba» tiene puntos); los niveles como un mapa de juego con «Estás aquí»; los puntos en fichas grandes. Las insignias conservan su color de nivel (ver pregunta).</p>
+  </main>
+</div>
+<script src="marca.js"></script>
+<script src="insignias.js"></script>
+<script src="marca-v3.js"></script>
+<script>
+iniciar('ranking');
+const miles = (x) => String(x).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+document.getElementById('copa').innerHTML = icono('ranking');
+document.getElementById('nivtu').innerHTML = insignia('curioso', 22) + 'Curioso/a';
+document.getElementById('mapa').innerHTML = NIVELES.map((n, i) => `<div class="parada ${i ? 'cert' : ''}">${i === 0 ? '<span class="estado curso aqui"><i></i>Estás aquí</span>' : ''}
+  ${insignia(n.clave, i === 0 ? 64 : 52, i > 0)}<b>${n.m}</b><span class="cnt">${miles(n.puntos)} pts${i ? ' · certificado' : ''}</span></div>`).join('');
+const formas = [['+10', 'Clase completada'], ['+50', 'Test de módulo'], ['+50', 'Módulo completo'], ['+20', 'Entregable enviado'], ['+30', 'Entregable aprobado'], ['+20', 'Entrar a un directo']];
+document.getElementById('fichas').innerHTML = formas.map(([p, t]) => `<div class="ficha"><b>${p}</b><span>${t}</span></div>`).join('');
+</script>
+</body>
+</html>

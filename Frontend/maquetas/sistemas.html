@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sistemas · Código Maestria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="marca.css">
+<style>
+/* Pantalla 7 (§7.7): listado de los 9 Sistemas. Datos reales de data/sistemas.json de la demo (7);
+   Ads Dashboard y Lead Tracking los había quitado la demo y vuelven (punto 49): sin guía todavía. */
+.sist { border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+.sist .arriba { display: flex; gap: 8px; flex-wrap: wrap; }
+.sist h3 { font-size: 18px; letter-spacing: -.015em; }
+.sist p { color: var(--muted); font-size: 13.5px; }
+.stack { display: flex; flex-wrap: wrap; gap: 6px; }
+.stack span { font-size: 11.5px; padding: 3px 8px; border-radius: 8px; border: 1px solid var(--line); color: var(--muted); }
+.sist .pie { margin-top: auto; display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--muted); padding-top: 6px; }
+.sist .pie b { color: var(--sky); }
+.sist.bloq { position: relative; }
+.sist.bloq { overflow: hidden; }
+.sist.bloq > *:not(.candado-plan) { filter: blur(2px); opacity: .6; }
+.velo-cand { position: absolute; inset: 0; display: grid; place-items: center; }
+.velo-cand span { display: inline-flex; gap: 8px; align-items: center; font-size: 13px; font-weight: 700; padding: 8px 14px; border-radius: 999px; background: var(--navy-2); border: 1px solid var(--line); }
+.github { border-radius: 22px; padding: 20px; display: grid; grid-template-columns: 1fr auto; gap: 14px; align-items: end; margin-bottom: 22px; }
+.github .campo { max-width: 420px; }
+@media (max-width: 720px) { .github { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="fondo"></div>
+<div class="bandera"><img src="assets/bandera.png" alt=""></div>
+<aside class="menu" id="menu" aria-label="Menú principal"></aside>
+<div class="velo-menu"></div>
+<div class="pagina">
+  <header class="cab glass" id="cab"></header>
+  <main>
+    <div class="tit"><div><span class="mono">Sistemas Maestria</span><h1>Sistemas listos para replicar</h1>
+      <p>Cada sistema es un repo privado de GitHub con su guía paso a paso: qué necesitas, cómo instalarlo, cómo publicarlo y qué cambiar para venderlo.</p></div></div>
+
+    <!-- Club: portada con candado (abre el popup de subir de plan) -->
+    <section class="bloqueada glass" data-solo="club" style="margin-bottom:22px">
+      <span class="cand-gr"></span>
+      <h2>Los 9 Sistemas están en el programa completo</h2>
+      <p>Repos privados con su guía para instalarlos con Claude Code y vendérselos a tus clientes.</p>
+      <button class="btn prin" onclick="abrirPopup('Sistemas')">Ver el programa completo →</button>
+    </section>
+
+    <!-- Completo: usuario de GitHub (el servidor le invita al equipo de la organización) -->
+    <form class="github glass" data-solo="completo" onsubmit="return false">
+      <div style="display:grid;gap:10px">
+        <span class="mono">Acceso a los repos</span>
+        <label class="campo">Tu usuario de GitHub<input value="ana-garcia-dev" autocomplete="username"></label>
+        <span style="font-size:13px;color:var(--muted)"><span class="tipo verde">Invitación enviada</span> Acepta el email de GitHub y tendrás los 9 repos.</span>
+      </div>
+      <button class="btn sec">Guardar</button>
+    </form>
+
+    <div class="rejilla" id="lista"></div>
+    <p class="vacio-nota">Datos: los 7 sistemas de data/sistemas.json de la demo; Ads Dashboard y Lead Tracking vuelven (decisión 49), con la guía pendiente.</p>
+  </main>
+</div>
+<script src="marca.js"></script>
+<script>
+iniciar('sistemas');
+document.querySelector('.cand-gr').innerHTML = icono('candado');
+const S = [
+  ['Dashboard de Ventas', 'Web · Supabase + Vercel', 'Intermedio', 'Un panel para dirigir la parte comercial de tu negocio: CRM con pipelines, equipo de callers y closers, reparto de leads, ventas, comisiones y pagos.', ['Next.js', 'Supabase', 'Vercel', 'Claude API'], '45–60 min', 'sistema.html'],
+  ['Jarvis OS', 'Mac · local (WhatsApp)', 'Intermedio', 'Tu asistente personal en WhatsApp con Claude como cerebro: mensajes para tus clientes, contratos en Word y enlaces de pago. Solo envía algo cuando respondes «sí».', ['Claude Code', 'WhatsApp', 'Whisper', 'Docker'], '30–45 min'],
+  ['Web Creator 360', 'Web · Supabase + Render', 'Avanzado', 'Encuentra empresas latinas recién creadas en los registros públicos de EE. UU., Claude les crea su web y se la envía por email con Instantly.', ['Node.js', 'Supabase', 'Claude API', 'Instantly'], '90–120 min'],
+  ['AutoGuiones PRO', 'Web · Render', 'Intermedio', 'Trae noticias de IA en vivo y te escribe guiones de Reels y YouTube con tu marca y tu tono, puntuados del 0 al 10.', ['Next.js', 'Claude API', 'SQLite', 'Render'], '45–60 min'],
+  ['Constructor de Agencia IA', 'Web · Supabase + Render', 'Avanzado', 'Un mapa de 11 pasos donde Claude arma cliente ideal, oferta y landing de una agencia de IA, más una secretaria virtual de WhatsApp.', ['React + Vite', 'Supabase', 'Edge Functions', 'Claude API'], '90–120 min'],
+  ['Carrusel Creator Pro', 'Mac y Windows · local', 'Intermedio', 'Convierte carruseles virales de Instagram en carruseles con la marca de tu cliente, listos para subir.', ['Next.js', 'Python', 'Codex CLI', 'Claude Code'], '30–45 min'],
+  ['Crear vídeos 3.0', 'Claude Code · Mac y Windows', 'Intermedio', 'Dos skills de Claude Code: sacan el estilo de edición de un reel y editan tus vídeos a cámara con ese estilo.', ['Claude Code', 'ffmpeg', 'yt-dlp', 'whisper.cpp'], '30–45 min'],
+  ['Ads Dashboard', '—', '—', 'Guía pendiente de escribir.', [], '—'],
+  ['Lead Tracking', '—', '—', 'Guía pendiente de escribir.', [], '—'],
+];
+document.getElementById('lista').innerHTML = S.map(([t, plat, nivel, d, stack, tiempo, href]) => {
+  const vacio = nivel === '—', club = esClub();
+  const etq = vacio ? '<span class="tipo gris">Próximamente</span>' : `<span class="tipo ${nivel === 'Avanzado' ? 'naranja' : ''}">${nivel}</span><span class="tipo gris">${plat}</span>`;
+  const accion = club ? 'onclick="return abrirPopup(\'' + t + '\')"' : '';
+  return `<a class="sist glass tarjeta ${club ? 'bloq' : ''}" href="${href || '#'}" ${accion}>
+    <div class="arriba">${etq}</div><h3>${t}</h3><p>${d}</p>
+    <div class="stack">${stack.map((s) => `<span>${s}</span>`).join('')}</div>
+    <div class="pie"><span>⏱ ${tiempo}</span><b>${vacio ? '' : 'Ver la guía →'}</b></div>
+    ${club ? `<div class="candado-plan">${icono('candado')}<small>Incluido en el programa completo</small></div>` : ''}</a>`;
+}).join('');
+</script>
+</body>
+</html>

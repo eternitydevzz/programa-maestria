@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maestro · Código Maestria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="marca.css">
+<style>
+/* Pantalla 9 (§7.9 y §5.8): Maestro. Respuestas guardadas primero (no gastan usos) y, si no hay, IA. Sin cursivas. */
+.chat { max-width: 820px; margin: 0 auto; display: grid; gap: 14px; }
+.contador { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-radius: 16px; padding: 12px 16px; font-size: 14px; }
+.contador .barra { width: 140px; }
+.msg { display: flex; gap: 12px; align-items: flex-start; }
+.msg .yo-av, .msg .m-av { width: 34px; height: 34px; border-radius: 12px; display: grid; place-items: center; flex: none; color: #fff; font-weight: 700; font-size: 13px; }
+.m-av { background: linear-gradient(135deg, #1aa0ff, #0057d8); }
+.m-av svg { width: 18px; height: 18px; }
+.yo-av { background: #a46bff; }
+.burbuja { border-radius: 18px; padding: 14px 16px; font-size: 15px; line-height: 1.6; display: grid; gap: 8px; max-width: 680px; }
+.msg.yo { flex-direction: row-reverse; }
+.msg.yo .burbuja { background: var(--blue); color: #fff; border-radius: 18px 4px 18px 18px; }
+.burbuja ul { padding-left: 18px; }
+.burbuja a { color: var(--sky); font-weight: 600; }
+.rapida { display: inline-flex; width: fit-content; }
+.votos { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
+.votos button { border: 1px solid var(--line); background: var(--glass-2); border-radius: 999px; padding: 4px 10px; cursor: pointer; font-size: 13px; }
+.sugeridas { display: flex; flex-wrap: wrap; gap: 8px; }
+.sugeridas button { border: 1px solid var(--line); background: var(--glass-2); border-radius: 999px; padding: 8px 14px; font-size: 13.5px; cursor: pointer; color: var(--ink); }
+.escribir { position: sticky; bottom: 14px; display: flex; gap: 10px; padding: 8px; border-radius: 999px; }
+.escribir input { flex: 1; border: 0; background: none; font: 16px Inter; color: var(--ink); padding: 8px 12px; outline: none; }
+.aviso-ia { text-align: center; font-size: 12px; color: var(--muted); }
+.limite { border-radius: 16px; padding: 14px 16px; font-size: 14px; border: 1px solid rgba(255, 154, 60, .45); background: rgba(255, 154, 60, .08); }
+.limite a { color: var(--sky); font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="fondo"></div>
+<div class="bandera"><img src="assets/bandera.png" alt=""></div>
+<aside class="menu" id="menu" aria-label="Menú principal"></aside>
+<div class="velo-menu"></div>
+<div class="pagina">
+  <header class="cab glass" id="cab"></header>
+  <main>
+    <div class="chat">
+      <div class="tit"><div><span class="mono">Herramientas IA</span><h1>Maestro</h1></div></div>
+      <div class="contador glass"><span id="usos"></span><div class="barra"><i id="usos-barra"></i></div></div>
+
+      <div class="msg"><span class="m-av" id="av1"></span><div class="burbuja glass">
+        <div>Hola, Ana. Conozco los 21 módulos, las <span id="n-clases"></span> clases de tu plan y toda la Biblioteca. Pregúntame lo que necesites de las clases.</div>
+        <div class="sugeridas"><button>¿Qué tengo que hacer esta semana?</button><button>Resúmeme M04 en 5 puntos</button><button>¿Qué stack elijo en M13?</button></div>
+      </div></div>
+
+      <div class="msg yo"><span class="yo-av">A</span><div class="burbuja">¿Cuánto cobro por instalar un sistema a una clínica dental?</div></div>
+
+      <div class="msg"><span class="m-av" id="av2"></span><div class="burbuja glass">
+        <span class="tipo verde rapida">Respuesta rápida · no gasta tus usos</span>
+        <div>Depende de lo que le ahorres y de cuántas citas le recuperes. En <a href="clase.html">M04 · Clase 3</a> está la plantilla para calcularlo y en <a href="#">M04 · Clase 5</a> cómo presentarlo.</div>
+        <div class="votos"><button>👍</button><button>👎</button><a href="#" style="color:var(--sky);font-weight:600">No me sirve, pregúntale a la IA</a></div>
+      </div></div>
+
+      <div class="msg yo"><span class="yo-av">A</span><div class="burbuja">Hazme un guion para la primera llamada con esa clínica</div></div>
+
+      <div class="msg"><span class="m-av" id="av3"></span><div class="burbuja glass">
+        <span class="tipo gris rapida">IA · usó 1 de tus usos de hoy</span>
+        <div>Aquí tienes un guion en 4 partes, basado en <a href="#">M04 · Clase 5</a>:</div>
+        <ul><li><b>Apertura:</b> quién eres y por qué llamas (20 s).</li><li><b>Diagnóstico:</b> 3 preguntas sobre citas perdidas.</li><li><b>Propuesta:</b> el sistema y lo que recupera al mes.</li><li><b>Cierre:</b> agenda una demo de 15 minutos.</li></ul>
+        <div class="votos"><button>👍</button><button>👎</button></div>
+      </div></div>
+
+      <div class="limite" data-solo="club">Te quedan 0 de 2 usos de IA hoy. Maestro sigue respondiendo con respuestas guardadas. <a href="#" onclick="return abrirPopup('10 usos de Maestro al día')">En el programa completo tienes 10 al día →</a></div>
+
+      <form class="escribir glass" onsubmit="return false"><input placeholder="Pregúntale a Maestro sobre tus clases…" aria-label="Tu pregunta"><button class="btn prin">Enviar</button></form>
+      <p class="aviso-ia" id="aviso-ia"></p>
+    </div>
+    <p class="vacio-nota" style="text-align:center">Maqueta: la conversación es de ejemplo; los enlaces a clases (M04 · Clase 3) se pueden pulsar.</p>
+  </main>
+</div>
+<script src="marca.js"></script>
+<script>
+iniciar('maestro');
+['av1', 'av2', 'av3'].forEach((id) => document.getElementById(id).innerHTML = icono('maestro'));
+const club = esClub();
+document.getElementById('n-clases').textContent = club ? '172' : '215';
+document.getElementById('usos').innerHTML = club ? 'Te quedan <b>0 de 2</b> usos de IA hoy' : 'Te quedan <b>9 de 10</b> usos de IA hoy';
+document.getElementById('usos-barra').style.width = club ? '0%' : '90%';
+document.getElementById('aviso-ia').textContent = 'Maestro usa IA (Claude) y puede equivocarse. Para dudas de tu caso, ' + (club ? 'agenda una llamada.' : 'llévalas al directo.');
+</script>
+</body>
+</html>

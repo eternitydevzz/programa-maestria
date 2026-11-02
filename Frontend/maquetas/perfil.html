@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perfil · Código Maestria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="marca.css">
+<style>
+/* Pantalla 12 (§7.12 y §7.15): Perfil, Mi plan, nivel y certificados (uno por nivel; los que faltan, en gris). */
+.perfil { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+.cara { display: flex; align-items: center; gap: 16px; }
+.foto { width: 76px; height: 76px; border-radius: 50%; background: linear-gradient(135deg, #a46bff, #6a2bd9); color: #fff; display: grid; place-items: center; font-size: 30px; font-weight: 700; flex: none; }
+.forma { display: grid; gap: 12px; }
+.dos-c { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.interruptor { display: flex; justify-content: space-between; align-items: center; font-size: 14px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.interruptor:last-child { border-bottom: 0; }
+.sw { width: 40px; height: 24px; border-radius: 999px; background: var(--blue); position: relative; flex: none; }
+.sw::after { content: ""; position: absolute; top: 3px; right: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; }
+.sw.no { background: var(--line); }
+.sw.no::after { right: auto; left: 3px; }
+.datos-plan { display: grid; gap: 8px; font-size: 14px; }
+.datos-plan div { display: flex; justify-content: space-between; gap: 12px; }
+.datos-plan span { color: var(--muted); }
+.certs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+.cert { border-radius: 18px; padding: 14px 8px; display: grid; justify-items: center; gap: 6px; text-align: center; border: 1px solid var(--line); background: var(--glass); }
+.cert b { font-size: 13px; }
+.cert small { font-size: 11.5px; color: var(--muted); }
+.cert a { font-size: 12px; color: var(--sky); font-weight: 600; }
+.cert.no { opacity: .7; }
+.ancho { grid-column: 1 / -1; }
+@media (max-width: 900px) { .perfil { grid-template-columns: 1fr; } .certs { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 560px) { .dos-c { grid-template-columns: 1fr; } .certs { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+<div class="fondo"></div>
+<div class="bandera"><img src="assets/bandera.png" alt=""></div>
+<aside class="menu" id="menu" aria-label="Menú principal"></aside>
+<div class="velo-menu"></div>
+<div class="pagina">
+  <header class="cab glass" id="cab"></header>
+  <main>
+    <div class="tit"><div><span class="mono">Perfil</span><h1>Tu perfil</h1></div><a class="btn sec" href="acceso.html">Cerrar sesión</a></div>
+    <div class="perfil">
+      <section class="t glass forma">
+        <div class="cara"><span class="foto">A</span><div><b style="font-size:18px">Ana García</b><p>Alta el 2 nov · <button class="btn sec" style="padding:6px 12px;font-size:12.5px">Cambiar foto</button></p></div></div>
+        <label class="campo">Nombre<input value="Ana García" autocomplete="name"></label>
+        <div class="campo">¿Cómo te llamamos?<div class="seg"><button aria-pressed="false">Mago</button><button aria-pressed="true">Maga</button></div></div>
+        <div class="dos-c">
+          <label class="campo">WhatsApp<input value="+34 600 000 000" type="tel" autocomplete="tel"></label>
+          <label class="campo">Email <small>(no se cambia)</small><input value="ana@ejemplo.com" readonly></label>
+        </div>
+        <label class="campo" data-solo="completo">Usuario de GitHub <small>(para los 9 Sistemas)</small><input value="ana-garcia-dev"></label>
+        <div style="display:flex;gap:10px;flex-wrap:wrap"><span class="tipo verde">Guardado ✓</span><a href="#" style="color:var(--sky);font-weight:600;font-size:14px">Cambiar contraseña →</a></div>
+      </section>
+
+      <div style="display:grid;gap:14px">
+        <section class="t glass">
+          <span class="mono">Mi plan</span>
+          <div data-solo="club" class="datos-plan">
+            <h3>Club Código Maestria</h3>
+            <div><span>Precio</span><b>$47 al mes</b></div>
+            <div><span>Próximo cobro</span><b>2 feb</b></div>
+            <div><span>Estado</span><span class="tipo verde">Activo</span></div>
+          </div>
+          <div data-solo="completo" class="datos-plan">
+            <h3>Programa completo</h3>
+            <div><span>Pago</span><b>Pago único · $1.997</b></div>
+            <div><span>Tu acceso termina</span><b>2 may</b></div>
+            <div><span>Estado</span><span class="tipo verde">Activo</span></div>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px">
+            <a class="btn sec" href="#">Gestionar pago</a>
+            <button class="btn prin" data-solo="club" onclick="abrirPopup('Todo el programa')">Pasar al programa completo →</button>
+          </div>
+          <p style="font-size:12.5px">«Gestionar pago» abre el portal de Stripe: tarjeta, facturas, cambiar a anual o cancelar.</p>
+        </section>
+        <section class="t glass">
+          <span class="mono">Avisos por email</span>
+          <div class="interruptor">Clases y módulos nuevos<span class="sw"></span></div>
+          <div class="interruptor">Recordatorio de directos<span class="sw" data-solo="completo"></span><span class="sw no" data-solo="club"></span></div>
+          <div class="interruptor">Resumen semanal<span class="sw no"></span></div>
+        </section>
+      </div>
+
+      <section class="t glass ancho">
+        <span class="mono">Mi nivel y mis certificados</span>
+        <h3>Maga · 1.420 puntos · un certificado por nivel</h3>
+        <div class="certs" id="certs"></div>
+      </section>
+    </div>
+  </main>
+</div>
+<script src="marca.js"></script>
+<script src="insignias.js"></script>
+<script>
+iniciar('');
+const fechas = { aprendiz: '19 nov', explorador: '14 dic', mago: '15 ene' };
+document.getElementById('certs').innerHTML = NIVELES.map((n) => {
+  const tiene = fechas[n.clave];
+  return `<div class="cert ${tiene ? '' : 'no'}">${insignia(n.clave, 48, !tiene)}<b>${n.f}</b>
+    ${tiene ? `<small>${fechas[n.clave]}</small><a href="#">Descargar PDF</a><a href="#">Verificar</a>` : `<small>Pide ${fmt(n.puntos)} puntos</small>`}</div>`;
+}).join('');
+</script>
+</body>
+</html>

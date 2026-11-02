@@ -44,11 +44,11 @@ insert into public.clases (modulo_id, grupo_id, num, titulo, tipo, activo, orden
 select m.id, g.id, '08', 'Cómo pedir ayuda y usar el soporte sin trabarte', 'grabada', 'Primera pregunta publicada', 8, 'publicada', true
 from public.modulos m join public.grupos g on g.modulo_id = m.id and g.orden = 3 where m.slug = 'm01';
 insert into public.modulos (slug, codigo, titulo, fase, portada, orden, drip_membresia_semana, drip_completo_semana, estado)
-values ('director-ai', 'M18', 'Director AI', null, null, 2, 1, 1, 'publicada');
+values ('director-ai', 'M18', 'Director AI', null, '/portadas/m18.webp', 2, 1, 1, 'publicada');
 insert into public.modulos (slug, codigo, titulo, fase, portada, orden, drip_membresia_semana, drip_completo_semana, estado)
-values ('como-vender-en-usa', 'M19', '¿Cómo vender en USA?', null, null, 3, 1, 1, 'publicada');
+values ('como-vender-en-usa', 'M19', '¿Cómo vender en USA?', null, '/portadas/m19.webp', 3, 1, 1, 'publicada');
 insert into public.modulos (slug, codigo, titulo, fase, portada, orden, drip_membresia_semana, drip_completo_semana, estado)
-values ('maestria-systems', 'M20', 'Maestria Systems', null, null, 4, 1, 1, 'publicada');
+values ('maestria-systems', 'M20', 'Maestria Systems', null, '/portadas/m20.webp', 4, 1, 1, 'publicada');
 insert into public.grupos (modulo_id, nombre, orden) select id, 'Sistemas', 1 from public.modulos where slug = 'maestria-systems';
 insert into public.clases (modulo_id, grupo_id, num, titulo, tipo, orden, estado, solo_completo, sistema_id)
 select m.id, g.id, '01', 'Dashboard de Ventas', 'recurso', 1, 'publicada', true, (select id from public.sistemas where slug = 'dashboard-ventas')
@@ -124,7 +124,7 @@ insert into public.clases (modulo_id, grupo_id, num, titulo, tipo, activo, orden
 select m.id, g.id, '13', 'Clase final: tu primer lote de 30 piezas', 'grabada', '30 piezas entregadas', 13, 'publicada', true
 from public.modulos m join public.grupos g on g.modulo_id = m.id and g.orden = 5 where m.slug = 'm12';
 insert into public.modulos (slug, codigo, titulo, fase, portada, orden, drip_membresia_semana, drip_completo_semana, estado)
-values ('gestion-de-clientes', 'M21', 'Gestión de clientes', null, null, 6, 1, 1, 'publicada');
+values ('gestion-de-clientes', 'M21', 'Gestión de clientes', null, '/portadas/m21.webp', 6, 1, 1, 'publicada');
 insert into public.modulos (slug, codigo, titulo, fase, portada, orden, drip_membresia_semana, drip_completo_semana, estado)
 values ('m02', 'M02', 'Mentalidad del Instalador', 0, '/portadas/m2.webp', 7, 2, 2, 'publicada');
 insert into public.grupos (modulo_id, nombre, orden) select id, 'Núcleo', 1 from public.modulos where slug = 'm02';
@@ -780,7 +780,7 @@ select m.id, g.id, '05', 'Presentación final y Certificación Maestria', 'graba
 from public.modulos m join public.grupos g on g.modulo_id = m.id and g.orden = 3 where m.slug = 'm17';
 insert into public.modulos (slug, codigo, titulo, portada, orden, es_bonus, enlace, estado)
 values ('b01', 'B01', 'Acompañamiento en vivo (grabaciones)', '/portadas/b1.webp', 22, true, '/calendario', 'publicada');
-insert into public.ajustes (clave, valor) values ('puntos', '{"clase":10,"modulo":50,"entregable_enviado":20,"entregable_aprobado":30,"directo":20,"comentario":5}'::jsonb) on conflict (clave) do nothing;
+insert into public.ajustes (clave, valor) values ('puntos', '{"clase":10,"modulo":50,"entregable_enviado":20,"entregable_aprobado":30,"directo":20,"comentario":5,"test":50}'::jsonb) on conflict (clave) do nothing;
 insert into public.ajustes (clave, valor) values ('niveles', '[{"nivel":"aprendiz","m":"Aprendiz","f":"Aprendiz","puntos":300},{"nivel":"explorador","m":"Explorador","f":"Exploradora","puntos":600},{"nivel":"mago","m":"Mago","f":"Maga","puntos":1000},{"nivel":"maestro","m":"Maestro","f":"Maestra","puntos":1800,"entregables_completo":5,"dias_club":60},{"nivel":"gran_maestro","m":"Gran Maestro","f":"Gran Maestra","puntos":2500,"entregables_completo":10,"dias_club":120}]'::jsonb) on conflict (clave) do nothing;
 insert into public.ajustes (clave, valor) values ('maestro_usos_dia', '{"membresia":2,"completo":10}'::jsonb) on conflict (clave) do nothing;
 insert into public.ajustes (clave, valor) values ('simulador_llamadas_dia', '5'::jsonb) on conflict (clave) do nothing;

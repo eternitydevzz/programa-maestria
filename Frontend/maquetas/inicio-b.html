@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inicio B · Código Maestria</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="marca.css">
+<link rel="stylesheet" href="marca-v2.css">
+<link rel="stylesheet" href="marca-v3.css">
+<style>
+/* BOCETO B de Inicio (2 nov): más atrevido. La portada es un «panel de juego»: la clase que toca en grande con su vídeo,
+   y a la derecha un anillo de nivel y el objetivo de la semana. La ruta, como un camino con puntos. */
+.portada.juego { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: stretch; padding: 22px; gap: 22px; }
+.toca { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-content: start; }
+.toca .video { position: relative; border-radius: 18px; overflow: hidden; aspect-ratio: 16/9; }
+.toca .video img { width: 100%; height: 100%; object-fit: cover; }
+.toca .play { position: absolute; z-index: 1; inset: 0; margin: auto; width: 56px; height: 56px; border-radius: 50%; background: #fff; color: #030a22; display: grid; place-items: center; box-shadow: 0 0 0 6px rgba(77,163,255,.35); }
+.toca .play svg { width: 22px; height: 22px; margin-left: 3px; }
+.toca .sobre { display: grid; gap: 4px; }
+.toca .sobre h2 { font-size: clamp(20px, 2.2vw, 28px); letter-spacing: -.02em; line-height: 1.15; color: #fff; }
+.toca .sobre .mono { color: #8cc6ff; }
+.toca .saludo h1 { font-size: clamp(24px, 2.6vw, 32px); margin-top: 0; }
+.panel-der { display: grid; gap: 14px; align-content: start; }
+.anillo { display: flex; gap: 18px; align-items: center; padding: 18px; border-radius: 20px; background: rgba(255,255,255,.08); border: 1px solid rgba(140,198,255,.35); }
+.anillo .aro { --p: 17; position: relative; width: 108px; height: 108px; border-radius: 50%; flex: none; display: grid; place-items: center;
+  background: conic-gradient(#4da3ff calc(var(--p) * 1%), rgba(255,255,255,.14) 0); }
+.anillo .aro::before { content: ""; position: absolute; inset: 9px; border-radius: 50%; background: #071a4d; }
+.anillo .aro > * { position: relative; }
+.anillo b { font-size: 22px; letter-spacing: -.02em; display: block; }
+.anillo small { color: #c7d6ee; font-size: 13px; }
+.objetivo { padding: 16px 18px; border-radius: 20px; background: rgba(255,255,255,.08); border: 1px solid rgba(140,198,255,.35); display: grid; gap: 10px; }
+.objetivo .puntos { display: flex; gap: 8px; }
+.objetivo .puntos i { flex: 1; height: 10px; border-radius: 999px; background: rgba(255,255,255,.16); }
+.objetivo .puntos i.si { background: linear-gradient(90deg, #0070f8, #4da3ff); box-shadow: 0 0 12px rgba(77,163,255,.6); }
+.objetivo b { font-size: 15px; }
+.objetivo small { color: #c7d6ee; font-size: 13px; }
+
+.camino { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; padding-top: 26px; }
+.camino::before { content: ""; position: absolute; top: 37px; left: 6%; right: 6%; height: 3px; border-radius: 3px; background: linear-gradient(90deg, #0070f8 0 18%, var(--line) 18%); }
+.etapa { position: relative; display: grid; justify-items: center; text-align: center; gap: 10px; }
+.etapa .punto { width: 26px; height: 26px; border-radius: 50%; background: var(--glass-2); border: 3px solid var(--line); display: grid; place-items: center; font: 700 11px Inter; color: var(--muted); }
+.etapa.ahora .punto { background: #0070f8; border-color: #bfe0ff; color: #fff; box-shadow: 0 0 0 6px rgba(0,112,248,.18); }
+.etapa .t { padding: 14px 16px; gap: 4px; width: 100%; }
+.etapa .t small { font: 600 10.5px "JetBrains Mono", monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.etapa .t b { font-size: 14.5px; line-height: 1.3; }
+.etapa.ahora .t { border-color: rgba(77,163,255,.6); box-shadow: 0 0 0 3px rgba(0,112,248,.12); }
+
+.bento { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 14px; }
+.bento .oscura { color: #fff; border-radius: 22px; padding: 22px; display: grid; gap: 8px; align-content: start;
+  background: radial-gradient(80% 120% at 100% 0%, rgba(77,163,255,.45), transparent 60%), #040c2a; border: 1px solid rgba(140,198,255,.35); }
+.bento .oscura h3 { font-size: 22px; letter-spacing: -.02em; }
+.bento .oscura p { color: #c7d6ee; font-size: 14px; }
+.bento .oscura .cuenta { display: flex; gap: 8px; margin-top: 6px; }
+.bento .oscura .cuenta span { padding: 8px 10px; border-radius: 12px; background: rgba(255,255,255,.1); text-align: center; font-size: 11px; color: #c7d6ee; }
+.bento .oscura .cuenta b { display: block; font-size: 20px; color: #fff; }
+.bento .t h3 { font-size: 16px; } .bento .t p { color: var(--muted); font-size: 14px; } .bento .t a { color: var(--sky); font-weight: 700; font-size: 14px; margin-top: auto; }
+.carrusel { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 42px) / 4); gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; }
+.carrusel .mod { scroll-snap-align: start; }
+@media (max-width: 1100px) { .portada.juego, .bento { grid-template-columns: 1fr; } .carrusel { grid-auto-columns: 44%; } }
+@media (max-width: 700px) {
+  .camino { grid-template-columns: 1fr; padding-top: 0; } .camino::before { top: 0; bottom: 0; left: 12px; right: auto; width: 3px; height: auto; background: var(--line); }
+  .etapa { grid-template-columns: 26px 1fr; justify-items: start; text-align: left; align-items: center; }
+  .carrusel { grid-auto-columns: 80%; margin-inline: -16px; padding: 4px 16px 10px; }
+  
+  .anillo .aro { width: 88px; height: 88px; }
+}
+</style>
+</head>
+<body>
+<div class="fondo"></div>
+<div class="bandera"><img src="assets/bandera.png" alt=""></div>
+<aside class="menu" id="menu" aria-label="Menú principal"></aside>
+<div class="velo-menu"></div>
+<div class="pagina">
+  <header class="cab glass" id="cab"></header>
+  <main>
+    <section class="portada juego">
+      <div class="toca">
+        <div class="saludo"><span class="mono pildora">Hola, Alumno · semana 1</span></div>
+        <a class="video" href="clase-v2.html"><img src="assets/portadas/m1.webp" alt=""><span class="play" id="play"></span></a>
+        <div class="sobre"><span class="mono">Te toca · M01 · Clase 01</span><h2>Bienvenida: por qué Maestria y por qué ahora</h2></div>
+        <div class="botones" style="margin-top:0"><a class="btn-blanco" href="clase-v2.html">Continuar <span id="f1"></span></a><a class="btn-cristal" href="classroom-v2.html">Ver el Classroom</a></div>
+      </div>
+      <div class="panel-der">
+        <div class="anillo"><div class="aro"><span id="ins"></span></div><div><span class="mono" style="color:#8cc6ff">Tu nivel</span><b>Curioso · 50 pts</b><small>Te faltan 250 para Aprendiz</small></div></div>
+        <div class="objetivo"><span class="mono" style="color:#8cc6ff">Objetivo de la semana</span><b>1 de 3 clases</b><div class="puntos"><i class="si"></i><i></i><i></i></div><small>Haz 2 clases más antes del lunes: +20 puntos</small></div>
+        <button class="btn-blanco" type="button"><span id="copa"></span>Subir de nivel</button>
+      </div>
+    </section>
+
+    <div class="grupo-tit"><h2>Tu ruta</h2><p>M01 · Primer paso Maestria · 1 de 5</p></div>
+    <section class="camino">
+      <div class="etapa ahora"><span class="punto">1</span><div class="t glass"><small>Ahora · Clase 01</small><b>Bienvenida: por qué Maestria</b></div></div>
+      <div class="etapa"><span class="punto">3</span><div class="t glass"><small>Clase 03</small><b>Método Maestria 2X (8 pasos)</b></div></div>
+      <div class="etapa"><span class="punto">4</span><div class="t glass"><small>Clase 04</small><b>Cómo usar la plataforma</b></div></div>
+      <div class="etapa"><span class="punto">5</span><div class="t glass"><small>Clase 05</small><b>Ritual de estudio semanal</b></div></div>
+    </section>
+
+    <div class="grupo-tit"><h2>Esta semana</h2></div>
+    <section class="bento">
+      <div class="oscura"><span class="mono" style="color:#8cc6ff">Próximo directo · lunes 7 PM NY</span><h3>Consigue más clientes</h3><p>Preguntas y respuestas en vivo con el equipo.</p>
+        <div class="cuenta"><span><b>0</b>días</span><span><b>06</b>horas</span><span><b>42</b>min</span></div><a class="btn-blanco" href="calendario.html" style="margin-top:8px">Ver calendario</a></div>
+      <div class="t glass"><span class="ico-c" id="i2"></span><h3>Vas el 1.º del ranking</h3><p>50 puntos en 30 días.</p><a href="ranking-b.html">Ver el ranking →</a></div>
+      <div class="t glass"><span class="ico-c" id="i3"></span><h3>Tu primer entregable</h3><p>Llega con M04 · Diagnóstico Maestria.</p><a href="#">Ver entregables →</a></div>
+    </section>
+
+    <div class="grupo-tit"><h2>Empieza por aquí</h2><p>La primera clase de cada módulo abierto</p><a class="ver" href="classroom-v2.html">Ver el Classroom →</a></div>
+    <section class="carrusel" id="empieza"></section>
+
+    <p class="nota-boceto"><b>Boceto B · más atrevido.</b> La clase que te toca en grande, dentro de la portada; anillo de nivel y «objetivo de la semana» (nuevo: 3 clases a la semana, +20 puntos; ⚠️ hoy no existe en la app, habría que crearlo); la ruta como camino con puntos; directo con cuenta atrás. Datos como «Alumno Prueba» hoy (la cuenta atrás es de ejemplo).</p>
+  </main>
+</div>
+<script src="marca.js"></script>
+<script src="insignias.js"></script>
+<script src="marca-v3.js"></script>
+<script>
+iniciar('inicio');
+const flecha = '<svg class="icono-svg" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>';
+document.getElementById('f1').innerHTML = flecha;
+document.getElementById('play').innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+document.getElementById('ins').innerHTML = insignia('curioso', 56);
+document.getElementById('copa').innerHTML = icono('ranking');
+document.getElementById('i2').innerHTML = icono('ranking');
+document.getElementById('i3').innerHTML = icono('entregables');
+const clases = [['M18 · 01', '¿Cómo convertirte en un Director AI?', null, 'Director AI'], ['M20 · 01', 'Dashboard de Ventas', null, 'Maestria Systems'],
+  ['M12 · 01', 'Introducción a los clones: qué se puede y qué no', 'm12'], ['M01 · 01', 'Bienvenida: por qué Maestria y por qué ahora', 'm1']];
+document.getElementById('empieza').innerHTML = clases.map(([meta, tit, img, nom]) => `
+  <a class="mod glass tarjeta" href="clase-v2.html"><div class="img">${img ? `<img src="assets/portadas/${img}.webp" alt="">` : `<div class="portada-texto">${nom}</div>`}<span class="estado"><i></i>Sin empezar</span></div>
+  <div class="cuerpo"><span class="meta">${meta}</span><h3>${tit}</h3><span class="ir">Empezar${flecha}</span></div></a>`).join('');
+</script>
+</body>
+</html>

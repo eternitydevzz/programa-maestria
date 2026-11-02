@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bienvenida · Código Maestria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="marca.css">
+<style>
+/* Pantalla 3 (§7.2): bienvenida del primer acceso, 5 pasos, encima de Inicio. ?paso=1…5 (por defecto, el 3: «¿Mago o Maga?»). */
+.detras { opacity: .5; filter: blur(2px); pointer-events: none; }
+.detras .hueco-gr { height: 300px; border-radius: 22px; }
+.modal { --ancho: 620px; display: grid; gap: 16px; }
+.puntos-paso { display: flex; gap: 6px; }
+.puntos-paso i { flex: 1; height: 5px; border-radius: 999px; background: var(--line); }
+.puntos-paso i.si { background: linear-gradient(90deg, var(--blue), var(--glow)); }
+.modal h2 { font-size: 26px; letter-spacing: -.025em; line-height: 1.15; }
+.modal h2 em { color: var(--sky); }
+.modal > p { color: var(--muted); }
+.ilu { border-radius: 20px; padding: 18px; display: grid; gap: 12px; }
+.elige { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.elige button { border-radius: 18px; padding: 16px; border: 1px solid var(--line); background: var(--glass-2); display: grid; justify-items: center; gap: 8px; font-weight: 700; font-size: 16px; cursor: pointer; }
+.elige button[aria-pressed="true"] { border-color: var(--sky); background: rgba(0, 112, 248, .12); box-shadow: 0 0 0 3px rgba(77, 163, 255, .25); }
+.fila-ins { display: flex; justify-content: space-between; gap: 6px; }
+.fila-ins figure { display: grid; justify-items: center; gap: 4px; font: 600 9.5px "JetBrains Mono", monospace; text-transform: uppercase; color: var(--muted); letter-spacing: .04em; }
+.ganar { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; font-size: 13px; }
+.ganar b { color: var(--sky); }
+.pie-modal { display: flex; justify-content: space-between; align-items: center; }
+.pie-modal a { color: var(--muted); font-weight: 600; font-size: 14px; }
+.lista-ej { display: grid; gap: 8px; font-size: 14px; }
+.lista-ej span { display: flex; gap: 10px; align-items: center; }
+.lista-ej b { width: 26px; height: 26px; border-radius: 8px; background: rgba(0, 112, 248, .14); color: var(--glow); display: grid; place-items: center; font-size: 12px; flex: none; }
+@media (max-width: 720px) { .ganar { grid-template-columns: 1fr; } .fila-ins figure { font-size: 8px; } }
+</style>
+</head>
+<body class="con-popup">
+<div class="fondo"></div>
+<div class="bandera"><img src="assets/bandera.png" alt=""></div>
+<aside class="menu" id="menu" aria-label="Menú principal"></aside>
+<div class="velo-menu"></div>
+<div class="pagina">
+  <header class="cab glass" id="cab"></header>
+  <main class="detras" aria-hidden="true"><div class="rejilla" style="--cols:2"><div class="hueco-gr glass"></div><div class="hueco-gr glass"></div></div></main>
+</div>
+
+<div class="velo-pop">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="bv-titulo" id="modal"></div>
+</div>
+
+<script src="marca.js"></script>
+<script src="insignias.js"></script>
+<script>
+iniciar('inicio');
+let paso = Math.min(5, Math.max(1, +URLP.get('paso') || 3));
+let trato = 'f';   // lo que elige con un clic; se guarda en perfiles.tratamiento
+const PASOS = [
+  () => `<span class="mono">1 de 5 · Classroom</span>
+    <h2>Hola, Ana. Aquí no vas a ver 1.000 horas de vídeo: <em>vas a darle 1.000 horas de trabajo a la IA</em></h2>
+    <p>Tienes 21 módulos. 6 están abiertos desde hoy y cada lunes se abre uno nuevo.</p>
+    <div class="ilu glass lista-ej"><span><b>6</b>módulos abiertos desde el primer día</span><span><b>+1</b>módulo nuevo cada semana</span><span><b>🔒</b>los cerrados dicen qué semana se abren</span></div>`,
+  () => `<span class="mono">2 de 5 · Una clase</span>
+    <h2>Cada clase trae todo para <em>apalancarte en Claude</em></h2>
+    <p>Resumen, checklist, diagrama, prompts, skills y archivos. Con un botón lo copias todo para pegárselo a Claude.</p>
+    <div class="ilu glass"><div class="prompt">Resumen + transcripción + checklist + prompts de la clase<button>Copiar para Claude</button></div></div>`,
+  () => `<span class="mono">3 de 5 · Tu nivel</span>
+    <h2>Sube de nivel como en un juego</h2>
+    <p>Cada nivel te da su certificado. Antes de empezar: ¿cómo te llamamos?</p>
+    <div class="elige" role="group" aria-label="Mago o Maga">
+      <button aria-pressed="${trato === 'm'}" onclick="elegir('m')">${insignia('mago', 52)}Mago</button>
+      <button aria-pressed="${trato === 'f'}" onclick="elegir('f')">${insignia('mago', 52)}Maga</button>
+    </div>
+    <div class="fila-ins">${NIVELES.map((n) => `<figure>${insignia(n.clave, 40, true)}${trato === 'f' ? n.f : n.m}<br>${fmt(n.puntos)}</figure>`).join('')}</div>
+    <div class="ganar"><span>Clase completada <b>+10</b></span><span>Módulo completo <b>+50</b></span><span data-solo="completo">Entregable enviado <b>+20</b> · aprobado <b>+30</b></span><span data-solo="completo">Entrar a un directo <b>+20</b></span></div>
+    <p style="font-size:12.5px">Lo puedes cambiar cuando quieras en tu Perfil.</p>`,
+  () => `<span class="mono">4 de 5 · Maestro</span>
+    <h2>Maestro responde tus dudas <em>de las clases</em></h2>
+    <p>Primero busca en las respuestas guardadas, que no gastan tus usos. Si no hay, usa la IA: ${esClub() ? '2' : '10'} veces al día.</p>
+    <div class="ilu glass lista-ej"><span><b>?</b>«¿Qué tengo que hacer esta semana?»</span><span><b>?</b>«Resúmeme M04 en 5 puntos»</span></div>`,
+  () => `<span class="mono">5 de 5 · Tu perfil</span>
+    <h2>Pon tu foto y <em>listo, crack</em></h2>
+    <p>En tu Perfil están tu plan, tus certificados y tus avisos por email.${esClub() ? '' : ' Pon también tu usuario de GitHub para recibir los 9 Sistemas.'}</p>`,
+];
+function elegir(t) { trato = t; pintar(); }
+function pintar() {
+  document.getElementById('modal').innerHTML = `
+    <div class="puntos-paso">${[1, 2, 3, 4, 5].map((n) => `<i class="${n <= paso ? 'si' : ''}"></i>`).join('')}</div>
+    <div id="bv-titulo" style="display:grid;gap:14px">${PASOS[paso - 1]()}</div>
+    <div class="pie-modal"><a href="inicio.html">Saltar</a>
+      ${paso < 5 ? `<button class="btn prin" onclick="paso++;pintar()">Siguiente →</button>` : `<a class="btn prin" href="inicio.html">Empezar →</a>`}</div>`;
+  document.querySelectorAll('#modal [data-solo="completo"]').forEach((e) => (e.hidden = esClub()));
+}
+pintar();
+</script>
+</body>
+</html>

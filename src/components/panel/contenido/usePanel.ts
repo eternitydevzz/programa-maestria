@@ -71,14 +71,16 @@ export function usePanel(inicial: ModuloArbol[]) {
     ultimo.deshacer();
   }, [ponerPila]);
 
+// El panel no cambia «publicado» con este campo (lo hace «Publicar módulo completo»)
+  type CambiosArbol = Omit<CambiosModulo, "publicado">;
   const versionModulo = (id: string) => actual.current.find((m) => m.id === id)?.version ?? "";
   const ponerModulo = (id: string, cambio: Partial<ModuloArbol>) => poner((l) => l.map((m) => (m.id === id ? { ...m, ...cambio } : m)));
 
   // Módulo: título, visible, planes, drip o fecha
-  function cambiarModulo(id: string, cambios: CambiosModulo, etiqueta: string, apilable = true) {
+  function cambiarModulo(id: string, cambios: CambiosArbol, etiqueta: string, apilable = true) {
     const m = actual.current.find((x) => x.id === id);
     if (!m) return;
-    const antes = Object.fromEntries(Object.keys(cambios).map((k) => [k, m[k as keyof CambiosModulo]])) as CambiosModulo;
+    const antes = Object.fromEntries(Object.keys(cambios).map((k) => [k, m[k as keyof CambiosArbol]])) as CambiosArbol;
     ponerModulo(id, cambios);
     if (apilable) apilar({ etiqueta, deshacer: () => cambiarModulo(id, antes, etiqueta, false) });
     guardar(() => guardarModulo(id, versionModulo(id), cambios), () => ponerModulo(id, antes), (d) => ponerModulo(id, { version: d.version }));

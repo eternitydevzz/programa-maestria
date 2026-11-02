@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inicio D · Código Maestria</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="marca.css">
+<link rel="stylesheet" href="marca-v2.css">
+<link rel="stylesheet" href="marca-v3.css">
+<link rel="stylesheet" href="marca-d.css">
+<style>
+/* BOCETO D de Inicio (2 nov): B + C con acabado premium. De B: la clase que toca en grande, el anillo de nivel, el objetivo
+   de la semana y la ruta como camino. De C: la misión de hoy, Maestro como barra de mando y la constelación del programa. */
+.heroe { margin-top: 18px; padding: 34px; display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: 34px; align-items: center; }
+.heroe .titular { margin: 16px 0 14px; }
+.mision { margin-top: 24px; display: grid; gap: 2px; }
+.mision a { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 12px 4px; border-top: 1px solid rgba(140,198,255,.14); color: #dbeaff; font-size: 14.5px; transition: padding .25s; }
+.mision a:hover { padding-left: 10px; }
+.mision a:last-child { border-bottom: 1px solid rgba(140,198,255,.14); }
+.mision .n { font: 700 12px "JetBrains Mono", monospace; color: #8cc6ff; }
+.mision .ahora .n { color: #fff; }
+.mision .ahora { color: #fff; font-weight: 600; }
+.mision small { font: 600 11px "JetBrains Mono", monospace; color: #8cc6ff; }
+.heroe .botones { margin-top: 26px; }
+
+.cine { display: grid; gap: 14px; }
+.pantalla-cine { position: relative; display: block; border-radius: 22px; overflow: hidden; aspect-ratio: 16/9; transform: perspective(1200px) rotateY(-6deg) rotateX(2deg); transition: transform .6s cubic-bezier(.2,.8,.2,1);
+  box-shadow: -30px 40px 80px -30px rgba(0,0,0,.7), 0 0 0 1px rgba(191,224,255,.35), 0 0 80px -20px rgba(77,163,255,.6); }
+.pantalla-cine:hover { transform: perspective(1200px) rotateY(0) rotateX(0) scale(1.01); }
+.pantalla-cine img { width: 100%; height: 100%; object-fit: cover; }
+.pantalla-cine::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, rgba(255,255,255,.18), transparent 30%); pointer-events: none; }
+.pantalla-cine .play { position: absolute; inset: 0; margin: auto; width: 74px; height: 74px; border-radius: 50%; display: grid; place-items: center; color: #fff;
+  background: rgba(255,255,255,.14); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,.5); box-shadow: 0 0 0 10px rgba(255,255,255,.06), 0 0 50px rgba(77,163,255,.7); z-index: 1; }
+.pantalla-cine .play svg { width: 26px; height: 26px; margin-left: 4px; }
+.cine .datos { display: flex; justify-content: space-between; gap: 14px; align-items: end; }
+.cine h3 { font-size: 19px; letter-spacing: -.02em; line-height: 1.25; }
+.cine .datos small { color: #8cc6ff; font: 600 11px "JetBrains Mono", monospace; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+.cine .barra { background: rgba(255,255,255,.12); height: 3px; }
+
+.mando { margin-top: 16px; display: flex; gap: 14px; align-items: center; padding: 12px 12px 12px 18px; border-radius: 999px; }
+.mando .chispa { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; color: #fff; flex: none;
+  background: conic-gradient(from 0deg, #0049b8, #4da3ff, #bfe0ff, #0049b8); animation: girar 9s linear infinite; }
+.mando .chispa svg { width: 18px; height: 18px; animation: girar 9s linear infinite reverse; }
+.mando input { flex: 1; min-width: 0; border: 0; background: none; font: 500 16px Inter; color: var(--ink); outline: none; }
+.mando kbd { font: 600 11px "JetBrains Mono", monospace; color: var(--muted); padding: 4px 8px; border-radius: 8px; border: 1px solid var(--line); }
+.mando .sug { display: flex; gap: 6px; }
+.mando .sug span { padding: 7px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 600; color: var(--sky); border: 1px solid rgba(77,163,255,.3); white-space: nowrap; }
+
+.trio { display: grid; grid-template-columns: 1.15fr 1fr .85fr; gap: 16px; margin-top: 16px; }
+.nivel-d { padding: 26px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 24px; align-items: center; }
+.nivel-d .pts { font-size: 46px; font-weight: 800; letter-spacing: -.05em; line-height: 1; margin: 8px 0 4px; }
+.nivel-d .pts small { font-size: 15px; color: #8cc6ff; font-weight: 600; letter-spacing: 0; }
+.nivel-d p { color: #b9cbe6; font-size: 13.5px; }
+.semana-d { margin-top: 14px; display: grid; gap: 8px; }
+.semana-d .seg-d { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.semana-d .seg-d i { height: 4px; border-radius: 4px; background: rgba(255,255,255,.12); }
+.semana-d .seg-d i.si { background: linear-gradient(90deg, #4da3ff, #bfe0ff); box-shadow: 0 0 10px rgba(77,163,255,.8); }
+.semana-d small { font-size: 12.5px; color: #b9cbe6; }
+.nivel-d .boton-luz { margin-top: 16px; }
+.directo-d { padding: 26px; display: grid; gap: 12px; align-content: start; }
+.directo-d .fila { display: flex; gap: 10px; align-items: center; }
+.directo-d h3 { font-size: 22px; letter-spacing: -.03em; line-height: 1.15; }
+.directo-d p { color: var(--muted); font-size: 14px; }
+.reloj-d { display: flex; align-items: baseline; gap: 4px; font: 700 34px "JetBrains Mono", monospace; letter-spacing: -.04em; color: var(--ink); }
+.reloj-d small { font: 600 11px Inter; color: var(--muted); margin-right: 10px; letter-spacing: 0; }
+.directo-d a { color: var(--sky); font-weight: 700; font-size: 14px; }
+.rk-d { padding: 26px; display: grid; gap: 6px; align-content: start; }
+.rk-d .grande { font-size: 84px; font-weight: 900; letter-spacing: -.07em; line-height: .9; background: linear-gradient(180deg, var(--sky), rgba(0,112,248,.25)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.rk-d p { color: var(--muted); font-size: 13.5px; } .rk-d a { color: var(--sky); font-weight: 700; font-size: 14px; margin-top: 8px; }
+
+.ruta { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.ruta::before { content: ""; position: absolute; left: 24px; right: 24px; top: 26px; height: 1px; background: linear-gradient(90deg, var(--sky), var(--line) 30%); }
+.paso-d { position: relative; padding: 52px 20px 20px; display: grid; gap: 6px; }
+.paso-d .n { position: absolute; top: 12px; left: 18px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font: 700 12px "JetBrains Mono", monospace; color: var(--muted); background: var(--glass-2); border: 1px solid var(--line); }
+.paso-d.ahora .n { color: #fff; background: #0070f8; border-color: #0070f8; box-shadow: 0 0 0 6px rgba(0,112,248,.15), 0 0 18px rgba(0,112,248,.6); }
+.paso-d small { font: 600 10.5px "JetBrains Mono", monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.paso-d b { font-size: 15px; line-height: 1.3; letter-spacing: -.01em; }
+
+.cielo { padding: 30px 30px 26px; }
+.cielo .cab-c { display: flex; gap: 14px; align-items: end; flex-wrap: wrap; justify-content: space-between; }
+.cielo h2 { font-size: clamp(22px, 2.4vw, 30px); letter-spacing: -.035em; }
+.estrellas { position: relative; display: grid; grid-template-columns: repeat(21, minmax(0, 1fr)); align-items: center; height: 120px; margin-top: 30px; }
+.estrellas svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.estrella { position: relative; z-index: 1; justify-self: center; display: grid; justify-items: center; }
+.estrella b { width: 12px; height: 12px; border-radius: 50%; background: rgba(140,198,255,.25); border: 1px solid rgba(140,198,255,.4); transition: transform .3s; }
+.estrella:hover b { transform: scale(1.6); }
+.estrella.on b { width: 16px; height: 16px; background: radial-gradient(circle at 35% 30%, #fff, #8cc6ff 60%, #4da3ff); border: 0; box-shadow: 0 0 14px rgba(140,198,255,.95), 0 0 34px rgba(77,163,255,.6); }
+.estrella.curso b { width: 20px; height: 20px; box-shadow: 0 0 0 6px rgba(140,198,255,.18), 0 0 30px #8cc6ff; }
+.estrella.prox b { border: 1px solid #8cc6ff; background: transparent; box-shadow: 0 0 10px rgba(77,163,255,.6); }
+.estrella span { position: absolute; top: 26px; font: 600 10px "JetBrains Mono", monospace; letter-spacing: .06em; color: #8ea3c4; white-space: nowrap; }
+.estrella.on span, .estrella.prox span { color: #dbeaff; }
+.estrella:nth-child(even) { transform: translateY(-30px); }
+.leyenda { display: flex; gap: 18px; flex-wrap: wrap; font-size: 12.5px; color: #b9cbe6; }
+.leyenda i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 7px; background: #8cc6ff; box-shadow: 0 0 8px #4da3ff; }
+.leyenda i.p { background: none; border: 1px solid #8cc6ff; } .leyenda i.c { background: rgba(140,198,255,.3); box-shadow: none; }
+@media (max-width: 1100px) { .heroe { grid-template-columns: 1fr; } .trio { grid-template-columns: 1fr 1fr; } .nivel-d { grid-column: 1 / -1; } .mando .sug { display: none; } .ruta { grid-template-columns: 1fr 1fr; } .ruta::before { display: none; } }
+@media (max-width: 640px) {
+  .heroe { padding: 24px 18px; gap: 26px; } .trio { grid-template-columns: 1fr; } .nivel-d { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .pantalla-cine { transform: none; } .mando { border-radius: 20px; } .mando kbd { display: none; } .ruta { grid-template-columns: 1fr; }
+  .estrellas { grid-template-columns: repeat(7, minmax(0, 1fr)); height: auto; row-gap: 36px; } .estrellas svg { display: none; } .estrella:nth-child(even) { transform: none; }
+  .estrella span { display: none; } .estrella.on span, .estrella.prox span { display: block; }
+  .cielo { padding: 24px 18px; }
+}
+</style>
+</head>
+<body>
+<div class="fondo"></div>
+<div class="bandera"><img src="assets/bandera.png" alt=""></div>
+<aside class="menu" id="menu" aria-label="Menú principal"></aside>
+<div class="velo-menu"></div>
+<div class="pagina">
+  <header class="cab glass" id="cab"></header>
+  <main>
+    <section class="lienzo heroe entra">
+      <div class="aurora"><i></i><i></i><i></i></div><div class="rejilla-luz"></div>
+      <div>
+        <span class="etiqueta">Hola, Alumno · semana 1</span>
+        <h1 class="titular">Hoy empiezas a <em>vender sistemas IA</em></h1>
+        <p class="sub">No veas 1.000 horas de vídeo: dale 1.000 horas de trabajo a la IA. Tu misión de hoy:</p>
+        <nav class="mision">
+          <a class="ahora" href="clase-v2.html"><span class="n">01</span>Ver M01 · Clase 01 · Bienvenida<small>Ahora</small></a>
+          <a href="#"><span class="n">02</span>Hacer el test de M01<small>+50 pts</small></a>
+          <a href="comunidad-d.html"><span class="n">03</span>Presentarte en la Comunidad<small>Comunidad</small></a>
+        </nav>
+        <div class="botones"><a class="boton-luz" href="clase-v2.html">Continuar la clase <span id="f1"></span></a><a class="boton-fino" href="classroom-v2.html">Ver el Classroom</a></div>
+      </div>
+      <div class="cine">
+        <a class="pantalla-cine" href="clase-v2.html"><img src="assets/portadas/m1.webp" alt=""><span class="play" id="play"></span></a>
+        <div class="datos"><h3>Bienvenida: por qué Maestria y por qué ahora</h3><small>M01 · 01 de 05</small></div>
+        <div class="barra"><i style="width:0%"></i></div>
+      </div>
+    </section>
+
+    <label class="mando vidrio entra d1"><span class="chispa" id="chispa"></span><input placeholder="Pregúntale a Maestro lo que sea sobre tu negocio…"><span class="sug"><span>¿Por dónde empiezo?</span><span>Precio de mi oferta</span></span><kbd>⌘ K</kbd></label>
+
+    <section class="trio">
+      <div class="lienzo nivel-d entra d2">
+        <div class="aurora"><i></i><i></i><i></i></div>
+        <div class="anillo-d"><span class="pista"></span><span class="lleno"></span><span class="orbita"></span><span id="ins"></span></div>
+        <div>
+          <span class="etiqueta">Tu nivel · Curioso</span>
+          <div class="pts">50<small> / 300 pts</small></div>
+          <p>250 puntos para Aprendiz y tu primer certificado.</p>
+          <div class="semana-d"><div class="seg-d"><i class="si"></i><i></i><i></i></div><small>Objetivo de la semana: 1 de 3 clases · +20 pts al cumplirlo</small></div>
+          <button class="boton-luz" type="button"><span id="copa"></span>Subir de nivel</button>
+        </div>
+      </div>
+      <div class="vidrio directo-d flota entra d3">
+        <div class="fila"><span class="punto-vivo"></span><span class="etiqueta sin-raya">Directo · hoy 7 PM NY</span></div>
+        <h3>Consigue más clientes</h3>
+        <p>Preguntas y respuestas en vivo con el equipo. Entrar suma +20.</p>
+        <div class="reloj-d">06<small>h</small>42<small>min</small></div>
+        <a href="calendario.html">Añadir a mi calendario →</a>
+      </div>
+      <a class="vidrio rk-d entra d4" href="ranking-d.html"><span class="etiqueta">Ranking · 30 días</span><span class="grande">1.º</span><p>Vas primero. Que no te alcancen.</p><span style="color:var(--sky);font-weight:700;font-size:14px">Ver la liga →</span></a>
+    </section>
+
+    <div class="seccion-d"><div><span class="etiqueta">Tu ruta</span><h2>Lo siguiente en Primer paso Maestria</h2></div><a class="ver" href="classroom-v2.html">Ver el módulo →</a></div>
+    <section class="ruta">
+      <a class="vidrio paso-d ahora" href="clase-v2.html"><span class="n">01</span><small>Ahora</small><b>Bienvenida: por qué Maestria y por qué ahora</b></a>
+      <a class="vidrio paso-d" href="#"><span class="n">03</span><small>Clase 03</small><b>Presentación del Método Maestria 2X (los 8 pasos)</b></a>
+      <a class="vidrio paso-d" href="#"><span class="n">04</span><small>Clase 04</small><b>Cómo usar la plataforma y la comunidad</b></a>
+      <a class="vidrio paso-d" href="#"><span class="n">05</span><small>Clase 05</small><b>Ritual de estudio semanal</b></a>
+    </section>
+
+    <div class="seccion-d"></div>
+    <section class="lienzo cielo">
+      <div class="aurora"><i></i><i></i><i></i></div>
+      <div class="cab-c"><div><span class="etiqueta">Tu programa</span><h2 style="margin-top:8px">21 módulos, un cielo que se enciende</h2></div>
+        <div class="leyenda"><span><i></i>Abierto · 6</span><span><i class="p"></i>M02 · en 6 días</span><span><i class="c"></i>Por llegar · 14</span></div></div>
+      <div class="estrellas" id="estrellas"></div>
+    </section>
+
+    <p class="nota-boceto"><b>Boceto D · B + C premium.</b> De B: la clase en grande (pantalla de cine inclinada que se endereza al pasar), el anillo de nivel con el <em>objetivo de la semana</em> y la ruta. De C: la <em>misión de hoy</em>, Maestro como barra de mando y la constelación. Acabado: aurora lenta y grano fino en los fondos oscuros, bordes de luz de 1 px, titulares grandes y apretados, cifras en mono, botón blanco con destello al pasar. ⚠️ Nuevo que no existe hoy: misión de hoy, objetivo de la semana y sugerencias de Maestro. El reloj es de ejemplo.</p>
+  </main>
+</div>
+<script src="marca.js"></script>
+<script src="insignias.js"></script>
+<script src="marca-v3.js"></script>
+<script>
+iniciar('inicio');
+document.getElementById('f1').innerHTML = '<svg class="icono-svg" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>';
+document.getElementById('play').innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+document.getElementById('ins').innerHTML = insignia('curioso', 92);
+document.getElementById('copa').innerHTML = icono('ranking');
+document.getElementById('chispa').innerHTML = icono('maestro');
+const mods = [['M01', 'curso'], ['M18', 'on'], ['M19', 'on'], ['M20', 'on'], ['M12', 'on'], ['M21', 'on'], ['M02', 'prox'], ...['M03', 'M04', 'M05', 'M06', 'M07', 'M08', 'M09', 'M10', 'M11', 'M13', 'M14', 'M15', 'M16', 'M17'].map((c) => [c, ''])];
+const el = document.getElementById('estrellas');
+el.innerHTML = mods.map(([c, e]) => `<div class="estrella ${e === 'curso' ? 'on curso' : e}" title="${c}"><b></b><span>${c}</span></div>`).join('')
+  + '<svg aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#bfe0ff"/><stop offset=".3" stop-color="#4da3ff"/><stop offset=".32" stop-color="rgba(140,198,255,.18)"/></linearGradient></defs><polyline id="pl" fill="none" stroke="url(#g)" stroke-width="1"/></svg>';
+const unir = () => { const r = el.getBoundingClientRect(); document.getElementById('pl').setAttribute('points', [...el.querySelectorAll('.estrella b')].map((b) => { const q = b.getBoundingClientRect(); return `${q.left - r.left + q.width / 2},${q.top - r.top + q.height / 2}`; }).join(' ')); };
+unir(); addEventListener('resize', unir);
+</script>
+</body>
+</html>

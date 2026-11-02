@@ -1,10 +1,11 @@
 "use server";
 // Acciones públicas de acceso (plan técnico §7 y §8.5): entrar, solicitar acceso con código, reenviar el código,
 // crear contraseña y recuperarla. Todas validan con Zod y devuelven { ok, datos } | { ok: false, error }.
-import { createHash } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod";
+import { mensajeErrorClave } from "@/lib/acceso/mensaje-clave";
 import { CADUCA_MIN, MAX_INTENTOS, codigoCorrecto, generarCodigo, hashCodigo } from "@/lib/codigos";
 import { encolarEmail } from "@/lib/correo/enviar";
 import { entorno } from "@/lib/entorno";
@@ -50,9 +51,10 @@ export async function salir(): Promise<void> {
 // Solicitar acceso: crea la solicitud sin verificar y manda el código (email 19) al momento --------
 const esquemaSolicitud = z.object({ nombre: v.nombre, email: v.email, whatsapp: v.whatsapp });
 
-// Si el email ya tiene cuenta no se dice (L4, Cristian 31 oct: «como todos los SaaS»): le llega el enlace de acceso
-// (el de recuperar la contraseña) y la pantalla responde «Si tienes una cuenta, te llegará el acceso por email».
-export type RespuestaSolicitud = { solicitudId: string; email: string } | { revisaEmail: true };
+// Si el email ya tiene cuenta no se dice (L4) y la pantalla es la misma que para los demás, la del código (Cristian,
+// 1 nov): le llega el email 24 «Ya tienes cuenta, entra aquí». El id de solicitud es inventado y no existe, así que
+// ningún código lo valida.
+export type RespuestaSolicitud = { solicitudId: string; email: string };
 
 export async function solicitarAcceso(_: unknown, form: FormData): Promise<Resultado<RespuestaSolicitud>> {
   if (v.pareceBot(form.get("web"), form.get("t"))) return fallo("bot", "No hemos podido enviar tu solicitud. Espera unos segundos y vuelve a intentarlo.");
@@ -64,12 +66,12 @@ export async function solicitarAcceso(_: unknown, form: FormData): Promise<Resul
   if (permitido === false) return fallo("demasiados_intentos", "Demasiados intentos. Espera un minuto y vuelve a probar.");
 
   const { nombre, email, whatsapp } = datos.data;
-  const { data: cuenta } = await admin.from("perfiles").select("id").eq("email", email).maybeSingle();
+  const { data: cuenta } = await admin.from("perfiles").select("id, nombre").eq("email", email).maybeSingle();
   if (cuenta) {
-    const supabase = await clienteServidor();
-    const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: `${entorno().SITE_URL}/crear-clave` });
-    if (error) console.error(JSON.stringify({ accion: "solicitarAcceso", paso: "enlace_cuenta", error: error.message }));
-    return { ok: true, datos: { revisaEmail: true } };
+    await encolarEmail(24, email, `24:${cuenta.id}:${Date.now()}`, { nombre: (cuenta.nombre as string).split(" ")[0] }, true).catch((e: Error) => {
+      console.error(JSON.stringify({ accion: "solicitarAcceso", paso: "email_24", error: e.message }));
+    });
+    return { ok: true, datos: { solicitudId: randomUUID(), email } };
   }
 
   const { data: abierta } = await admin.from("solicitudes").select("id, estado").eq("email", email).in("estado", ["sin_verificar", "pendiente"]).maybeSingle();
@@ -111,7 +113,12 @@ export async function verificarCodigo(_: unknown, form: FormData): Promise<Resul
     .select("id, nombre, email, estado, codigo_hash, codigo_caduca, intentos_codigo")
     .eq("id", solicitudId)
     .maybeSingle();
-  if (!s || s.estado !== "sin_verificar") return fallo("no_valida", "Esta solicitud ya no admite códigos. Vuelve a solicitar acceso.");
+  // Sin solicitud (el id inventado de un email que ya tiene cuenta): un código incorrecto más, sin decir por qué
+  if (!s) {
+    await esperar(ESPERA_FALLO_MS);
+    return fallo("codigo_incorrecto", "Código incorrecto. Revisa el último email que te enviamos.");
+  }
+  if (s.estado !== "sin_verificar") return fallo("no_valida", "Esta solicitud ya no admite códigos. Vuelve a solicitar acceso.");
   if (s.intentos_codigo >= MAX_INTENTOS) return fallo("sin_intentos", "Has agotado los 5 intentos. Pide un código nuevo.");
   if (!s.codigo_caduca || new Date(s.codigo_caduca) < new Date()) return fallo("codigo_caducado", "El código ha caducado. Pide uno nuevo.");
 
@@ -140,7 +147,8 @@ export async function reenviarCodigo(solicitudId: string): Promise<Resultado> {
   const { data: permitido } = await admin.rpc("contar_intento", { p_clave: `reenviar:${solicitudId}`, p_ventana_seg: 3600, p_maximo: 3 });
   if (permitido === false) return fallo("demasiados_intentos", "Ya te enviamos 3 códigos en la última hora. Espera un poco.");
   const { data: s } = await admin.from("solicitudes").select("nombre, email, estado").eq("id", solicitudId).maybeSingle();
-  if (!s || s.estado !== "sin_verificar") return fallo("no_valida", "Esta solicitud ya no admite códigos.");
+  if (!s) return { ok: true, datos: undefined }; // id inventado (ya tiene cuenta): se responde igual y no se envía nada
+  if (s.estado !== "sin_verificar") return fallo("no_valida", "Esta solicitud ya no admite códigos.");
   await enviarCodigo(solicitudId, s.nombre, s.email);
   return { ok: true, datos: undefined };
 }
@@ -156,7 +164,7 @@ export async function crearClave(_: unknown, form: FormData): Promise<Resultado>
   const { data: auth } = await supabase.auth.getUser();
   if (!auth.user) return fallo("sin_sesion", "El enlace ha caducado. Pide uno nuevo desde «Recuperar contraseña».");
   const { error } = await supabase.auth.updateUser({ password: datos.data.clave });
-  if (error) return fallo("error", error.message.includes("different") ? "Usa una contraseña distinta de la anterior." : "No hemos podido guardar la contraseña. Inténtalo de nuevo.");
+  if (error) return fallo("error", mensajeErrorClave(error));
   // Email 7 (bienvenida): solo la primera vez; la clave única evita repetirlo si recupera la contraseña después
   const { data: p } = await supabase.from("perfiles").select("nombre, email, plan, rol").eq("id", auth.user.id).maybeSingle();
   if (p?.rol === "alumno" && p.plan) {

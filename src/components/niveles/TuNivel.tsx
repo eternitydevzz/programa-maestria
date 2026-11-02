@@ -25,7 +25,7 @@ export async function TuNivel({ numero = "01" }: { numero?: string }) {
         <Link className="ver" href="/ranking">Ver el ranking →</Link>
       </div>
       <div className="camino glass">
-        <BarraNivel nivel={nivel} tabla={tabla} />
+        <BarraNivel nivel={nivel} tabla={tabla} femenino={femenino} />
         <div className="niveles">
           {tabla.map((n, i) => (
             <figure key={n.nivel} className={n.nivel === nivel.nivel ? "ahora" : undefined}>

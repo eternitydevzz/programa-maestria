@@ -41,31 +41,40 @@ export type ModuloTarjeta = {
   esBonus: boolean;
   enlace: string | null;
   abierto: boolean;
+  proximamente: boolean;        // «Próximamente» a mano: la tarjeta se ve, pero no se abre (al equipo sí)
   abre: string | null;          // fecha de apertura según su drip (null si es bonus)
   clasesPlan: number;           // clases que cuenta su plan (sin las «solo completo» en el Club)
   clasesTotal: number;
   hechas: number;
+  primeraClase: string | null; // la que abre la tarjeta: la primera sin candado de plan (como el redirect de /classroom/[modulo])
+  siguienteClase: { num: string; titulo: string } | null; // la primera de su plan sin ver («Continúa donde lo dejaste»)
   borrador: boolean;            // solo lo ve el equipo («Ver borradores»)
   desbloqueo: Desbloqueo | null; // engranaje del equipo; null para el alumno
 };
 export type Desbloqueo = { club: number; completo: number; fecha: string | null; oculto: boolean };
 
-export type ClaseLista = { id: string; num: string; titulo: string; tipo: string; soloCompleto: boolean; grupo: string; hecha: boolean; candado: Candado; borrador: boolean };
+export type ClaseLista = { id: string; num: string; titulo: string; tipo: string; soloCompleto: boolean; grupo: string; hecha: boolean; candado: Candado; borrador: boolean; duracion: number | null };
 
 
 type Apertura = { modulo_id: string; abierto: boolean; abre: string | null };
-type Drip = { id: string; es_bonus: boolean; drip_membresia_semana: number; drip_completo_semana: number; desbloqueo_fecha: string | null; oculto: boolean };
+type Drip = { id: string; es_bonus: boolean; proximamente: boolean; drip_membresia_semana: number; drip_completo_semana: number; desbloqueo_fecha: string | null; oculto: boolean };
 
 // El drip de cada módulo, solo para el equipo (engranaje y simulación): RLS le deja leer todos
 async function dripEquipo(v: Vista): Promise<Map<string, Drip>> {
   if (!v.equipo) return new Map();
   const supabase = await clienteServidor();
-  const { data } = await supabase.from("modulos").select("id, es_bonus, drip_membresia_semana, drip_completo_semana, desbloqueo_fecha, oculto");
+  const { data } = await supabase.from("modulos").select("id, es_bonus, proximamente, drip_membresia_semana, drip_completo_semana, desbloqueo_fecha, oculto");
   return new Map(((data ?? []) as Drip[]).map((d) => [d.id, d]));
 }
 
+// El equipo (admin, editor y revisor: los únicos sin plan) sin «Ver como alumno» lo ve todo abierto, como un alumno del
+// completo (Cristian, 2 nov): sin plan ni fecha de alta, apertura_modulos() le daba casi todo cerrado. Con «Ver como
+// alumno» ve el drip simulado.
+const todoAbierto = (v: Vista) => !v.sim && v.plan === null;
+
 // Abierto o no, y cuándo abre: el de la base de datos (apertura_modulos) o, si el equipo simula, el simulado
 async function aperturas(v: Vista, drip: Map<string, Drip>): Promise<Map<string, Apertura>> {
+  if (todoAbierto(v)) return new Map();
   if (v.sim) {
     const s = v.sim;
     return new Map([...drip.values()].map((d) => [d.id, { modulo_id: d.id, ...aperturaSimulada(d, s, v.hoyReal) }]));
@@ -95,15 +104,26 @@ export async function leerClassroom(yo: Perfil): Promise<ModuloTarjeta[]> {
     const ap = aps.get(m.id);
     return {
       id: m.id, slug: m.slug, codigo: m.codigo, titulo: m.titulo, fase: m.fase, portada: m.portada, orden: m.orden,
-      esBonus: m.es_bonus, enlace: m.enlace,
-      abierto: m.es_bonus ? true : Boolean(ap?.abierto),
-      abre: m.es_bonus ? null : (ap?.abre ?? null),
+      esBonus: m.es_bonus, enlace: m.enlace, proximamente: Boolean(m.proximamente),
+      abierto: todoAbierto(v) ? true : m.proximamente ? false : m.es_bonus ? true : Boolean(ap?.abierto),
+      abre: m.es_bonus || todoAbierto(v) ? null : (ap?.abre ?? null),
       clasesPlan: delPlan.length, clasesTotal: suyas.length,
       hechas: delPlan.filter((c) => hechas.has(c.id)).length,
+      // La tarjeta enlaza directo a la clase: sin pasar por /classroom/[modulo], que solo redirige (un viaje menos, 1 nov)
+      primeraClase: (delPlan[0] ?? suyas[0])?.num ?? null,
+      siguienteClase: ((c) => (c ? { num: c.num, titulo: c.titulo } : null))(delPlan.find((c) => !hechas.has(c.id))),
       borrador: m.estado === "borrador",
       desbloqueo: desbloqueoDe(drip.get(m.id)),
     };
   });
+}
+
+// El id de una clase por su módulo y número, del catálogo en caché: deja pedir su contenido a la vez que el módulo
+// (la página de la clase hacía 3 tandas de consultas seguidas; 1 nov, velocidad)
+export async function idDeClase(yo: Perfil, slug: string, num: string): Promise<string | null> {
+  const cat = await catalogoVista(yo, await vistaDe(yo));
+  const m = cat.modulos.find((x) => x.slug === slug);
+  return (m && cat.clases.find((c) => c.modulo_id === m.id && c.num === num)?.id) ?? null;
 }
 
 export async function leerModulo(yo: Perfil, slug: string): Promise<{ modulo: ModuloTarjeta; clases: ClaseLista[] } | null> {
@@ -111,23 +131,27 @@ export async function leerModulo(yo: Perfil, slug: string): Promise<{ modulo: Mo
   const drip = await dripEquipo(v);
   const [cat, aps, hechas] = await Promise.all([catalogoVista(yo, v), aperturas(v, drip), hechasDe(yo)]);
   const m = cat.modulos.find((x) => x.slug === slug);
-  if (!m) return null;
+  // «Próximamente»: el alumno no entra ni por la URL (RLS tampoco le da sus clases); el equipo sí, para prepararlo
+  if (!m || (m.proximamente && !todoAbierto(v))) return null;
   const club = v.plan === "membresia";
   const ap = aps.get(m.id);
-  const abierto = Boolean(ap?.abierto);
+  const abierto = todoAbierto(v) || Boolean(ap?.abierto);
   const lista: ClaseLista[] = cat.clases.filter((c) => c.modulo_id === m.id).map((c) => ({
     id: c.id, num: c.num, titulo: c.titulo, tipo: c.tipo, soloCompleto: c.solo_completo, grupo: c.grupo,
     hecha: hechas.has(c.id),
     // Misma regla que motivo_candado() en la base de datos: plan primero, después el tiempo
     candado: club && c.solo_completo ? { motivo: "plan" } : !abierto && ap?.abre ? { motivo: "tiempo", abre: ap.abre } : null,
     borrador: c.estado === "borrador",
+    duracion: c.duracion_min ?? null,
   }));
   const delPlan = lista.filter((c) => !(club && c.soloCompleto));
   return {
     modulo: {
       id: m.id, slug: m.slug, codigo: m.codigo, titulo: m.titulo, fase: m.fase, portada: m.portada, orden: m.orden,
-      esBonus: m.es_bonus, enlace: m.enlace, abierto, abre: ap?.abre ?? null,
+      esBonus: m.es_bonus, enlace: m.enlace, proximamente: Boolean(m.proximamente), abierto, abre: ap?.abre ?? null,
       clasesPlan: delPlan.length, clasesTotal: lista.length, hechas: delPlan.filter((c) => c.hecha).length,
+      primeraClase: (lista.find((c) => !c.candado) ?? lista[0])?.num ?? null,
+      siguienteClase: ((c) => (c ? { num: c.num, titulo: c.titulo } : null))(delPlan.find((c) => !c.hecha)),
       borrador: m.estado === "borrador", desbloqueo: desbloqueoDe(drip.get(m.id)),
     },
     clases: lista,
@@ -173,7 +197,7 @@ export async function leerAvance(yo: Perfil): Promise<Avance> {
   const total = normales.reduce((n, m) => n + m.clasesPlan, 0);
   const hechas = normales.reduce((n, m) => n + m.hechas, 0);
   const hoy = new Date(`${v.hoy}T00:00:00`);   // el día del alumno (o el simulado)
-  const siguiente = normales.filter((m) => !m.abierto && m.abre).sort((a, b) => a.abre!.localeCompare(b.abre!))[0];
+  const siguiente = normales.filter((m) => !m.abierto && !m.proximamente && m.abre).sort((a, b) => a.abre!.localeCompare(b.abre!))[0];
   const proximo = siguiente
     ? { codigo: siguiente.codigo, dias: Math.max(1, Math.round((new Date(`${siguiente.abre}T00:00:00`).getTime() - hoy.getTime()) / 86_400_000)) }
     : null;
@@ -210,5 +234,8 @@ export async function leerInicio(yo: Perfil) {
     disponibles,
     empieza,
   });
-  return { continuar, destacada, empieza, ruta: pendientes.slice(1, 4), club };
+  // El programa entero para la constelación de Inicio (Cristian, 2 nov): cada módulo con si está abierto, en curso o cuándo abre
+  const mapa = mods.filter((m) => !m.esBonus).sort((a, b) => a.orden - b.orden)
+    .map((m) => ({ codigo: m.codigo, titulo: m.titulo, abierto: m.abierto, abre: m.abre, enCurso: m.slug === continuar?.slug }));
+  return { continuar, destacada, empieza, ruta: pendientes.slice(1, 4), club, mapa, hoy: v.hoy, vistas: hechas.size };
 }

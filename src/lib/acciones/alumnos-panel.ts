@@ -22,10 +22,11 @@ const ACCIONES = {
   plan: z.object({ plan: z.enum(["membresia", "completo"]) }),
   fin: z.object({ hasta: fecha.nullable() }),        // null = sin fecha de fin
   alta: z.object({ desde: fecha }),
+  emails: z.object({ enviar: z.boolean() }),        // interruptor «Enviarle emails» (Cristian, 1 nov): no = email_rebota
 } as const;
 export type AccionFicha = keyof typeof ACCIONES;
 
-type Cambio = { estado?: string; plan?: string; acceso_hasta?: string | null; fecha_alta?: string };
+type Cambio = { estado?: string; plan?: string; acceso_hasta?: string | null; fecha_alta?: string; email_rebota?: boolean };
 
 function cambioDe(accion: AccionFicha, d: Record<string, unknown>): Cambio {
   switch (accion) {
@@ -35,6 +36,7 @@ function cambioDe(accion: AccionFicha, d: Record<string, unknown>): Cambio {
     case "plan": return { plan: d.plan as string };
     case "fin": return { acceso_hasta: d.hasta ? finDelDiaNY(d.hasta as string).toISOString() : null };
     case "alta": return { fecha_alta: inicioDelDiaNY(d.desde as string).toISOString() };
+    case "emails": return { email_rebota: !d.enviar };
   }
 }
 
@@ -46,7 +48,7 @@ export async function cambiarAlumno(id: string, accion: AccionFicha, valores: Re
   if (!datos.success) return fallo("datos", datos.error.issues[0]?.message ?? "Revisa los datos.");
 
   const supabase = await clienteServidor();
-  const { data: antes } = await supabase.from("perfiles").select("id, rol, plan, estado, acceso_hasta, fecha_alta").eq("id", id).maybeSingle();
+  const { data: antes } = await supabase.from("perfiles").select("id, rol, plan, estado, acceso_hasta, fecha_alta, email_rebota").eq("id", id).maybeSingle();
   if (!antes || antes.rol !== "alumno") return fallo("no_existe", "Ese alumno no existe.");
   const cambio = cambioDe(accion, datos.data);
   const { error } = await supabase.from("perfiles").update(cambio).eq("id", id);

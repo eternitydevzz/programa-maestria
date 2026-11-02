@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inicio C · Código Maestria</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="marca.css">
+<link rel="stylesheet" href="marca-v2.css">
+<link rel="stylesheet" href="marca-v3.css">
+<style>
+/* BOCETO C de Inicio (2 nov): «centro de mando». Bento asimétrico: misión de hoy con el vídeo, núcleo de nivel que gira,
+   barra de Maestro integrada, y el programa entero como una constelación de 21 módulos que se van encendiendo. */
+@keyframes girar { to { transform: rotate(360deg); } }
+@keyframes latir { 0%, 100% { opacity: .55; transform: scale(1); } 50% { opacity: 1; transform: scale(1.15); } }
+@keyframes brillo { from { background-position: -200% 0; } to { background-position: 200% 0; } }
+@keyframes subir { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.bento-c { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: minmax(0, auto); gap: 14px; margin-top: 18px; }
+.bento-c > * { animation: subir .6s both; }
+.bento-c > *:nth-child(2) { animation-delay: .08s; } .bento-c > *:nth-child(3) { animation-delay: .16s; } .bento-c > *:nth-child(4) { animation-delay: .24s; } .bento-c > *:nth-child(5) { animation-delay: .32s; }
+.noche { position: relative; overflow: hidden; border-radius: 28px; color: #fff; border: 1px solid rgba(140,198,255,.4);
+  background: radial-gradient(90% 140% at 100% 0%, rgba(77,163,255,.5), transparent 55%), radial-gradient(70% 120% at 0% 100%, rgba(0,112,248,.5), transparent 60%), linear-gradient(135deg, #040c2a, #071e5a);
+  box-shadow: 0 30px 70px -30px rgba(0,60,180,.6), inset 0 1px 0 rgba(255,255,255,.15); }
+.noche::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5;
+  background-image: radial-gradient(1px 1px at 12% 22%, #fff, transparent), radial-gradient(1px 1px at 72% 14%, #bfe0ff, transparent), radial-gradient(1.5px 1.5px at 42% 78%, #fff, transparent), radial-gradient(1px 1px at 88% 62%, #fff, transparent), radial-gradient(1px 1px at 22% 88%, #bfe0ff, transparent), radial-gradient(1px 1px at 58% 40%, #fff, transparent); }
+
+/* Misión de hoy */
+.mision { grid-column: span 8; padding: 26px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 24px; align-items: center; }
+.mision h1 { font-size: clamp(30px, 3.6vw, 46px); line-height: 1.02; letter-spacing: -.04em; margin: 12px 0 10px; }
+.mision h1 em { background: linear-gradient(90deg, #6fb6ff, #bfe0ff, #6fb6ff); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: brillo 6s linear infinite; }
+.mision p { color: #c7d6ee; }
+.pasos-m { display: grid; gap: 8px; margin-top: 16px; }
+.pasos-m div { display: flex; gap: 10px; align-items: center; font-size: 14px; color: #c7d6ee; }
+.pasos-m i { width: 22px; height: 22px; border-radius: 50%; border: 2px solid rgba(140,198,255,.5); flex: none; display: grid; place-items: center; font-style: normal; font-size: 11px; }
+.pasos-m div.ya { color: #fff; } .pasos-m div.ya i { background: #1aa486; border-color: #1aa486; }
+.pasos-m div.ahora i { border-color: #4da3ff; box-shadow: 0 0 0 4px rgba(77,163,255,.25); }
+.tele { position: relative; border-radius: 20px; overflow: hidden; aspect-ratio: 16/10; transform: perspective(900px) rotateY(-8deg) rotateX(3deg); box-shadow: -20px 30px 60px -20px rgba(0,0,0,.6), 0 0 0 1px rgba(140,198,255,.4); transition: transform .5s; }
+.tele:hover { transform: none; }
+.tele img { width: 100%; height: 100%; object-fit: cover; }
+.tele .play { position: absolute; inset: 0; margin: auto; width: 68px; height: 68px; border-radius: 50%; background: rgba(255,255,255,.95); color: #030a22; display: grid; place-items: center; box-shadow: 0 0 0 10px rgba(77,163,255,.3), 0 0 60px rgba(77,163,255,.8); }
+.tele .play svg { width: 26px; height: 26px; margin-left: 4px; }
+.tele .pie-t { position: absolute; left: 0; right: 0; bottom: 0; padding: 30px 16px 12px; background: linear-gradient(transparent, rgba(3,10,34,.9)); font-size: 13px; font-weight: 600; }
+.tele .pie-t .barra { margin-top: 8px; background: rgba(255,255,255,.2); }
+
+/* Núcleo de nivel */
+.nucleo { grid-column: span 4; padding: 24px; display: grid; justify-items: center; text-align: center; gap: 12px; align-content: center; }
+.orbita { position: relative; width: 190px; height: 190px; display: grid; place-items: center; }
+.orbita .aro { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from -90deg, #4da3ff 0 17%, rgba(255,255,255,.1) 17% 100%);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 12px), #000 calc(100% - 11px)); mask: radial-gradient(farthest-side, transparent calc(100% - 12px), #000 calc(100% - 11px)); filter: drop-shadow(0 0 10px rgba(77,163,255,.8)); }
+.orbita .gira { position: absolute; inset: -12px; border-radius: 50%; border: 1px dashed rgba(140,198,255,.4); animation: girar 30s linear infinite; }
+.orbita .gira::after { content: ""; position: absolute; top: -5px; left: 50%; width: 10px; height: 10px; border-radius: 50%; background: #bfe0ff; box-shadow: 0 0 14px #4da3ff; }
+.nucleo .pts { font-size: 44px; font-weight: 900; letter-spacing: -.05em; line-height: 1; }
+.nucleo .pts small { font-size: 15px; color: #8cc6ff; font-weight: 600; letter-spacing: 0; }
+.nucleo .sig { font-size: 13px; color: #c7d6ee; }
+
+/* Maestro */
+.maestro-c { grid-column: span 12; display: flex; gap: 14px; align-items: center; padding: 10px 10px 10px 18px; border-radius: 999px; }
+.maestro-c .chispa { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: conic-gradient(from 0deg, #0070f8, #4da3ff, #bfe0ff, #0070f8); animation: girar 8s linear infinite; flex: none; }
+.maestro-c .chispa svg { width: 18px; height: 18px; animation: girar 8s linear infinite reverse; }
+.maestro-c input { flex: 1; min-width: 0; border: 0; background: none; font: 500 16px Inter; color: var(--ink); outline: none; }
+.maestro-c .sug { display: flex; gap: 6px; }
+.maestro-c .sug span { padding: 7px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 600; color: var(--sky); background: rgba(0,112,248,.08); border: 1px solid rgba(77,163,255,.3); white-space: nowrap; }
+
+/* Directo y ranking */
+.directo-c { grid-column: span 5; padding: 22px; display: grid; gap: 10px; }
+.vivo { display: inline-flex; gap: 8px; align-items: center; font: 600 11px "JetBrains Mono", monospace; letter-spacing: .08em; text-transform: uppercase; color: #8cc6ff; }
+.vivo i { width: 9px; height: 9px; border-radius: 50%; background: #4da3ff; box-shadow: 0 0 10px #4da3ff; animation: latir 1.6s infinite; }
+.directo-c h3 { font-size: 24px; letter-spacing: -.02em; }
+.directo-c p { color: #c7d6ee; font-size: 14px; }
+.reloj { display: flex; gap: 8px; }
+.reloj span { flex: 1; padding: 10px; border-radius: 14px; text-align: center; background: rgba(255,255,255,.08); border: 1px solid rgba(140,198,255,.3); font-size: 11px; color: #c7d6ee; }
+.reloj b { display: block; font: 800 26px "JetBrains Mono", monospace; color: #fff; }
+.mini-rk { grid-column: span 3; padding: 20px; display: grid; gap: 10px; align-content: start; }
+.mini-rk .grande { font-size: 54px; font-weight: 900; letter-spacing: -.06em; line-height: .9; background: linear-gradient(180deg, var(--sky), var(--glow)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.mini-rk p { color: var(--muted); font-size: 13.5px; }
+.mini-rk a { color: var(--sky); font-weight: 700; font-size: 14px; margin-top: auto; }
+.entrega-c { grid-column: span 4; padding: 20px; display: grid; gap: 10px; align-content: start; }
+.entrega-c h3 { font-size: 17px; } .entrega-c p { color: var(--muted); font-size: 13.5px; }
+.entrega-c .cerrojo svg { width: 16px; height: 16px; }
+.entrega-c .cerrojo { display: flex; gap: 8px; align-items: center; padding: 10px 12px; border-radius: 14px; background: rgba(0,112,248,.07); border: 1px dashed rgba(77,163,255,.45); font-size: 13px; color: var(--sky); font-weight: 600; }
+
+/* Constelación del programa */
+.cielo { grid-column: span 12; padding: 24px 26px 28px; }
+.cielo .cab-c { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; margin-bottom: 16px; }
+.cielo .cab-c h2 { font-size: 24px; letter-spacing: -.02em; color: #fff; }
+.cielo .cab-c p { color: #c7d6ee; font-size: 14px; }
+.estrellas { position: relative; display: grid; grid-template-columns: repeat(21, minmax(0, 1fr)); align-items: center; height: 130px; margin-top: 24px; }
+.estrellas svg.lineas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.estrella { position: relative; justify-self: center; display: grid; justify-items: center; gap: 6px; z-index: 1; }
+.estrella b { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font: 700 10px "JetBrains Mono", monospace; color: #8cc6ff; background: rgba(255,255,255,.06); border: 1px solid rgba(140,198,255,.35); }
+.estrella.on b { color: #030a22; background: radial-gradient(circle at 35% 30%, #fff, #8cc6ff 60%, #4da3ff); border: 0; box-shadow: 0 0 18px rgba(140,198,255,.9), 0 0 40px rgba(77,163,255,.6); }
+.estrella.curso b { box-shadow: 0 0 0 5px rgba(77,163,255,.3), 0 0 30px rgba(140,198,255,1); animation: latir 2.4s infinite; }
+.estrella.prox b { border: 1px solid #4da3ff; color: #fff; box-shadow: 0 0 12px rgba(77,163,255,.6); }
+.estrella span { font-size: 10.5px; color: #c7d6ee; white-space: nowrap; position: absolute; top: 38px; }
+.estrella.on span, .estrella.prox span { color: #fff; font-weight: 600; }
+.estrella:nth-child(even) { transform: translateY(-34px); } .estrella:nth-child(even) span { top: auto; bottom: 38px; }
+.leyenda { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 18px; font-size: 12.5px; color: #c7d6ee; }
+.leyenda i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; background: #8cc6ff; box-shadow: 0 0 8px #4da3ff; }
+.leyenda i.p { background: none; border: 1px solid #4da3ff; } .leyenda i.c { background: rgba(255,255,255,.15); box-shadow: none; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } }
+@media (max-width: 1100px) { .mision, .nucleo, .directo-c, .mini-rk, .entrega-c { grid-column: span 12; } .mision { grid-template-columns: 1fr; } .maestro-c .sug { display: none; } }
+@media (max-width: 760px) {
+  .estrellas { grid-template-columns: repeat(7, minmax(0, 1fr)); height: auto; row-gap: 46px; padding: 30px 0 10px; }
+  .estrellas svg.lineas { display: none; } .estrella:nth-child(even) { transform: none; } .estrella:nth-child(even) span { top: 38px; bottom: auto; }
+  .estrella span { display: none; } .estrella.on span, .estrella.prox span { display: block; font-size: 9.5px; }
+  .tele { transform: none; } .maestro-c { border-radius: 22px; }
+}
+</style>
+</head>
+<body>
+<div class="fondo"></div>
+<div class="bandera"><img src="assets/bandera.png" alt=""></div>
+<aside class="menu" id="menu" aria-label="Menú principal"></aside>
+<div class="velo-menu"></div>
+<div class="pagina">
+  <header class="cab glass" id="cab"></header>
+  <main>
+    <section class="bento-c">
+      <div class="noche mision">
+        <div>
+          <span class="mono pildora">Tu misión de hoy · semana 1</span>
+          <h1>Hola, Alumno. Hoy toca <em>empezar a vender</em></h1>
+          <p>No veas 1.000 horas de vídeo: dale 1.000 horas de trabajo a la IA.</p>
+          <div class="pasos-m">
+            <div class="ahora"><i>1</i>Ver M01 · Clase 01 · Bienvenida</div>
+            <div><i>2</i>Hacer el test de M01 (+50 puntos)</div>
+            <div><i>3</i>Presentarte en la Comunidad</div>
+          </div>
+          <div class="botones"><a class="btn-blanco" href="clase-v2.html">Empezar la misión <span id="f1"></span></a></div>
+        </div>
+        <a class="tele" href="clase-v2.html"><img src="assets/portadas/m1.webp" alt=""><span class="play" id="play"></span>
+          <div class="pie-t">Clase 01 de 5 · sin empezar<div class="barra"><i style="width:0%"></i></div></div></a>
+      </div>
+
+      <div class="noche nucleo">
+        <div class="orbita"><span class="aro"></span><span class="gira"></span><span id="ins"></span></div>
+        <div><span class="mono" style="color:#8cc6ff">Nivel Curioso</span><div class="pts">50<small> / 300 pts</small></div><p class="sig">250 puntos para Aprendiz y tu primer certificado</p></div>
+        <button class="btn-blanco" type="button" style="justify-self:center"><span id="copa"></span>Subir de nivel</button>
+      </div>
+
+      <label class="maestro-c glass"><span class="chispa" id="chispa"></span><input placeholder="Pregúntale a Maestro: ¿cómo consigo mi primer cliente en USA?"><span class="sug"><span>¿Por dónde empiezo?</span><span>Precio de mi oferta</span><span>Make o n8n</span></span></label>
+
+      <div class="noche directo-c">
+        <span class="vivo"><i></i>Hoy · 7 PM Nueva York</span>
+        <h3>Directo: Consigue más clientes</h3>
+        <p>Preguntas y respuestas en vivo con el equipo. Entrar suma +20 puntos.</p>
+        <div class="reloj"><span><b>06</b>horas</span><span><b>42</b>min</span><span><b>18</b>seg</span></div>
+        <a class="btn-blanco" href="calendario.html">Añadir a mi calendario</a>
+      </div>
+      <div class="mini-rk glass tarjeta"><span class="mono">Ranking · 30 días</span><div class="grande">1.º</div><p>De momento vas primero. Que no te alcancen.</p><a href="ranking-c.html">Ver la liga →</a></div>
+      <div class="entrega-c glass tarjeta"><span class="mono">Tu primer entregable</span><h3>Diagnóstico de un negocio real</h3><p>Llega con M04 · Diagnóstico Maestria. Aprobado suma +30.</p><span class="cerrojo"><span id="cand"></span>Se abre en unas semanas</span></div>
+
+      <div class="noche cielo">
+        <div class="cab-c"><h2>Tu programa, como un cielo que se enciende</h2><p>21 módulos · 6 encendidos · uno nuevo cada semana</p></div>
+        <div class="estrellas" id="estrellas"></div>
+        <div class="leyenda"><span><i></i>Abierto</span><span><i class="p"></i>El siguiente (M02, en 6 días)</span><span><i class="c"></i>Por llegar</span></div>
+      </div>
+    </section>
+
+    <p class="nota-boceto"><b>Boceto C · centro de mando.</b> Bento con la «misión de hoy» (3 pasos y el vídeo inclinado en 3D), núcleo de nivel con órbita que gira, Maestro como barra de búsqueda con sugerencias, directo con reloj y punto «en vivo», ranking en número gigante, y los 21 módulos como constelación que se va encendiendo. Animaciones suaves (se apagan si el sistema pide menos movimiento). ⚠️ Nuevo que no existe hoy: la «misión de hoy» (habría que decidir qué 3 pasos salen) y las sugerencias de Maestro. El reloj es de ejemplo.</p>
+  </main>
+</div>
+<script src="marca.js"></script>
+<script src="insignias.js"></script>
+<script src="marca-v3.js"></script>
+<script>
+iniciar('inicio');
+document.getElementById('f1').innerHTML = '<svg class="icono-svg" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>';
+document.getElementById('play').innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+document.getElementById('ins').innerHTML = insignia('curioso', 96);
+document.getElementById('copa').innerHTML = icono('ranking');
+document.getElementById('chispa').innerHTML = icono('maestro');
+document.getElementById('cand').innerHTML = icono('candado');
+// Orden del Classroom: los 6 del primer día y luego uno por semana
+const mods = [['M01', 'Primer paso', 'curso'], ['M18', 'Director AI', 'on'], ['M19', 'Vender en USA', 'on'], ['M20', 'Systems', 'on'], ['M12', 'Clones IA', 'on'], ['M21', 'Clientes', 'on'],
+  ['M02', 'Sem 2', 'prox'], ...['M03', 'M04', 'M05', 'M06', 'M07', 'M08', 'M09', 'M10', 'M11', 'M13', 'M14', 'M15', 'M16', 'M17'].map((c, i) => [c, `Sem ${i + 3}`, ''])];
+const el = document.getElementById('estrellas');
+el.innerHTML = mods.map(([c, t, e]) => `<div class="estrella ${e === 'curso' ? 'on curso' : e}"><b>${c.slice(1)}</b><span>${t}</span></div>`).join('')
+  + '<svg class="lineas" aria-hidden="true"><polyline id="pl" fill="none" stroke="rgba(140,198,255,.35)" stroke-width="1.5" stroke-dasharray="4 5"/><polyline id="pl2" fill="none" stroke="#8cc6ff" stroke-width="2"/></svg>';
+const unir = () => { const r = el.getBoundingClientRect(); const pts = [...el.querySelectorAll('.estrella b')].map((b) => { const q = b.getBoundingClientRect(); return `${q.left - r.left + q.width / 2},${q.top - r.top + q.height / 2}`; });
+  document.getElementById('pl').setAttribute('points', pts.join(' ')); document.getElementById('pl2').setAttribute('points', pts.slice(0, 7).join(' ')); };
+unir(); addEventListener('resize', unir);
+</script>
+</body>
+</html>

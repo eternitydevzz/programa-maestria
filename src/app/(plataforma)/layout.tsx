@@ -4,7 +4,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { AvanceTarjeta } from "@/components/Progreso";
-import { FijarPlan, FijarRol, Shell } from "@/components/Shell";
+import { FijarPlan, FijarRol, FijarSecciones, Shell } from "@/components/Shell";
 import { exigirSesion, tieneAcceso, usuarioActual } from "@/lib/dal";
 import { SimularSemana } from "@/components/equipo/SimularSemana";
 import { Bienvenida } from "@/components/niveles/Bienvenida";
@@ -13,6 +13,7 @@ import { FijarZona } from "@/components/perfil/FijarZona";
 import { FijarPopupSubirPlan } from "@/components/planes/PopupSubirPlan";
 import { leerPopupSubirPlan } from "@/lib/datos/ajustes-panel";
 import { leerAvance, vistaDe } from "@/lib/datos/programa";
+import { esEquipo, leerSecciones } from "@/lib/datos/secciones";
 import { urlFoto } from "@/lib/foto-perfil";
 
 async function Avance() {
@@ -29,9 +30,16 @@ async function Avance() {
 }
 
 // El rol para el menú (el equipo ve «Panel»). Lo que de verdad protege el panel es exigirRol en cada página y acción.
+// Y las secciones del menú (engranaje del admin): qué se ve y para qué plan. Lo que protege es cada página y la base de datos.
 async function Rol() {
   const yo = await usuarioActual();
-  return yo ? <FijarRol rol={yo.rol} /> : null;
+  if (!yo) return null;
+  return (
+    <>
+      <FijarRol rol={yo.rol} />
+      <FijarSecciones ajustes={await leerSecciones()} plan={yo.plan} equipo={esEquipo(yo)} admin={yo.rol === "admin"} />
+    </>
+  );
 }
 
 async function Usuario() {
@@ -58,6 +66,12 @@ async function Puerta({ children }: { children: React.ReactNode }) {
   if (!tieneAcceso(yo)) redirect("/pausado");
   return (
     <>
+      {/* Su email rebota (o el admin le quitó los emails): que lo cambie (Cristian, 1 nov) */}
+      {yo.email_rebota && (
+        <Link href="/perfil#email" className="franja-impago">
+          Tu email no es válido, cámbialo en tu perfil por favor. <b>Cambiar email →</b>
+        </Link>
+      )}
       {yo.estado === "aviso_impago" && (
         <Link href="/perfil" className="franja-impago">
           <b>Tu pago falló.</b> Actualízalo hoy para no perder el acceso →

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perfil A · Código Maestria</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="marca.css">
+<link rel="stylesheet" href="marca-v2.css">
+<link rel="stylesheet" href="marca-v3.css">
+<style>
+/* BOCETO A de Perfil (2 nov): fiel al Classroom. Portada azul con tu foto, nombre y plan, y tu nivel con «Subir de nivel»
+   a la derecha; debajo, las mismas tarjetas de hoy ordenadas en 2 columnas y los niveles con estado. Foto azul (hoy morada). */
+.quien { display: flex; gap: 20px; align-items: center; }
+.foto { width: 96px; height: 96px; border-radius: 50%; display: grid; place-items: center; font-size: 34px; font-weight: 800; color: #fff; flex: none;
+  background: linear-gradient(135deg, #4da3ff, #0058c4); border: 3px solid rgba(191,224,255,.8); box-shadow: 0 0 0 6px rgba(77,163,255,.25); }
+.quien h1 { margin-top: 6px; }
+.quien .datos { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.dos { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 14px; align-items: start; margin-top: 22px; }
+.col { display: grid; gap: 14px; min-width: 0; }
+.t h3 { font-size: 17px; }
+.forma { display: grid; gap: 12px; }
+.campo input { font: 400 16px Inter; color: var(--ink); background: var(--glass-2); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; width: 100%; }
+.dos-c { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.enlaces { display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; font-weight: 700; color: var(--sky); }
+.fila-d { display: flex; justify-content: space-between; gap: 10px; font-size: 14.5px; color: var(--muted); }
+.fila-d b { color: var(--ink); }
+.interruptor { display: flex; justify-content: space-between; gap: 14px; align-items: center; font-size: 14.5px; }
+.interruptor i { width: 44px; height: 26px; border-radius: 999px; background: #0070f8; position: relative; flex: none; }
+.interruptor i::after { content: ""; position: absolute; right: 3px; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; }
+.niveles6 { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+.nv { position: relative; border-radius: 18px; padding: 18px 8px 12px; display: grid; justify-items: center; gap: 6px; text-align: center; border: 1px solid var(--line); background: var(--glass); }
+.nv b { font-size: 14px; } .nv .cnt { font-size: 12px; color: var(--muted); }
+.nv.tu { border-color: rgba(77,163,255,.7); box-shadow: 0 0 0 3px rgba(0,112,248,.15); }
+.nv .estado { position: absolute; top: -10px; }
+.btn.sec.peligro { color: #c62828; }
+@media (max-width: 1000px) { .dos { grid-template-columns: 1fr; } .niveles6 { grid-template-columns: repeat(3, 1fr); row-gap: 18px; } }
+@media (max-width: 560px) { .quien { flex-direction: column; align-items: flex-start; } .foto { width: 76px; height: 76px; font-size: 28px; } .dos-c { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="fondo"></div>
+<div class="bandera"><img src="assets/bandera.png" alt=""></div>
+<aside class="menu" id="menu" aria-label="Menú principal"></aside>
+<div class="velo-menu"></div>
+<div class="pagina">
+  <header class="cab glass" id="cab"></header>
+  <main>
+    <section class="portada">
+      <div class="quien">
+        <span class="foto">AP</span>
+        <div class="texto">
+          <span class="mono pildora">Tu perfil</span>
+          <h1>Alumno Prueba</h1>
+          <div class="datos"><span class="estado curso"><i></i>Programa completo</span><span class="estado hecho"><i></i>Activo</span><span class="estado"><i></i>Alta 1 nov 2026</span></div>
+        </div>
+      </div>
+      <div class="der">
+        <div class="nivel-caja"><span id="ins"></span><div><span class="mono">Tu nivel</span><b>Nivel Curioso</b><small>50 puntos · te faltan 250 para Aprendiz</small><div class="barra"><i style="width:17%"></i></div></div></div>
+        <button class="btn-blanco" type="button"><span id="copa"></span>Subir de nivel</button>
+      </div>
+    </section>
+
+    <section class="dos">
+      <div class="col">
+        <div class="t glass forma"><span class="mono">Mis datos</span>
+          <div style="display:flex;gap:10px;align-items:center"><a class="btn sec" href="#">Subir foto</a><small style="color:var(--muted)">JPG, PNG o WebP, hasta 5 MB.</small></div>
+          <label class="campo">Nombre<input value="Alumno Prueba"></label>
+          <label class="campo">¿Cómo te llamamos?<div class="seg"><a href="#">Mago</a><a href="#">Maga</a></div></label>
+          <div class="dos-c"><label class="campo">WhatsApp<input placeholder="+34 600 000 000"></label><label class="campo">Email<input value="info+prueba@eternity.llc"></label></div>
+          <a class="btn prin" href="#" style="justify-self:start">Guardar cambios</a>
+          <div class="enlaces"><a href="#">Cambiar contraseña →</a><a href="#">Cambiar email →</a><a href="#">Ver la bienvenida otra vez →</a></div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="t glass"><div style="display:flex;gap:12px;align-items:center"><span class="ico-c" id="i1"></span><span class="mono">Mi plan</span></div><h3>Programa completo</h3>
+          <div class="fila-d">Tu acceso termina<b>1 de mayo de 2027</b></div><a class="btn sec" href="#" style="align-self:start">Gestionar pago</a>
+          <p style="font-size:12.5px;color:var(--muted)">Abre el portal de Stripe: tarjeta, facturas o cancelar.</p></div>
+        <div class="t glass"><div style="display:flex;gap:12px;align-items:center"><span class="ico-c" id="i2"></span><span class="mono">Avisos por email</span></div>
+          <div class="interruptor">Módulos nuevos, entregables revisados y recordatorios<i></i></div><p style="font-size:12.5px;color:var(--muted)">Los avisos de pago, de acceso y de seguridad te llegan siempre.</p></div>
+        <div class="t glass"><div style="display:flex;gap:12px;align-items:center"><span class="ico-c" id="i3"></span><span class="mono">Acceso a los repos</span></div>
+          <label class="campo">Tu usuario de GitHub<div style="display:flex;gap:8px"><input placeholder="tu-usuario"><a class="btn sec" href="#">Guardar</a></div></label></div>
+      </div>
+    </section>
+
+    <div class="grupo-tit"><h2>Mis niveles y certificados</h2><p>Un certificado en cada nivel desde Aprendiz</p></div>
+    <section class="niveles6" id="niveles"></section>
+
+    <div class="grupo-tit"><h2>Privacidad</h2></div>
+    <section class="t glass"><p style="color:var(--muted)">Descarga todo lo tuyo (perfil, progreso, notas, entregables, puntos y preguntas a Maestro) o pide que lo borremos.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn sec" href="#">Descargar mis datos</a><a class="btn sec peligro" href="#">Pedir que se borren</a></div></section>
+
+    <p class="nota-boceto"><b>Boceto A · fiel al Classroom.</b> Portada azul con foto (azul, hoy morada), nombre, plan y estado como etiquetas; a la derecha tu nivel y «Subir de nivel». Debajo, lo mismo que hoy en 2 columnas, con icono en cada tarjeta, y los 6 niveles con «Tú». Datos de «Alumno Prueba».</p>
+  </main>
+</div>
+<script src="marca.js"></script>
+<script src="insignias.js"></script>
+<script src="marca-v3.js"></script>
+<script>
+iniciar('');
+const miles = (x) => String(x).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+document.getElementById('ins').innerHTML = insignia('curioso', 64);
+document.getElementById('copa').innerHTML = icono('ranking');
+document.getElementById('i1').innerHTML = icono('classroom');
+document.getElementById('i2').innerHTML = icono('campana');
+document.getElementById('i3').innerHTML = icono('codigo');
+document.getElementById('niveles').innerHTML = NIVELES.map((n, i) => `<div class="nv ${i === 0 ? 'tu' : ''}">${i === 0 ? '<span class="estado curso"><i></i>Tú</span>' : ''}
+  ${insignia(n.clave, 46, i > 0)}<b>${n.m}</b><span class="cnt">${i === 0 ? 'Sin certificado' : `Pide ${miles(n.puntos)} puntos${n.clave === 'maestro' ? ' y 5 entregables' : n.clave === 'gran_maestro' ? ' y 10 entregables' : ''}`}</span></div>`).join('');
+</script>
+</body>
+</html>

@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Calendario } from "@/components/calendario/Calendario";
-import { SoloCompleto } from "@/components/planes/SoloCompleto";
-import { esClub, exigirSesion } from "@/lib/dal";
+import { CANDADOS, SoloCompleto } from "@/components/planes/SoloCompleto";
+import { accesoSeccion } from "@/lib/datos/secciones";
+import { exigirSesion } from "@/lib/dal";
 import { leerDirectosAlumno } from "@/lib/datos/directos";
 
 export const metadata: Metadata = { title: "Calendario" };
@@ -10,9 +11,7 @@ export const metadata: Metadata = { title: "Calendario" };
 // Directos L · X · V y sus grabaciones: solo programa completo (§2.1). El Club ve el candado también por la URL.
 async function Contenido() {
   const yo = await exigirSesion("/calendario");
-  if (esClub(yo)) {
-    return <SoloCompleto que="Calendario" titulo="Los directos están en el programa completo" texto="Tres directos a la semana con el equipo, sesiones especiales y todas las grabaciones." />;
-  }
+  if ((await accesoSeccion(yo, "calendario")) === "candado") return <SoloCompleto {...CANDADOS.calendario} />;
   return <Calendario {...await leerDirectosAlumno(yo.id)} />;
 }
 

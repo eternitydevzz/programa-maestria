@@ -1,28 +1,33 @@
 /* Marca Código MaestrIA, copiada de la biblioteca (web/base.css + web/tema.css).
    Aquí el claro es el modo por defecto (pedido de Jose); el oscuro va con data-tema="oscuro". */
 :root {
-  --navy: #eef3fb;
+  /* Claro más azul (Cristian, 2 nov, variación C): antes #eef3fb, «muy blanco». Los textos, más oscuros para leerse bien */
+  --navy: #cfdff6;
   --navy-2: #ffffff;
   --blue: #0070f8;
   --sky: #0062d6;
-  --glow: #0058c4;
+  --glow: #004bb0;
   --ink: #0b1a33;
-  --muted: #55667f;
-  --line: rgba(0, 70, 160, .16);
-  --glass: rgba(255, 255, 255, .62);
-  --glass-2: rgba(255, 255, 255, .92);
+  --muted: #3d4f6b;
+  --line: rgba(0, 70, 160, .2);
+  --glass: rgba(255, 255, 255, .5);
+  --glass-2: rgba(255, 255, 255, .82);
   --sombra: inset 0 1px 0 rgba(255, 255, 255, .9), 0 14px 36px -18px rgba(10, 40, 90, .28);
-  --brillo-1: rgba(0, 112, 248, .14);
-  --brillo-2: rgba(77, 163, 255, .12);
+  /* Fondo con 4 manchas, solo azules de la marca, como dashboard.eternity.llc (Cristian, 2 nov; maquetas/marca-v2.css) */
+  --mancha-1: rgba(0, 112, 248, .55);
+  --mancha-2: rgba(77, 163, 255, .52);
+  --mancha-3: rgba(0, 112, 248, .42);
+  --mancha-4: rgba(140, 198, 255, .4);
   --hundido: rgba(0, 50, 120, .05);
   --menu-fondo: rgba(255, 255, 255, .9);
+  --menu-flota: linear-gradient(180deg, rgba(196, 216, 252, .95), rgba(236, 243, 255, .9) 38%, rgba(236, 243, 255, .88));
   --radius: 22px;
-  --lectura: #2a3a53;
+  --lectura: #1f2e45;
   --hecho: linear-gradient(90deg, #1aa486, #2fd9a5);
   --hueco-bg: rgba(255, 200, 60, .2);
   --hueco-tx: #8a5a00;
-  --bandera-op: .4;
-  --bandera-velo: rgba(238, 243, 251, .55);
+  --bandera-op: .6;
+  --bandera-velo: rgba(200, 218, 246, .45);
   --sans: var(--font-inter), "Inter", system-ui, sans-serif;
   --mono: var(--font-mono), "JetBrains Mono", ui-monospace, monospace;
   color-scheme: light;
@@ -42,10 +47,13 @@
   --glass: rgba(255, 255, 255, .045);
   --glass-2: rgba(255, 255, 255, .08);
   --sombra: inset 0 1px 0 rgba(255, 255, 255, .08), 0 20px 50px -20px rgba(0, 0, 0, .6);
-  --brillo-1: rgba(0, 112, 248, .35);
-  --brillo-2: rgba(77, 163, 255, .18);
+  --mancha-1: rgba(0, 112, 248, .34);
+  --mancha-2: rgba(77, 163, 255, .2);
+  --mancha-3: rgba(77, 163, 255, .2);
+  --mancha-4: rgba(140, 198, 255, .06);
   --hundido: rgba(0, 0, 0, .3);
   --menu-fondo: rgba(3, 10, 34, .88);
+  --menu-flota: linear-gradient(180deg, rgba(14, 34, 92, .92), rgba(5, 14, 44, .9) 40%);
   color-scheme: dark;
 }
 
@@ -74,11 +82,13 @@ button { font: inherit; color: inherit; }
 .mono { font-family: var(--mono); letter-spacing: .08em; text-transform: uppercase; font-size: 11px; color: var(--glow); font-weight: 600; }
 .azul { color: var(--sky); }
 
-/* Fondo: brillos azules que dan profundidad al cristal */
-.fondo { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
-.fondo::before, .fondo::after { content: ""; position: absolute; border-radius: 50%; filter: blur(110px); }
-.fondo::before { width: 720px; height: 520px; left: -160px; top: -200px; background: var(--brillo-1); }
-.fondo::after { width: 640px; height: 640px; right: -220px; top: 30vh; background: var(--brillo-2); }
+/* Fondo: 4 manchas azules de la marca que dan vida y profundidad al cristal (Cristian, 2 nov) */
+.fondo { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
+  background:
+    radial-gradient(800px 640px at 10% 0%, var(--mancha-1), transparent 62%),
+    radial-gradient(760px 600px at 100% 12%, var(--mancha-2), transparent 62%),
+    radial-gradient(900px 700px at 55% 105%, var(--mancha-3), transparent 60%),
+    radial-gradient(500px 400px at 40% 45%, var(--mancha-4), transparent 70%); }
 
 .glass {
   background: linear-gradient(160deg, var(--glass-2), var(--glass));

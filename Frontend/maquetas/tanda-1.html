@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tanda 1 · Branding</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* Comparador de la tanda 1 del branding (2 nov): Inicio, Ranking, Comunidad y Perfil. Hoy (captura de academy como
+   «Alumno Prueba») y los bocetos A (fiel al Classroom), B (más atrevido) y C (creativo), en ordenador o móvil, claro u oscuro. */
+:root { --fondo: #cfdff6; --tinta: #0b1a33; --suave: #3d4f6b; --linea: rgba(0, 70, 160, .2); --azul: #0070f8; --cristal: rgba(255, 255, 255, .7); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --fondo: #030a22; --tinta: #dce7f7; --suave: #8ea3c4; --linea: rgba(91, 156, 225, .22); --cristal: rgba(255, 255, 255, .06); } }
+:root[data-theme="dark"] { --fondo: #030a22; --tinta: #dce7f7; --suave: #8ea3c4; --linea: rgba(91, 156, 225, .22); --cristal: rgba(255, 255, 255, .06); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: Inter, system-ui, sans-serif; color: var(--tinta); background: var(--fondo);
+  background-image: radial-gradient(800px 600px at 10% 0%, rgba(0, 112, 248, .35), transparent 62%), radial-gradient(700px 600px at 100% 10%, rgba(77, 163, 255, .3), transparent 62%); background-attachment: fixed; min-height: 100vh; }
+.arriba { position: sticky; top: 0; z-index: 10; padding: 14px 16px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; background: linear-gradient(var(--fondo), color-mix(in srgb, var(--fondo) 85%, transparent)); backdrop-filter: blur(12px); border-bottom: 1px solid var(--linea); }
+.fila { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+h1 { font-size: 20px; letter-spacing: -.02em; margin-right: auto; }
+h1 small { font: 600 11px "JetBrains Mono", monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--azul); display: block; }
+.seg { display: inline-flex; gap: 3px; padding: 4px; border-radius: 999px; background: var(--cristal); border: 1px solid var(--linea); overflow-x: auto; max-width: 100%; min-width: 0; scrollbar-width: none; }
+.seg button { border: 0; background: none; color: var(--suave); font: 700 13.5px Inter; padding: 8px 14px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
+.seg button[aria-pressed="true"] { background: var(--azul); color: #fff; box-shadow: 0 6px 16px -6px rgba(0, 112, 248, .8); }
+.seg.grande button { font-size: 15px; padding: 10px 18px; }
+@media (max-width: 560px) { .seg.grande button { font-size: 13.5px; padding: 8px 12px; } }
+.desc { max-width: 1400px; margin: 16px auto 0; padding: 0 16px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+.desc p { flex: 1; min-width: 260px; color: var(--suave); font-size: 14.5px; }
+.desc p b { color: var(--tinta); }
+.desc a { color: var(--azul); font-weight: 700; font-size: 14px; }
+.marco { max-width: 1400px; margin: 14px auto 40px; padding: 0 16px; }
+.pantalla { border-radius: 18px; overflow: hidden; border: 1px solid var(--linea); box-shadow: 0 30px 60px -30px rgba(0, 40, 120, .5); background: #fff; }
+.pantalla.movil { width: 390px; max-width: 100%; margin: 0 auto; border-radius: 34px; border: 8px solid #0b1a33; }
+.escala { position: relative; overflow: hidden; }
+iframe { border: 0; display: block; transform-origin: 0 0; background: #cfdff6; }
+.capturas img { display: block; width: 100%; }
+.aviso { margin: 10px auto 0; text-align: center; font-size: 13px; color: var(--suave); }
+</style>
+</head>
+<body>
+<header class="arriba">
+  <div class="fila"><h1><small>Branding · tanda 1</small>Elige una versión por pantalla</h1>
+    <div class="seg" id="vista"><button data-v="ordenador" aria-pressed="true">Ordenador</button><button data-v="movil">Móvil</button></div>
+    <div class="seg" id="tema"><button data-t="claro" aria-pressed="true">Claro</button><button data-t="oscuro">Oscuro</button></div></div>
+  <div class="fila"><div class="seg grande" id="pantallas"></div><div class="seg grande" id="versiones"></div></div>
+</header>
+<div class="desc"><p id="texto"></p><a id="abrir" href="#" target="_blank" rel="noopener">Abrir en grande ↗</a></div>
+<div class="marco"><div class="pantalla" id="pantalla"></div><p class="aviso" id="aviso"></p></div>
+<script>
+const PANTALLAS = {
+  inicio: { nombre: 'Inicio', hoy: ['inicio-claro-1440.png', 'inicio-claro-1440-2.png'],
+    A: 'Portada azul con saludo, «Continuar» y tu nivel con «Subir de nivel»; quita la sección «Tu nivel» repetida; tarjetas con estado.',
+    B: 'La clase que te toca en grande dentro de la portada, anillo de nivel y «objetivo de la semana» (nuevo); la ruta como camino; directo con cuenta atrás.',
+    E: 'Editorial de lujo: portada de revista con titular enorme y serif de acento, foto grande con pie, «en este número» y el programa como sumario.',
+    F: 'Juego / consola: barra de jugador con XP, misión actual con teclas A/B, mapa del mundo con los 21 niveles, evento en vivo y logros. Solo oscuro.',
+    G: 'App espacial: tu sistema solar con los módulos como planetas en órbita, telemetría, transmisión del directo y plan de vuelo. Solo oscuro.',
+    D: 'B + C premium: la clase en una pantalla de cine, la misión de hoy, Maestro como barra de mando, anillo de nivel con objetivo semanal, directo, ruta y la constelación; aurora, grano y bordes de luz.',
+    C: 'Centro de mando: misión de hoy con el vídeo en 3D, núcleo de nivel con órbita, Maestro como buscador, directo «en vivo» y los 21 módulos como constelación.' },
+  ranking: { nombre: 'Ranking', hoy: ['ranking-claro-1440.png'],
+    A: 'Tu puesto en la portada, los 6 niveles (añade Curioso), barra azul (hoy morada) y cada forma de puntos con icono.',
+    B: 'Podio en la portada (con huecos libres: hoy hay 1 alumno con puntos) y los niveles como mapa de juego.',
+    E: 'Editorial de lujo: «La tabla.», marcador gigante, clasificación con puestos en serif, niveles como escalera y glosario de puntos.',
+    F: 'Juego / consola: tabla de récords de recreativa (1ST, 00050), rangos como barras de personaje y tabla de XP. Solo oscuro.',
+    G: 'App espacial: los niveles como astros de la luna al sol con tu nave, la tripulación del mes y los puntos como combustible. Solo oscuro.',
+    D: 'B + C premium: el podio en un escenario con focos de luz y tu ficha con corona, la torre de niveles y los puntos como monedas que giran.',
+    C: 'La liga: carrera de barras, torre de niveles de abajo arriba con tu ficha flotando y los puntos como monedas.' },
+  comunidad: { nombre: 'Comunidad', hoy: ['comunidad-claro-1440.png', 'comunidad-claro-1440-2.png'],
+    A: 'Portada con las cifras y «Publicar»; cada publicación con su categoría como etiqueta; columna derecha limpia.',
+    B: '«Victoria de la semana» en la portada (nuevo), canales a la izquierda y votos ▲ (cambia el «me gusta»).',
+    D: 'B + C premium: la victoria de la semana como billete con sello, historias, cinta de actividad, canales a la izquierda y la pregunta con enlace a Maestro.',
+    C: 'La plaza: cinta de actividad, «historias» redondas, mosaico donde la victoria es un billete y la pregunta un bocadillo, y barra para escribir flotante.' },
+  calendario: { nombre: 'Calendario', hoy: ['calendario-claro-1440.png', 'calendario-claro-1440-2.png'] },
+  sistemas: { nombre: 'Sistemas', hoy: ['sistemas-claro-1440.png', 'sistemas-claro-1440-2.png'] },
+  maestro: { nombre: 'Maestro', hoy: ['maestro-claro-1440.png'] },
+  simulador: { nombre: 'Simulador', hoy: ['simulador-claro-1440.png'] },
+  perfil: { nombre: 'Perfil', hoy: ['perfil-claro-1440.png', 'perfil-claro-1440-2.png'],
+    A: 'Portada con foto (azul, hoy morada), plan y estado como etiquetas, tu nivel a la derecha; debajo, lo de hoy con iconos.',
+    B: '«Carta de jugador» fija a la izquierda y pestañas a la derecha.',
+    D: 'B + C premium: pasaporte holográfico fijo a la izquierda, pestañas, formulario fino, sellos de nivel y tu historia en una línea del tiempo.',
+    C: 'Pasaporte Maestria holográfico que se inclina con el ratón, página de sellos con tu nivel estampado, tu historia en una línea del tiempo y ajustes plegables.' },
+};
+const NOMBRES = { hoy: 'Hoy', A: 'A · fiel', B: 'B · atrevido', C: 'C · creativo', D: 'D · premium', E: 'E · editorial', F: 'F · juego', G: 'G · espacial' };
+const guardado = (() => { try { return JSON.parse(localStorage.getItem('tanda1') || '{}'); } catch { return {}; } })();
+const estado = { p: guardado.p || 'inicio', v: guardado.v || 'D', vista: 'ordenador', tema: 'claro' };
+const $ = (id) => document.getElementById(id);
+function botones(id, lista, clave) {
+  $(id).innerHTML = lista.map(([k, t]) => `<button data-k="${k}" aria-pressed="${estado[clave] === k}">${t}</button>`).join('');
+  $(id).onclick = (e) => { const b = e.target.closest('button'); if (!b) return; estado[clave] = b.dataset.k; pintar(); };
+}
+function ajustar() {
+  const f = document.querySelector('#pantalla iframe'); if (!f) return;
+  const ancho = estado.vista === 'movil' ? 390 : 1440; const caja = $('pantalla').clientWidth; const k = Math.min(1, caja / ancho);
+  const alto = estado.vista === 'movil' ? 780 : Math.round(Math.max(600, innerHeight - 220) / k);
+  f.style.width = ancho + 'px'; f.style.height = alto + 'px'; f.style.transform = `scale(${k})`;
+  f.parentElement.style.height = Math.round(alto * k) + 'px';
+}
+function pintar() {
+  const P = PANTALLAS[estado.p];
+  try { localStorage.setItem('tanda1', JSON.stringify({ p: estado.p, v: estado.v })); } catch {}
+  botones('pantallas', Object.entries(PANTALLAS).map(([k, x]) => [k, x.nombre]), 'p');
+  if (estado.v !== 'hoy' && !P[estado.v]) estado.v = 'hoy';
+  botones('versiones', Object.entries(NOMBRES).filter(([k]) => k === 'hoy' || P[k]), 'v');
+  document.querySelectorAll('#vista button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === estado.vista));
+  document.querySelectorAll('#tema button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.t === estado.tema));
+  $('pantalla').className = 'pantalla' + (estado.vista === 'movil' && estado.v !== 'hoy' ? ' movil' : '');
+  if (estado.v === 'hoy') {
+    $('texto').innerHTML = `<b>${P.nombre} · hoy en academy.</b> Captura del 2 nov como «Alumno Prueba» (programa completo), 1.440 px, tema claro.`;
+    $('pantalla').innerHTML = `<div class="capturas">${P.hoy.map((f) => `<img src="assets/hoy/${f}" alt="${P.nombre} hoy">`).join('')}</div>`;
+    $('abrir').href = 'assets/hoy/' + P.hoy[0];
+    $('aviso').textContent = estado.vista === 'movil' || estado.tema === 'oscuro' ? 'De hoy solo hay captura de ordenador en claro.' : 'La segunda imagen es la misma página bajando.';
+  } else {
+    const url = `${estado.p}-${estado.v.toLowerCase()}.html?captura=1&plan=completo&tema=${estado.tema}`;
+    $('texto').innerHTML = `<b>${P.nombre} · ${NOMBRES[estado.v]}.</b> ${P[estado.v]}`;
+    $('pantalla').innerHTML = `<div class="escala"><iframe src="${url}" title="${P.nombre} ${estado.v}" loading="lazy"></iframe></div>`;
+    $('abrir').href = url.replace('captura=1&', '');
+    $('aviso').textContent = 'Se puede bajar dentro del marco. El menú lateral es el de las maquetas (sus cifras son de ejemplo).';
+    ajustar();
+  }
+}
+$('vista').onclick = (e) => { const b = e.target.closest('button'); if (b) { estado.vista = b.dataset.v; pintar(); } };
+$('tema').onclick = (e) => { const b = e.target.closest('button'); if (b) { estado.tema = b.dataset.t; pintar(); } };
+addEventListener('resize', ajustar);
+pintar();
+</script>
+</body>
+</html>

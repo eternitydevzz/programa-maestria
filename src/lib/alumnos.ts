@@ -32,7 +32,7 @@ export async function crearAlumno(d: {
     return fallo("error", `No se pudo crear el perfil de ${d.email}.`);
   }
   if (!prueba) {
-    await admin.from("eventos_ghl").insert({ tipo: "alta", datos: { email: d.email, nombre: d.nombre, plan: d.plan, origen: d.origen } });
+    await admin.from("eventos_ghl").insert({ tipo: "alta", datos: { email: d.email, nombre: d.nombre, whatsapp: d.whatsapp, plan: d.plan, origen: d.origen } });
   }
   return { ok: true, datos: { id } };
 }

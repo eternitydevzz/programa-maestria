@@ -133,11 +133,24 @@ select pg_temp.ok(public.consumir_mensaje_maestro() = 1, 'Maestro: el 1.º uso d
 select pg_temp.ok(public.consumir_mensaje_maestro() = 0, 'Maestro: el 2.º deja 0');
 select pg_temp.ok(public.consumir_mensaje_maestro() = -1, 'Maestro: el 3.º del día se rechaza (-1)');
 select pg_temp.ok((select usados from public.usos_maestro_hoy()) = 2, 'Maestro: el rechazado no cuenta (siguen 2 usados)');
+-- Si Claude falla, el servidor devuelve el uso. Que el alumno no pueda llamarla se mira en rls_seguridad.sql con
+-- has_function_privilege: llamarla por SQL sin permiso tumba el Postgres de la imagen local (archivo §, 1415).
+select pg_temp.yo_mismo();
+select public.devolver_mensaje_maestro('00000000-0000-0000-0000-00000000000a');
+select pg_temp.como('00000000-0000-0000-0000-00000000000a');
+select pg_temp.ok((select usados from public.usos_maestro_hoy()) = 1, 'Maestro: si Claude falla, el servidor devuelve el uso (queda 1 usado)');
+select pg_temp.ok(public.consumir_mensaje_maestro() = 0, 'Maestro: el uso devuelto se puede volver a gastar');
 select pg_temp.ok((select respuesta from public.buscar_respuesta_guardada('como creo mi primera app con ia paso a paso')) = 'R abierta', 'Maestro: con los usos gastados, las respuestas guardadas siguen saliendo');
 
 select pg_temp.como('00000000-0000-0000-0000-00000000000b');
 select pg_temp.ok((select respuesta from public.buscar_respuesta_guardada('¿Cuál es el truco secreto del episodio del completo?')) = 'R solo completo', 'Maestro: al completo sí le sale la del episodio «solo completo»');
 select pg_temp.ok(public.consumir_mensaje_maestro() = 9, 'Maestro: el completo tiene 10 al día (el 1.º deja 9)');
+select pg_temp.yo_mismo();
+select public.devolver_mensaje_maestro('00000000-0000-0000-0000-00000000000b');
+select public.devolver_mensaje_maestro('00000000-0000-0000-0000-00000000000b');
+select public.devolver_mensaje_maestro('00000000-0000-0000-0000-00000000000d');
+select pg_temp.ok((select mensajes from public.uso_maestro where alumno_id = '00000000-0000-0000-0000-00000000000b' and dia = public.hoy_de(alumno_id)) = 0, 'Maestro: devolver dos veces no baja de 0 usos');
+select pg_temp.ok(not exists (select 1 from public.uso_maestro where alumno_id = '00000000-0000-0000-0000-00000000000d'), 'Maestro: devolver a quien no gastó hoy no crea nada');
 
 select pg_temp.como('00000000-0000-0000-0000-00000000000c');
 select pg_temp.falla($$select public.consumir_mensaje_maestro()$$, 'Maestro: un alumno pausado no puede gastar usos');

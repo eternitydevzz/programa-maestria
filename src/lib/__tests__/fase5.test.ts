@@ -78,8 +78,8 @@ describe("Ajustes → Emails", async () => {
   const { componer, PLANTILLAS, sustituir } = await import("../correo/plantillas");
   const sitio = "https://programa.test";
 
-  it("están los 23 del plan; cada editable tiene su plantilla", () => {
-    expect(EMAILS.map((e) => e.tipo)).toEqual(Array.from({ length: 23 }, (_, i) => i + 1));
+  it("están los 23 del plan y el 24 (ya tienes cuenta, 1 nov); cada editable tiene su plantilla", () => {
+    expect(EMAILS.map((e) => e.tipo)).toEqual(Array.from({ length: 24 }, (_, i) => i + 1));
     for (const e of EMAILS.filter((x) => x.editable)) expect(PLANTILLAS[e.tipo as keyof typeof PLANTILLAS], String(e.tipo)).toBeTypeOf("function");
     expect(esquemaTipoEditable.safeParse(1).success).toBe(false);
     expect(esquemaTipoEditable.safeParse(13).success).toBe(true);

@@ -1,49 +1,93 @@
-// Ranking en formato juego (plan §7.10): el mismo HTML y las mismas clases que maquetas/ranking.html (seg, niveles-cnt
-// con nv glass, dos-col, envoltura-tabla glass + tabla, nombre-av con mini, t glass con tu-barra y como). Sin JavaScript
-// en el navegador: el periodo va en la URL.
-import { Insignia } from "@/components/niveles/Insignia";
-import { CreditosInsignias } from "@/components/niveles/CreditosInsignias";
-import type { ClaveNivel } from "@/lib/niveles/insignias";
+// Ranking «atrevido» (maqueta ranking-b.html, elegida por Cristian el 2 nov): portada azul como el Classroom con el
+// podio de los 3 primeros (huecos «Libre» si hay menos), «Tu camino» con los 6 niveles y «Estás aquí», y la tabla con
+// «Cómo se ganan los puntos» en fichas. El periodo va en la URL; el único JavaScript es el popup «Subir de nivel».
 import Link from "next/link";
-import { BarraProgreso } from "@/components/ui/BarraProgreso";
-import { comoSeGanan, cifra, PERIODOS, progresoNivel, textoFalta, type FilaRanking, type MiNivel, type NivelRanking, type Periodo, type ReglasPuntos } from "@/lib/ranking";
+import { SubirNivel } from "@/components/classroom/SubirNivel";
+import { CreditosInsignias } from "@/components/niveles/CreditosInsignias";
+import { Insignia } from "@/components/niveles/Insignia";
+import { nombreCurioso, type ClaveInsignia, type ClaveNivel } from "@/lib/niveles/insignias";
+import { resumenNivel } from "@/lib/niveles/resumen";
+import { comoSeGanan, cifra, PERIODOS, textoFalta, type FilaRanking, type MiNivel, type NivelRanking, type Periodo, type ReglasPuntos } from "@/lib/ranking";
 
 type Props = { periodo: Periodo; filas: FilaRanking[]; niveles: NivelRanking[]; yo: MiNivel | null; reglas: ReglasPuntos; completo: boolean; femenino: boolean };
 
 const inicial = (n: string) => n.trim().charAt(0).toUpperCase() || "·";
 
+// Las fichas de puntos: las de comoSeGanan más el test de módulo y comentar (también dan puntos; Cristian, 2 nov)
+function fichas(r: ReglasPuntos, completo: boolean) {
+  const base = comoSeGanan(r, completo);
+  const test = r.test ? { texto: "Test de módulo aprobado", puntos: r.test } : null;
+  const comentar = r.comentario ? { texto: "Comentar en la comunidad", puntos: r.comentario } : null;
+  return [base[0], test, ...base.slice(1), comentar].filter((x): x is { texto: string; puntos: number } => !!x);
+}
+
+function Cara({ f }: { f: FilaRanking }) {
+  // eslint-disable-next-line @next/next/no-img-element
+  return f.foto_url ? <img className="cara" src={f.foto_url} alt="" width={64} height={64} /> : <span className="cara" aria-hidden="true">{inicial(f.nombre)}</span>;
+}
+
 export function Ranking({ periodo, filas, niveles, yo, reglas, completo, femenino }: Props) {
-  const mia = filas.find((f) => f.soy_yo);
-  const porcentaje = yo ? progresoNivel(yo, niveles) : 100;
+  const conPuntos = filas.filter((f) => f.puntos > 0);
+  const mia = conPuntos.find((f) => f.soy_yo);
+  const nivel = resumenNivel(yo, femenino);
+  const libres = Math.max(0, 3 - conPuntos.length);
+  // Podio en el orden 2 · 1 · 3
+  const podio = [conPuntos[1], conPuntos[0], conPuntos[2]];
+  const camino = [{ nivel: "curioso" as ClaveInsignia, nombre: nombreCurioso(femenino), puntos: 0 }, ...niveles.map((n) => ({ nivel: n.nivel as ClaveInsignia, nombre: femenino ? n.f : n.m, puntos: n.puntos }))];
+  const aqui = (yo?.nivel as ClaveNivel | null) ?? "curioso";
 
   return (
     <>
-      <div className="titulo-sec primero">
-        <div>
-          <span className="mono">Ranking</span>
-          <h2>Sube de nivel como en un juego</h2>
+      <section className="portada-rk">
+        <div className="texto">
+          <span className="mono">Ranking · {PERIODOS.find((p) => p.clave === periodo)?.texto.toLowerCase()}</span>
+          <h1>¿Quién sube <em>más rápido</em>?</h1>
+          <p>
+            {mia ? `Vas el ${mia.puesto}.º con ${cifra(mia.puntos)} puntos.` : "Todavía no tienes puntos en este periodo: completa una clase y entra en la tabla."}
+            {libres > 0 && ` ${libres === 1 ? "Queda un hueco" : `Quedan ${libres} huecos`} en el podio para el siguiente que sume puntos.`}
+          </p>
+          <nav className="seg" aria-label="Periodo">
+            {PERIODOS.map((p) => (
+              <Link key={p.clave} href={`/ranking?periodo=${p.clave}`} aria-current={p.clave === periodo ? "page" : undefined} className={p.clave === periodo ? "si" : undefined}>{p.texto}</Link>
+            ))}
+          </nav>
+          {nivel && <SubirNivel nivel={nivel} formas={{ reglas, continuar: "/classroom", club: !completo }} className="subir-rk" />}
         </div>
-        <nav className="seg" aria-label="Periodo">
-          {PERIODOS.map((p) => (
-            <Link key={p.clave} href={`/ranking?periodo=${p.clave}`} aria-current={p.clave === periodo ? "page" : undefined} className={p.clave === periodo ? "si" : undefined}>
-              {p.texto}
-            </Link>
-          ))}
-        </nav>
-      </div>
-
-      <section className="niveles-cnt" aria-label="Niveles">
-        {niveles.map((n) => (
-          <div key={n.nivel} className={`nv glass${yo?.nivel === n.nivel ? " tu" : ""}`}>
-            <Insignia clave={n.nivel as ClaveNivel} tam={52} />
-            <b>{femenino ? n.f : n.m}</b>
-            <span>{n.alumnos} {n.alumnos === 1 ? "alumno" : "alumnos"} · {cifra(n.puntos)}</span>
-          </div>
-        ))}
+        <div className="podio" aria-label="Podio">
+          {podio.map((f, i) => {
+            const puesto = [2, 1, 3][i];
+            return f ? (
+              <div key={puesto} className={`peldano p${puesto}${f.soy_yo ? " yo" : ""}`}>
+                <Cara f={f} /><b>{f.soy_yo ? "Tú" : f.nombre}</b><small>{cifra(f.puntos)} puntos</small><div className="base">{puesto}</div>
+              </div>
+            ) : (
+              <div key={puesto} className={`peldano p${puesto} libre`}>
+                <span className="cara" aria-hidden="true">?</span><b>Libre</b><small>—</small><div className="base">{puesto}</div>
+              </div>
+            );
+          })}
+        </div>
       </section>
 
+      <div className="grupo-rk"><h2>Tu camino</h2><p>{nombreCurioso(femenino)} → {camino[camino.length - 1].nombre} · un certificado en cada nivel desde {camino[1]?.nombre}</p></div>
+      <section className="mapa-rk" aria-label="Niveles">
+        {camino.map((n, i) => {
+          const tuyo = n.nivel === aqui;
+          const hecho = camino.findIndex((c) => c.nivel === aqui) >= i;
+          return (
+            <div key={n.nivel} className={`parada${tuyo ? " tu" : ""}`}>
+              {tuyo && <span className="aqui"><i />Estás aquí</span>}
+              <Insignia clave={n.nivel} tam={tuyo ? 64 : 52} apagada={!hecho} titulo={n.nombre} />
+              <b>{n.nombre}</b>
+              <span>{cifra(n.puntos)} pts{i > 0 ? " · certificado" : ""}</span>
+            </div>
+          );
+        })}
+      </section>
+
+      <div className="grupo-rk"><h2>Tabla completa</h2>{yo && <p>{textoFalta(yo)}</p>}</div>
       <div className="dos-col">
-        {filas.some((f) => f.puntos > 0) ? (
+        {conPuntos.length ? (
           <div className="envoltura-tabla glass">
             <table className="tabla">
               <thead>
@@ -60,7 +104,8 @@ export function Ranking({ periodo, filas, niveles, yo, reglas, completo, femenin
                         <span>{f.soy_yo ? "Tú" : f.nombre}</span>
                       </span>
                     </td>
-                    <td className="oc">{f.nivel && <Insignia clave={f.nivel as ClaveNivel} tam={26} />} {f.nivel_nombre ?? "—"}</td>
+                    {/* Sin nivel = «Curioso», el nivel de entrada (2 nov); de los demás no sabemos si es Curioso o Curiosa */}
+                    <td className="oc"><Insignia clave={(f.nivel ?? "curioso") as ClaveInsignia} tam={26} /> {f.nivel_nombre ?? "Curioso/a"}</td>
                     <td className="pts">{cifra(f.puntos)}</td>
                   </tr>
                 ))}
@@ -75,31 +120,17 @@ export function Ranking({ periodo, filas, niveles, yo, reglas, completo, femenin
           </article>
         )}
 
-        <div className="columna">
-          {yo && (
-            <article className="t glass">
-              <span className="mono">Tú</span>
-              <h3>
-                {yo.nombre ? `${yo.nombre} · ` : ""}{cifra(yo.puntos)} puntos{mia && mia.puntos > 0 ? ` · puesto ${mia.puesto}` : ""}
-              </h3>
-              <div className="tu-barra">
-                <BarraProgreso valor={porcentaje} etiqueta="Hacia el siguiente nivel" />
-                <span>{textoFalta(yo)}</span>
-              </div>
-            </article>
-          )}
-          <article className="t glass">
-            <span className="mono">Cómo se ganan los puntos</span>
-            <div className="como">
-              {comoSeGanan(reglas, completo).map((r) => (
-                <div key={r.texto}>{r.texto}<b>+{r.puntos}</b></div>
-              ))}
-            </div>
-            <p className="req">
-              {completo ? "Maestro y Gran Maestro piden además 5 y 10 entregables aprobados." : "Maestro y Gran Maestro piden además 60 y 120 días desde tu alta."}
-            </p>
-          </article>
-        </div>
+        <article className="t glass">
+          <span className="mono">Cómo se ganan los puntos</span>
+          <div className="fichas">
+            {fichas(reglas, completo).map((r) => (
+              <div key={r.texto}><b>+{r.puntos}</b><span>{r.texto}</span></div>
+            ))}
+          </div>
+          <p className="req">
+            {completo ? "Maestro y Gran Maestro piden además 5 y 10 entregables aprobados." : "Maestro y Gran Maestro piden además 60 y 120 días desde tu alta."}
+          </p>
+        </article>
       </div>
       <CreditosInsignias />
     </>

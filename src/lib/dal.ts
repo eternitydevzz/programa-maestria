@@ -1,6 +1,7 @@
 // La única puerta de datos de la sesión (plan técnico §4–§5). Cada página y cada acción pasa por aquí;
 // RLS es la segunda puerta. Lee el perfil de la tabla en cada petición: un corte de acceso vale al momento.
 import "server-only";
+import * as Sentry from "@sentry/nextjs";
 import { cache } from "react";
 import { notFound, redirect } from "next/navigation";
 import { after, connection } from "next/server";
@@ -24,17 +25,23 @@ export type Perfil = {
   tratamiento: "masculino" | "femenino" | null;
   foto_url: string | null;
   ultimo_acceso: string | null;
+  email_rebota: boolean;   // no se le envían emails (rebotó o lo desactivó el admin): franja «Tu email no es válido»
+  es_prueba: boolean;      // cuenta de prueba (se borran al lanzar; solo ellas pueden usar ?probar-error=1)
 };
 
-const COLUMNAS = "id, nombre, email, rol, plan, estado, fecha_alta, acceso_hasta, zona_horaria, tratamiento, foto_url, ultimo_acceso";
+const COLUMNAS = "id, nombre, email, rol, plan, estado, fecha_alta, acceso_hasta, zona_horaria, tratamiento, foto_url, ultimo_acceso, email_rebota, es_prueba";
 
 // Una vez por petición (cache de React): el layout y la página no consultan dos veces
 export const usuarioActual = cache(async (): Promise<Perfil | null> => {
   await connection(); // la sesión es de cada petición: nada de esto se prerenderiza (Cache Components)
   const supabase = await clienteServidor();
-  const { data: auth } = await supabase.auth.getUser();
-  if (!auth.user) return null;
-  const { data } = await supabase.from("perfiles").select(COLUMNAS).eq("id", auth.user.id).maybeSingle();
+  // getClaims() verifica la firma del JWT en local (claves ES256 del proyecto, JWKS en caché): ahorra la llamada de red
+  // de getUser() en cada página (1 nov, velocidad del menú). Si la cuenta se borra o se pausa lo dice la fila de perfiles.
+  const { data: auth } = await supabase.auth.getClaims();
+  const id = auth?.claims?.sub;
+  if (!id) return null;
+  Sentry.setUser({ id }); // Sentry cuenta a cuántos alumnos les falla algo (solo el id, sin email)
+  const { data } = await supabase.from("perfiles").select(COLUMNAS).eq("id", id).maybeSingle();
   return (data as Perfil | null) ?? null;
 });
 

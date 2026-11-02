@@ -1,8 +1,8 @@
 // Insignia de un nivel (maquetas/insignias.js): dibujo de game-icons.net en blanco sobre el degradado de su color.
 // Apagada (gris) = aún no la tiene. Sin estado: vale en servidor y en cliente.
-import { INSIGNIAS, type ClaveNivel } from "@/lib/niveles/insignias";
+import { INSIGNIAS, type ClaveInsignia } from "@/lib/niveles/insignias";
 
-export function Insignia({ clave, tam = 64, apagada = false, titulo }: { clave: ClaveNivel; tam?: number; apagada?: boolean; titulo?: string }) {
+export function Insignia({ clave, tam = 64, apagada = false, titulo }: { clave: ClaveInsignia; tam?: number; apagada?: boolean; titulo?: string }) {
   const n = INSIGNIAS[clave];
   const fondo = apagada ? "linear-gradient(135deg, #c9d3e3, #9aa8bf)" : `linear-gradient(135deg, rgb(${n.c1}), rgb(${n.c2}))`;
   const sombra = apagada ? "none" : `0 10px 28px -10px rgba(${n.c2}, .75), inset 0 1px 0 rgba(255, 255, 255, .45)`;

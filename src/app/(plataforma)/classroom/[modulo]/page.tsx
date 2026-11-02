@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { CANDADOS, SoloCompleto } from "@/components/planes/SoloCompleto";
+import { accesoSeccion } from "@/lib/datos/secciones";
 import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
 import { Icon } from "@/components/Icon";
@@ -12,6 +14,7 @@ type Params = Promise<{ modulo: string }>;
 async function IrAPrimeraClase({ params }: { params: Params }) {
   const { modulo } = await params;
   const yo = await exigirSesion(`/classroom/${modulo}`);
+  if ((await accesoSeccion(yo, "classroom")) === "candado") return <SoloCompleto {...CANDADOS.classroom} />;
   const datos = await leerModulo(yo, modulo);
   if (!datos) notFound();
   const primera = datos.clases.find((c) => !c.candado) ?? datos.clases[0];

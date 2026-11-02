@@ -71,6 +71,20 @@ export async function publicarSistema(id: string, publicar: boolean): Promise<Re
   return { ok: true, datos: undefined };
 }
 
+// «Ya lo invité» (Cristian, 1 nov): el admin invitó a mano al alumno a GitHub → github_estado = invitado y sale de la
+// lista «Esperan acceso a GitHub». Solo el admin (proteger_perfil deja al admin cambiar github_estado)
+export async function marcarInvitadoGithub(alumnoId: string): Promise<Resultado> {
+  const yo = await perfilParaAccion("admin");
+  if (!yo) return fallo("sin_permiso", "Solo el admin marca las invitaciones de GitHub.");
+  if (!z.uuid().safeParse(alumnoId).success) return fallo("datos", "Alumno no válido.");
+  const supabase = await clienteServidor();
+  const { data, error } = await supabase.from("perfiles").update({ github_estado: "invitado" }).eq("id", alumnoId).eq("github_estado", "sin_pedir").select("id");
+  if (error || !data?.length) return fallo("error", "No se ha podido marcar como invitado.");
+  await clienteAdmin().from("auditoria").insert({ quien: yo.id, accion: "github_invitado", objeto: `perfil:${alumnoId}` });
+  revalidatePath("/admin/sistemas");
+  return { ok: true, datos: undefined };
+}
+
 // «Ir al repo» (plan §8.6e): suma 1 a sistemas.aperturas. La función solo cuenta al completo con acceso y en
 // sistemas publicados (el equipo no cuenta); el alumno no escribe en sistemas.
 export async function contarApertura(slug: string): Promise<void> {

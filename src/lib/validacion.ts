@@ -14,6 +14,8 @@ export const whatsapp = z
 
 export const nombre = z.string().trim().min(2, "Escribe tu nombre y apellido").max(80, "El nombre es demasiado largo");
 export const email = z.string().trim().toLowerCase().pipe(z.email("Escribe un email válido")).pipe(z.string().max(200));
+// Perfil → cambiar el email: válido y distinto del que ya tiene
+export const emailNuevo = (actual: string) => email.refine((e) => e !== actual.trim().toLowerCase(), "Ese ya es tu email.");
 export const codigo6 = z.string().trim().regex(/^\d{6}$/, "El código tiene 6 cifras");
 export const clave = z.string().min(10, "La contraseña necesita al menos 10 caracteres").max(200);
 
@@ -32,8 +34,9 @@ export const enlaceHttps = z
     }
   }, "Pega un enlace que empiece por https://");
 
-// Cuentas de prueba: el email lleva @test (test.dev, test.com…). Se borran todas antes del lanzamiento (Fase 9)
-export const esCorreoDePrueba = (correo: string): boolean => /@test\b/i.test(correo);
+// Cuentas de prueba: el email lleva @test (test.dev, test.com…) o un alias «+prueba» de un buzón real
+// (info+prueba@…: Supabase sí puede mandarle la invitación; Cristian, 1 nov). Se borran todas antes del lanzamiento (C4)
+export const esCorreoDePrueba = (correo: string): boolean => /@test\b/i.test(correo) || /\+prueba[^@]*@/i.test(correo);
 
 // Antibots copiados de la Biblioteca: campo trampa vacío y un tiempo mínimo rellenando el formulario
 export const TIEMPO_MINIMO_MS = 3000;

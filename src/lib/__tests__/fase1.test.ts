@@ -38,6 +38,14 @@ describe("validación", () => {
     expect(esCorreoDePrueba("ana@testing.com")).toBe(false);
     expect(esCorreoDePrueba("ana@gmail.com")).toBe(false);
   });
+  it("un email real con +prueba también es de prueba (recibe la invitación; Cristian, 1 nov)", () => {
+    expect(esCorreoDePrueba("info+prueba@eternity.llc")).toBe(true);
+    expect(esCorreoDePrueba("INFO+Prueba@eternity.llc")).toBe(true);
+    expect(esCorreoDePrueba("info+prueba2@eternity.llc")).toBe(true);
+    expect(esCorreoDePrueba("info+alumno@eternity.llc")).toBe(false);
+    expect(esCorreoDePrueba("prueba@eternity.llc")).toBe(false);
+    expect(esCorreoDePrueba("info@prueba.com")).toBe(false);
+  });
   it("antibots: campo trampa y tiempo mínimo", () => {
     const ahora = 1_000_000_000;
     expect(pareceBot("http://spam", ahora - 10_000, ahora)).toBe(true);

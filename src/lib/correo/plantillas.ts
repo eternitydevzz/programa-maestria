@@ -2,6 +2,7 @@
 // Español neutro, tuteo, «IA», sin cursiva. Los textos se editan en Panel → Ajustes → Emails (Fase 5): asunto, título,
 // texto y botón; el enlace del botón y los bloques propios (el código, el feedback…) se quedan. Ver componer().
 import "server-only";
+import { CID_LOGO } from "./logo";
 
 export type Email = { asunto: string; html: string; texto: string };
 // Lo que se edita en Ajustes. {nombre} y el resto de datos del email se sustituyen al enviar
@@ -12,7 +13,9 @@ let editado: Textos | null = null;
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
-function base(sitio: string, tituloPorDefecto: string, parrafosPorDefecto: string[], botonPorDefecto?: { texto: string; url: string }, extra = ""): string {
+// El logo va incrustado en el email (cid:, lo adjunta cuerpoResend) y no enlazado (Cristian, 1 nov): Resend avisa de que
+// una imagen de otro dominio puede parecer sospechosa a Gmail, y academy está protegida hasta C4.
+function base(_sitio: string, tituloPorDefecto: string, parrafosPorDefecto: string[], botonPorDefecto?: { texto: string; url: string }, extra = ""): string {
   const titulo = editado?.titulo ? esc(editado.titulo) : tituloPorDefecto;
   const parrafos = editado?.texto ? editado.texto.split(/\n\s*\n/).map((p) => esc(p.trim()).replace(/\r?\n/g, "<br>")).filter(Boolean) : parrafosPorDefecto;
   const boton = botonPorDefecto && editado?.boton ? { ...botonPorDefecto, texto: editado.boton } : botonPorDefecto;
@@ -25,7 +28,7 @@ function base(sitio: string, tituloPorDefecto: string, parrafosPorDefecto: strin
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#ffffff;border-radius:22px;border:1px solid #d6e2f3">
 <tr><td style="padding:28px 28px 8px">
   <table role="presentation" cellpadding="0" cellspacing="0"><tr>
-    <td style="background:#ffffff;border-radius:9px;padding:3px;border:1px solid #d6e2f3"><img src="${sitio}/marca/logo.png" width="24" height="24" alt="" style="display:block"></td>
+    <td style="background:#ffffff;border-radius:9px;padding:3px;border:1px solid #d6e2f3"><img src="cid:${CID_LOGO}" width="24" height="24" alt="" style="display:block"></td>
     <td style="padding-left:10px;font-weight:700;font-size:15px;color:#0b1a33">Código Maestr<span style="color:#0062d6">IA</span></td>
   </tr></table>
 </td></tr>
@@ -45,6 +48,18 @@ export function email19(sitio: string, d: { nombre: string; codigo: string }): E
     html: base(sitio, `Hola, ${esc(d.nombre)}: este es tu código`, ["Escríbelo en la página para terminar tu solicitud de acceso. Caduca en 15 minutos."], undefined,
       caja + `<p style="margin:0;font-size:13px;color:#55667f">Si no lo pediste tú, ignora este email.</p>`),
     texto: `Hola, ${d.nombre}. Tu código es ${d.codigo}. Caduca en 15 minutos. Si no lo pediste tú, ignora este email.`,
+  };
+}
+
+// 24 · Ya tienes cuenta: pidió acceso con un email que ya tiene cuenta (la pantalla no lo dice; Cristian, 1 nov)
+export function email24(sitio: string, d: { nombre: string }): Email {
+  const recuperar = `¿No recuerdas la contraseña? <a href="${esc(`${sitio}/recuperar`)}" style="color:#0062d6">Crea una nueva aquí</a>. Si no pediste acceso tú, ignora este email.`;
+  return {
+    asunto: "Ya tienes cuenta en Código Maestria",
+    html: base(sitio, `Hola, ${esc(d.nombre)}: ya tienes cuenta`,
+      ["Has pedido acceso con este email, pero ya tienes una cuenta en Código Maestria. No hace falta que esperes: entra con tu email y tu contraseña.", recuperar],
+      { texto: "Entrar", url: `${sitio}/login` }),
+    texto: `Hola, ${d.nombre}. Ya tienes una cuenta en Código Maestria con este email. Entra aquí: ${sitio}/login. ¿No recuerdas la contraseña? ${sitio}/recuperar`,
   };
 }
 
@@ -265,7 +280,7 @@ export function email22(sitio: string, d: { nombre: string; nivel: string; codig
 
 export const PLANTILLAS = {
   3: email3, 4: email4, 5: email5, 6: email6, 7: email7, 8: email8, 9: email9, 10: email10, 11: email11, 12: email12, 13: email13, 14: email14,
-  15: email15, 17: email17, 18: email18, 19: email19, 20: email20, 21: email21, 22: email22, 23: email23,
+  15: email15, 17: email17, 18: email18, 19: email19, 20: email20, 21: email21, 22: email22, 23: email23, 24: email24,
 } as const;
 export type TipoEmail = keyof typeof PLANTILLAS;
 
