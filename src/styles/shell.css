@@ -128,3 +128,9 @@ button.m-item { border: 0; background: none; width: 100%; font: inherit; font-si
   .plegado .plegar { position: static; margin: -6px auto 0; }
   .plegado .menu .marca { padding-right: 6px; justify-content: center; }
 }
+
+/* Cabecera de arriba más de cristal en claro (Cristian, 2 nov): más transparente, más desenfoque y borde de luz */
+:root:not([data-tema="oscuro"]) .cab.glass { background: linear-gradient(135deg, rgba(255, 255, 255, .42), rgba(255, 255, 255, .14)); border: 1px solid rgba(255, 255, 255, .6);
+  backdrop-filter: blur(26px) saturate(180%); -webkit-backdrop-filter: blur(26px) saturate(180%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .85), inset 0 -1px 0 rgba(255, 255, 255, .18), 0 18px 40px -20px rgba(10, 40, 110, .45); }
+:root:not([data-tema="oscuro"]) .cab .buscar, :root:not([data-tema="oscuro"]) .cab .redondo, :root:not([data-tema="oscuro"]) .cab .salir { background: rgba(255, 255, 255, .38); border-color: rgba(255, 255, 255, .65); }

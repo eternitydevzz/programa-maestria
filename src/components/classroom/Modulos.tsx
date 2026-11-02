@@ -1,6 +1,6 @@
 "use client";
-// Classroom (maquetas/classroom-v2.html, aprobada por Cristian el 2 nov): «Continúa donde lo dejaste» y «Tu avance»
-// arriba, los módulos abiertos en tarjetas con su estado y «x de y», y los que llegan en una lista con la fecha en que
+// Classroom (maquetas/classroom-v2.html, aprobada por Cristian el 2 nov): «Tu avance» arriba (sin «Continúa donde lo
+// dejaste», quitado el 2 nov), los módulos abiertos en tarjetas con su estado y «x de y», y los que llegan en una lista con la fecha en que
 // se abren. Sin filtros por fase ni buscador propio (arriba ya está el general; Cristian, 2 nov).
 // Candado de plan (Club): candado + «Incluido en el programa completo» y, al pulsar, el popup de subir de plan (§7.4).
 // Módulo sin clases: «Próximamente».
@@ -170,56 +170,29 @@ export function Modulos({ modulos, club, hoy, edicion }: Props) {
   const cerrados = normales.filter(cerrado).sort((a, b) => (a.abre ?? "9").localeCompare(b.abre ?? "9") || a.orden - b.orden);
   const bonus = modulos.filter((m) => m.esBonus);
 
-  // «Continúa donde lo dejaste»: el primer módulo empezado y sin terminar; si no hay, el primero que tenga clases
-  const conClases = abiertos.filter((m) => m.siguienteClase && !(club && m.slug === "maestria-systems")).sort((a, b) => a.orden - b.orden);
-  const seguir = conClases.find((m) => m.hechas > 0) ?? conClases[0] ?? null;
   const hechas = normales.reduce((n, m) => n + (m.abierto ? m.hechas : 0), 0);
   const total = normales.reduce((n, m) => n + m.clasesPlan, 0);
   const prox = cerrados.find((m) => m.abre);
 
   return (
     <>
-      <section className="cabecera">
-        <span className="mono">Classroom · {normales.length} módulos</span>
-        <h1>
-          Tu programa, <em>un módulo cada semana</em>
-        </h1>
-        <p>Cada semana se abre un módulo nuevo y te avisamos por email cuando llega.</p>
-      </section>
-
-      <section className={`seguir${seguir ? "" : " solo"}`}>
-        {seguir?.siguienteClase && (
-          <Link className="continuar" href={enlaceClase(seguir, seguir.siguienteClase.num)}>
-            <div className="min">
-              {seguir.portada ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={seguir.portada} alt="" width={480} height={270} />
-              ) : (
-                <div className="portada-texto">{seguir.titulo}</div>
-              )}
-              <span className="play"><Icon nombre="play" /></span>
-            </div>
-            <div>
-              <span className="mono">{seguir.hechas > 0 ? "Continúa donde lo dejaste" : "Empieza por aquí"} · {seguir.codigo} · Clase {seguir.siguienteClase.num} de {String(seguir.clasesPlan).padStart(2, "0")}</span>
-              <h2>{seguir.siguienteClase.titulo}</h2>
-              <p>{seguir.titulo}</p>
-              <div className="fila">
-                <BarraProgreso valor={pctDe(seguir)} etiqueta={`Progreso de ${seguir.titulo}`} />
-                <small>{seguir.hechas} de {seguir.clasesPlan}</small>
-                <span className="btn blanco">{seguir.hechas > 0 ? "Continuar" : "Empezar"} →</span>
-              </div>
-            </div>
-          </Link>
-        )}
-        <div className="resumen glass tarjeta">
+      {/* Portada y «Tu avance» en una sola tarjeta azul (Cristian, 2 nov; sin «Continúa donde lo dejaste») */}
+      <section className="portada-cr">
+        <div className="texto">
+          <span className="mono">Classroom · {normales.length} módulos</span>
+          <h1>
+            Tu programa, <em>un módulo cada semana</em>
+          </h1>
+          <p>Cada semana se abre un módulo nuevo y te avisamos por email cuando llega.</p>
+        </div>
+        <div className="avance-cr" aria-label="Tu avance">
           <span className="mono">Tu avance</span>
-          <div className="dato"><span className="ico-c cielo"><Icon nombre="classroom" /></span><b>{hechas}</b><span>de {total} clases vistas</span></div>
-          <div className="dato"><span className="ico-c"><Icon nombre="capas" /></span><b>{abiertos.length}</b><span>módulos abiertos{cerrados.length ? ` · ${cerrados.length} por llegar` : ""}</span></div>
+          <div className="cifras">
+            <div><span className="ico"><Icon nombre="classroom" /></span><b>{hechas}</b><small>de {total} clases vistas</small></div>
+            <div><span className="ico"><Icon nombre="capas" /></span><b>{abiertos.length}</b><small>{abiertos.length === 1 ? "módulo abierto" : "módulos abiertos"}{cerrados.length ? ` · ${cerrados.length} por llegar` : ""}</small></div>
+          </div>
           {prox?.abre && (
-            <div className="prox">
-              <span className="ico-c brillo"><Icon nombre="calendario" /></span>
-              <span><b>{prox.codigo} · {prox.titulo}</b> se abre el {fechaLarga(prox.abre)} ({enDias(diasEntre(hoy, prox.abre))})</span>
-            </div>
+            <p className="prox"><Icon nombre="calendario" /><span><b>{prox.codigo} · {prox.titulo}</b> se abre el {fechaLarga(prox.abre)} ({enDias(diasEntre(hoy, prox.abre))})</span></p>
           )}
         </div>
       </section>

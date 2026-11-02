@@ -1,32 +1,31 @@
 /* Classroom (lista de módulos): maquetas/classroom-v2.html, aprobada por Cristian el 2 nov. Sin fases ni buscador
    propio; «Continúa donde lo dejaste», tarjetas con estado y los que llegan en lista con su fecha. */
-.z-classroom .cabecera { margin-top: 12px; }
-.z-classroom .cabecera h1 { font-size: clamp(32px, 4.2vw, 52px); line-height: 1.03; letter-spacing: -.035em; margin-top: 10px; }
-.z-classroom .cabecera p { color: var(--muted); margin-top: 8px; max-width: 620px; }
-
-/* Continúa donde lo dejaste + Tu avance */
-.z-classroom .seguir { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 18px; margin-top: 26px; }
-.z-classroom .seguir.solo { grid-template-columns: minmax(0, 1fr); }
-.z-classroom .continuar { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 22px; align-items: center; padding: 18px; border-radius: 22px; color: #fff;
-  background: radial-gradient(120% 140% at 85% 20%, rgba(77, 163, 255, .45), transparent 55%), radial-gradient(90% 120% at 10% 110%, rgba(0, 112, 248, .6), transparent 60%), #040c2a;
-  border: 1px solid rgba(140, 198, 255, .35); box-shadow: 0 30px 70px -30px rgba(0, 112, 248, .55); transition: transform .2s; }
-.z-classroom .continuar:hover { transform: translateY(-3px); }
-.z-classroom .continuar .min { position: relative; border-radius: 14px; overflow: hidden; aspect-ratio: 16/9; }
-.z-classroom .continuar .min img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.z-classroom .continuar .play { position: absolute; inset: 0; margin: auto; width: 48px; height: 48px; border-radius: 50%; background: rgba(255, 255, 255, .92); color: #040c2a; display: grid; place-items: center; }
-.z-classroom .continuar .play svg { width: 20px; height: 20px; margin-left: 3px; }
-.z-classroom .continuar .mono { color: #8cc6ff; }
-.z-classroom .continuar h2 { font-size: 22px; letter-spacing: -.02em; line-height: 1.2; margin: 6px 0 4px; color: #fff; }
-.z-classroom .continuar p { color: #c7d6ee; font-size: 14px; }
-.z-classroom .continuar .fila { display: flex; align-items: center; gap: 12px; margin-top: 14px; flex-wrap: wrap; }
-.z-classroom .continuar .fila .barra { flex: 1; min-width: 120px; background: rgba(255, 255, 255, .14); }
-.z-classroom .continuar .fila small { font-size: 13px; color: #c7d6ee; }
-.z-classroom .continuar .btn.blanco { background: #fff; color: #030a22; box-shadow: 0 0 0 4px rgba(77, 163, 255, .35); }
-.z-classroom .resumen { padding: 20px 22px; display: grid; gap: 14px; align-content: center; }
-.z-classroom .resumen .dato { display: flex; align-items: center; gap: 12px; }
-.z-classroom .resumen .dato b { font-size: 30px; letter-spacing: -.04em; line-height: 1; }
-.z-classroom .resumen .dato > span:last-child { color: var(--muted); font-size: 14px; }
-.z-classroom .resumen .prox { display: flex; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 14px; background: rgba(0, 112, 248, .08); border: 1px solid var(--line); font-size: 13.5px; }
+/* Portada del Classroom con «Tu avance» dentro (Cristian, 2 nov): tarjeta azul de la marca, como la CTA */
+.z-classroom .portada-cr { position: relative; overflow: hidden; margin-top: 18px; padding: 30px 34px; border-radius: 28px; color: #fff;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px; align-items: center;
+  background: radial-gradient(90% 140% at 100% 0%, rgba(77, 163, 255, .55), transparent 55%), radial-gradient(70% 120% at 0% 100%, rgba(0, 112, 248, .55), transparent 60%), linear-gradient(135deg, rgba(4, 12, 42, .9), rgba(7, 30, 90, .8));
+  border: 1px solid rgba(140, 198, 255, .4); box-shadow: 0 30px 70px -30px rgba(0, 60, 180, .6), inset 0 1px 0 rgba(255, 255, 255, .15); }
+.z-classroom .portada-cr .mono { display: inline-flex; padding: 6px 12px; border-radius: 999px; background: rgba(77, 163, 255, .18); border: 1px solid rgba(140, 198, 255, .4); color: #bfe0ff; }
+.z-classroom .portada-cr h1 { color: #fff; font-size: clamp(32px, 4vw, 50px); line-height: 1.03; letter-spacing: -.035em; margin-top: 14px; }
+.z-classroom .portada-cr h1 em { color: #6fb6ff; font-style: normal; }
+.z-classroom .portada-cr .texto p { color: #c7d6ee; font-size: 16px; margin-top: 10px; max-width: 560px; }
+.z-classroom .avance-cr { display: grid; gap: 12px; min-width: 0; }
+.z-classroom .avance-cr .mono { justify-self: start; }
+.z-classroom .avance-cr .cifras { display: flex; gap: 10px; }
+.z-classroom .avance-cr .cifras > div { min-width: 150px; padding: 14px 16px; border-radius: 18px; display: grid; gap: 4px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, .04)); border: 1px solid rgba(140, 198, 255, .35); backdrop-filter: blur(12px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18); }
+.z-classroom .avance-cr .ico { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; background: rgba(77, 163, 255, .22); color: #bfe0ff; }
+.z-classroom .avance-cr .ico svg { width: 16px; height: 16px; }
+.z-classroom .avance-cr .cifras b { font-size: 32px; letter-spacing: -.04em; line-height: 1; margin-top: 4px; }
+.z-classroom .avance-cr .cifras small { font-size: 12.5px; color: #a9c6ee; }
+.z-classroom .avance-cr .prox { display: flex; gap: 8px; align-items: flex-start; max-width: 330px; font-size: 13px; color: #c7d6ee; }
+.z-classroom .avance-cr .prox b { color: #fff; }
+.z-classroom .avance-cr .prox svg { width: 16px; height: 16px; flex: none; margin-top: 2px; color: #6fb6ff; }
+@media (max-width: 1100px) { .z-classroom .portada-cr { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) {
+  .z-classroom .portada-cr { padding: 22px 18px; border-radius: 22px; }
+  .z-classroom .avance-cr .cifras > div { min-width: 0; flex: 1; }
+}
 
 .z-classroom .grupo-tit { margin: 40px 0 14px; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
 .z-classroom .grupo-tit h2 { font-size: 22px; letter-spacing: -.02em; }
@@ -78,21 +77,18 @@
 .z-classroom .b1-img { position: relative; aspect-ratio: 16/9; border-radius: 14px; overflow: hidden; }
 .z-classroom .b1-img img { width: 100%; height: 100%; object-fit: cover; }
 
-@media (max-width: 1100px) { .z-classroom .seguir { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 900px) { .z-classroom .rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); } .z-classroom .continuar { grid-template-columns: 200px minmax(0, 1fr); } }
+@media (max-width: 900px) { .z-classroom .rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) {
   /* Por debajo de 560 px, los abiertos en carrusel (§4.3) */
   .z-classroom .rejilla { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 16px; gap: 12px; margin-inline: -16px; padding: 4px 16px 10px; }
   .z-classroom .rejilla > * { flex: 0 0 82%; scroll-snap-align: start; }
-  .z-classroom .continuar { grid-template-columns: minmax(0, 1fr); padding: 14px; }
-  .z-classroom .continuar h2 { font-size: 19px; }
   .z-classroom .fila-mod { grid-template-columns: 76px minmax(0, 1fr); gap: 12px; padding: 10px; }
   .z-classroom .fila-mod .cuando { grid-column: 2; text-align: left; }
   .z-classroom .fila-mod .cuando b { display: inline; margin-right: 6px; }
   .z-classroom .bonus { grid-template-columns: 1fr; }
   .z-classroom .tarjeta { border-radius: 18px; }
 }
-@media (prefers-reduced-motion: reduce) { .z-classroom .continuar, .z-classroom .mod .img img, .z-classroom .mod .ir svg { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .z-classroom .mod .img img, .z-classroom .mod .ir svg { transition: none; } }
 
 /* ---------- Página de clase ---------- */
 .z-classroom .clase-cab { position: relative; overflow: hidden; border-radius: 26px; padding: 26px clamp(20px, 3vw, 34px); color: #fff; isolation: isolate; }
