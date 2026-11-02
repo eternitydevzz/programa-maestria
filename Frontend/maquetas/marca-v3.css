@@ -1,0 +1,87 @@
+/* Tanda de branding (2 nov), encima de marca.css y marca-v2.css: los colores de hoy en academy (base.css, variación C)
+   y las piezas del Classroom (classroom.css) que repiten todas las pantallas: portada azul oscuro con lo más útil a la
+   derecha, caja de nivel, botón «Subir de nivel», etiquetas de estado. Solo azules de la marca. */
+:root {
+  --navy: #cfdff6; --glow: #004bb0; --muted: #3d4f6b; --line: rgba(0, 70, 160, .2);
+  --glass: rgba(255, 255, 255, .5); --glass-2: rgba(255, 255, 255, .82); --fondo-base: #cfdff6;
+  --mancha-1: rgba(0, 112, 248, .55); --mancha-2: rgba(77, 163, 255, .52); --mancha-3: rgba(0, 112, 248, .42); --mancha-4: rgba(140, 198, 255, .4);
+  --menu-v2: linear-gradient(180deg, rgba(196, 216, 252, .95), rgba(236, 243, 255, .9) 38%, rgba(236, 243, 255, .88));
+  --bandera-op: .6; --bandera-velo: rgba(200, 218, 246, .45);
+}
+[data-tema="oscuro"] { --menu-v2: linear-gradient(180deg, rgba(14, 34, 92, .92), rgba(5, 14, 44, .9) 40%); --bandera-op: 1; --bandera-velo: rgba(3, 10, 34, .45);
+  --mancha-1: rgba(0, 112, 248, .34); --mancha-2: rgba(77, 163, 255, .2); --mancha-3: rgba(77, 163, 255, .2); --mancha-4: rgba(140, 198, 255, .06); --fondo-base: #030a22; --glow: #8cc6ff; --muted: #8ea3c4; --line: rgba(91, 156, 225, .22); --glass: rgba(255, 255, 255, .045); --glass-2: rgba(255, 255, 255, .08); }
+.cab { background: linear-gradient(160deg, rgba(255, 255, 255, .55), rgba(255, 255, 255, .3)); }
+[data-tema="oscuro"] .cab { background: linear-gradient(160deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .03)); }
+.portada-texto { position: absolute; inset: 0; display: flex; align-items: flex-end; padding: 18px; color: #fff; font-weight: 800; font-size: 24px; letter-spacing: -.03em; line-height: 1.05;
+  background: radial-gradient(70% 80% at 85% 15%, rgba(0, 112, 248, .7), transparent 70%), #040c2a; }
+
+/* Portada azul oscuro (= .portada-cr del Classroom) */
+.portada { position: relative; overflow: hidden; margin-top: 18px; padding: 30px 34px; border-radius: 28px; color: #fff;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px; align-items: center;
+  background: radial-gradient(90% 140% at 100% 0%, rgba(77, 163, 255, .55), transparent 55%), radial-gradient(70% 120% at 0% 100%, rgba(0, 112, 248, .55), transparent 60%), linear-gradient(135deg, rgba(4, 12, 42, .9), rgba(7, 30, 90, .8));
+  border: 1px solid rgba(140, 198, 255, .4); box-shadow: 0 30px 70px -30px rgba(0, 60, 180, .6), inset 0 1px 0 rgba(255, 255, 255, .15); }
+.pildora { display: inline-flex; padding: 6px 12px; border-radius: 999px; background: rgba(77, 163, 255, .18); border: 1px solid rgba(140, 198, 255, .4); color: #bfe0ff; }
+.portada h1 { color: #fff; font-size: clamp(30px, 3.8vw, 48px); line-height: 1.04; letter-spacing: -.035em; margin-top: 14px; }
+.portada h1 em, .portada h2 em { color: #6fb6ff; }
+.portada .texto p { color: #c7d6ee; font-size: 16px; margin-top: 10px; max-width: 560px; }
+.portada .der { display: grid; gap: 12px; min-width: 0; }
+.portada .btn-blanco, .btn-blanco { justify-self: start; display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px; border-radius: 999px; border: 0; cursor: pointer;
+  font: 700 14px Inter, sans-serif; background: #fff; color: #030a22; box-shadow: 0 0 0 4px rgba(77, 163, 255, .35); transition: transform .2s; white-space: nowrap; }
+.btn-blanco:hover { transform: translateY(-1px); }
+.btn-blanco svg { width: 17px; height: 17px; color: #0070f8; }
+.btn-cristal { display: inline-flex; align-items: center; gap: 8px; padding: 11px 16px; border-radius: 999px; font: 700 14px Inter, sans-serif; color: #fff;
+  background: rgba(255, 255, 255, .1); border: 1px solid rgba(140, 198, 255, .4); white-space: nowrap; }
+.botones { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+@media (max-width: 1100px) { .portada { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) { .portada { padding: 22px 18px; border-radius: 22px; } }
+
+/* Caja de nivel (= .nivel-cr) */
+.nivel-caja { display: flex; gap: 16px; align-items: center; padding: 16px 18px; border-radius: 20px; min-width: 320px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, .04)); border: 1px solid rgba(140, 198, 255, .35); backdrop-filter: blur(12px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18); }
+.nivel-caja > div { display: grid; gap: 6px; flex: 1; min-width: 0; }
+.nivel-caja .mono { color: #8cc6ff; }
+.nivel-caja b { font-size: 24px; letter-spacing: -.03em; line-height: 1.1; }
+.nivel-caja small { font-size: 13px; color: #c7d6ee; }
+.nivel-caja .barra, .portada .barra { background: rgba(255, 255, 255, .16); }
+@media (max-width: 560px) { .nivel-caja { min-width: 0; } }
+
+/* Cifras dentro de la portada */
+.cifras { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.cifra { padding: 14px; border-radius: 16px; background: rgba(255, 255, 255, .08); border: 1px solid rgba(140, 198, 255, .3); text-align: center; }
+.cifra b { display: block; font-size: 26px; letter-spacing: -.03em; line-height: 1.1; }
+.cifra span { font-size: 12px; color: #c7d6ee; }
+
+/* Etiquetas de estado (= .estado del Classroom) */
+.estado { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; font: 600 10.5px "JetBrains Mono", monospace; letter-spacing: .08em; text-transform: uppercase;
+  color: #fff; background: rgba(3, 10, 34, .62); border: 1px solid rgba(255, 255, 255, .25); backdrop-filter: blur(8px); white-space: nowrap; }
+.estado.curso { background: #0070f8; border-color: #0070f8; }
+.estado.hecho { background: #1aa486; border-color: #1aa486; }
+.estado.suave { color: var(--glow); background: rgba(0, 112, 248, .12); border-color: rgba(77, 163, 255, .35); backdrop-filter: none; }
+.estado i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+
+.grupo-tit { margin: 40px 0 14px; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.grupo-tit h2 { font-size: 22px; letter-spacing: -.02em; }
+.grupo-tit p { color: var(--muted); font-size: 14px; }
+.grupo-tit .ver { margin-left: auto; color: var(--sky); font-weight: 700; font-size: 14px; }
+
+/* Tarjeta con imagen y estado (= .mod del Classroom) */
+.mod { display: flex; flex-direction: column; overflow: hidden; color: inherit; }
+.mod .img { position: relative; aspect-ratio: 16/9; background: #040c2a; }
+.mod .img img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+.mod:hover .img img { transform: scale(1.03); }
+.mod .img .estado { position: absolute; top: 12px; left: 12px; }
+.mod .cuerpo { padding: 14px 16px 16px; display: grid; gap: 6px; flex: 1; }
+.mod .meta { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.mod h3 { font-size: 16px; letter-spacing: -.01em; line-height: 1.25; }
+.mod .ir { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line); font-size: 13.5px; font-weight: 700; color: var(--sky); }
+
+.ico-c { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; flex: none; color: rgb(var(--c)); background: rgba(var(--c), .14); --c: 0, 112, 248; }
+.ico-c svg { width: 18px; height: 18px; }
+[data-tema="oscuro"] .ico-c { --c: 77, 163, 255; }
+.icono-svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.nota-boceto { margin-top: 30px; padding: 14px 16px; border-radius: 16px; font-size: 13px; color: var(--muted); border: 1px dashed var(--line); }
+.nota-boceto b { color: var(--ink); }
+
+/* Tarjetas azul noche de los bocetos C */
+.noche .mono { color: #8cc6ff; }

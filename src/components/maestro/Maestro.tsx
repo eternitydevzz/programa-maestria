@@ -12,7 +12,7 @@ import { usoDevuelto } from "@/lib/maestro/maestro";
 
 type Fuente = "guardada" | "ia" | "limite" | "sin_ia" | "tope";   // tope: las 50 respuestas guardadas del día (L3.7)
 type Turno = { role: "user" | "assistant"; content: string; error?: boolean; fuente?: Fuente; pregunta?: string; voto?: boolean };
-type Props = { nombre: string; club: boolean; modulos: number; clases: number; usos: { quedan: number; limite: number } };
+type Props = { nombre: string; club: boolean; modulos: number; clases: number; usos: { quedan: number; limite: number }; pregunta?: string };
 
 const SUGERENCIAS = ["¿Qué tengo que hacer esta semana?", "Resúmeme M04 en 5 puntos", "¿Qué stack elijo en M13?"];
 
@@ -52,9 +52,10 @@ function Respuesta({ texto }: { texto: string }) {
 
 const Avatar = () => <span className="m-av" aria-hidden="true"><Icon nombre="maestro" /></span>;
 
-export function Maestro({ nombre, club, modulos, clases, usos: inicial }: Props) {
+// pregunta: la que llega desde Inicio (?p=), escrita en la caja pero sin enviar (enviar gasta un uso)
+export function Maestro({ nombre, club, modulos, clases, usos: inicial, pregunta = "" }: Props) {
   const [turnos, setTurnos] = useState<Turno[]>([]);
-  const [texto, setTexto] = useState("");
+  const [texto, setTexto] = useState(pregunta);
   const [pensando, setPensando] = useState(false);
   const [usos, setUsos] = useState(inicial);
   const finRef = useRef<HTMLDivElement>(null);

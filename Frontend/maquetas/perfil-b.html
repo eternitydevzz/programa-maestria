@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perfil B · Código Maestria</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="marca.css">
+<link rel="stylesheet" href="marca-v2.css">
+<link rel="stylesheet" href="marca-v3.css">
+<style>
+/* BOCETO B de Perfil (2 nov): más atrevido. A la izquierda, tu «carta de jugador» fija (foto, insignia, nivel, puntos,
+   certificados y plan) en azul oscuro; a la derecha, pestañas: Mis datos · Plan y avisos · Niveles · Privacidad. */
+.perfil-b { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 18px; align-items: start; margin-top: 18px; }
+.carta { position: sticky; top: 92px; grid-template-columns: 1fr; padding: 26px 22px; gap: 16px; margin-top: 0; justify-items: center; text-align: center; }
+.carta .foto { position: relative; width: 112px; height: 112px; border-radius: 50%; display: grid; place-items: center; font-size: 40px; font-weight: 800; color: #fff;
+  background: linear-gradient(135deg, #4da3ff, #0058c4); border: 3px solid rgba(191,224,255,.85); box-shadow: 0 0 0 8px rgba(77,163,255,.2), 0 0 50px rgba(77,163,255,.4); }
+.carta .foto .ins { position: absolute; right: -8px; bottom: -6px; }
+.carta h1 { font-size: 26px; margin-top: 0; }
+.carta .nivel { font-size: 15px; color: #c7d6ee; }
+.carta .nivel b { color: #fff; }
+.carta .xp { width: 100%; display: grid; gap: 6px; font-size: 12.5px; color: #c7d6ee; text-align: left; }
+.carta .xp .barra { height: 10px; }
+.carta .stats { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.carta .stats div { padding: 10px 4px; border-radius: 14px; background: rgba(255,255,255,.08); border: 1px solid rgba(140,198,255,.3); }
+.carta .stats b { display: block; font-size: 20px; color: #fff; } .carta .stats span { font-size: 11px; color: #c7d6ee; }
+.carta .plan { width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; border-radius: 14px; background: rgba(255,255,255,.06); border: 1px solid rgba(140,198,255,.3); font-size: 13px; color: #c7d6ee; text-align: left; }
+.carta .plan b { color: #fff; display: block; font-size: 14px; }
+.lado { display: grid; gap: 14px; min-width: 0; }
+.pestanas { display: flex; gap: 4px; padding: 5px; border-radius: 999px; overflow-x: auto; }
+.pestanas a { padding: 9px 16px; border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+.pestanas a.si { background: #0070f8; color: #fff; box-shadow: 0 6px 16px -6px rgba(0,112,248,.7); }
+.campo input { font: 400 16px Inter; color: var(--ink); background: var(--glass-2); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; width: 100%; }
+.forma { display: grid; gap: 14px; padding: 24px; }
+.dos-c { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.ajustes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.ajustes a { display: grid; gap: 6px; padding: 16px; border-radius: 18px; }
+.ajustes a b { font-size: 14.5px; } .ajustes a span { font-size: 12.5px; color: var(--muted); }
+.siguiente { display: flex; gap: 16px; align-items: center; padding: 18px 20px; }
+.siguiente div { flex: 1; display: grid; gap: 2px; } .siguiente b { font-size: 16px; } .siguiente p { color: var(--muted); font-size: 13.5px; }
+@media (max-width: 1000px) { .perfil-b { grid-template-columns: 1fr; } .carta { position: static; } }
+@media (max-width: 560px) { .dos-c, .ajustes { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="fondo"></div>
+<div class="bandera"><img src="assets/bandera.png" alt=""></div>
+<aside class="menu" id="menu" aria-label="Menú principal"></aside>
+<div class="velo-menu"></div>
+<div class="pagina">
+  <header class="cab glass" id="cab"></header>
+  <main>
+    <section class="perfil-b">
+      <aside class="portada carta">
+        <span class="foto">AP<span class="ins" id="ins"></span></span>
+        <div><h1>Alumno Prueba</h1><p class="nivel">Nivel <b>Curioso</b> · alta el 1 nov 2026</p></div>
+        <div class="xp"><div style="display:flex;justify-content:space-between"><span>50 puntos</span><span>Aprendiz · 300</span></div><div class="barra"><i style="width:17%"></i></div></div>
+        <div class="stats"><div><b>1.º</b><span>Ranking</span></div><div><b>1</b><span>Clase</span></div><div><b>0</b><span>Certificados</span></div></div>
+        <div class="plan"><div><b>Programa completo</b>Hasta el 1 may 2027</div><span class="estado hecho"><i></i>Activo</span></div>
+        <button class="btn-blanco" type="button" style="justify-self:stretch;justify-content:center"><span id="copa"></span>Subir de nivel</button>
+      </aside>
+      <div class="lado">
+        <nav class="pestanas glass"><a class="si" href="#">Mis datos</a><a href="#">Plan y avisos</a><a href="#">Niveles</a><a href="#">Privacidad</a></nav>
+        <div class="t glass forma">
+          <div style="display:flex;gap:12px;align-items:center"><a class="btn sec" href="#">Cambiar foto</a><small style="color:var(--muted)">JPG, PNG o WebP, hasta 5 MB.</small></div>
+          <div class="dos-c"><label class="campo">Nombre<input value="Alumno Prueba"></label><label class="campo">¿Cómo te llamamos?<div class="seg"><a href="#">Mago</a><a href="#">Maga</a></div></label></div>
+          <div class="dos-c"><label class="campo">WhatsApp<input placeholder="+34 600 000 000"></label><label class="campo">Email<input value="info+prueba@eternity.llc"></label></div>
+          <label class="campo">Usuario de GitHub (para los repos de Sistemas)<input placeholder="tu-usuario"></label>
+          <a class="btn prin" href="#" style="justify-self:start">Guardar cambios</a>
+        </div>
+        <div class="ajustes"><a class="glass tarjeta" href="#"><span class="ico-c" id="i1"></span><b>Cambiar contraseña</b><span>Te mandamos un enlace</span></a>
+          <a class="glass tarjeta" href="#"><span class="ico-c" id="i2"></span><b>Cambiar email</b><span>Se confirma en el nuevo</span></a>
+          <a class="glass tarjeta" href="#"><span class="ico-c" id="i3"></span><b>Ver la bienvenida</b><span>Los 5 pasos otra vez</span></a></div>
+        <div class="siguiente glass tarjeta"><span id="ins2"></span><div><span class="mono">Tu próximo certificado</span><b>Aprendiz · 300 puntos</b><p>Te faltan 250. El test de nivel del popup «Subir de nivel» te los da de golpe.</p></div></div>
+      </div>
+    </section>
+
+    <p class="nota-boceto"><b>Boceto B · más atrevido.</b> «Carta de jugador» fija a la izquierda (foto con la insignia encima, puntos, puesto, clases, certificados y plan) y pestañas a la derecha; el usuario de GitHub entra en «Mis datos»; atajos con icono; «Tu próximo certificado» abajo. Datos de «Alumno Prueba» («1 clase» = 1 de 215 completadas).</p>
+  </main>
+</div>
+<script src="marca.js"></script>
+<script src="insignias.js"></script>
+<script src="marca-v3.js"></script>
+<script>
+iniciar('');
+document.getElementById('ins').innerHTML = insignia('curioso', 40);
+document.getElementById('ins2').innerHTML = insignia('aprendiz', 56, true);
+document.getElementById('copa').innerHTML = icono('ranking');
+document.getElementById('i1').innerHTML = icono('candado');
+document.getElementById('i2').innerHTML = icono('anuncios');
+document.getElementById('i3').innerHTML = icono('inicio');
+</script>
+</body>
+</html>

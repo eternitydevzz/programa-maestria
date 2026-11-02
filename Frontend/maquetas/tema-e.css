@@ -1,0 +1,33 @@
+/* TEMA E · Editorial de lujo (2 nov). Como una revista premium: papel azul muy claro, tipografía enorme con una serif
+   de acento (Instrument Serif), mucho aire, líneas finas, numeración «Nº», fotos grandes con pie y casi sin cajas.
+   Encima de marca.css + marca-v2.css + marca-v3.css. Solo azules de la marca. */
+:root { --papel: #f3f7fd; --tinta-e: #071330; --gris-e: #4a5d7c; --raya: rgba(7, 19, 48, .14); --azul-e: #0058c4; }
+[data-tema="oscuro"] { --papel: #050c24; --tinta-e: #e6eefb; --gris-e: #8ea3c4; --raya: rgba(191, 224, 255, .14); --azul-e: #8cc6ff; }
+body.e { background: var(--papel); background-image: none; color: var(--tinta-e); }
+body.e .bandera { opacity: .18; filter: grayscale(.4); }
+body.e main { max-width: 1240px; padding-top: 34px; }
+.serif { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; letter-spacing: -.01em; }
+.e .kicker { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 2px solid var(--tinta-e); border-bottom: 1px solid var(--raya);
+  font: 600 10.5px "JetBrains Mono", monospace; letter-spacing: .18em; text-transform: uppercase; color: var(--tinta-e); }
+.e .kicker span:last-child { color: var(--gris-e); }
+.e .mega { font-size: clamp(56px, 8.4vw, 132px); line-height: .86; letter-spacing: -.055em; font-weight: 800; color: var(--tinta-e); }
+.e .mega .serif { font-weight: 400; font-style: italic; letter-spacing: -.03em; color: var(--azul-e); }
+.e .entradilla { font-size: clamp(19px, 1.7vw, 23px); line-height: 1.45; color: var(--gris-e); max-width: 640px; }
+.e .entradilla::first-letter { float: left; font: 400 64px/0.8 "Instrument Serif", serif; color: var(--azul-e); padding: 6px 10px 0 0; }
+.e .num { font: 400 15px "Instrument Serif", serif; font-style: italic; color: var(--azul-e); }
+.e .raya { height: 1px; background: var(--raya); border: 0; }
+.e .enlace-e { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; color: var(--tinta-e); padding-bottom: 4px; border-bottom: 1px solid var(--tinta-e); transition: gap .3s; }
+.e .enlace-e:hover { gap: 16px; }
+.e .boton-e { display: inline-flex; align-items: center; gap: 12px; padding: 16px 26px; border-radius: 999px; font: 700 15px Inter; color: #fff; background: #071330; transition: transform .3s, background .3s; }
+[data-tema="oscuro"] .e .boton-e, [data-tema="oscuro"] .boton-e { background: #fff; color: #071330; }
+.e .boton-e:hover { transform: translateY(-2px); background: #0058c4; }
+.e .foto { position: relative; overflow: hidden; }
+.e .foto img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(.2, .8, .2, 1); }
+.e .foto:hover img { transform: scale(1.04); }
+.e .pie-foto { display: flex; justify-content: space-between; gap: 12px; padding-top: 10px; font: 500 12px "JetBrains Mono", monospace; color: var(--gris-e); letter-spacing: .04em; }
+.e .cita { font: 400 clamp(26px, 2.8vw, 40px)/1.15 "Instrument Serif", serif; font-style: italic; color: var(--tinta-e); }
+.e .titulo-sec-e { display: grid; grid-template-columns: 90px minmax(0, 1fr) auto; gap: 18px; align-items: baseline; padding: 18px 0 14px; border-top: 1px solid var(--tinta-e); margin-top: 70px; }
+.e .titulo-sec-e h2 { font-size: clamp(30px, 3.4vw, 48px); letter-spacing: -.045em; line-height: 1; }
+.e .titulo-sec-e h2 .serif { font-style: italic; color: var(--azul-e); font-weight: 400; }
+.e .nota-boceto { margin-top: 70px; }
+@media (max-width: 640px) { .e .titulo-sec-e { grid-template-columns: minmax(0, 1fr); gap: 6px; } .e .kicker span:last-child { display: none; } }

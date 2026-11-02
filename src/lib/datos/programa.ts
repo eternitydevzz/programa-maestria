@@ -232,5 +232,8 @@ export async function leerInicio(yo: Perfil) {
     disponibles,
     empieza,
   });
-  return { continuar, destacada, empieza, ruta: pendientes.slice(1, 4), club };
+  // El programa entero para la constelación de Inicio (Cristian, 2 nov): cada módulo con si está abierto, en curso o cuándo abre
+  const mapa = mods.filter((m) => !m.esBonus).sort((a, b) => a.orden - b.orden)
+    .map((m) => ({ codigo: m.codigo, titulo: m.titulo, abierto: m.abierto, abre: m.abre, enCurso: m.slug === continuar?.slug }));
+  return { continuar, destacada, empieza, ruta: pendientes.slice(1, 4), club, mapa, hoy: v.hoy, vistas: hechas.size };
 }

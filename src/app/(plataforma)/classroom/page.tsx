@@ -6,8 +6,8 @@ import { leerArbol } from "@/lib/datos/contenido";
 import { leerClassroom, vistaDe } from "@/lib/datos/programa";
 import { clienteServidor } from "@/lib/supabase/servidor";
 import type { NivelResumen } from "@/components/classroom/SubirNivel";
-import { nombreCurioso, type ClaveNivel } from "@/lib/niveles/insignias";
-import type { ReglasPuntos } from "@/lib/ranking";
+import { resumenNivel } from "@/lib/niveles/resumen";
+import type { MiNivel, ReglasPuntos } from "@/lib/ranking";
 
 export const metadata: Metadata = { title: "Classroom" };
 
@@ -15,8 +15,7 @@ export const metadata: Metadata = { title: "Classroom" };
 // Por debajo de 300 puntos la base de datos no da nivel: se enseña «Curioso» / «Curiosa», el nivel de entrada
 async function leerNivel(femenino: boolean): Promise<NivelResumen> {
   const { data } = await (await clienteServidor()).rpc("mi_nivel");
-  const n = data as { nivel: ClaveNivel | null; nombre: string | null; puntos: number; siguiente: string | null; siguiente_puntos: number | null; faltan_puntos: number } | null;
-  return n ? { clave: n.nivel ?? "curioso", nombre: n.nombre ?? nombreCurioso(femenino), puntos: n.puntos, siguiente: n.siguiente, siguientePuntos: n.siguiente_puntos, faltan: n.faltan_puntos } : null;
+  return resumenNivel(data as MiNivel | null, femenino);
 }
 
 // Los puntos de cada acción (ajustes.puntos), para «Formas de ganar puntos» del popup

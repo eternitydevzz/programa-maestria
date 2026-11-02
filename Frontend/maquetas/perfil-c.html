@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perfil C · Código Maestria</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="marca.css">
+<link rel="stylesheet" href="marca-v2.css">
+<link rel="stylesheet" href="marca-v3.css">
+<style>
+/* BOCETO C de Perfil (2 nov): «pasaporte Maestria». Tu perfil es un pasaporte holográfico que se inclina con el ratón;
+   al lado, la página de sellos (un sello por nivel, el tuyo estampado) y debajo tu historia como una línea del tiempo.
+   Los ajustes (datos, plan, avisos, GitHub, privacidad) en tarjetas plegables. */
+@keyframes holo { from { background-position: 0% 50%; } to { background-position: 200% 50%; } }
+@keyframes estampar { 0% { transform: scale(1.6) rotate(-14deg); opacity: 0; } 70% { transform: scale(.94) rotate(-8deg); opacity: 1; } 100% { transform: scale(1) rotate(-8deg); } }
+.libro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; margin-top: 18px; perspective: 1400px; }
+.pasaporte { position: relative; overflow: hidden; border-radius: 28px; padding: 26px; color: #fff; min-height: 380px; display: grid; grid-template-rows: auto 1fr auto; gap: 18px;
+  background: radial-gradient(90% 140% at 100% 0%, rgba(77,163,255,.5), transparent 55%), radial-gradient(70% 120% at 0% 100%, rgba(0,112,248,.5), transparent 60%), linear-gradient(135deg, #040c2a, #071e5a);
+  border: 1px solid rgba(140,198,255,.45); box-shadow: 0 40px 80px -30px rgba(0,60,180,.7), inset 0 1px 0 rgba(255,255,255,.2); transform-style: preserve-3d; transition: transform .15s; }
+.pasaporte::before { content: ""; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen; opacity: .35;
+  background: linear-gradient(115deg, transparent 30%, rgba(140,198,255,.5) 42%, rgba(255,255,255,.6) 48%, rgba(77,163,255,.5) 54%, transparent 66%); background-size: 200% 100%; animation: holo 7s linear infinite; }
+.pasaporte::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .08;
+  background: repeating-radial-gradient(circle at 80% 30%, #fff 0 1px, transparent 1px 9px); }
+.pasaporte .tope { display: flex; justify-content: space-between; align-items: center; font: 600 11px "JetBrains Mono", monospace; letter-spacing: .14em; text-transform: uppercase; color: #8cc6ff; }
+.pasaporte .tope img { width: 34px; height: 34px; border-radius: 10px; background: #fff; padding: 4px; }
+.pasaporte .medio { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 22px; align-items: center; }
+.foto-p { position: relative; width: 130px; height: 160px; border-radius: 18px; display: grid; place-items: center; font: 900 46px Inter; color: #fff;
+  background: linear-gradient(160deg, #4da3ff, #0049b8); border: 2px solid rgba(191,224,255,.7); box-shadow: inset 0 0 0 6px rgba(255,255,255,.08); }
+.foto-p .ins { position: absolute; right: -14px; bottom: -14px; }
+.campos { display: grid; gap: 10px; }
+.campos small { display: block; font: 600 9.5px "JetBrains Mono", monospace; letter-spacing: .12em; text-transform: uppercase; color: #8cc6ff; }
+.campos b { font-size: 16px; } .campos .nombre { font-size: 28px; letter-spacing: -.03em; line-height: 1.05; }
+.campos .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.mrz { font: 600 12px "JetBrains Mono", monospace; letter-spacing: .18em; color: rgba(191,224,255,.55); line-height: 1.6; word-break: break-all; }
+.pasaporte .acciones { position: absolute; right: 22px; bottom: 74px; }
+
+.sellos { position: relative; border-radius: 28px; padding: 24px; border: 1px solid var(--line); box-shadow: var(--sombra);
+  background: repeating-linear-gradient(0deg, transparent 0 27px, rgba(0,70,160,.06) 27px 28px), linear-gradient(160deg, rgba(255,255,255,.92), rgba(232,241,255,.85)); }
+[data-tema="oscuro"] .sellos { background: repeating-linear-gradient(0deg, transparent 0 27px, rgba(140,198,255,.06) 27px 28px), linear-gradient(160deg, #0a1a45, #061133); }
+.sellos h2 { font-size: 20px; letter-spacing: -.02em; } .sellos > p { color: var(--muted); font-size: 13.5px; margin-top: 2px; }
+.rejilla-s { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
+.sello { position: relative; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; text-align: center; border: 2px dashed rgba(0,70,160,.25); color: var(--muted); }
+.sello .dentro { display: grid; justify-items: center; gap: 4px; }
+.sello b { font-size: 12.5px; } .sello small { font: 600 10px "JetBrains Mono", monospace; letter-spacing: .06em; }
+.sello.si { border: 3px double #0070f8; color: #0070f8; transform: rotate(-8deg); animation: estampar .7s cubic-bezier(.2,.8,.2,1) both .3s; background: radial-gradient(rgba(0,112,248,.08), transparent 70%); }
+.sello.si::after { content: "1 NOV 2026"; position: absolute; bottom: 5%; font: 700 9px "JetBrains Mono", monospace; letter-spacing: .1em; }
+.sello .insignia.apagada { filter: grayscale(1); opacity: .35; }
+
+.historia-t { margin-top: 18px; padding: 22px 24px; border-radius: 28px; }
+.linea-t { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+.linea-t::before { content: ""; position: absolute; left: 0; right: 0; top: 9px; height: 2px; background: linear-gradient(90deg, #0070f8 0 30%, var(--line) 30%); }
+.hito { position: relative; display: grid; gap: 6px; padding-top: 28px; font-size: 13px; }
+.hito::before { content: ""; position: absolute; top: 2px; left: 0; width: 16px; height: 16px; border-radius: 50%; background: var(--glass-2); border: 3px solid var(--line); }
+.hito.ya::before { background: #0070f8; border-color: #bfe0ff; box-shadow: 0 0 0 4px rgba(0,112,248,.2); }
+.hito b { font-size: 14px; } .hito span { color: var(--muted); }
+
+.ajustes-c { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 18px; align-items: start; }
+.ajustes-c details { border-radius: 20px; padding: 0; }
+.ajustes-c summary { list-style: none; cursor: pointer; display: flex; gap: 12px; align-items: center; padding: 16px 18px; font-weight: 700; }
+.ajustes-c summary::-webkit-details-marker { display: none; }
+.ajustes-c summary small { display: block; font-weight: 500; font-size: 12.5px; color: var(--muted); }
+.ajustes-c summary::after { content: "+"; margin-left: auto; font-size: 22px; color: var(--sky); }
+.ajustes-c details[open] summary::after { content: "–"; }
+.ajustes-c .dentro-a { padding: 0 18px 18px; display: grid; gap: 12px; }
+.campo input { font: 400 16px Inter; color: var(--ink); background: var(--glass-2); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; width: 100%; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } }
+@media (max-width: 1000px) { .libro { grid-template-columns: 1fr; } }
+@media (max-width: 640px) {
+  .pasaporte { padding: 20px; } .pasaporte .medio { grid-template-columns: 92px minmax(0, 1fr); gap: 16px; } .foto-p { width: 92px; height: 116px; font-size: 32px; }
+  .campos .nombre { font-size: 22px; } .campos .dos { grid-template-columns: 1fr; } .pasaporte .acciones { position: static; }
+  .linea-t { grid-template-columns: 1fr; } .linea-t::before { left: 7px; right: auto; top: 0; bottom: 0; width: 2px; height: auto; background: var(--line); }
+  .hito { padding: 0 0 0 30px; } .hito::before { top: 0; } .ajustes-c { grid-template-columns: 1fr; } .rejilla-s { gap: 10px; } .sello.si::after { display: none; } .sello small { font-size: 9px; }
+}
+</style>
+</head>
+<body>
+<div class="fondo"></div>
+<div class="bandera"><img src="assets/bandera.png" alt=""></div>
+<aside class="menu" id="menu" aria-label="Menú principal"></aside>
+<div class="velo-menu"></div>
+<div class="pagina">
+  <header class="cab glass" id="cab"></header>
+  <main>
+    <section class="libro">
+      <div class="pasaporte" id="pasaporte">
+        <div class="tope"><span>Pasaporte Maestria · Código Maestria</span><img src="assets/logo.png" alt=""></div>
+        <div class="medio">
+          <div class="foto-p">AP<span class="ins" id="ins"></span></div>
+          <div class="campos">
+            <div><small>Nombre</small><b class="nombre">Alumno Prueba</b></div>
+            <div class="dos"><div><small>Nivel</small><b>Curioso · 50 pts</b></div><div><small>Ranking</small><b>1.º · 30 días</b></div></div>
+            <div class="dos"><div><small>Plan</small><b>Programa completo</b></div><div><small>Válido hasta</small><b>1 may 2027</b></div></div>
+          </div>
+        </div>
+        <div class="mrz">P&lt;MAESTRIA&lt;&lt;PRUEBA&lt;&lt;ALUMNO&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;<br>CURIOSO&lt;0050&lt;&lt;ALTA&lt;01NOV26&lt;&lt;COMPLETO&lt;&lt;&lt;</div>
+        <div class="acciones"><button class="btn-blanco" type="button"><span id="copa"></span>Subir de nivel</button></div>
+      </div>
+
+      <div class="sellos">
+        <h2>Tus sellos</h2><p>Un sello por nivel. Desde Aprendiz, cada sello trae su certificado.</p>
+        <div class="rejilla-s" id="sellos"></div>
+      </div>
+    </section>
+
+    <section class="historia-t glass">
+      <span class="mono">Tu historia en Código Maestria</span>
+      <div class="linea-t">
+        <div class="hito ya"><b>1 nov 2026</b><span>Te uniste al programa completo</span></div>
+        <div class="hito ya"><b>Primera clase</b><span>M01 · 1 de 215 clases</span></div>
+        <div class="hito"><b>Aprendiz</b><span>A 250 puntos · primer certificado</span></div>
+        <div class="hito"><b>Primer entregable</b><span>Llega con M04</span></div>
+        <div class="hito"><b>1 may 2027</b><span>Fin del programa completo</span></div>
+      </div>
+    </section>
+
+    <section class="ajustes-c">
+      <details class="glass" open><summary><span class="ico-c" id="a1"></span><span>Mis datos<small>Foto, nombre, Mago/Maga, WhatsApp y email</small></span></summary>
+        <div class="dentro-a"><label class="campo">Nombre<input value="Alumno Prueba"></label><label class="campo">¿Cómo te llamamos?<div class="seg"><a href="#">Mago</a><a href="#">Maga</a></div></label>
+          <label class="campo">WhatsApp<input placeholder="+34 600 000 000"></label><a class="btn prin" href="#" style="justify-self:start">Guardar cambios</a></div></details>
+      <details class="glass"><summary><span class="ico-c" id="a2"></span><span>Plan y pago<small>Programa completo · activo · portal de Stripe</small></span></summary></details>
+      <details class="glass"><summary><span class="ico-c" id="a3"></span><span>Avisos por email<small>Módulos nuevos, entregables y recordatorios: activados</small></span></summary></details>
+      <details class="glass"><summary><span class="ico-c" id="a4"></span><span>Acceso a los repos<small>Tu usuario de GitHub: sin poner</small></span></summary></details>
+      <details class="glass"><summary><span class="ico-c" id="a5"></span><span>Cuenta<small>Cambiar contraseña, cambiar email, ver la bienvenida</small></span></summary></details>
+      <details class="glass"><summary><span class="ico-c" id="a6"></span><span>Privacidad<small>Descargar mis datos o pedir que se borren</small></span></summary></details>
+    </section>
+
+    <p class="nota-boceto"><b>Boceto C · pasaporte Maestria.</b> Tu perfil como un pasaporte holográfico (brillo que pasa y se inclina con el ratón), la página de sellos con tu nivel estampado, tu historia en una línea del tiempo y los ajustes en tarjetas que se abren. ⚠️ Nuevo que no existe hoy: la línea del tiempo (saldría de datos que ya hay: alta, clases, nivel, entregables, fin del plan). Datos de «Alumno Prueba» (el sello de Curioso lleva la fecha de alta).</p>
+  </main>
+</div>
+<script src="marca.js"></script>
+<script src="insignias.js"></script>
+<script src="marca-v3.js"></script>
+<script>
+iniciar('');
+const miles = (x) => String(x).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+document.getElementById('ins').innerHTML = insignia('curioso', 48);
+document.getElementById('copa').innerHTML = icono('ranking');
+[['a1', 'alumnos'], ['a2', 'classroom'], ['a3', 'campana'], ['a4', 'codigo'], ['a5', 'candado'], ['a6', 'notas']].forEach(([id, ic]) => (document.getElementById(id).innerHTML = icono(ic)));
+document.getElementById('sellos').innerHTML = NIVELES.map((n, i) => `<div class="sello ${i === 0 ? 'si' : ''}"><div class="dentro">${insignia(n.clave, 40, i > 0)}<b>${n.m}</b><small>${i === 0 ? 'Estampado' : miles(n.puntos) + ' pts'}</small></div></div>`).join('');
+// Inclinación del pasaporte con el ratón (solo con puntero fino y sin «menos movimiento»)
+const p = document.getElementById('pasaporte');
+if (matchMedia('(pointer: fine) and (prefers-reduced-motion: no-preference)').matches) {
+  p.addEventListener('mousemove', (e) => { const r = p.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    p.style.transform = `rotateY(${x * 10}deg) rotateX(${-y * 10}deg)`; });
+  p.addEventListener('mouseleave', () => (p.style.transform = ''));
+}
+</script>
+</body>
+</html>

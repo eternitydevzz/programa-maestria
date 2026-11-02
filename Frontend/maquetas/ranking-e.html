@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ranking E · Código Maestria</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="marca.css">
+<link rel="stylesheet" href="marca-v2.css">
+<link rel="stylesheet" href="marca-v3.css">
+<link rel="stylesheet" href="tema-e.css">
+<style>
+/* Ranking en TEMA E · Editorial de lujo: la página de resultados de un periódico deportivo de lujo. Titular, marcador
+   gigante, la tabla con números en serif, la escalera de niveles como columna y el glosario de puntos. */
+.cab-e { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 30px; align-items: end; margin-top: 38px; }
+.seg-e { display: flex; gap: 22px; font-weight: 700; font-size: 15px; color: var(--gris-e); }
+.seg-e a.si { color: var(--tinta-e); border-bottom: 2px solid var(--tinta-e); padding-bottom: 4px; }
+.marcador { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 46px; border-top: 1px solid var(--tinta-e); border-bottom: 1px solid var(--raya); }
+.marcador div { padding: 24px 28px 26px; display: grid; gap: 4px; }
+.marcador div + div { border-left: 1px solid var(--raya); }
+.marcador div:first-child { padding-left: 0; }
+.marcador b { font-size: clamp(70px, 8vw, 120px); font-weight: 800; letter-spacing: -.07em; line-height: .85; }
+.marcador b .serif { font-size: .4em; letter-spacing: 0; color: var(--azul-e); font-style: italic; }
+.marcador span { color: var(--gris-e); font-size: 14px; }
+.dos-e { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 60px; }
+.tabla-e { width: 100%; border-collapse: collapse; margin-top: 6px; }
+.tabla-e th { text-align: left; font: 600 10.5px "JetBrains Mono", monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--gris-e); padding: 12px 0; border-bottom: 1px solid var(--tinta-e); }
+.tabla-e td { padding: 20px 0; border-bottom: 1px solid var(--raya); font-size: 17px; vertical-align: middle; }
+.tabla-e .pos { font: 400 48px/0.9 "Instrument Serif", serif; font-style: italic; color: var(--azul-e); width: 80px; }
+.tabla-e .pts { text-align: right; font-weight: 800; font-size: 22px; letter-spacing: -.03em; }
+.tabla-e .quien { display: flex; gap: 14px; align-items: center; font-weight: 700; }
+.tabla-e .quien i { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-style: normal; color: #fff; background: #071330; font-size: 14px; }
+[data-tema="oscuro"] .tabla-e .quien i { background: #fff; color: #071330; }
+.tabla-e tr.libre td { color: var(--gris-e); font-size: 15px; }
+.tabla-e tr.libre .pos { color: var(--raya); }
+.escalera { display: grid; }
+.escalera .p { display: grid; grid-template-columns: 54px minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--raya); }
+.escalera .p b { font-size: 17px; letter-spacing: -.02em; display: block; }
+.escalera .p small { color: var(--gris-e); font-size: 13px; }
+.escalera .p .pts { font: 400 22px "Instrument Serif", serif; font-style: italic; color: var(--gris-e); }
+.escalera .p.yo b::after { content: " — estás aquí"; font: 400 17px "Instrument Serif", serif; font-style: italic; color: var(--azul-e); }
+.escalera .p.yo .pts { color: var(--azul-e); }
+.glosario { columns: 3; column-gap: 50px; }
+.glosario div { break-inside: avoid; padding: 18px 0; border-bottom: 1px solid var(--raya); display: grid; gap: 4px; }
+.glosario b { font: 400 54px/0.9 "Instrument Serif", serif; color: var(--azul-e); }
+.glosario span { font-size: 15px; font-weight: 600; }
+@media (max-width: 1000px) { .dos-e { grid-template-columns: 1fr; gap: 10px; } .glosario { columns: 2; } .cab-e { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .marcador { grid-template-columns: 1fr; } .marcador div { padding: 18px 0 !important; border-left: 0 !important; } .marcador div + div { border-top: 1px solid var(--raya); } .glosario { columns: 1; } .tabla-e .pos { font-size: 38px; width: 54px; } }
+</style>
+</head>
+<body class="e">
+<div class="bandera"><img src="assets/bandera.png" alt=""></div>
+<aside class="menu" id="menu" aria-label="Menú principal"></aside>
+<div class="velo-menu"></div>
+<div class="pagina">
+  <header class="cab glass" id="cab"></header>
+  <main>
+    <div class="kicker"><span>Código Maestria · Clasificación</span><span>Últimos 30 días · actualizado hoy</span></div>
+    <section class="cab-e">
+      <h1 class="mega">La <span class="serif">tabla</span>.</h1>
+      <nav class="seg-e"><a href="#">7 días</a><a class="si" href="#">30 días</a><a href="#">Siempre</a></nav>
+    </section>
+    <section class="marcador">
+      <div><b>1.º<span class="serif"> puesto</span></b><span>Tu posición en la tabla</span></div>
+      <div><b>50<span class="serif"> pts</span></b><span>Tus puntos en 30 días</span></div>
+      <div><b>250<span class="serif"> más</span></b><span>Para Aprendiz y tu primer certificado · <a href="#" style="color:var(--azul-e);font-weight:700">Subir de nivel →</a></span></div>
+    </section>
+
+    <div class="dos-e">
+      <div>
+        <div class="titulo-sec-e"><span class="num">Nº 01</span><h2>Clasificación</h2><span></span></div>
+        <table class="tabla-e"><thead><tr><th>Puesto</th><th>Alumno</th><th>Nivel</th><th style="text-align:right">Puntos</th></tr></thead>
+          <tbody><tr><td class="pos">1</td><td><span class="quien"><i>A</i>Tú</span></td><td><span class="quien" style="font-weight:500" id="nivtu"></span></td><td class="pts">50</td></tr>
+            <tr class="libre"><td class="pos">2</td><td colspan="3">Puesto libre: el próximo alumno que sume puntos entra aquí.</td></tr>
+            <tr class="libre"><td class="pos">3</td><td colspan="3">Puesto libre.</td></tr></tbody></table>
+      </div>
+      <div>
+        <div class="titulo-sec-e"><span class="num">Nº 02</span><h2>Los <span class="serif">niveles</span></h2><span></span></div>
+        <div class="escalera" id="escalera"></div>
+      </div>
+    </div>
+
+    <div class="titulo-sec-e"><span class="num">Nº 03</span><h2>Cómo se <span class="serif">gana</span></h2><span class="num">Maestro y Gran Maestro piden además 5 y 10 entregables</span></div>
+    <section class="glosario" id="glosario"></section>
+
+    <p class="nota-boceto"><b>Tema E · Editorial de lujo.</b> El ranking como la página de resultados de un periódico: titular «La tabla.», marcador gigante a tres columnas, clasificación con los puestos en serif (los huecos libres porque hoy solo «Alumno Prueba» tiene puntos), los niveles como escalera con «— estás aquí» y los puntos como glosario. Datos de hoy.</p>
+  </main>
+</div>
+<script src="marca.js"></script>
+<script src="insignias.js"></script>
+<script src="marca-v3.js"></script>
+<script>
+iniciar('ranking');
+const miles = (x) => String(x).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+document.getElementById('nivtu').innerHTML = insignia('curioso', 28) + 'Curioso/a';
+const extra = { maestro: ' y 5 entregables', gran_maestro: ' y 10 entregables' };
+document.getElementById('escalera').innerHTML = [...NIVELES].reverse().map((n) => { const yo = n.clave === 'curioso';
+  return `<div class="p ${yo ? 'yo' : ''}">${insignia(n.clave, 46, !yo)}<div><b>${n.m}</b><small>${yo ? '1 alumno · sin certificado' : '0 alumnos · certificado' + (extra[n.clave] ? ' · pide' + extra[n.clave] : '')}</small></div><span class="pts">${miles(n.puntos)}</span></div>`; }).join('');
+document.getElementById('glosario').innerHTML = [['+10', 'Clase completada'], ['+50', 'Test de módulo aprobado'], ['+50', 'Módulo completo'], ['+20', 'Entregable enviado'], ['+30', 'Entregable aprobado'], ['+20', 'Entrar a un directo']]
+  .map(([p, t]) => `<div><b>${p}</b><span>${t}</span></div>`).join('');
+</script>
+</body>
+</html>

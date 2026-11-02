@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es" data-tema="oscuro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ranking F · Código Maestria</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="marca.css">
+<link rel="stylesheet" href="marca-v2.css">
+<link rel="stylesheet" href="marca-v3.css">
+<link rel="stylesheet" href="tema-f.css">
+<style>
+/* Ranking en TEMA F · Juego / consola: tabla de récords de máquina recreativa (puntos con ceros delante), rangos como
+   barras de progreso de personaje y la tabla de XP. */
+.arcade { margin-top: 18px; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 16px; }
+.records { display: grid; gap: 18px; }
+.records .cab-r { display: flex; justify-content: space-between; align-items: end; gap: 14px; flex-wrap: wrap; }
+.modo { display: flex; gap: 6px; }
+.modo a { padding: 7px 12px; font: 700 11px "JetBrains Mono", monospace; letter-spacing: .12em; color: #6f86ad; border: 1px solid rgba(77,163,255,.2); }
+.modo a.si { color: #030a22; background: #8cc6ff; border-color: #8cc6ff; }
+.tabla-r { display: grid; gap: 6px; font-family: "JetBrains Mono", monospace; }
+.tabla-r .f { display: grid; grid-template-columns: 70px minmax(0, 1fr) 140px 120px; gap: 14px; align-items: center; padding: 14px 16px; border: 1px solid rgba(77,163,255,.15); background: rgba(77,163,255,.03); font-size: 15px; letter-spacing: .08em; }
+.tabla-r .f.encab { border: 0; background: none; padding: 0 16px; font-size: 10.5px; letter-spacing: .18em; color: #6f86ad; }
+.tabla-r .f .pos { font-size: 22px; font-weight: 800; color: #8cc6ff; }
+.tabla-r .f .pts { text-align: right; font-size: 22px; font-weight: 800; color: #fff; }
+.tabla-r .f.yo { border-color: #4da3ff; background: linear-gradient(90deg, rgba(77,163,255,.22), rgba(77,163,255,.04)); box-shadow: inset 4px 0 0 #4da3ff, 0 0 30px -10px rgba(77,163,255,.8); }
+.tabla-r .f.yo .pts { text-shadow: 0 0 14px rgba(77,163,255,.9); }
+.tabla-r .f.vacia { color: #34497a; }
+.tabla-r .f.vacia .pos, .tabla-r .f.vacia .pts { color: #34497a; }
+.tabla-r .niv { display: flex; gap: 8px; align-items: center; color: #8ea3c4; font-size: 12px; letter-spacing: .1em; }
+.turno { text-align: center; font: 800 13px "JetBrains Mono", monospace; letter-spacing: .3em; color: #8cc6ff; padding: 8px; }
+.turno small { display: block; margin-top: 6px; font-size: 10.5px; letter-spacing: .14em; color: #6f86ad; }
+.lado-r { display: grid; gap: 16px; align-content: start; }
+.rangos { display: grid; gap: 12px; margin-top: 14px; }
+.rango { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px; align-items: center; }
+.rango .nom { display: flex; justify-content: space-between; font: 700 12px "JetBrains Mono", monospace; letter-spacing: .12em; text-transform: uppercase; color: #8ea3c4; }
+.rango .nom span:last-child { color: #6f86ad; }
+.rango .barra-r { margin-top: 6px; height: 8px; background: rgba(77,163,255,.12); transform: skewX(-20deg); overflow: hidden; }
+.rango .barra-r i { display: block; height: 100%; background: linear-gradient(90deg, #4da3ff, #bfe0ff); box-shadow: 0 0 10px #4da3ff; }
+.rango.yo .nom { color: #fff; }
+.xp-tabla { display: grid; gap: 4px; margin-top: 14px; font-family: "JetBrains Mono", monospace; }
+.xp-tabla div { display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px dashed rgba(77,163,255,.2); font-size: 13px; color: #b9cbe6; letter-spacing: .04em; }
+.xp-tabla b { color: #8cc6ff; }
+.xp-tabla p { margin-top: 8px; font-size: 11.5px; color: #6f86ad; }
+@media (max-width: 1100px) { .arcade { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .tabla-r .f { grid-template-columns: 44px minmax(0, 1fr) 90px; } .tabla-r .f > :nth-child(3) { display: none; } .tabla-r .f .pts, .tabla-r .f .pos { font-size: 18px; } }
+</style>
+</head>
+<body class="f">
+<div class="bandera"><img src="assets/bandera.png" alt=""></div>
+<aside class="menu" id="menu" aria-label="Menú principal"></aside>
+<div class="velo-menu"></div>
+<div class="pagina">
+  <header class="cab glass" id="cab"></header>
+  <main>
+    <section class="arcade">
+      <div class="panel records">
+        <div class="cab-r"><div><div class="rotulo">High scores · Liga Maestria</div><h1 class="titulo-f" style="margin-top:12px">Récords de <em>los 30 días</em></h1></div>
+          <nav class="modo"><a href="#">7D</a><a class="si" href="#">30D</a><a href="#">TODO</a></nav></div>
+        <div class="tabla-r">
+          <div class="f encab"><span>Puesto</span><span>Jugador</span><span>Rango</span><span style="text-align:right">Puntos</span></div>
+          <div class="f yo"><span class="pos">1ST</span><span>ALUMNO (TÚ)</span><span class="niv" id="nivtu"></span><span class="pts">00050</span></div>
+          <div class="f vacia"><span class="pos">2ND</span><span>— — —</span><span>—</span><span class="pts">00000</span></div>
+          <div class="f vacia"><span class="pos">3RD</span><span>— — —</span><span>—</span><span class="pts">00000</span></div>
+          <div class="f vacia"><span class="pos">4TH</span><span>— — —</span><span>—</span><span class="pts">00000</span></div>
+          <div class="f vacia"><span class="pos">5TH</span><span>— — —</span><span>—</span><span class="pts">00000</span></div>
+        </div>
+        <p class="turno"><span class="parpadea">▶ Sigue jugando para mantener el 1ST ◀</span><small>Los puestos vacíos se llenan cuando otros alumnos sumen puntos</small></p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="boton-f" type="button"><span class="tecla">A</span>Subir de nivel</button><a class="boton-f sec" href="inicio-f.html"><span class="tecla">B</span>Volver al inicio</a></div>
+      </div>
+      <div class="lado-r">
+        <div class="panel p2"><div class="rotulo">Rangos<span class="der">Tú: Curioso · 50/300</span></div><div class="rangos" id="rangos"></div></div>
+        <div class="panel p3"><div class="rotulo">Tabla de XP</div>
+          <div class="xp-tabla"><div>Clase completada<b>+10</b></div><div>Test de módulo aprobado<b>+50</b></div><div>Módulo completo<b>+50</b></div><div>Entregable enviado<b>+20</b></div><div>Entregable aprobado<b>+30</b></div><div>Entrar a un directo<b>+20</b></div>
+            <p>Maestro y Gran Maestro piden además 5 y 10 entregables aprobados.</p></div></div>
+      </div>
+    </section>
+    <p class="nota-boceto"><b>Tema F · Juego / consola.</b> El ranking como la tabla de récords de una recreativa: puestos 1ST/2ND/3RD, puntos con ceros delante y tu fila iluminada (los demás vacíos porque hoy solo «Alumno Prueba» tiene puntos); rangos como barras de personaje y la tabla de XP. Siempre oscuro (⚠️ va contra «tema claro por defecto»). Datos de hoy.</p>
+  </main>
+</div>
+<script src="marca.js"></script>
+<script src="insignias.js"></script>
+<script src="marca-v3.js"></script>
+<script>
+iniciar('ranking');
+document.documentElement.dataset.tema = 'oscuro';
+const miles = (x) => String(x).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+document.getElementById('nivtu').innerHTML = insignia('curioso', 22) + 'CURIOSO';
+document.getElementById('rangos').innerHTML = NIVELES.map((n, i) => { const sig = NIVELES[i + 1]; const pct = i === 0 ? Math.round(50 / 300 * 100) : 0;
+  return `<div class="rango ${i === 0 ? 'yo' : ''}">${insignia(n.clave, 40, i > 0)}<div><div class="nom"><span>${n.m}</span><span>${miles(n.puntos)} pts</span></div><div class="barra-r"><i style="width:${pct}%"></i></div></div></div>`; }).join('');
+</script>
+</body>
+</html>

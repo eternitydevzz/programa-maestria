@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comunidad B · Código Maestria</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="marca.css">
+<link rel="stylesheet" href="marca-v2.css">
+<link rel="stylesheet" href="marca-v3.css">
+<style>
+/* BOCETO B de Comunidad (2 nov): más atrevido. La portada destaca la «Victoria de la semana» como un trofeo; el muro va en
+   3 columnas: canales a la izquierda (como Discord/Skool), publicaciones en el centro y directo y líderes a la derecha. */
+.portada.victoria { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+.trofeo { position: relative; padding: 20px; border-radius: 22px; background: rgba(255,255,255,.08); border: 1px solid rgba(140,198,255,.4); display: grid; gap: 10px; }
+.trofeo .copa { position: absolute; top: -18px; right: 18px; width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; color: #fff;
+  background: linear-gradient(135deg, #4da3ff, #0070f8); box-shadow: 0 10px 30px -8px rgba(77,163,255,.9); }
+.trofeo .copa svg { width: 26px; height: 26px; }
+.trofeo h2 { font-size: 22px; letter-spacing: -.02em; line-height: 1.2; color: #fff; }
+.trofeo p { color: #c7d6ee; font-size: 14.5px; }
+.trofeo .quien { display: flex; gap: 10px; align-items: center; font-size: 14px; }
+.trofeo .quien small { color: #c7d6ee; display: block; font-size: 12px; }
+.trofeo .reac { display: flex; gap: 8px; }
+.trofeo .reac span { padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.1); font-size: 13px; font-weight: 600; }
+.tres { display: grid; grid-template-columns: 200px minmax(0, 1fr) 280px; gap: 16px; align-items: start; margin-top: 22px; }
+.col { display: grid; gap: 12px; min-width: 0; }
+.canales { padding: 12px; display: grid; gap: 2px; position: sticky; top: 92px; }
+.canales a { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 12px; font-size: 14px; font-weight: 600; color: var(--muted); }
+.canales a span { margin-left: auto; font: 600 11px "JetBrains Mono", monospace; }
+.canales a.si { background: rgba(0,112,248,.12); color: var(--sky); }
+.canales a i { width: 18px; height: 18px; display: grid; place-items: center; } .canales a i svg { width: 17px; height: 17px; }
+.av { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 14px; color: #fff; background: #0070f8; flex: none; }
+.av.c2 { background: #0058c4; } .av.c3 { background: #4da3ff; } .av.c4 { background: #003f8f; }
+.escribir { display: grid; gap: 12px; padding: 16px; }
+.escribir .fila { display: flex; gap: 12px; align-items: center; }
+.escribir .campo-falso { flex: 1; padding: 12px 16px; border-radius: 14px; background: var(--glass-2); border: 1px solid var(--line); color: var(--muted); font-size: 15px; }
+.escribir .tipos { display: flex; gap: 8px; flex-wrap: wrap; padding-left: 52px; }
+.post { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 14px; padding: 18px 20px; }
+.votos { display: grid; justify-items: center; gap: 2px; align-content: start; padding-top: 4px; font-weight: 800; color: var(--sky); }
+.votos button { width: 36px; height: 36px; border-radius: 12px; border: 1px solid var(--line); background: var(--glass); color: var(--sky); cursor: pointer; font-size: 16px; }
+.post .cab-p { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
+.post .cab-p .av { width: 26px; height: 26px; font-size: 10px; }
+.post .cab-p b { color: var(--ink); }
+.post h3 { font-size: 17px; margin: 6px 0 4px; letter-spacing: -.01em; }
+.post p { font-size: 14.5px; color: var(--lectura, var(--ink)); }
+.post .pie { display: flex; gap: 14px; margin-top: 10px; font-size: 13px; color: var(--muted); font-weight: 600; }
+.lideres { display: grid; gap: 8px; }
+.lideres div { display: flex; gap: 10px; align-items: center; font-size: 14px; }
+.lideres div .av { width: 28px; height: 28px; font-size: 10px; }
+.lideres div b { margin-left: auto; color: var(--sky); font-size: 13px; }
+@media (max-width: 1150px) { .tres { grid-template-columns: 180px minmax(0, 1fr); } .tres > aside.der2 { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; } .portada.victoria { grid-template-columns: 1fr; } }
+@media (max-width: 760px) {
+  .tres { grid-template-columns: 1fr; } .tres > aside.der2 { grid-template-columns: 1fr; }
+  .canales { position: static; display: flex; overflow-x: auto; margin-inline: -16px; padding: 8px 16px; border-radius: 0; background: none; border: 0; box-shadow: none; backdrop-filter: none; }
+  .canales a { flex: none; border: 1px solid var(--line); background: var(--glass); border-radius: 999px; }
+  .canales .mono { display: none; }
+  .escribir .tipos { padding-left: 0; } .post { grid-template-columns: 36px minmax(0, 1fr); padding: 16px; gap: 10px; } .votos button { width: 32px; height: 32px; }
+}
+</style>
+</head>
+<body>
+<div class="fondo"></div>
+<div class="bandera"><img src="assets/bandera.png" alt=""></div>
+<aside class="menu" id="menu" aria-label="Menú principal"></aside>
+<div class="velo-menu"></div>
+<div class="pagina">
+  <header class="cab glass" id="cab"></header>
+  <main>
+    <section class="portada victoria">
+      <div class="texto">
+        <span class="mono pildora">Comunidad · 74 miembros · 21 en línea</span>
+        <h1>Aquí se celebran <em>los clientes cerrados</em></h1>
+        <p>Cada victoria que compartes ayuda a otro alumno a cerrar la suya.</p>
+        <div class="botones"><a class="btn-blanco" href="#">Compartir mi victoria</a><a class="btn-cristal" href="#">Hacer una pregunta</a></div>
+      </div>
+      <div class="trofeo">
+        <span class="copa" id="copa"></span>
+        <span class="mono" style="color:#8cc6ff">Victoria de la semana</span>
+        <h2>¡Primer cliente cerrado! $1.200 por un agente de WhatsApp</h2>
+        <p>Seguí el guion de M16 al pie de la letra. El diagnóstico de M04 fue lo que cambió todo.</p>
+        <div class="quien"><span class="av c3">VR</span><div><b>Valentina Ríos</b><small>hace 1 h · M16 · Ventas y Cierre</small></div></div>
+        <div class="reac"><span>♡ 24</span><span>💬 9</span></div>
+      </div>
+    </section>
+
+    <section class="tres">
+      <aside class="canales glass">
+        <span class="mono" style="padding:4px 10px 8px">Canales</span>
+        <a class="si" href="#"><i data-ic="comunidad"></i>Todas<span>8</span></a><a href="#"><i data-ic="anuncios"></i>Anuncios<span>1</span></a><a href="#"><i data-ic="entregables"></i>Entregables<span>2</span></a>
+        <a href="#"><i data-ic="buscar"></i>Preguntas<span>2</span></a><a href="#"><i data-ic="ranking"></i>Victorias<span>2</span></a><a href="#"><i data-ic="comunidad"></i>General<span>1</span></a>
+      </aside>
+      <div class="col">
+        <div class="escribir glass"><div class="fila"><span class="av">A</span><span class="campo-falso">Escribe algo, Alumno…</span></div>
+          <div class="tipos"><span class="estado suave"><i></i>Pregunta</span><span class="estado suave"><i></i>Victoria</span><span class="estado suave"><i></i>Entregable</span></div></div>
+        <article class="post glass tarjeta"><div class="votos"><button>▲</button>19</div><div>
+          <div class="cab-p"><span class="av c4">CM</span><b>Equipo Maestria</b> · hace 3 h <span class="estado curso"><i></i>Fijada</span></div>
+          <h3>Esta semana: directo especial de cierre de ventas</h3><p>El viernes a las 7 pm hacemos preguntas y respuestas con casos reales de alumnos.</p>
+          <div class="pie"><span>💬 6 comentarios</span><span>Responder</span></div></div></article>
+        <article class="post glass tarjeta"><div class="votos"><button>▲</button>7</div><div>
+          <div class="cab-p"><span class="av c2">DF</span><b>Diego Fernández</b> · hace 2 h <span class="estado suave"><i></i>Pregunta</span></div>
+          <h3>¿Make o n8n para un cliente que está empezando?</h3><p>Tengo una clínica dental que quiere automatizar recordatorios y seguimiento. Volumen bajo (unos 300 pacientes)…</p>
+          <div class="pie"><span>💬 4 comentarios</span><span>Responder</span></div></div></article>
+      </div>
+      <aside class="col der2">
+        <div class="t glass"><span class="mono">Próximo directo</span><b style="font-size:17px">Consigue más clientes</b><p style="color:var(--muted);font-size:14px">Lunes 2 nov · 7:00 PM NY</p><a class="btn sec" href="calendario.html">Ver calendario</a></div>
+        <div class="t glass"><span class="mono">Líderes · 30 días</span><div class="lideres" id="lideres"></div></div>
+      </aside>
+    </section>
+
+    <p class="nota-boceto"><b>Boceto B · más atrevido.</b> «Victoria de la semana» en la portada (⚠️ hoy no existe: habría que elegir cuál, por ejemplo la que más ♡ tenga); canales a la izquierda; votos ▲ en lugar de ♡ (cambio de función: hoy es «me gusta»); escribir con el tipo de publicación a mano. Mismo contenido de ejemplo que hoy; los ♡/▲ y 💬 de Diego son de relleno.</p>
+  </main>
+</div>
+<script src="marca.js"></script>
+<script>
+iniciar('comunidad');
+document.getElementById('copa').innerHTML = icono('ranking');
+document.querySelectorAll('[data-ic]').forEach((i) => (i.innerHTML = icono(i.dataset.ic)));
+document.getElementById('lideres').innerHTML = [['CH', 'Camila Herrera', 412], ['VR', 'Valentina Ríos', 368], ['LM', 'Laura Méndez', 291], ['DF', 'Diego Fernández', 210], ['AG', 'Andrés Gutiérrez', 134]]
+  .map(([i, n, p], k) => `<div><span class="av c${(k % 3) + 2}">${i}</span>${n}<b>+${p}</b></div>`).join('');
+</script>
+</body>
+</html>

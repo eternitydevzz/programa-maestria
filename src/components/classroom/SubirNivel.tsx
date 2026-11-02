@@ -4,7 +4,7 @@
 // base de datos (las respuestas correctas no llegan al navegador); al aprobar suma los puntos y la página se recarga.
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState, useTransition } from "react";
+import { useState, useTransition, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Icon } from "@/components/Icon";
 import { BarraProgreso } from "@/components/ui/BarraProgreso";
@@ -21,7 +21,8 @@ export type NivelResumen = { clave: ClaveInsignia; nombre: string; puntos: numbe
 // clase por la que seguir y si es del Club (sin entregables ni directos)
 export type FormasDeGanar = { reglas: ReglasPuntos; continuar: string | null; club: boolean };
 
-export function SubirNivel({ nivel, formas }: { nivel: NivelResumen; formas: FormasDeGanar }) {
+// className y children cambian el botón que abre el popup (Inicio lo abre también desde «Tu misión de hoy»)
+export function SubirNivel({ nivel, formas, className = "btn blanco subir-nivel", children }: { nivel: NivelResumen; formas: FormasDeGanar; className?: string; children?: ReactNode }) {
   const router = useRouter();
   const [abierto, setAbierto] = useState(false);
   const [tests, setTests] = useState<TestLista[] | null>(null);
@@ -58,7 +59,7 @@ export function SubirNivel({ nivel, formas }: { nivel: NivelResumen; formas: For
 
   return (
     <>
-      <button type="button" className="btn blanco subir-nivel" onClick={abrir}><Icon nombre="trofeo" /> Subir de nivel</button>
+      <button type="button" className={className} onClick={abrir}>{children ?? <><Icon nombre="trofeo" /> Subir de nivel</>}</button>
       {/* En <body>: dentro de la tarjeta azul heredaba su texto blanco y su estilo de etiquetas */}
       {abierto && createPortal(<Modal abierto onCerrar={() => setAbierto(false)} etiquetadoPor="subir-nivel">
         <div className="editor-mod nivel-pop">

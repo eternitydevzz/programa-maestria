@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inicio A · Código Maestria</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="marca.css">
+<link rel="stylesheet" href="marca-v2.css">
+<link rel="stylesheet" href="marca-v3.css">
+<style>
+/* BOCETO A de Inicio (2 nov): fiel al Classroom. La portada azul junta el saludo, «Continuar» y tu nivel con «Subir de nivel»
+   (desaparece la sección «01 · Tu nivel», que repetía lo mismo). Las clases de «Empieza por aquí» llevan estado como los módulos. */
+.rejilla4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.pasos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.paso { display: flex; gap: 14px; align-items: center; padding: 16px 18px; }
+.paso .n { width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; font-weight: 800; color: #fff; background: #0070f8; flex: none; box-shadow: 0 8px 20px -8px rgba(0,112,248,.7); }
+.paso.hecho .n { background: #1aa486; }
+.paso h3 { font-size: 15px; line-height: 1.3; }
+.paso small { font-family: "JetBrains Mono", monospace; font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.semana { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.semana .t { gap: 8px; }
+.semana .t .fila { display: flex; gap: 12px; align-items: center; }
+.semana .t h3 { font-size: 16px; }
+.semana .t p { color: var(--muted); font-size: 14px; }
+.semana .t a { margin-top: auto; color: var(--sky); font-weight: 700; font-size: 14px; }
+@media (max-width: 1100px) { .rejilla4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pasos, .semana { grid-template-columns: 1fr; } }
+@media (max-width: 560px) {
+  .rejilla4 { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin-inline: -16px; padding: 4px 16px 10px; }
+  .rejilla4 .mod { flex: 0 0 78%; scroll-snap-align: start; }
+}
+</style>
+</head>
+<body>
+<div class="fondo"></div>
+<div class="bandera"><img src="assets/bandera.png" alt=""></div>
+<aside class="menu" id="menu" aria-label="Menú principal"></aside>
+<div class="velo-menu"></div>
+<div class="pagina">
+  <header class="cab glass" id="cab"></header>
+  <main>
+    <section class="portada">
+      <div class="texto">
+        <span class="mono pildora">Hola, Alumno · semana 1</span>
+        <h1>Te damos la bienvenida a Código Maestria: todo para <em>Vender Sistemas IA en USA</em></h1>
+        <p>No veas 1.000 horas de vídeo: dale 1.000 horas de trabajo a la IA.</p>
+        <div class="botones">
+          <a class="btn-blanco" href="clase-v2.html">Continuar: M01 · Clase 01 <span id="f1"></span></a>
+          <a class="btn-cristal" href="classroom-v2.html">Ver el Classroom</a>
+        </div>
+      </div>
+      <div class="der">
+        <div class="nivel-caja"><span id="ins"></span><div><span class="mono">Tu nivel</span><b>Nivel Curioso</b><small>50 puntos · te faltan 250 para Aprendiz</small><div class="barra"><i style="width:17%"></i></div></div></div>
+        <button class="btn-blanco" type="button"><span id="copa"></span>Subir de nivel</button>
+      </div>
+    </section>
+
+    <div class="grupo-tit"><h2>Empieza por aquí</h2><p>Las primeras clases de cada módulo abierto</p><a class="ver" href="classroom-v2.html">Ver el Classroom →</a></div>
+    <section class="rejilla4" id="empieza"></section>
+
+    <div class="grupo-tit"><h2>Lo siguiente para ti</h2><p>Tu ruta en M01 · Primer paso Maestria</p></div>
+    <section class="pasos">
+      <a class="paso glass tarjeta" href="#"><span class="n">1</span><div><small>M01 · Clase 03</small><h3>Presentación del Método Maestria 2X (los 8 pasos)</h3></div></a>
+      <a class="paso glass tarjeta" href="#"><span class="n">2</span><div><small>M01 · Clase 04</small><h3>Cómo usar la plataforma y la comunidad</h3></div></a>
+      <a class="paso glass tarjeta" href="#"><span class="n">3</span><div><small>M01 · Clase 05</small><h3>Cómo sacarle el máximo provecho: ritual de estudio semanal</h3></div></a>
+    </section>
+
+    <div class="grupo-tit"><h2>Esta semana</h2><p>Lo que pasa en Código Maestria</p></div>
+    <section class="semana">
+      <div class="t glass"><div class="fila"><span class="ico-c" id="i1"></span><span class="estado suave"><i></i>Lunes · 7 PM NY</span></div><h3>Directo: Consigue más clientes</h3><p>Preguntas y respuestas en vivo con el equipo.</p><a href="calendario.html">Ver calendario →</a></div>
+      <div class="t glass"><div class="fila"><span class="ico-c" id="i2"></span><span class="estado suave"><i></i>Puesto 1</span></div><h3>Vas el 1.º del ranking</h3><p>50 puntos en los últimos 30 días.</p><a href="ranking-a.html">Ver el ranking →</a></div>
+      <div class="t glass"><div class="fila"><span class="ico-c" id="i3"></span><span class="estado suave"><i></i>Sin entregar</span></div><h3>Tu primer entregable</h3><p>Llega con M04 · Diagnóstico Maestria.</p><a href="#">Ver entregables →</a></div>
+    </section>
+
+    <p class="nota-boceto"><b>Boceto A · fiel al Classroom.</b> Portada azul con lo más útil a la derecha (tu nivel y «Subir de nivel»), sin la sección «01 · Tu nivel» aparte; «Empieza por aquí» con estado en cada tarjeta; «Esta semana» con iconos azules. Datos como «Alumno Prueba» hoy.</p>
+  </main>
+</div>
+<script src="marca.js"></script>
+<script src="insignias.js"></script>
+<script src="marca-v3.js"></script>
+<script>
+iniciar('inicio');
+const flecha = '<svg class="icono-svg" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>';
+document.getElementById('f1').innerHTML = flecha;
+document.getElementById('ins').innerHTML = insignia('curioso', 64);
+document.getElementById('copa').innerHTML = icono('ranking');
+document.getElementById('i1').innerHTML = icono('directos');
+document.getElementById('i2').innerHTML = icono('ranking');
+document.getElementById('i3').innerHTML = icono('entregables');
+const clases = [
+  ['M01 · 01', 'Bienvenida: por qué Maestria y por qué ahora', 'm1', 'curso', 'Módulo en curso', 'Empezar'],
+  ['M18 · 01', '¿Cómo convertirte en un Director AI?', null, '', 'Sin empezar', 'Empezar', 'Director AI'],
+  ['M20 · 01', 'Dashboard de Ventas', null, '', 'Sin empezar', 'Empezar', 'Maestria Systems'],
+  ['M12 · 01', 'Introducción a los clones: qué se puede y qué no', 'm12', '', 'Sin empezar', 'Empezar'],
+];
+document.getElementById('empieza').innerHTML = clases.map(([meta, tit, img, est, txt, acc, nom]) => `
+  <a class="mod glass tarjeta" href="clase-v2.html"><div class="img">${img ? `<img src="assets/portadas/${img}.webp" alt="">` : `<div class="portada-texto">${nom}</div>`}<span class="estado ${est}"><i></i>${txt}</span></div>
+  <div class="cuerpo"><span class="meta">${meta}</span><h3>${tit}</h3><span class="ir">${acc}${flecha}</span></div></a>`).join('');
+</script>
+</body>
+</html>

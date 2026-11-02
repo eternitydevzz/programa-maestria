@@ -8,8 +8,9 @@ import { clienteServidor } from "@/lib/supabase/servidor";
 export const metadata: Metadata = { title: "Maestro" };
 
 // Con datos reales (Fase 6 · A3a): el nombre del alumno, los módulos y clases de su plan y sus usos de IA de hoy
-async function Contenido() {
+async function Contenido({ searchParams }: { searchParams: Promise<{ p?: string }> }) {
   const yo = await exigirSesion("/maestro");
+  const p = (await searchParams).p;
   const supabase = await clienteServidor();
   const [{ modulos, clases }, { data: usos }] = await Promise.all([catalogoDe(yo), supabase.rpc("usos_maestro_hoy")]);
   const club = yo.plan === "membresia";
@@ -21,14 +22,15 @@ async function Contenido() {
       modulos={modulos.filter((m) => !m.es_bonus).length}
       clases={clases.filter((c) => !(club && c.solo_completo)).length}
       usos={{ quedan: Math.max(0, u.limite - u.usados), limite: u.limite }}
+      pregunta={typeof p === "string" ? p.slice(0, 500) : ""}
     />
   );
 }
 
-export default function PaginaMaestro() {
+export default function PaginaMaestro({ searchParams }: { searchParams: Promise<{ p?: string }> }) {
   return (
     <Suspense fallback={<p className="cargando">Abriendo Maestro…</p>}>
-      <Contenido />
+      <Contenido searchParams={searchParams} />
     </Suspense>
   );
 }

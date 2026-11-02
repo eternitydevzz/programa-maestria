@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comunidad C · Código Maestria</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="marca.css">
+<link rel="stylesheet" href="marca-v2.css">
+<link rel="stylesheet" href="marca-v3.css">
+<style>
+/* BOCETO C de Comunidad (2 nov): «la plaza». Cinta de actividad en directo arriba, «historias» redondas (directo,
+   anuncio, victorias…), muro en mosaico donde cada tipo tiene su forma (la victoria es un billete, la pregunta un
+   bocadillo, el anuncio un cartel) y una barra para escribir que flota abajo, como en una app. */
+@keyframes cinta { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes girar { to { transform: rotate(360deg); } }
+@keyframes latir { 0%, 100% { opacity: .5; } 50% { opacity: 1; } }
+.noche { position: relative; overflow: hidden; border-radius: 28px; color: #fff; border: 1px solid rgba(140,198,255,.4);
+  background: radial-gradient(90% 140% at 100% 0%, rgba(77,163,255,.5), transparent 55%), radial-gradient(70% 120% at 0% 100%, rgba(0,112,248,.5), transparent 60%), linear-gradient(135deg, #040c2a, #071e5a);
+  box-shadow: 0 30px 70px -30px rgba(0,60,180,.6), inset 0 1px 0 rgba(255,255,255,.15); }
+.plaza { margin-top: 18px; padding: 26px 28px 0; }
+.plaza .arriba { display: flex; gap: 20px; align-items: end; justify-content: space-between; flex-wrap: wrap; }
+.plaza h1 { font-size: clamp(32px, 4vw, 52px); line-height: 1; letter-spacing: -.045em; margin-top: 12px; }
+.plaza h1 em { color: #6fb6ff; }
+.en-linea { display: flex; align-items: center; gap: 10px; font-size: 14px; color: #c7d6ee; }
+.caras { display: flex; } .caras span { width: 34px; height: 34px; border-radius: 50%; margin-left: -10px; border: 2px solid #071e5a; display: grid; place-items: center; font: 700 11px Inter; color: #fff; background: #0070f8; }
+.caras span:nth-child(2) { background: #4da3ff; } .caras span:nth-child(3) { background: #0058c4; } .caras span:nth-child(4) { background: #003f8f; }
+.en-linea b { color: #fff; } .en-linea i { width: 9px; height: 9px; border-radius: 50%; background: #4da3ff; box-shadow: 0 0 10px #4da3ff; animation: latir 1.5s infinite; }
+.historias { display: flex; gap: 18px; margin-top: 22px; overflow-x: auto; padding-bottom: 4px; }
+.historia { display: grid; justify-items: center; gap: 6px; flex: none; width: 82px; text-align: center; font-size: 12px; color: #c7d6ee; }
+.historia .anillo { position: relative; width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; }
+.historia .anillo::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(#0070f8, #8cc6ff, #4da3ff, #0070f8); animation: girar 6s linear infinite; }
+.historia.vista .anillo::before { background: rgba(140,198,255,.3); animation: none; }
+.historia .anillo span { position: relative; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: #071a4d; border: 3px solid #071a4d; color: #8cc6ff; }
+.historia .anillo span svg { width: 26px; height: 26px; }
+.historia .anillo em { position: absolute; bottom: -4px; padding: 2px 7px; border-radius: 6px; font: 700 9px "JetBrains Mono", monospace; background: #0070f8; color: #fff; letter-spacing: .06em; }
+.cinta { margin: 22px -28px 0; border-top: 1px solid rgba(140,198,255,.25); background: rgba(0,0,0,.18); overflow: hidden; white-space: nowrap; }
+.cinta div { display: inline-flex; gap: 40px; padding: 12px 0; animation: cinta 40s linear infinite; font-size: 13px; color: #c7d6ee; }
+.cinta b { color: #fff; } .cinta span::before { content: "●"; color: #4da3ff; margin-right: 10px; }
+
+.filtros { display: flex; gap: 8px; flex-wrap: wrap; margin: 22px 0 16px; }
+.muro { columns: 3 300px; column-gap: 16px; }
+.muro > * { break-inside: avoid; margin-bottom: 16px; }
+.av { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font: 700 12px Inter; color: #fff; background: #0070f8; flex: none; }
+.quien { display: flex; gap: 10px; align-items: center; font-size: 13px; color: var(--muted); }
+.quien b { color: var(--ink); display: block; font-size: 14px; }
+/* Victoria = billete */
+.billete { position: relative; padding: 22px; border-radius: 22px; color: #fff; overflow: hidden;
+  background: repeating-linear-gradient(135deg, rgba(255,255,255,.04) 0 2px, transparent 2px 10px), radial-gradient(120% 100% at 100% 0%, #4da3ff, transparent 60%), linear-gradient(135deg, #0049b8, #0070f8);
+  box-shadow: 0 24px 50px -24px rgba(0,112,248,.9), inset 0 1px 0 rgba(255,255,255,.3); }
+.billete::before, .billete::after { content: ""; position: absolute; top: 50%; width: 24px; height: 24px; border-radius: 50%; background: var(--fondo-base); transform: translateY(-50%); }
+.billete::before { left: -12px; } .billete::after { right: -12px; }
+.billete .cifra-b { font: 900 54px Inter; letter-spacing: -.05em; line-height: 1; text-shadow: 0 4px 30px rgba(0,0,0,.25); }
+.billete h3 { font-size: 18px; margin: 8px 0 6px; } .billete p { color: #dbeaff; font-size: 14px; }
+.billete .quien, .billete .quien b { color: #fff; } .billete .av { background: #fff; color: #0070f8; }
+.billete .linea { border-top: 2px dashed rgba(255,255,255,.35); margin: 14px 0; }
+/* Pregunta = bocadillo */
+.bocadillo { position: relative; padding: 20px; border-radius: 22px 22px 22px 6px; }
+.bocadillo .q { font: 900 40px Inter; color: var(--sky); line-height: .8; }
+.bocadillo h3 { font-size: 17px; margin: 6px 0; } .bocadillo p { font-size: 14px; color: var(--muted); }
+.bocadillo .resp { display: flex; gap: 8px; align-items: center; margin-top: 12px; padding: 10px 12px; border-radius: 14px; background: rgba(0,112,248,.08); border: 1px solid rgba(77,163,255,.3); font-size: 13px; color: var(--sky); font-weight: 600; }
+/* Anuncio = cartel */
+.cartel { padding: 0; overflow: hidden; }
+.cartel .franja { padding: 10px 18px; display: flex; justify-content: space-between; font: 700 11px "JetBrains Mono", monospace; letter-spacing: .1em; text-transform: uppercase; color: #fff; background: linear-gradient(90deg, #003f8f, #0070f8); }
+.cartel .cuerpo-c { padding: 18px; display: grid; gap: 8px; }
+.cartel h3 { font-size: 20px; letter-spacing: -.02em; } .cartel p { font-size: 14px; color: var(--muted); }
+.reac { display: flex; gap: 6px; margin-top: 10px; }
+.reac span { padding: 6px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 700; background: var(--glass); border: 1px solid var(--line); }
+.billete .reac span { background: rgba(255,255,255,.15); border-color: rgba(255,255,255,.3); }
+.lideres-c { padding: 20px; display: grid; gap: 10px; }
+.lideres-c #lideres { display: grid; gap: 10px; }
+.lideres-c #lideres div { display: flex; gap: 10px; align-items: center; font-size: 14px; }
+.lideres-c #lideres div b { margin-left: auto; color: #8cc6ff; }
+.lideres-c #lideres div .n { width: 18px; font: 800 13px "JetBrains Mono", monospace; color: #8cc6ff; }
+
+.dock { position: sticky; bottom: 16px; z-index: 20; margin: 8px auto 0; max-width: 760px; display: flex; gap: 10px; align-items: center; padding: 8px 8px 8px 10px; border-radius: 999px; }
+.dock .campo-falso { flex: 1; color: var(--muted); font-size: 15px; padding: 0 6px; }
+.dock .tipo-p { display: flex; gap: 6px; } .dock .tipo-p span { padding: 8px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700; color: var(--sky); background: rgba(0,112,248,.08); border: 1px solid rgba(77,163,255,.3); }
+.dock .btn { border-radius: 999px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } }
+@media (max-width: 700px) { .plaza { padding: 22px 18px 0; } .cinta { margin: 20px -18px 0; } .dock .tipo-p { display: none; } .dock { border-radius: 22px; } }
+</style>
+</head>
+<body>
+<div class="fondo"></div>
+<div class="bandera"><img src="assets/bandera.png" alt=""></div>
+<aside class="menu" id="menu" aria-label="Menú principal"></aside>
+<div class="velo-menu"></div>
+<div class="pagina">
+  <header class="cab glass" id="cab"></header>
+  <main>
+    <section class="noche plaza">
+      <div class="arriba">
+        <div><span class="mono pildora">La plaza · Comunidad Maestria</span><h1>Lo que está pasando <em>ahora mismo</em></h1></div>
+        <div class="en-linea"><span class="caras"><span>CH</span><span>VR</span><span>LM</span><span>DF</span></span><i></i><span><b>21 en línea</b> de 74 miembros</span></div>
+      </div>
+      <div class="historias" id="historias"></div>
+      <div class="cinta"><div id="cinta"></div></div>
+    </section>
+
+    <div class="filtros"><button class="chip" aria-pressed="true">Todo 8</button><button class="chip">Victorias 2</button><button class="chip">Preguntas 2</button><button class="chip">Entregables 2</button><button class="chip">Anuncios 1</button><button class="chip">General 1</button></div>
+
+    <section class="muro">
+      <article class="billete">
+        <span class="mono" style="color:#dbeaff">Victoria · cliente cerrado</span>
+        <div class="cifra-b">$1.200</div>
+        <h3>¡Primer cliente cerrado! Un agente de WhatsApp</h3>
+        <p>Seguí el guion de M16 al pie de la letra. El diagnóstico de M04 fue lo que cambió todo.</p>
+        <div class="linea"></div>
+        <div class="quien"><span class="av">VR</span><div><b>Valentina Ríos</b>hace 1 h · M16</div></div>
+        <div class="reac"><span>♡ 24</span><span>💬 9</span></div>
+      </article>
+      <article class="cartel glass tarjeta">
+        <div class="franja"><span>Anuncio · fijado</span><span>Equipo</span></div>
+        <div class="cuerpo-c"><h3>Esta semana: directo especial de cierre de ventas</h3>
+          <p>El viernes a las 7 pm hacemos preguntas y respuestas con casos reales de alumnos. Trae tu duda concreta (con números).</p>
+          <div class="quien"><span class="av" style="background:#003f8f">CM</span><div><b>Equipo Maestria</b>hace 3 h</div></div>
+          <div class="reac"><span>♡ 19</span><span>💬 6</span></div></div>
+      </article>
+      <article class="bocadillo glass tarjeta">
+        <div class="q">?</div>
+        <h3>¿Make o n8n para un cliente que está empezando?</h3>
+        <p>Tengo una clínica dental que quiere automatizar recordatorios y seguimiento. Volumen bajo (unos 300 pacientes)…</p>
+        <div class="quien" style="margin-top:12px"><span class="av" style="background:#0058c4">DF</span><div><b>Diego Fernández</b>hace 2 h · Pregunta</div></div>
+        <div class="resp"><span id="chispa"></span>Maestro tiene una respuesta guardada sobre esto →</div>
+      </article>
+      <aside class="noche lideres-c"><span class="mono">Los que más suman · 30 días</span><div id="lideres"></div></aside>
+    </section>
+
+    <div class="dock glass"><span class="av">A</span><span class="campo-falso">Comparte algo, Alumno…</span><span class="tipo-p"><span>Victoria</span><span>Pregunta</span><span>Entregable</span></span><a class="btn prin" href="#">Publicar</a></div>
+
+    <p class="nota-boceto"><b>Boceto C · la plaza.</b> Cinta de actividad que se mueve, «historias» redondas arriba (directo, anuncio, victorias, entregables), muro en mosaico donde cada tipo tiene su forma (la victoria es un billete con la cifra, la pregunta un bocadillo, el anuncio un cartel) y una barra para escribir que flota abajo. ⚠️ Nuevo que no existe hoy: historias, cinta de actividad, la cifra grande del billete (sacada del título) y el enlace a la respuesta de Maestro. Contenido de ejemplo como el de hoy; las frases de la cinta son de relleno.</p>
+  </main>
+</div>
+<script src="marca.js"></script>
+<script>
+iniciar('comunidad');
+document.getElementById('chispa').innerHTML = icono('maestro');
+document.getElementById('historias').innerHTML = [['directos', 'Directo hoy', 'HOY', 0], ['anuncios', 'Anuncio', '1', 0], ['ranking', 'Victorias', '2', 0], ['entregables', 'Entregables', '2', 1], ['comunidad', 'Preguntas', '2', 1], ['alumnos', 'Nuevos', '', 1]]
+  .map(([ic, t, n, v]) => `<div class="historia ${v ? 'vista' : ''}"><span class="anillo"><span>${icono(ic)}</span>${n ? `<em>${n}</em>` : ''}</span>${t}</div>`).join('');
+const frases = ['<b>Valentina</b> cerró un cliente de $1.200', '<b>Diego</b> preguntó por Make o n8n', '<b>Camila</b> subió su entregable de M04', '<b>Equipo</b> anunció el directo del viernes', '<b>Laura</b> pasó a Aprendiz'];
+document.getElementById('cinta').innerHTML = [...frases, ...frases].map((f) => `<span>${f}</span>`).join('');
+document.getElementById('lideres').innerHTML = [['CH', 'Camila Herrera', 412], ['VR', 'Valentina Ríos', 368], ['LM', 'Laura Méndez', 291], ['DF', 'Diego Fernández', 210], ['AG', 'Andrés Gutiérrez', 134]]
+  .map(([i, n, p], k) => `<div><span class="n">${k + 1}</span><span class="av" style="width:28px;height:28px;font-size:10px">${i}</span>${n}<b>+${p}</b></div>`).join('');
+</script>
+</body>
+</html>

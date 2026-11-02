@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ranking A · Código Maestria</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="marca.css">
+<link rel="stylesheet" href="marca-v2.css">
+<link rel="stylesheet" href="marca-v3.css">
+<style>
+/* BOCETO A de Ranking (2 nov): fiel al Classroom. Portada azul con tu puesto y «Subir de nivel» a la derecha; los 6 niveles
+   (con Curioso) en tarjetas con estado; tabla y «Cómo se ganan los puntos» con iconos azules. Barra azul (hoy es morada). */
+.portada .seg { margin-top: 18px; background: rgba(255,255,255,.08); border-color: rgba(140,198,255,.35); }
+.portada .seg a { color: #c7d6ee; } .portada .seg a.si { background: #fff; color: #030a22; }
+.puesto { display: flex; gap: 16px; align-items: center; }
+.puesto .num { font-size: 56px; font-weight: 800; letter-spacing: -.05em; line-height: 1; color: #fff; }
+.puesto .num small { font-size: 22px; color: #8cc6ff; }
+.niveles6 { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+.nv { position: relative; border-radius: 20px; padding: 18px 10px 14px; display: grid; justify-items: center; gap: 6px; text-align: center; min-width: 0; }
+.nv b { font-size: 15px; } .nv .cnt { font-size: 12.5px; color: var(--muted); }
+.nv.tu { border-color: rgba(77,163,255,.7); box-shadow: 0 0 0 3px rgba(0,112,248,.18), var(--sombra); }
+.nv .estado { position: absolute; top: -10px; }
+.dos { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+.tabla tr.yo td { background: rgba(0,112,248,.1); }
+.tabla .pts { text-align: right; font-weight: 700; }
+.tabla .mini { background: #0070f8; }
+.vacio { padding: 14px 12px; color: var(--muted); font-size: 13px; text-align: center; border-top: 1px dashed var(--line); }
+.como { display: grid; gap: 8px; }
+.como div { display: flex; align-items: center; gap: 12px; padding: 8px 12px 8px 8px; border-radius: 14px; background: var(--glass); border: 1px solid var(--line); font-size: 14px; }
+.como div b { margin-left: auto; color: var(--sky); }
+.como .ico-c { width: 30px; height: 30px; border-radius: 9px; }
+@media (max-width: 1100px) { .niveles6 { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 20px; } .dos { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .niveles6 { gap: 8px; } .nv { padding: 16px 4px 10px; } .nv b { font-size: 12.5px; } .nv .cnt { font-size: 11px; } .puesto .num { font-size: 44px; } }
+</style>
+</head>
+<body>
+<div class="fondo"></div>
+<div class="bandera"><img src="assets/bandera.png" alt=""></div>
+<aside class="menu" id="menu" aria-label="Menú principal"></aside>
+<div class="velo-menu"></div>
+<div class="pagina">
+  <header class="cab glass" id="cab"></header>
+  <main>
+    <section class="portada">
+      <div class="texto">
+        <span class="mono pildora">Ranking · últimos 30 días</span>
+        <h1>Sube de nivel <em>como en un juego</em></h1>
+        <p>Cada clase, test, entregable y directo te da puntos. Con los puntos subes de nivel y consigues tu certificado.</p>
+        <div class="seg"><a href="#">7 días</a><a class="si" href="#">30 días</a><a href="#">Siempre</a></div>
+      </div>
+      <div class="der">
+        <div class="nivel-caja"><div class="puesto"><span class="num">1<small>º</small></span></div><div><span class="mono">Tu puesto</span><b>50 puntos</b><small>Curioso · te faltan 250 para Aprendiz</small><div class="barra"><i style="width:17%"></i></div></div></div>
+        <button class="btn-blanco" type="button"><span id="copa"></span>Subir de nivel</button>
+      </div>
+    </section>
+
+    <div class="grupo-tit"><h2>Los niveles</h2><p>Cuántos alumnos hay en cada uno</p></div>
+    <section class="niveles6" id="niveles"></section>
+
+    <div class="grupo-tit"><h2>Tabla</h2><p>1 alumno con puntos en 30 días</p></div>
+    <section class="dos">
+      <div class="envoltura-tabla glass">
+        <table class="tabla"><thead><tr><th>#</th><th>Alumno</th><th>Nivel</th><th style="text-align:right">Puntos</th></tr></thead>
+          <tbody><tr class="yo"><td class="pos">1</td><td><span class="nombre-av"><span class="mini">A</span>Tú</span></td><td><span class="nombre-av" id="nivtu"></span></td><td class="pts">50</td></tr></tbody></table>
+        <p class="vacio">Aún no hay más alumnos con puntos este mes. Cuando entren, aparecerán aquí.</p>
+      </div>
+      <div class="t glass">
+        <span class="mono">Cómo se ganan los puntos</span>
+        <div class="como" id="como"></div>
+        <p style="font-size:12.5px;color:var(--muted)">Maestro y Gran Maestro piden además 5 y 10 entregables aprobados.</p>
+      </div>
+    </section>
+
+    <p class="nota-boceto"><b>Boceto A · fiel al Classroom.</b> Portada azul con tu puesto y «Subir de nivel»; el selector de días dentro de la portada; los 6 niveles (añade Curioso, que hoy falta) con «Tú estás aquí»; barra azul en vez de morada; cada forma de ganar puntos con su icono. Las insignias conservan su color de nivel (ver pregunta). Datos de hoy: solo «Alumno Prueba» tiene puntos.</p>
+  </main>
+</div>
+<script src="marca.js"></script>
+<script src="insignias.js"></script>
+<script src="marca-v3.js"></script>
+<script>
+iniciar('ranking');
+const miles = (x) => String(x).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+document.getElementById('copa').innerHTML = icono('ranking');
+document.getElementById('nivtu').innerHTML = insignia('curioso', 22) + 'Curioso/a';
+document.getElementById('niveles').innerHTML = NIVELES.map((n, i) => `<div class="nv glass ${i === 0 ? 'tu' : ''}">
+  ${i === 0 ? '<span class="estado curso"><i></i>Tú</span>' : ''}${insignia(n.clave, 50, i > 0)}<b>${n.m}</b><span class="cnt">${i === 0 ? '1 alumno · 0' : `0 alumnos · ${miles(n.puntos)}`}</span></div>`).join('');
+const formas = [['classroom', 'Clase completada', 10], ['entregables', 'Test de módulo aprobado', 50], ['sistemas', 'Módulo completo', 50], ['notas', 'Entregable enviado', 20], ['entregables', 'Entregable aprobado', 30], ['directos', 'Entrar a un directo', 20]];
+document.getElementById('como').innerHTML = formas.map(([ic, t, p]) => `<div><span class="ico-c">${icono(ic)}</span>${t}<b>+${p}</b></div>`).join('');
+</script>
+</body>
+</html>

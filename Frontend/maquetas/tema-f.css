@@ -1,0 +1,40 @@
+/* TEMA F · Juego / consola (2 nov). Como el menú de un videojuego elegante: paneles con esquinas cortadas, líneas de neón
+   azul, barra de experiencia por segmentos, teclas de atajo, mapa del mundo en 3D y logros. Siempre oscuro (como una
+   consola). Encima de marca.css + marca-v2.css + marca-v3.css. Solo azules de la marca. */
+@keyframes barrido { from { transform: translateY(-100%); } to { transform: translateY(100vh); } }
+@keyframes parpadeo { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+@keyframes pulso-f { 0%, 100% { box-shadow: 0 0 0 0 rgba(77, 163, 255, .7); } 70% { box-shadow: 0 0 0 14px rgba(77, 163, 255, 0); } }
+@keyframes entrar-f { from { opacity: 0; transform: translateX(-18px); clip-path: inset(0 100% 0 0); } to { opacity: 1; transform: none; clip-path: inset(0 0 0 0); } }
+body.f { --neon: #4da3ff; --neon-2: #8cc6ff; --hud: rgba(6, 18, 56, .78); --linea-f: rgba(77, 163, 255, .35); background: #020717;
+  background-image: radial-gradient(900px 600px at 70% -10%, rgba(0, 112, 248, .35), transparent 60%), radial-gradient(700px 500px at 0% 100%, rgba(0, 88, 196, .3), transparent 60%),
+  linear-gradient(rgba(77, 163, 255, .05) 1px, transparent 1px), linear-gradient(90deg, rgba(77, 163, 255, .05) 1px, transparent 1px);
+  background-size: auto, auto, 40px 40px, 40px 40px; background-attachment: fixed; color: #dce7f7; }
+body.f .bandera { opacity: .12; }
+body.f::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 50; opacity: .5;
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .12) 0 1px, transparent 1px 3px); }
+body.f::before { content: ""; position: fixed; left: 0; right: 0; height: 120px; top: 0; z-index: 51; pointer-events: none;
+  background: linear-gradient(transparent, rgba(77, 163, 255, .05), transparent); animation: barrido 7s linear infinite; }
+.panel { position: relative; padding: 22px; background: var(--hud); border: 1px solid var(--linea-f); backdrop-filter: blur(14px);
+  clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
+  box-shadow: inset 0 0 40px rgba(0, 112, 248, .12); animation: entrar-f .7s cubic-bezier(.2, .8, .2, 1) both; }
+.panel::before, .panel::after { content: ""; position: absolute; width: 14px; height: 14px; border-color: var(--neon); border-style: solid; }
+.panel::before { top: 6px; right: 6px; border-width: 2px 2px 0 0; } .panel::after { bottom: 6px; left: 6px; border-width: 0 0 2px 2px; }
+.panel.p2 { animation-delay: .1s; } .panel.p3 { animation-delay: .2s; } .panel.p4 { animation-delay: .3s; }
+.rotulo { display: flex; align-items: center; gap: 10px; font: 700 11px "JetBrains Mono", monospace; letter-spacing: .2em; text-transform: uppercase; color: var(--neon-2); }
+.rotulo::before { content: ""; width: 8px; height: 8px; background: var(--neon); box-shadow: 0 0 10px var(--neon); transform: rotate(45deg); }
+.rotulo .der { margin-left: auto; color: #6f86ad; letter-spacing: .12em; }
+.titulo-f { font-size: clamp(30px, 3.6vw, 50px); font-weight: 900; letter-spacing: -.04em; line-height: .95; text-transform: uppercase; color: #fff; text-shadow: 0 0 30px rgba(77, 163, 255, .5); }
+.titulo-f em { color: var(--neon); font-style: normal; }
+.xp { display: grid; grid-template-columns: repeat(30, 1fr); gap: 3px; }
+.xp i { height: 12px; background: rgba(77, 163, 255, .14); transform: skewX(-20deg); }
+.xp i.si { background: linear-gradient(180deg, #bfe0ff, #4da3ff); box-shadow: 0 0 8px rgba(77, 163, 255, .9); }
+.tecla { display: inline-grid; place-items: center; min-width: 26px; height: 26px; padding: 0 6px; border-radius: 6px; font: 700 12px "JetBrains Mono", monospace; color: #030a22; background: #dce7f7; box-shadow: 0 3px 0 #6f86ad; }
+.boton-f { position: relative; display: inline-flex; align-items: center; gap: 12px; padding: 14px 22px; font: 800 14px "JetBrains Mono", monospace; letter-spacing: .12em; text-transform: uppercase; color: #030a22;
+  background: linear-gradient(180deg, #bfe0ff, #4da3ff); clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); transition: filter .2s, transform .2s; }
+.boton-f:hover { filter: brightness(1.12); transform: translateY(-2px); }
+.boton-f .tecla { background: #030a22; color: #bfe0ff; box-shadow: none; }
+.boton-f.sec { color: var(--neon-2); background: rgba(77, 163, 255, .12); box-shadow: inset 0 0 0 1px var(--linea-f); }
+.parpadea { animation: parpadeo 1.2s steps(2) infinite; }
+.mono-f { font-family: "JetBrains Mono", monospace; font-variant-numeric: tabular-nums; }
+body.f .nota-boceto { color: #8ea3c4; border-color: var(--linea-f); } body.f .nota-boceto b { color: #fff; }
+@media (prefers-reduced-motion: reduce) { body.f::before, .panel, .parpadea { animation: none !important; } }

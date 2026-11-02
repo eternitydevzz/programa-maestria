@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="es" data-tema="oscuro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inicio F · Código Maestria</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="marca.css">
+<link rel="stylesheet" href="marca-v2.css">
+<link rel="stylesheet" href="marca-v3.css">
+<link rel="stylesheet" href="tema-f.css">
+<style>
+/* Inicio en TEMA F · Juego / consola: barra de jugador arriba (nivel, XP, puntos), misión actual, mapa del mundo en 3D
+   con los 21 módulos como niveles, evento en vivo y logros. */
+.jugador { margin-top: 18px; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 22px; align-items: center; }
+.marco-av { position: relative; width: 84px; height: 84px; display: grid; place-items: center; }
+.marco-av::before { content: ""; position: absolute; inset: 0; background: conic-gradient(#4da3ff 0 17%, rgba(77,163,255,.15) 17%); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+.marco-av::after { content: ""; position: absolute; inset: 4px; background: #061238; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+.marco-av span { position: relative; z-index: 1; }
+.marco-av .lv { position: absolute; z-index: 2; bottom: -6px; padding: 2px 8px; font: 800 10px "JetBrains Mono", monospace; color: #030a22; background: #8cc6ff; letter-spacing: .1em; }
+.jugador .nombre { font: 800 22px Inter; letter-spacing: -.02em; color: #fff; }
+.jugador .nombre small { font: 700 11px "JetBrains Mono", monospace; letter-spacing: .16em; color: #8cc6ff; margin-left: 10px; }
+.jugador .xp { margin-top: 10px; }
+.jugador .xp-txt { display: flex; justify-content: space-between; margin-top: 6px; font: 600 11px "JetBrains Mono", monospace; color: #6f86ad; letter-spacing: .08em; }
+.contadores { display: flex; gap: 10px; }
+.contador { padding: 10px 14px; border: 1px solid var(--linea-f); background: rgba(77,163,255,.06); text-align: center; clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px); }
+.contador b { display: block; font: 800 22px "JetBrains Mono", monospace; color: #fff; }
+.contador span { font: 600 9.5px "JetBrains Mono", monospace; letter-spacing: .14em; color: #6f86ad; text-transform: uppercase; }
+
+.juego { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 16px; margin-top: 16px; }
+.mision-f { display: grid; gap: 16px; align-content: start; }
+.mision-f .img { position: relative; aspect-ratio: 16/8; overflow: hidden; clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px); }
+.mision-f .img img { width: 100%; height: 100%; object-fit: cover; filter: saturate(1.1) contrast(1.05); }
+.mision-f .img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(2,7,23,.85), transparent 60%); }
+.mision-f .img .sobre { position: absolute; left: 14px; bottom: 12px; z-index: 1; font: 700 11px "JetBrains Mono", monospace; letter-spacing: .14em; color: #8cc6ff; }
+.objetivos { display: grid; gap: 8px; }
+.objetivos div { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 12px; border: 1px solid rgba(77,163,255,.18); background: rgba(77,163,255,.04); font-size: 14px; }
+.objetivos div i { width: 16px; height: 16px; border: 2px solid #4da3ff; transform: rotate(45deg); }
+.objetivos div.ahora { border-color: #4da3ff; box-shadow: inset 3px 0 0 #4da3ff; }
+.objetivos div.ahora i { background: #4da3ff; box-shadow: 0 0 10px #4da3ff; }
+.objetivos small { font: 700 11px "JetBrains Mono", monospace; color: #8cc6ff; }
+.mision-f .acciones { display: flex; gap: 10px; flex-wrap: wrap; }
+
+.mapa-f { display: grid; grid-template-rows: auto 1fr auto; gap: 10px; overflow: hidden; }
+.mundo { position: relative; height: 380px; perspective: 900px; }
+.suelo { position: absolute; left: 50%; top: 50%; width: 760px; height: 760px; margin: -380px 0 0 -380px; transform: rotateX(62deg) rotateZ(-28deg);
+  background: radial-gradient(circle, rgba(0,112,248,.22), transparent 62%), linear-gradient(rgba(77,163,255,.2) 1px, transparent 1px), linear-gradient(90deg, rgba(77,163,255,.2) 1px, transparent 1px); background-size: auto, 38px 38px, 38px 38px;
+  -webkit-mask: radial-gradient(circle, #000 40%, transparent 70%); mask: radial-gradient(circle, #000 40%, transparent 70%); }
+.capa { position: absolute; inset: 0; } .capa svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.nodo { position: absolute; width: 34px; height: 34px; margin: -17px 0 0 -17px; display: grid; place-items: center; transform: scale(var(--e, 1)); }
+.nodo b { width: 30px; height: 30px; display: grid; place-items: center; font: 800 9.5px "JetBrains Mono", monospace; color: #9fb4d6; background: #0d2260; border: 1px solid rgba(140,198,255,.6); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.nodo.on b { color: #030a22; background: linear-gradient(180deg, #bfe0ff, #4da3ff); border: 0; }
+.nodo.on { filter: drop-shadow(0 0 8px rgba(77,163,255,.9)); }
+.nodo.tu b { width: 38px; height: 38px; animation: pulso-f 1.8s infinite; }
+.nodo.tu::after { content: "TÚ"; position: absolute; top: -26px; padding: 2px 6px; font: 800 9px "JetBrains Mono", monospace; letter-spacing: .1em; color: #030a22; background: #fff; }
+.nodo.prox b { border: 1px solid #8cc6ff; color: #8cc6ff; }
+.leyenda-f { display: flex; gap: 16px; flex-wrap: wrap; font: 600 11px "JetBrains Mono", monospace; color: #6f86ad; letter-spacing: .08em; }
+.leyenda-f i { display: inline-block; width: 9px; height: 9px; margin-right: 6px; transform: rotate(45deg); background: #4da3ff; box-shadow: 0 0 8px #4da3ff; }
+.leyenda-f i.p { background: none; border: 1px solid #8cc6ff; box-shadow: none; } .leyenda-f i.c { background: #061238; border: 1px solid rgba(77,163,255,.35); box-shadow: none; }
+
+.fila-f { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 16px; margin-top: 16px; align-items: start; }
+.vivo-f { display: grid; gap: 12px; align-content: start; }
+.vivo-f h3 { font: 900 24px Inter; letter-spacing: -.03em; text-transform: uppercase; color: #fff; }
+.vivo-f .rojo { display: inline-flex; gap: 8px; align-items: center; font: 800 11px "JetBrains Mono", monospace; letter-spacing: .18em; color: #8cc6ff; }
+.vivo-f .rojo i { width: 9px; height: 9px; border-radius: 50%; background: #4da3ff; box-shadow: 0 0 12px #4da3ff; }
+.vivo-f .reloj { font: 800 44px "JetBrains Mono", monospace; letter-spacing: -.03em; color: #fff; text-shadow: 0 0 20px rgba(77,163,255,.6); }
+.vivo-f p { color: #8ea3c4; font-size: 14px; }
+.logros { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+.logro { display: grid; justify-items: center; gap: 8px; text-align: center; padding: 14px 6px; border: 1px solid rgba(77,163,255,.18); background: rgba(77,163,255,.03); font-size: 12px; color: #6f86ad; }
+.logro .hex { width: 48px; height: 54px; display: grid; place-items: center; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); background: #0a1a45; color: #34497a; }
+.logro .hex svg { width: 22px; height: 22px; }
+.logro.si { color: #dce7f7; border-color: #4da3ff; box-shadow: inset 0 0 20px rgba(77,163,255,.15); }
+.logro.si .hex { background: linear-gradient(180deg, #bfe0ff, #0070f8); color: #030a22; filter: drop-shadow(0 0 10px rgba(77,163,255,.7)); }
+.logro small { font: 700 9.5px "JetBrains Mono", monospace; letter-spacing: .1em; color: #4da3ff; }
+@media (max-width: 1100px) { .juego, .fila-f { grid-template-columns: 1fr; } .logros { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .jugador { grid-template-columns: auto minmax(0, 1fr); } .contadores { grid-column: 1 / -1; } .contador { flex: 1; } .mundo { height: 300px; } .suelo { transform: rotateX(62deg) rotateZ(-28deg) scale(.7); } .logros { grid-template-columns: repeat(2, minmax(0, 1fr)); } .xp { grid-template-columns: repeat(15, 1fr); } .xp i:nth-child(n+16) { display: none; } }
+</style>
+</head>
+<body class="f">
+<div class="bandera"><img src="assets/bandera.png" alt=""></div>
+<aside class="menu" id="menu" aria-label="Menú principal"></aside>
+<div class="velo-menu"></div>
+<div class="pagina">
+  <header class="cab glass" id="cab"></header>
+  <main>
+    <section class="panel jugador">
+      <div class="marco-av"><span id="ins"></span><span class="lv">LV 0</span></div>
+      <div><div class="nombre">ALUMNO<small>CURIOSO · PROGRAMA COMPLETO</small></div>
+        <div class="xp" id="xp"></div><div class="xp-txt"><span>XP 0050 / 0300</span><span>SIGUIENTE: APRENDIZ · CERTIFICADO</span></div></div>
+      <div class="contadores"><div class="contador"><b>#1</b><span>Ranking</span></div><div class="contador"><b>1</b><span>Clases</span></div><div class="contador"><b>S1</b><span>Semana</span></div></div>
+    </section>
+
+    <section class="juego">
+      <div class="panel mision-f p2">
+        <div class="rotulo">Misión actual<span class="der">M01 · 01/05</span></div>
+        <h1 class="titulo-f">Bienvenida a <em>Maestria</em></h1>
+        <a class="img" href="clase-v2.html"><img src="assets/portadas/m1.webp" alt=""><span class="sobre">▶ CLASE 01 · SIN EMPEZAR</span></a>
+        <div class="objetivos">
+          <div class="ahora"><i></i>Ver la clase 01: Bienvenida<small>+10 XP</small></div>
+          <div><i></i>Aprobar el test de M01 (8/10)<small>+50 XP</small></div>
+          <div><i></i>Presentarte en la Comunidad<small>—</small></div>
+        </div>
+        <div class="acciones"><a class="boton-f" href="clase-v2.html"><span class="tecla">A</span>Continuar</a><button class="boton-f sec" type="button"><span class="tecla">B</span>Subir de nivel</button></div>
+      </div>
+      <div class="panel mapa-f p3">
+        <div class="rotulo">Mapa del mundo<span class="der">21 niveles · 6 desbloqueados</span></div>
+        <div class="mundo"><div class="suelo"></div><div class="capa" id="capa"></div></div>
+        <div class="leyenda-f"><span><i></i>Desbloqueado</span><span><i class="p"></i>M02 · en 6 días</span><span><i class="c"></i>Bloqueado</span></div>
+      </div>
+    </section>
+
+    <section class="fila-f">
+      <div class="panel vivo-f p3"><div class="rotulo">Evento en vivo</div><span class="rojo"><i class="parpadea"></i>HOY · 19:00 NY</span><h3>Directo: Consigue más clientes</h3>
+        <div class="reloj">06:42:18</div><p>Entrar al directo da +20 XP.</p><a class="boton-f sec" href="calendario.html" style="justify-self:start"><span class="tecla">X</span>Recordármelo</a></div>
+      <div class="panel p4"><div class="rotulo">Logros<span class="der">1 / 6 desbloqueados</span></div><div class="logros" id="logros"></div></div>
+    </section>
+
+    <p class="nota-boceto"><b>Tema F · Juego / consola.</b> Barra de jugador (insignia en hexágono, XP por segmentos, puesto), misión actual con objetivos y teclas A/B, mapa del mundo en 3D con los 21 módulos como niveles y tu marca «TÚ», evento en vivo con reloj y logros en hexágonos. Siempre oscuro, con líneas de barrido muy suaves. ⚠️ Va contra tu decisión «tema claro por defecto»: este tema solo tiene oscuro; ¿lo mantengo así si lo eliges? ⚠️ Nuevo que no existe hoy: logros y misión. El reloj es de ejemplo.</p>
+  </main>
+</div>
+<script src="marca.js"></script>
+<script src="insignias.js"></script>
+<script src="marca-v3.js"></script>
+<script>
+iniciar('inicio');
+document.documentElement.dataset.tema = 'oscuro';
+document.getElementById('ins').innerHTML = insignia('curioso', 50);
+document.getElementById('xp').innerHTML = Array.from({ length: 30 }, (_, i) => `<i class="${i < 5 ? 'si' : ''}"></i>`).join('');
+const orden = ['01', '18', '19', '20', '12', '21', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '13', '14', '15', '16', '17'];
+// Camino en zigzag en 3 filas con perspectiva falsa: la fila de abajo (cerca) más ancha y grande, la de arriba (lejos) más estrecha
+const filas = [[84, 44, 1], [55, 37, .86], [30, 30, .72]];
+const pos = orden.map((_, i) => { const f = Math.floor(i / 7), c = i % 7; const [y, media, e] = filas[f]; const k = f % 2 ? 6 - c : c; return [50 - media + (k * media * 2) / 6, y, e]; });
+const linea = (ps, est) => `<polyline points="${ps.map((p) => p[0] + ',' + p[1]).join(' ')}" fill="none" vector-effect="non-scaling-stroke" ${est}/>`;
+document.getElementById('capa').innerHTML = `<svg viewBox="0 0 100 100" preserveAspectRatio="none">${linea(pos, 'stroke="rgba(77,163,255,.45)" stroke-width="1.5" stroke-dasharray="5 6"')}${linea(pos.slice(0, 7), 'stroke="#8cc6ff" stroke-width="2"')}</svg>`
+  + orden.map((c, i) => `<span class="nodo ${i === 0 ? 'on tu' : i < 6 ? 'on' : i === 6 ? 'prox' : ''}" style="left:${pos[i][0]}%;top:${pos[i][1]}%;--e:${pos[i][2]}"><b>${c}</b></span>`).join('');
+const logros = [['classroom', 'Primera clase', 1], ['entregables', 'Primer test', 0], ['sistemas', 'Módulo completo', 0], ['directos', 'Primer directo', 0], ['notas', 'Primer entregable', 0], ['ranking', 'Aprendiz', 0]];
+document.getElementById('logros').innerHTML = logros.map(([ic, t, s]) => `<div class="logro ${s ? 'si' : ''}"><span class="hex">${icono(s ? ic : 'candado')}</span>${t}${s ? '<small>HECHO</small>' : ''}</div>`).join('');
+</script>
+</body>
+</html>
