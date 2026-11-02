@@ -94,7 +94,8 @@ export function SubirNivel({ nivel, formas }: { nivel: NivelResumen; formas: For
                     <div><b>Gana {formas.reglas.directo} puntos entrando a un directo</b><small>Lunes, miércoles y viernes</small></div>
                     <Link className="btn-sec" href="/calendario" onClick={() => setAbierto(false)}>Ver directos</Link></li>
                 )}
-                {tests === null ? <li className="cargando-tests"><small>Cargando tests…</small></li> : tests.map((t) => (
+                {tests === null ? <li className="cargando-tests"><small>Cargando tests…</small></li> : [...tests].sort((a, b) => Number(a.tipo === "nivel") - Number(b.tipo === "nivel")).map((t) => (   // el de nivel, el último (Cristian, 2 nov)
+                  
                   <li key={t.id} className={t.tipo === "nivel" ? "de-nivel" : ""}><span className="ico"><Icon nombre={t.tipo === "nivel" ? "trofeo" : "check"} /></span>
                     <div>
                       <b>{t.aprobado ? `${t.titulo}: aprobado` : t.tipo === "nivel" ? `Sube al instante aprobando «${t.titulo}»` : `Gana ${t.puntos} puntos aprobando el test de ${t.modulo}`}</b>
