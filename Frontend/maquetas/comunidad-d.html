@@ -14,20 +14,21 @@
    De C: la victoria como billete, las «historias», la cinta de actividad y cada tipo de publicación con su forma. */
 @keyframes cinta { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @keyframes girar-a { to { transform: rotate(360deg); } }
-.plaza { margin-top: 18px; padding: 34px 34px 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .95fr); gap: 34px; align-items: center; }
-.plaza .titular { margin: 16px 0 16px; }
+.plaza { margin-top: 18px; padding: 24px 28px 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 28px; align-items: center; }
+.plaza .titular { font-size: clamp(26px, 2.6vw, 36px); }
+.plaza .titular { margin: 10px 0 10px; }
 .gente { display: flex; align-items: center; gap: 12px; font-size: 14px; color: #b9cbe6; }
 .gente b { color: #fff; }
 .caras { display: flex; } .caras span { width: 32px; height: 32px; border-radius: 50%; margin-left: -9px; border: 2px solid #061238; display: grid; place-items: center; font: 700 10.5px Inter; color: #fff; background: #0070f8; }
 .caras span:first-child { margin-left: 0; } .caras span:nth-child(2) { background: #4da3ff; } .caras span:nth-child(3) { background: #0058c4; } .caras span:nth-child(4) { background: #003f8f; }
-.historias { display: flex; gap: 16px; margin-top: 26px; overflow-x: auto; padding: 4px 2px; }
-.historia { display: grid; justify-items: center; gap: 8px; flex: none; width: 70px; font-size: 11.5px; color: #b9cbe6; text-align: center; }
-.historia .aro { position: relative; width: 62px; height: 62px; border-radius: 50%; display: grid; place-items: center; }
+.historias { display: flex; gap: 12px; overflow-x: auto; padding: 4px 2px; }
+.historia { display: grid; justify-items: center; gap: 6px; flex: none; min-width: 62px; white-space: nowrap; font-size: 11.5px; color: #b9cbe6; text-align: center; }
+.historia .aro { position: relative; width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; }
 .historia .aro::before { content: ""; position: absolute; inset: 0; border-radius: 50%; padding: 2px; background: conic-gradient(#bfe0ff, #4da3ff, #0070f8, #bfe0ff); animation: girar-a 8s linear infinite;
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
 .historia.vista .aro::before { background: rgba(140,198,255,.25); animation: none; }
-.historia .aro span { width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; color: #bfe0ff; background: rgba(255,255,255,.05); }
-.historia .aro svg { width: 22px; height: 22px; }
+.historia .aro span { width: 43px; height: 43px; border-radius: 50%; display: grid; place-items: center; color: #bfe0ff; background: rgba(255,255,255,.05); }
+.historia .aro svg { width: 19px; height: 19px; }
 .historia .aro em { position: absolute; bottom: -5px; padding: 1px 6px; border-radius: 6px; font: 700 9px "JetBrains Mono", monospace; background: #fff; color: #0070f8; }
 
 .billete { position: relative; isolation: isolate; padding: 26px 28px; border-radius: 24px; overflow: hidden; color: #fff; transform: rotate(1.5deg); transition: transform .5s cubic-bezier(.2,.8,.2,1);
@@ -45,8 +46,8 @@
 .billete .pie-b { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 13px; }
 .billete .pie-b b { display: block; font-size: 14px; } .billete .pie-b small { color: #dbeaff; }
 .billete .reac { display: flex; gap: 6px; } .billete .reac span { padding: 6px 11px; border-radius: 999px; background: rgba(255,255,255,.16); font-weight: 700; font-size: 12.5px; }
-.cinta { grid-column: 1 / -1; margin: 0 -34px; border-top: 1px solid rgba(140,198,255,.16); overflow: hidden; white-space: nowrap; -webkit-mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
-.cinta div { display: inline-flex; gap: 46px; padding: 14px 0; animation: cinta 46s linear infinite; font-size: 13px; color: #8ea3c4; }
+.cinta { grid-column: 1 / -1; margin: 6px -28px 0; border-top: 1px solid rgba(140,198,255,.16); overflow: hidden; white-space: nowrap; -webkit-mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.cinta div { display: inline-flex; gap: 46px; padding: 11px 0; animation: cinta 46s linear infinite; font-size: 13px; color: #8ea3c4; }
 .cinta b { color: #dbeaff; font-weight: 600; } .cinta span::before { content: "◆"; color: #4da3ff; margin-right: 12px; font-size: 9px; vertical-align: 2px; }
 
 .tres { display: grid; grid-template-columns: 210px minmax(0, 1fr) 290px; gap: 16px; margin-top: 18px; align-items: start; }
@@ -90,9 +91,9 @@
 .lideres .l .av { width: 30px; height: 30px; font-size: 10px; }
 .lideres .l b { font: 700 13px "JetBrains Mono", monospace; color: var(--sky); }
 @media (prefers-reduced-motion: reduce) { .cinta div, .historia .aro::before { animation: none !important; } }
-@media (max-width: 1150px) { .plaza { grid-template-columns: 1fr; } .tres { grid-template-columns: 190px minmax(0, 1fr); } .lateral { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; } }
+@media (max-width: 1150px) { .plaza { grid-template-columns: minmax(0, 1fr); } .tres { grid-template-columns: 190px minmax(0, 1fr); } .lateral { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; } }
 @media (max-width: 760px) {
-  .plaza { padding: 24px 18px 0; } .cinta { margin: 0 -18px; } .billete { transform: none; padding: 22px; } .billete .monto { font-size: 50px; } .billete .corte { margin: 16px -22px 14px; }
+  .plaza { padding: 20px 18px 0; } .cinta { margin: 4px -18px 0; } .billete { transform: none; padding: 22px; } .billete .monto { font-size: 50px; } .billete .corte { margin: 16px -22px 14px; }
   .tres { grid-template-columns: 1fr; } .lateral { grid-template-columns: 1fr; }
   .canales { position: static; display: flex; overflow-x: auto; padding: 6px; border-radius: 999px; } .canales .etiqueta { display: none; } .canales a { flex: none; padding: 8px 12px; }
   .canales a span { margin-left: 4px; } .escribir .tipos span { display: none; }
@@ -113,19 +114,8 @@
         <span class="etiqueta">Comunidad Maestria</span>
         <h1 class="titular">Aquí se celebran <em>los clientes cerrados</em></h1>
         <div class="gente"><span class="caras"><span>CH</span><span>VR</span><span>LM</span><span>DF</span></span><span class="punto-vivo"></span><span><b>21 en línea</b> · 74 miembros</span></div>
-        <div class="historias" id="historias"></div>
-        <div class="botones" style="margin-top:22px"><a class="boton-luz" href="#">Compartir mi victoria <span id="f1"></span></a><a class="boton-fino" href="#">Hacer una pregunta</a></div>
       </div>
-      <article class="billete">
-        <span class="muesca i"></span><span class="muesca d"></span>
-        <span class="sello-v">VICTORIA<br>DE LA<br>SEMANA</span>
-        <span class="etiqueta">Cliente cerrado</span>
-        <div class="monto">$1.200</div>
-        <h3>¡Primer cliente cerrado! Un agente de WhatsApp</h3>
-        <div class="corte"></div>
-        <div class="pie-b"><div class="quien" style="color:#dbeaff"><span class="av" style="background:#fff;color:#0070f8">VR</span><div><b style="color:#fff">Valentina Ríos</b><small>hace 1 h · M16 · Ventas y Cierre</small></div></div>
-          <div class="reac"><span>♡ 24</span><span>💬 9</span></div></div>
-      </article>
+      <div class="historias" id="historias"></div>
       <div class="cinta"><div id="cinta"></div></div>
     </section>
 
@@ -157,13 +147,12 @@
       </aside>
     </section>
 
-    <p class="nota-boceto"><b>Boceto D · B + C premium.</b> De B: la <em>victoria de la semana</em> en la portada y los canales a la izquierda. De C: la victoria como <em>billete</em> (con muescas, sello y la cifra en grande), las <em>historias</em> con aro que gira, la <em>cinta de actividad</em> y la pregunta como bocadillo con el enlace a Maestro. ⚠️ Nuevo que no existe hoy: victoria de la semana, historias, cinta y enlace a Maestro. Mismo contenido de ejemplo que hoy; los ♡ y 💬 de Diego y las frases de la cinta son de relleno.</p>
+    <p class="nota-boceto"><b>Boceto D · B + C premium.</b> De B: los canales a la izquierda. De C: las <em>historias</em> con aro que gira, la <em>cinta de actividad</em> y la pregunta como bocadillo con el enlace a Maestro. Sin la «victoria de la semana» (Cristian, 2 nov: muy exagerada) ni los botones «Compartir mi victoria» y «Hacer una pregunta» (Cristian, 2 nov). ⚠️ Nuevo que no existe hoy: historias, cinta y enlace a Maestro. Mismo contenido de ejemplo que hoy; los ♡ y 💬 de Diego y las frases de la cinta son de relleno.</p>
   </main>
 </div>
 <script src="marca.js"></script>
 <script>
 iniciar('comunidad');
-document.getElementById('f1').innerHTML = '<svg class="icono-svg" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>';
 document.getElementById('chispa').innerHTML = icono('maestro');
 document.querySelectorAll('[data-ic]').forEach((i) => (i.innerHTML = icono(i.dataset.ic)));
 document.getElementById('historias').innerHTML = [['directos', 'Directo hoy', 'HOY', 0], ['anuncios', 'Anuncio', '1', 0], ['ranking', 'Victorias', '2', 0], ['entregables', 'Entregables', '2', 1], ['comunidad', 'Preguntas', '2', 1]]
