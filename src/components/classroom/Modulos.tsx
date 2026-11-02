@@ -30,11 +30,13 @@ function Tarjeta({ m, club, hoy, indice, edicion }: { m: ModuloTarjeta; club: bo
   const { abrir } = useSubirPlan();
   const sistemas = m.slug === "maestria-systems";
   const proximamente = m.clasesTotal === 0;
-  const candadoPlan = club && sistemas;
+  // El bonus B01 (las grabaciones de los directos) es un módulo más (Cristian, 2 nov); como los directos, solo del completo
+  const candadoPlan = club && (sistemas || m.esBonus);
   const pct = pctDe(m);
   const nuevo = m.abre && diasEntre(m.abre, hoy) >= 0 && diasEntre(m.abre, hoy) < 7 && m.orden > 6;
   const href = candadoPlan ? undefined : enlaceClase(m, m.siguienteClase?.num ?? m.primeraClase);
-  const meta = proximamente ? "Nuevo módulo" : [m.codigo, `${m.clasesTotal} clases`].filter(Boolean).join(" · ");
+  const meta = m.esBonus ? ["Bonus", m.codigo, !proximamente && `${m.clasesTotal} ${m.clasesTotal === 1 ? "grabación" : "grabaciones"}`].filter(Boolean).join(" · ")
+    : proximamente ? "Nuevo módulo" : [m.codigo, `${m.clasesTotal} clases`].filter(Boolean).join(" · ");
   const oculto = edicion?.modulos[m.id]?.oculto;
   const estado = oculto ? <span className="estado"><i />Oculto</span>
     : proximamente ? null
@@ -43,7 +45,7 @@ function Tarjeta({ m, club, hoy, indice, edicion }: { m: ModuloTarjeta; club: bo
     : m.hechas > 0 ? <span className="estado curso"><i />En curso</span>
     : nuevo ? <span className="estado curso"><i />Nuevo</span>
     : <span className="estado"><i />Sin empezar</span>;
-  const accion = sistemas ? (club ? "Ver qué incluye" : "Ver los 9 sistemas") : pct === 100 ? "Repasar" : m.hechas > 0 ? "Continuar" : "Empezar";
+  const accion = candadoPlan ? "Ver qué incluye" : sistemas ? "Ver los 9 sistemas" : m.esBonus && m.hechas === 0 ? "Ver grabaciones" : pct === 100 ? "Repasar" : m.hechas > 0 ? "Continuar" : "Empezar";
 
   const contenido = (
     <>
@@ -63,10 +65,10 @@ function Tarjeta({ m, club, hoy, indice, edicion }: { m: ModuloTarjeta; club: bo
         <span className="meta">{meta}</span>
         <h3>{m.titulo}</h3>
         {proximamente ? (
-          <p className="incl">Las clases están en camino: te avisamos cuando salgan.</p>
+          <p className="incl">{m.esBonus ? "Las grabaciones de los directos aparecen aquí después de cada sesión." : "Las clases están en camino: te avisamos cuando salgan."}</p>
         ) : (
           <>
-            {club && !sistemas && m.clasesPlan < m.clasesTotal && <p className="incl">{m.clasesPlan} de {m.clasesTotal} episodios incluidos</p>}
+            {club && !candadoPlan && m.clasesPlan < m.clasesTotal && <p className="incl">{m.clasesPlan} de {m.clasesTotal} episodios incluidos</p>}
             {!candadoPlan && m.clasesPlan > 0 && (
               <div className="pie">
                 <span><b>{m.hechas}</b> de {m.clasesPlan}</span>
@@ -132,39 +134,6 @@ function Fila({ m, hoy, primera, edicion }: { m: ModuloTarjeta; hoy: string; pri
   );
 }
 
-// Bonus (grabaciones de los directos): una tarjeta más de la rejilla, la última de «Abiertos», con el mismo estilo que
-// los módulos (Cristian, 2 nov; antes, tarjeta ancha aparte). No cuenta en «N módulos». En el Club, candado de plan y popup.
-function TarjetaBonus({ m, club, indice }: { m: ModuloTarjeta; club: boolean; indice: number }) {
-  const { abrir } = useSubirPlan();
-  const contenido = (
-    <>
-      <div className={`img${club ? " con-candado" : ""}`}>
-        {m.portada ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={m.portada} alt="" loading="lazy" width={640} height={360} />
-        ) : (
-          <div className="portada-texto">{m.titulo}</div>
-        )}
-        {!club && <span className="estado"><i />Bonus</span>}
-        {club && <Candado motivo="plan" />}
-      </div>
-      <div className="cuerpo">
-        <span className="meta">Bonus · {m.codigo}</span>
-        <h3>{m.titulo}</h3>
-        <p className="incl">Todos los directos grabados, por tipo y por módulo.</p>
-        <span className="ir">{club ? "Ver qué incluye" : "Ver grabaciones"}<Icon nombre="derecha" /></span>
-      </div>
-    </>
-  );
-  const clase = "mod glass tarjeta aparece";
-  const estilo = { animationDelay: `${indice * 35}ms` };
-  return club ? (
-    <button type="button" className={clase} style={estilo} onClick={() => abrir(m.titulo)}>{contenido}</button>
-  ) : (
-    <Link href={m.enlace ?? "/calendario"} className={clase} style={estilo}>{contenido}</Link>
-  );
-}
-
 const FILAS_AL_ENTRAR = 5;
 
 export function Modulos({ modulos, club, hoy, edicion, nivel = null, reglas = {} }: Props) {
@@ -217,8 +186,9 @@ export function Modulos({ modulos, club, hoy, edicion, nivel = null, reglas = {}
             {abiertos.map((m, i) => (
               <Tarjeta key={m.slug} m={m} club={club} hoy={hoy} indice={i} edicion={edicion} />
             ))}
+            {/* El bonus, el último y sin el engranaje: no se mueve entre los módulos (EditorModulo lo deja aparte) */}
             {bonus.map((m, i) => (
-              <TarjetaBonus key={m.slug} m={m} club={club} indice={abiertos.length + i} />
+              <Tarjeta key={m.slug} m={m} club={club} hoy={hoy} indice={abiertos.length + i} />
             ))}
             {edicion && <NuevoModulo />}
           </section>

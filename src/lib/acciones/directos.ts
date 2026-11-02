@@ -2,7 +2,7 @@
 // Panel → Directos (plan §8.6b, maqueta panel-gestion.html?tab=directos): nueva sesión, «Crear la serie L/X/V» de las
 // próximas N semanas (los días, la hora y la duración de ajustes.directos), la grabación de cada sesión pasada y el enlace
 // de la sala por defecto. Solo el admin (RLS «admin escribe directos»). La hora se elige en Nueva York.
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
 import { z } from "zod";
 import { perfilParaAccion } from "@/lib/dal";
 import { CONFIG_POR_DEFECTO, esquemaDirecto, esquemaSerie, serie, type ConfigDirectos } from "@/lib/directos/horario";
@@ -49,15 +49,65 @@ export async function crearSerie(_: unknown, form: FormData): Promise<Resultado<
   return { ok: true, datos: { creados: nuevas.length, saltados: fechas.length - nuevas.length } };
 }
 
-// La grabación de una sesión (el ID del vídeo en Bunny) o vacía para quitarla
+type Supa = Awaited<ReturnType<typeof clienteServidor>>;
+
+// Cada grabación es una clase del bonus B01, solo del completo (Cristian, 2 nov: B01 se abre como un módulo y las
+// grabaciones salen del Calendario). La clase se encuentra por su vídeo de Bunny: poner crea, cambiar actualiza y
+// quitar (o borrar el directo) la borra. Caduca la caché del catálogo para que se vea ya.
+async function claseDeGrabacion(supabase: Supa, bunnyId: string): Promise<{ moduloId: string; claseId: string | null } | null> {
+  const { data: b01 } = await supabase.from("modulos").select("id").eq("es_bonus", true).order("orden").limit(1).maybeSingle();
+  if (!b01) return null;
+  const { data: clases } = await supabase.from("clases").select("id").eq("modulo_id", b01.id);
+  const ids = (clases ?? []).map((c) => c.id as string);
+  if (!bunnyId || !ids.length) return { moduloId: b01.id, claseId: null };
+  const { data } = await supabase.from("clases_contenido").select("clase_id").in("clase_id", ids).eq("bunny_video_id", bunnyId).limit(1).maybeSingle();
+  return { moduloId: b01.id, claseId: (data?.clase_id as string | undefined) ?? null };
+}
+
+async function sincronizarGrabacion(supabase: Supa, d: { titulo: string; inicio: string; duracion_min: number }, antes: string | null, ahora: string | null): Promise<boolean> {
+  const ya = await claseDeGrabacion(supabase, antes ?? "");
+  if (!ya) return false;
+  if (ya.claseId && !ahora) {
+    const { error } = await supabase.from("clases").delete().eq("id", ya.claseId);
+    if (error) return false;
+  } else if (ya.claseId && ahora) {
+    const { error } = await supabase.from("clases_contenido").update({ bunny_video_id: ahora }).eq("clase_id", ya.claseId);
+    if (error) return false;
+  } else if (ahora) {
+    let { data: grupo } = await supabase.from("grupos").select("id").eq("modulo_id", ya.moduloId).order("orden").limit(1).maybeSingle();
+    if (!grupo) ({ data: grupo } = await supabase.from("grupos").insert({ modulo_id: ya.moduloId, nombre: "Grabaciones", orden: 1 }).select("id").single());
+    if (!grupo) return false;
+    const { data: clases } = await supabase.from("clases").select("num, orden").eq("modulo_id", ya.moduloId);
+    const lista = clases ?? [];
+    const fecha = new Date(d.inicio).toLocaleDateString("es-ES", { weekday: "short", day: "numeric", month: "short", timeZone: "America/New_York" }).replace(/\./g, "").replace(",", "");
+    const { data: clase, error } = await supabase.from("clases").insert({
+      modulo_id: ya.moduloId, grupo_id: grupo.id, tipo: "grabada", estado: "publicada", solo_completo: true,
+      num: String(Math.max(0, ...lista.map((c) => Number(c.num) || 0)) + 1).padStart(2, "0"),
+      orden: Math.max(0, ...lista.map((c) => c.orden as number)) + 1,
+      titulo: `${d.titulo} · ${fecha}`, duracion_min: d.duracion_min,
+    }).select("id").single();
+    if (error || !clase) return false;
+    const { error: e2 } = await supabase.from("clases_contenido").insert({ clase_id: clase.id, bunny_video_id: ahora });
+    if (e2) { await supabase.from("clases").delete().eq("id", clase.id); return false; }
+  }
+  updateTag("contenido");
+  return true;
+}
+
+// La grabación de una sesión (el ID del vídeo en Bunny) o vacía para quitarla. También crea, cambia o borra su clase en B01.
 export async function guardarGrabacion(id: string, bunnyId: string): Promise<Resultado> {
   const yo = await perfilParaAccion("admin");
   if (!yo) return fallo("sin_permiso", "Solo el admin puede cambiar directos.");
   const datos = z.object({ id: z.uuid(), bunny: z.string().trim().max(80).regex(/^[A-Za-z0-9-]*$/, "El ID de Bunny solo lleva letras, números y guiones") }).safeParse({ id, bunny: bunnyId });
   if (!datos.success) return fallo("datos", datos.error.issues[0]?.message ?? "ID no válido.");
   const supabase = await clienteServidor();
+  const { data: d } = await supabase.from("directos").select("titulo, inicio, duracion_min, grabacion_bunny_id").eq("id", id).maybeSingle();
+  if (!d) return fallo("datos", "Sesión no encontrada.");
   const { error } = await supabase.from("directos").update({ grabacion_bunny_id: datos.data.bunny || null }).eq("id", id);
   if (error) return fallo("error", "No se ha podido guardar la grabación.");
+  if (!(await sincronizarGrabacion(supabase, d, d.grabacion_bunny_id, datos.data.bunny || null))) {
+    return fallo("error", "La grabación se guardó, pero no su clase en B01. Vuelve a guardarla.");
+  }
   await auditar(yo.id, "directo_grabacion", `directo:${id}`, { bunny: datos.data.bunny || null });
   revalidatePath("/admin/directos");
   return { ok: true, datos: undefined };
@@ -68,8 +118,10 @@ export async function borrarDirecto(id: string): Promise<Resultado> {
   if (!yo) return fallo("sin_permiso", "Solo el admin puede borrar directos.");
   if (!z.uuid().safeParse(id).success) return fallo("datos", "Sesión no válida.");
   const supabase = await clienteServidor();
+  const { data: d } = await supabase.from("directos").select("titulo, inicio, duracion_min, grabacion_bunny_id").eq("id", id).maybeSingle();
   const { error } = await supabase.from("directos").delete().eq("id", id);
   if (error) return fallo("error", "No se ha podido borrar la sesión.");
+  if (d?.grabacion_bunny_id) await sincronizarGrabacion(supabase, d, d.grabacion_bunny_id, null);
   await auditar(yo.id, "directo_borrado", `directo:${id}`);
   revalidatePath("/admin/directos");
   return { ok: true, datos: undefined };
