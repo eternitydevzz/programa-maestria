@@ -11,6 +11,8 @@ import type { RecursoTarjeta } from "@/lib/recursos/datos";
 
 const REDES = { ig: "https://www.instagram.com/cristianews.ai/", yt: "https://www.youtube.com/@CristianNewsAI" };
 // «Ruta recomendada» de Inicio: las 3 guías de rutas.js (EMPIEZA)
+// Orden de los temas de Guías (CATEGORIAS de guias.js)
+const CATEGORIAS_GUIAS = ["Conseguir clientes", "Oferta y precios", "Automatizaciones", "Contenido y marca", "Claude y herramientas", "AI para tu día a día"];
 const EMPIEZA = ["que-es-un-asistente-de-ia", "configura-claude-en-10-minutos", "4-agentes-whatsapp-para-vender"];
 
 const Svg = {
@@ -31,23 +33,28 @@ function Prompt({ c }: { c: string }) {
   return <div className="prompt"><button type="button" onClick={copiar}>{aviso || "Copiar"}</button><code>{c}</code></div>;
 }
 
-type Item = { key: string; cat: string; buscar: string; nodo: (clase: string) => ReactNode };
+// cuenta: false = no suma en las cifras del filtro (la tarjeta del mapa en Guías, como en la original)
+type Item = { key: string; cat: string; buscar: string; nodo: (clase: string) => ReactNode; cuenta?: boolean };
 
 // Una sección de la original: filtro por tema, buscador propio (buscadorSeccion), lista y «Ver todos» (recoger)
-function Lista({ items, clase, recoge, etiqueta, buscar, filtro, todas = "Todas" }: {
-  items: Item[]; clase: string; recoge?: number; etiqueta?: string; buscar?: string; filtro?: boolean; todas?: string;
+// orden: el de los temas (Guías usa CATEGORIAS de guias.js); sin él, por abecedario como Prompts y Guías rápidas
+function Lista({ items, clase, recoge, etiqueta, buscar, filtro, todas = "Todas", orden }: {
+  items: Item[]; clase: string; recoge?: number; etiqueta?: string; buscar?: string; filtro?: boolean; todas?: string; orden?: string[];
 }) {
   const [cat, setCat] = useState("");
   const [q, setQ] = useState("");
   const [abierta, setAbierta] = useState(false);
-  const temas = filtro ? Object.entries(items.reduce<Record<string, number>>((t, i) => ({ ...t, [i.cat]: (t[i.cat] ?? 0) + 1 }), {})).sort(([a], [b]) => a.localeCompare(b)) : [];
+  const contados = items.filter((i) => i.cuenta !== false);
+  const pos = (t: string) => { const n = orden?.indexOf(t) ?? -1; return n < 0 ? 999 : n; };
+  const temas = filtro ? Object.entries(contados.reduce<Record<string, number>>((t, i) => ({ ...t, [i.cat]: (t[i.cat] ?? 0) + 1 }), {}))
+    .sort(([a], [b]) => (orden ? pos(a) - pos(b) : a.localeCompare(b))) : [];
   const texto = q.trim().toLowerCase();
   const vistos = items.filter((i) => !texto || i.buscar.includes(texto)).length;
   return (
     <>
       {filtro && (
         <div className="filtro-cat">
-          <button type="button" className="chip" aria-pressed={!cat} onClick={() => setCat("")}>{todas}<span>{items.length}</span></button>
+          <button type="button" className="chip" aria-pressed={!cat} onClick={() => setCat("")}>{todas}<span>{contados.length}</span></button>
           {temas.map(([t, n]) => <button key={t} type="button" className="chip" aria-pressed={cat === t} onClick={() => setCat(t)}>{t}<span>{n}</span></button>)}
         </div>
       )}
@@ -183,7 +190,7 @@ export function BibliotecaOriginal({ recursos, nombre }: { recursos: RecursoTarj
     guias: (
       <section id="guias">
         <Tit mono="02 · Guías" h2="Guías paso a paso" />
-        <Lista clase="guias" filtro recoge={9} etiqueta="las guías" buscar="Busca en las guías…" items={[
+        <Lista clase="guias" filtro orden={CATEGORIAS_GUIAS} recoge={9} etiqueta="las guías" buscar="Busca en las guías…" items={[
           ...guias.slice(0, 2), null, ...guias.slice(2),
         ].map((g) => g ? item(g, (c) => (
           <article key={g.slug} className={`guia glass ${c}`.trim()}>
@@ -192,7 +199,7 @@ export function BibliotecaOriginal({ recursos, nombre }: { recursos: RecursoTarj
             <div className="cuerpo"><span className="tipo">Guía · {g.tema}</span><span className="cat">{g.tema}</span><h3>{g.titulo}</h3><p>{g.d}</p>
               <div className="pie"><a className="bajar" href={`/api/recursos/${g.slug}`}>{Svg.bajar}Descargar PDF</a>{g.pags && <span className="paginas">{g.pags} págs.</span>}</div></div>
           </article>
-        )) : { key: "mapa", cat: "Oferta y precios", buscar: "mapa repos github oportunidades", nodo: (c: string) => (
+        )) : { key: "mapa", cat: "Oferta y precios", buscar: "mapa repos github oportunidades", cuenta: false, nodo: (c: string) => (
           <article key="mapa" className={`guia glass ${c}`.trim()}>
             <div className="miniatura"><b>{repos.length}</b><span>repos</span></div>
             <div className="cuerpo"><span className="tipo">Mapa · Oferta y precios</span><span className="cat">Oferta y precios</span><h3>Mapa de oportunidades: {repos.length} repos para instalar y vender</h3>
