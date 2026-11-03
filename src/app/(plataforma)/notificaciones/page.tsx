@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PortadaD } from "@/components/ui/PortadaD";
 import { Suspense } from "react";
 import { ListaNotificaciones } from "@/components/notificaciones/ListaNotificaciones";
 import { exigirSesion } from "@/lib/dal";
@@ -16,12 +17,7 @@ async function Contenido() {
 export default function PaginaNotificaciones() {
   return (
     <>
-      <div className="titulo-sec primero">
-        <div>
-          <span className="mono">Avisos</span>
-          <h2>Notificaciones</h2>
-        </div>
-      </div>
+      <PortadaD etiqueta="Avisos" titulo="Tus" resalta="notificaciones" texto="Módulos nuevos, entregables revisados y el resto de avisos del programa." />
       <section className="glass notif-pagina">
         <Suspense fallback={<p className="cargando">Cargando tus avisos…</p>}>
           <Contenido />

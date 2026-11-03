@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PortadaD } from "@/components/ui/PortadaD";
 import Link from "next/link";
 import { Suspense } from "react";
 import { Icon } from "@/components/Icon";
@@ -55,13 +56,7 @@ export default function Sistemas() {
   const intro = INTRO_SISTEMAS;
   return (
     <>
-      <div className="titulo-sec primero">
-        <div>
-          <span className="mono">{intro[0]}</span>
-          <h2>{intro[1]}</h2>
-          <p className="sub-sis">{intro[2]}</p>
-        </div>
-      </div>
+      <PortadaD etiqueta="Sistemas Maestria" titulo="Sistemas listos para" resalta="replicar" texto={intro[2]} />
       <Suspense fallback={<p className="cargando">Cargando sistemas…</p>}>
         <Listado />
       </Suspense>

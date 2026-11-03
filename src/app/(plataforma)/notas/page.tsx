@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
+import { PortadaD } from "@/components/ui/PortadaD";
 import { CANDADOS, SoloCompleto } from "@/components/planes/SoloCompleto";
 import { accesoSeccion } from "@/lib/datos/secciones";
 import { Suspense } from "react";
 import { MisNotas } from "@/components/notas/MisNotas";
-import { TituloSeccion } from "@/components/ui/TituloSeccion";
 import { exigirSesion } from "@/lib/dal";
 import { leerMisNotas } from "@/lib/datos/notas";
 import { zonaValida } from "@/lib/directos/horario";
@@ -21,7 +21,7 @@ async function Contenido() {
 export default function PaginaNotas() {
   return (
     <>
-      <TituloSeccion primero mono="Mis notas" titulo="Lo que has apuntado en cada clase" />
+      <PortadaD etiqueta="Mis notas" titulo="Lo que has apuntado en" resalta="cada clase" texto="Tus notas de todas las clases en un solo sitio: búscalas o fíltralas por módulo." />
       <Suspense fallback={<p className="cargando">Cargando tus notas…</p>}>
         <Contenido />
       </Suspense>

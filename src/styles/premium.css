@@ -72,3 +72,11 @@ a.pd-vidrio:hover, button.pd-vidrio:hover { transform: translateY(-4px); box-sha
 .pd-anillo .orbita::after { content: ""; position: absolute; top: 50%; left: -3px; width: 6px; height: 6px; border-radius: 50%; background: #bfe0ff; box-shadow: 0 0 10px #4da3ff; }
 
 @media (prefers-reduced-motion: reduce) { .pd-entra, .pd-aurora i, .pd-anillo .orbita { animation: none !important; } .pd-boton-luz:hover::after { animation: none; } }
+
+/* PortadaD (components/ui/PortadaD.tsx): portada común de las pantallas en estilo D (Sistemas, Mis notas, Avisos…) */
+.portada-d { display: grid; gap: 24px; align-items: end; padding: 32px 34px 30px; margin-bottom: 18px; }
+.portada-d.con-derecha { grid-template-columns: minmax(0, 1fr) auto; }
+.portada-d .pdd-texto { display: grid; gap: 12px; }
+.portada-d .pd-titular { font-size: clamp(32px, 3.8vw, 50px); }
+.portada-d .pd-sub { max-width: 640px; }
+@media (max-width: 760px) { .portada-d, .portada-d.con-derecha { grid-template-columns: minmax(0, 1fr); padding: 24px 20px; border-radius: 24px; } }
