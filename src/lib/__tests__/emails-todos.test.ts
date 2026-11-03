@@ -15,7 +15,7 @@ describe("todas las plantillas de email", () => {
   });
   for (const e of editables) {
     it(`${e.tipo} · ${e.nombre}`, () => {
-      const f = (PLANTILLAS as Record<number, (sitio: string, d: Record<string, unknown>) => { asunto: string; html: string; texto: string }>)[e.tipo];
+      const f = (PLANTILLAS as unknown as Record<number, (sitio: string, d: Record<string, unknown>) => { asunto: string; html: string; texto: string }>)[e.tipo];
       const m = f(SITIO, e.ejemplo);
       expect(m.asunto.trim().length).toBeGreaterThan(3);
       expect(m.texto.trim().length).toBeGreaterThan(10);
