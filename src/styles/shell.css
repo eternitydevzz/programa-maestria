@@ -163,7 +163,7 @@ button.m-item { border: 0; background: none; width: 100%; font: inherit; font-si
 .micuenta-boton:hover, .micuenta-boton[aria-expanded="true"] { border-color: rgba(0, 112, 248, .35); }
 .micuenta-sim { position: absolute; right: 0; bottom: 0; width: 11px; height: 11px; border-radius: 50%; background: #ff9a3c; border: 2px solid #fff; }
 .micuenta-menu { position: absolute; right: 0; top: calc(100% + 10px); z-index: 60; width: 248px; padding: 8px; border-radius: 18px; display: grid; gap: 2px;
-  background: var(--glass-2); border: 1px solid var(--line); box-shadow: 0 24px 50px -20px rgba(10, 40, 110, .45); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); }
+  background: rgba(255, 255, 255, .97); border: 1px solid var(--line); box-shadow: 0 24px 50px -20px rgba(10, 40, 110, .45); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); }
 .micuenta-menu[hidden] { display: none; }
 [data-tema="oscuro"] .micuenta-menu { background: rgba(8, 20, 52, .96); }
 .micuenta-quien { display: grid; gap: 2px; padding: 8px 10px 10px; margin-bottom: 4px; border-bottom: 1px solid var(--line); }

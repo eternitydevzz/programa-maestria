@@ -27,7 +27,7 @@ export function MenuCuenta({ nombre, email, avatar, verComo, simulando = false }
         {simulando && <i className="micuenta-sim" title="Estás viendo como alumno" />}
       </button>
       {/* Montado siempre (solo se oculta): así la ventana de «Ver como alumno», que se abre desde aquí, no se cierra con él */}
-      <div className="micuenta-menu glass" role="menu" hidden={!abierto}>
+      <div className="micuenta-menu" role="menu" hidden={!abierto}>
         <div className="micuenta-quien"><b>{nombre}</b><small>{email}</small></div>
         <Link role="menuitem" href="/perfil" onClick={() => setAbierto(false)}><Icon nombre="usuario" /> Mi perfil</Link>
         {verComo && <div className="micuenta-vercomo">{verComo}</div>}
