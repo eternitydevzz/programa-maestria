@@ -230,14 +230,18 @@ export function Feed({ iniciales: posts, yo, equipo, miembros, caras, lateral }:
             </div>
             {abierto && <textarea name="texto" maxLength={5000} placeholder="Cuenta tu avance, tu duda o tu victoria" aria-label="Texto de tu publicación" />}
             {abierto && equipo && (
-              <label className="como-equipo"><input type="checkbox" checked={comoEquipo} onChange={(e) => setComoEquipo(e.target.checked)} /> Publicar y comentar como «Equipo Maestria»</label>
+              <label className="como-equipo"><input type="checkbox" checked={comoEquipo} onChange={(e) => setComoEquipo(e.target.checked)} /> Publicar y comentar como <b>Equipo Maestria</b></label>
             )}
             <div className="tipos">
-              {tipos.map((c) => (
-                <button key={c} type="button" className={tipo === c ? "si" : undefined} aria-pressed={tipo === c} onClick={() => { setTipo(c); setAbierto(true); }}>{EN_SINGULAR[c]}</button>
-              ))}
-              {abierto && <button type="button" className="btn-sec" onClick={() => setAbierto(false)}>Cancelar</button>}
-              <button type="submit" className="btn" disabled={ocupado}><Icon nombre="enviar" /> {ocupado ? "Publicando…" : "Publicar"}</button>
+              <div className="chips" role="group" aria-label="Tipo de publicación">
+                {tipos.map((c) => (
+                  <button key={c} type="button" className={tipo === c ? "si" : undefined} aria-pressed={tipo === c} onClick={() => { setTipo(c); setAbierto(true); }}>{EN_SINGULAR[c]}</button>
+                ))}
+              </div>
+              <div className="acciones">
+                {abierto && <button type="button" className="btn-sec" onClick={() => setAbierto(false)}>Cancelar</button>}
+                <button type="submit" className="btn" disabled={ocupado}><Icon nombre="enviar" /> {ocupado ? "Publicando…" : "Publicar"}</button>
+              </div>
             </div>
             {aviso && <p className="aviso-c" role="alert">{aviso}</p>}
           </form>
