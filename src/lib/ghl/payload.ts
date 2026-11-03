@@ -15,3 +15,10 @@ export function payloadGHL(tipo: string, datos: Record<string, unknown>, fecha: 
     origen: texto(datos.origen), fecha, fuente: "programa-maestria",
   };
 }
+
+// El motivo que se guarda en eventos_ghl si GHL no acepta el envío: el código y lo que contesta (3 nov: sin el texto no se
+// veía que el 422 era «COMPANY does not have enough funds», falta de saldo en GHL). Sin saltos de línea y corto.
+export function motivoErrorGHL(estado: number, cuerpo: string): string {
+  const texto = cuerpo.replace(/\s+/g, " ").trim().slice(0, 300);
+  return texto ? `GHL respondió ${estado}: ${texto}` : `GHL respondió ${estado}`;
+}

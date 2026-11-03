@@ -3,7 +3,7 @@
 import "server-only";
 import { entorno } from "@/lib/entorno";
 import { clienteAdmin } from "@/lib/supabase/admin";
-import { payloadGHL, TIPOS_GHL } from "./payload";
+import { motivoErrorGHL, payloadGHL, TIPOS_GHL } from "./payload";
 
 const TIMEOUT_MS = 5000;
 const MAX_INTENTOS = 2;
@@ -29,7 +29,7 @@ export async function enviarPendientesGHL(): Promise<{ enviados: number; errores
     }
     try {
       const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(cuerpo), signal: AbortSignal.timeout(TIMEOUT_MS) });
-      if (!res.ok) throw new Error(`GHL respondió ${res.status}`);
+      if (!res.ok) throw new Error(motivoErrorGHL(res.status, await res.text().catch(() => "")));
       await admin.from("eventos_ghl").update({ estado: "enviado", intentos: f.intentos + 1, error: null }).eq("id", f.id);
       enviados++;
     } catch (e) {
