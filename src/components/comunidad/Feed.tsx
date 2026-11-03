@@ -230,7 +230,7 @@ export function Feed({ iniciales: posts, yo, equipo, miembros, caras, lateral }:
             </div>
             {abierto && <textarea name="texto" maxLength={5000} placeholder="Cuenta tu avance, tu duda o tu victoria" aria-label="Texto de tu publicación" />}
             {abierto && equipo && (
-              <label className="como-equipo"><input type="checkbox" checked={comoEquipo} onChange={(e) => setComoEquipo(e.target.checked)} /> Publicar y comentar como <b>Equipo Maestria</b></label>
+              <label className="como-equipo"><input type="checkbox" checked={comoEquipo} onChange={(e) => setComoEquipo(e.target.checked)} /><span>Publicar y comentar como <b>Equipo Maestria</b></span></label>
             )}
             <div className="tipos">
               <div className="chips" role="group" aria-label="Tipo de publicación">
