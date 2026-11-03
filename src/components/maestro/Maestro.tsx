@@ -25,10 +25,13 @@ const Refs = createContext<Map<string, RefModulo>>(new Map());
 // con el título del módulo (el código no se enseña; Cristian, 3 nov)
 function Enlinea({ texto }: { texto: string }) {
   const refs = useContext(Refs);
-  const partes = texto.split(/(\*\*[^*]+\*\*|\*[^*\s][^*]*\*|\b[MB]\d{2}\b)/g);
+  const partes = texto.split(/(\[[^\]\n]+\]\(\/[^)\s]*\)|\*\*[^*]+\*\*|\*[^*\s][^*]*\*|\b[MB]\d{2}\b)/g);
   return (
     <>
       {partes.map((p, i) => {
+        // Enlaces de las respuestas sin IA (clases y Biblioteca): solo rutas de la propia plataforma
+        const enlace = p.match(/^\[([^\]\n]+)\]\((\/[^)\s]*)\)$/);
+        if (enlace && !enlace[2].startsWith("//")) return <Link key={i} href={enlace[2]} className="ref-modulo">{enlace[1]}</Link>;
         if (p.length > 4 && p.startsWith("**") && p.endsWith("**")) return <strong key={i}><Enlinea texto={p.slice(2, -2)} /></strong>;
         if (p.length > 2 && p.startsWith("*") && p.endsWith("*")) return <span key={i} className="enfasis"><Enlinea texto={p.slice(1, -1)} /></span>;
         if (/^[MB]\d{2}$/.test(p)) {

@@ -1,5 +1,6 @@
 // Maestro (Fase 6 · A3a, plan §5.8 y técnico §8.6). En este orden:
 // 1) respuesta guardada (búsqueda por texto, coste 0, no gasta uso del día; como mucho 50 al día);
+// 1b) si no hay, lo que digan las clases y la Biblioteca (sin IA, mismo tope de 50; Cristian, 3 nov);
 // 2) sin ANTHROPIC_API_KEY: aviso «no conectado» (Cristian, 30 oct: Anthropic es app externa → Fase C, sin simulador);
 // 3) uso del día (consumir_mensaje_maestro: Club 2, completo 10); si no quedan, aviso de límite;
 // 4) Claude con el mapa del programa real (Supabase) según el plan, en streaming; se apunta el gasto.
@@ -8,13 +9,14 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { z } from "zod";
 import { leerSistemas } from "@/lib/datos";
-import { tieneAcceso, usuarioActual } from "@/lib/dal";
+import { tieneAcceso, usuarioActual, type Perfil } from "@/lib/dal";
 import { esEquipo, leerSecciones } from "@/lib/datos/secciones";
 import { accesoA } from "@/lib/secciones/secciones";
 import { catalogoDe } from "@/lib/datos/comun";
 import { apuntarGeneracion } from "@/lib/ia/apunte";
 import { calcularCoste, esModeloConocido, type Modelo } from "@/lib/ia/precios";
 import { avisoUsoDevuelto, mapaDelPrograma, textoGuardada, validarMensajes } from "@/lib/maestro/maestro";
+import { moduloDeLaPregunta, palabrasClave, textoEncontrados, textoModulo, utiles, type Encontrado } from "@/lib/maestro/contenido";
 import { clienteAdmin } from "@/lib/supabase/admin";
 import { mismoOrigen } from "@/lib/pagos/origen";
 import { clienteServidor } from "@/lib/supabase/servidor";
@@ -37,6 +39,25 @@ async function modeloMaestro(): Promise<Modelo> {
   const { data } = await clienteAdmin().from("ajustes").select("valor").eq("clave", "ia_modelo_maestro").maybeSingle();
   const m = z.string().safeParse(data?.valor).data;
   return m && esModeloConocido(m) && m !== "simulador" ? m : MODELO_POR_DEFECTO;
+}
+
+// «Resúmeme el módulo X» → sus clases con resumen (y lo de la Biblioteca); si no, lo mejor de clases y Biblioteca.
+// null si no hay nada que sirva: entonces pasa a la IA (Cristian, 3 nov: la IA sigue de último paso, automática).
+async function respuestaDelContenido(supabase: Awaited<ReturnType<typeof clienteServidor>>, yo: Perfil, pregunta: string): Promise<string | null> {
+  const palabras = palabrasClave(pregunta);
+  const modulo = moduloDeLaPregunta(pregunta, (await catalogoDe(yo)).modulos);
+  if (!modulo && !palabras.length) return null;
+  const [buscados, delModulo] = await Promise.all([
+    palabras.length ? supabase.rpc("maestro_buscar_contenido", { p_palabras: palabras }) : null,
+    modulo ? supabase.rpc("maestro_clases_modulo", { p_modulo: modulo.id }) : null,
+  ]);
+  if (buscados?.error) console.error("Maestro: fallo al buscar en el contenido", buscados.error);
+  if (delModulo?.error) console.error("Maestro: fallo al leer las clases del módulo", delModulo.error);
+  const encontrados = ((buscados?.data ?? []) as Encontrado[]).map((e) => ({ ...e, aciertos: Number(e.aciertos), rango: Number(e.rango) }));
+  if (modulo && !delModulo?.error)
+    return textoModulo(modulo, (delModulo?.data ?? []) as Parameters<typeof textoModulo>[1], utiles(encontrados.filter((e) => e.tipo === "recurso"), palabras.length));
+  const sirven = utiles(encontrados, palabras.length);
+  return sirven.length ? textoEncontrados(sirven) : null;
 }
 
 export async function POST(req: Request): Promise<Response> {
@@ -73,6 +94,18 @@ export async function POST(req: Request): Promise<Response> {
         .select("id").single();
       await admin.rpc("sumar_uso_respuesta", { p_id: g.id });   // usos + 1 en la base: dos a la vez no pierden ninguna
       return texto(textoGuardada(g.respuesta, m && c ? { codigo: m.codigo, num: c.num } : null), "guardada", fila ? { "X-Pregunta": fila.id as string } : {});
+    }
+
+    // 1b) Sin IA con las clases y la Biblioteca (Cristian, 3 nov): las funciones respetan plan y drip; no gasta usos
+    const respuesta = await respuestaDelContenido(supabase, yo, pregunta);
+    if (respuesta) {
+      const { data: puede, error: eg } = await supabase.rpc("contar_guardada_maestro");
+      if (eg) return new Response("Tu acceso está pausado.", { status: 403 });
+      if (puede === false) return texto("Has hecho muchas preguntas hoy. Vuelve mañana y Maestro te sigue ayudando.", "tope");
+      const { data: fila } = await admin.from("preguntas_maestro")
+        .insert({ alumno_id: yo.id, pregunta, fuente: "texto", tokens_in: 0, tokens_out: 0, coste: 0 })
+        .select("id").single();
+      return texto(respuesta, "guardada", fila ? { "X-Pregunta": fila.id as string } : {});
     }
   }
 
