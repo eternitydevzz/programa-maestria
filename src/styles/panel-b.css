@@ -131,3 +131,18 @@
 /* D (branding, 31 oct): el buscador de la barra de Alumnos/Solicitudes se encogía a una píldora con la lupa (maqueta: hasta 300 px) */
 .z-panel .barra-acc .buscar { flex: 1 1 220px; max-width: 300px; margin: 0; }
 .z-panel .barra-acc .buscar input { padding-block: 10px; border-radius: 999px; }
+
+/* Panel → Tests (Cristian, 3 nov): editor de preguntas con 4 respuestas; la correcta, marcada en verde */
+.z-panel .editor-test { display: grid; gap: 14px; }
+.z-panel .editor-test select { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--glass-2); font: 400 15px var(--sans); color: var(--ink); }
+.z-panel .preguntas-test { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.z-panel .pregunta-test { display: grid; gap: 8px; padding: 14px; border-radius: 16px; border: 1px solid var(--line); background: var(--glass); }
+.z-panel .pregunta-test .pt-cab { display: flex; justify-content: space-between; align-items: center; }
+.z-panel .pregunta-test textarea, .z-panel .respuesta-test input:not([type="radio"]) { width: 100%; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--glass-2); font: 400 15px var(--sans); color: var(--ink); resize: vertical; }
+.z-panel .respuesta-test { display: grid; grid-template-columns: auto auto minmax(0, 1fr); align-items: center; gap: 8px; padding: 4px 6px; border-radius: 12px; }
+.z-panel .respuesta-test.correcta { background: rgba(22, 163, 74, .12); }
+.z-panel .respuesta-test .letra { font: 600 12px var(--mono); color: var(--muted); }
+.z-panel .respuesta-test input[type="radio"] { width: 18px; height: 18px; accent-color: #16a34a; }
+.z-panel .casilla-test { display: flex; gap: 8px; align-items: center; font-size: 14px; }
+.z-panel .casilla-test input { width: 18px; height: 18px; accent-color: var(--blue); }
+.z-panel .acciones-tabla { display: flex; gap: 6px; justify-content: flex-end; }

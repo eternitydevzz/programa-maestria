@@ -37,6 +37,7 @@ const PANEL: (Item & { roles: Rol[] })[] = [
   { href: "/admin/solicitudes", label: "Solicitudes", icono: "usuario", roles: ["admin"] },
   { href: "/admin/contenido", label: "Contenido", icono: "libro", roles: ["editor", "admin"] },
   { href: "/admin/respuestas", label: "Respuestas", icono: "maestro", roles: ["editor", "admin"] },
+  { href: "/admin/tests", label: "Tests", icono: "check", roles: ["editor", "admin"] },
   { href: "/admin/sistemas", label: "Sistemas", icono: "sistemas", roles: ["editor", "admin"] },
   { href: "/admin/directos", label: "Directos", icono: "video", roles: ["admin", "editor", "revisor"] },
   { href: "/admin/entregables", label: "Entregables", icono: "check", roles: ["revisor", "admin"] },
