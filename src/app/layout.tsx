@@ -15,6 +15,7 @@ import "@/styles/popup.css";
 import "@/styles/clase.css";
 import "@/styles/ui.css";
 import "@/styles/premium.css";
+import "@/styles/biblioteca-original.css";
 import "@/styles/inicio.css";
 import "@/styles/ranking.css";
 import "@/styles/notificaciones.css";

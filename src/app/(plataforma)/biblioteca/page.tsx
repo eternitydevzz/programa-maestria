@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { CANDADOS, SoloCompleto } from "@/components/planes/SoloCompleto";
 import { accesoSeccion } from "@/lib/datos/secciones";
 import { Suspense } from "react";
-import { Biblioteca } from "@/components/recursos/Biblioteca";
+import { BibliotecaOriginal } from "@/components/recursos/BibliotecaOriginal";
 import { exigirSesion } from "@/lib/dal";
 import { leerBiblioteca, urlPortada } from "@/lib/recursos/datos";
 
@@ -14,7 +14,7 @@ async function Contenido() {
   const yo = await exigirSesion("/biblioteca");
   if ((await accesoSeccion(yo, "biblioteca")) === "candado") return <SoloCompleto {...CANDADOS.biblioteca} />;
   const recursos = await leerBiblioteca();
-  return <Biblioteca recursos={recursos.map((r) => ({ ...r, portada: urlPortada(r.portada) }))} />;
+  return <BibliotecaOriginal recursos={recursos.map((r) => ({ ...r, portada: urlPortada(r.portada) }))} nombre={yo.nombre.split(" ")[0]} />;
 }
 
 export default function PaginaBiblioteca() {

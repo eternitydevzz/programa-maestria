@@ -13,6 +13,9 @@ export type RecursoTarjeta = {
   tipo: TipoRecurso; slug: string; titulo: string; tema: string | null; d: string | null;
   pasos: string[] | null; youtube: string | null; img: string | null; color: string | null; prompts: { t: string; c: string }[] | null;
   portada: string | null; orden: number | null;
+  // Lo que pinta cada tarjeta en la copia de la original (Cristian, 3 nov)
+  pags: number | null; url: string | null; para: string | null; repo: string | null; licencia: string | null; estrellas: number | string | null;
+  min: number | null; cmds: { donde: string; c: string }[] | null;
 };
 
 export async function leerBiblioteca(): Promise<RecursoTarjeta[]> {
@@ -20,7 +23,7 @@ export async function leerBiblioteca(): Promise<RecursoTarjeta[]> {
   cacheLife("max");
   cacheTag("contenido");
   const { data, error } = await clienteAdmin().from("recursos")
-    .select("tipo, slug, titulo, tema, d:datos->>d, pasos:datos->pasos, youtube:datos->>youtube, img:datos->>img, color:datos->>color, prompts:datos->prompts, portada:datos->>portada, orden:datos->orden")
+    .select("tipo, slug, titulo, tema, d:datos->>d, pasos:datos->pasos, youtube:datos->>youtube, img:datos->>img, color:datos->>color, prompts:datos->prompts, portada:datos->>portada, orden:datos->orden, pags:datos->pags, url:datos->>url, para:datos->>para, repo:datos->>repo, licencia:datos->>licencia, estrellas:datos->estrellas, min:datos->min, cmds:datos->cmds")
     .order("titulo").limit(2000);
   // Un fallo no se guarda en la caché: mejor un error ahora que una Biblioteca vacía para siempre
   if (error) throw new Error(`No se pudo leer la Biblioteca: ${error.message}`);
