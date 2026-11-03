@@ -47,7 +47,7 @@ function Lista({ items, clase, recoge, etiqueta, buscar, filtro, todas = "Todas"
   const contados = items.filter((i) => i.cuenta !== false);
   const pos = (t: string) => { const n = orden?.indexOf(t) ?? -1; return n < 0 ? 999 : n; };
   const temas = filtro ? Object.entries(contados.reduce<Record<string, number>>((t, i) => ({ ...t, [i.cat]: (t[i.cat] ?? 0) + 1 }), {}))
-    .sort(([a], [b]) => (orden ? pos(a) - pos(b) : a.localeCompare(b))) : [];
+    .sort(([a], [b]) => (orden ? pos(a) - pos(b) : a < b ? -1 : a > b ? 1 : 0)) : [];   // como sort() de la original (por código de letra)
   const texto = q.trim().toLowerCase();
   const vistos = items.filter((i) => !texto || i.buscar.includes(texto)).length;
   return (
