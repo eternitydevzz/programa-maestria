@@ -84,10 +84,6 @@
 .ver-mas { margin-top: 12px; display: flex; justify-content: center; }
 
 /* 4) Bonus */
-.bonus { display: grid; grid-template-columns: 260px 1fr auto; gap: 22px; align-items: center; padding: 14px; margin-top: 34px; text-decoration: none; color: inherit; }
-.bonus img { width: 100%; border-radius: 14px; aspect-ratio: 16/9; object-fit: cover; display: block; }
-.bonus h3 { font-size: 19px; margin-top: 4px; letter-spacing: -.01em; }
-.bonus p { color: var(--muted); font-size: 14px; margin-top: 4px; }
 
 .nota-prop { margin-top: 30px; padding: 14px 16px; border-radius: 16px; font-size: 13px; color: var(--muted); border: 1px dashed var(--line); }
 @media (max-width: 1100px) { .seguir { grid-template-columns: 1fr; } }
@@ -101,7 +97,6 @@
   .fila-mod .sem { display: none; }
   .fila-mod .cuando { grid-column: 2; text-align: left; }
   .fila-mod .cuando b { display: inline; margin-right: 6px; }
-  .bonus { grid-template-columns: 1fr; }
 }
 </style>
 </head>
@@ -149,12 +144,7 @@
     <section class="lista" id="cerrados"></section>
     <div class="ver-mas"><button class="btn sec" type="button" id="ver-mas">Ver los 15 →</button></div>
 
-    <!-- 4) Bonus -->
-    <a class="bonus glass tarjeta" href="#">
-      <img src="assets/portadas/b1.webp" alt="">
-      <div><span class="mono">Bonus · B01</span><h3>Acompañamiento en vivo (grabaciones)</h3><p>Todos los directos grabados, por tipo y por módulo.</p></div>
-      <span class="btn sec">Ver grabaciones →</span>
-    </a>
+    <!-- 4) Bonus: B01 ya no va en tarjeta ancha; es una tarjeta más de «Abiertos», como en la app (Modulos.tsx; 3 nov) -->
 
     <p class="nota-prop">Propuesta v2 (2 nov), sin aprobar. Sin fases ni buscador propio (arriba ya está el general) y solo azules de la marca (Cristian, 2 nov) y con el fondo y el menú de <code>marca-v2.css</code> (como dashboard.eternity.llc). Datos como los de «Alumno Prueba» hoy en academy: semana 1, 6 módulos abiertos y 15 por llegar. Las fechas de apertura son de ejemplo. Compara con <a href="classroom.html" style="color:var(--sky)">classroom.html</a> (la aprobada).</p>
   </main>
@@ -174,6 +164,7 @@ const abiertos = [
   { tit: 'Maestria Systems', cod: 'M20', clases: 9, hechas: 0, sistemas: true },
   { tit: 'Contenido y clones con IA', cod: 'M12', fase: 3, clases: 13, hechas: 0, img: 'm12' },
   { tit: 'Gestión de clientes', proximamente: true },
+  { tit: 'Acompañamiento en vivo (grabaciones)', proximamente: true },   // B01: sin grabaciones todavía, como en academy
 ];
 const meta = (m) => [m.cod, m.clases ? `${m.clases} clases` : null].filter(Boolean).join(' · ');
 document.getElementById('abiertos').innerHTML = abiertos.map((m) => {
