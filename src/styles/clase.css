@@ -279,3 +279,5 @@
 .z-clase .preguntas-maestro > div { display: flex; flex-wrap: wrap; gap: 8px; }
 .z-clase .preguntas-maestro a { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--glass-2); font-size: 13.5px; color: var(--ink); }
 .z-clase .preguntas-maestro a:hover { border-color: rgba(77, 163, 255, .55); color: var(--sky); }
+/* En Maestro (ordenador), el mini reproductor va arriba a la derecha: abajo tapaba el botón «Enviar» (Cristian, 3 nov) */
+@media (min-width: 561px) { body:has(.z-maestro .escribir) .repro-mini { top: 96px; bottom: auto; } }
