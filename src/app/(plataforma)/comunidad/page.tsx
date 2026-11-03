@@ -43,6 +43,14 @@ async function Contenido() {
             <div className="vivo-mini"><ProximoMini /></div>
           </section>
         )}
+        <section className="pd-vidrio como-c">
+          <span className="pd-etiqueta">Cómo funciona</span>
+          <ul>
+            <li><b>Victorias y entregables</b><span>Comparte lo que vas construyendo: clientes, sistemas instalados, tareas.</span></li>
+            <li><b>Preguntas</b><span>Si te atascas, pregunta. Ayudar a otro también cuenta: comentar suma puntos.</span></li>
+            <li><b>Anuncios</b><span>El equipo publica aquí las novedades del programa.</span></li>
+          </ul>
+        </section>
         <section className="pd-vidrio lideres-c">
           <span className="pd-etiqueta">Líderes · 30 días</span>
           {lideres.map((l, i) => (

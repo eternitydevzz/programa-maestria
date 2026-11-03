@@ -255,3 +255,16 @@
   .z-comunidad .canales .pd-etiqueta { display: none; } .z-comunidad .canales button { flex: none; padding: 8px 12px; } .z-comunidad .canales button span { margin-left: 4px; }
   .z-comunidad .composer-c textarea { padding-left: 0; }
 }
+
+/* Comunidad recién abierta (Cristian, 3 nov): muro vacío con ideas para estrenarlo y «Cómo funciona» en el lateral */
+.z-comunidad .estrena-c { padding: 26px; display: grid; gap: 12px; }
+.z-comunidad .estrena-c h3 { font-size: 22px; letter-spacing: -.03em; }
+.z-comunidad .estrena-c p { color: var(--muted); font-size: 14.5px; line-height: 1.55; max-width: 560px; }
+.z-comunidad .ideas-c { display: grid; gap: 8px; margin-top: 4px; }
+.z-comunidad .ideas-c button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--glass-2); font: 500 14.5px var(--sans); color: var(--ink); text-align: left; cursor: pointer; transition: border-color .2s, transform .2s; }
+.z-comunidad .ideas-c button:hover { border-color: rgba(77, 163, 255, .6); transform: translateY(-1px); }
+.z-comunidad .ideas-c svg { width: 17px; height: 17px; color: var(--sky); flex: none; }
+.z-comunidad .como-c { padding: 22px; display: grid; gap: 12px; }
+.z-comunidad .como-c ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.z-comunidad .como-c li { display: grid; gap: 2px; font-size: 13.5px; }
+.z-comunidad .como-c li span { color: var(--muted); line-height: 1.45; }

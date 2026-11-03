@@ -6,7 +6,7 @@
 // El acceso a «Directos» y el enlace a Maestro, solo si el alumno ve esas secciones (engranaje; Cristian, 3 nov).
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState, useTransition, type CSSProperties, type FormEvent, type ReactNode } from "react";
+import { useRef, useState, useTransition, type CSSProperties, type FormEvent, type ReactNode } from "react";
 import { Icon } from "@/components/Icon";
 import { alternarMeGusta, borrarComentario, borrarPublicacion, comentar, fijarPublicacion, publicar } from "@/lib/acciones/comunidad";
 import { CATEGORIAS_ALUMNO, type PublicacionVista } from "@/lib/comunidad/comunidad";
@@ -23,6 +23,11 @@ const AZULES = ["#0070f8", "#0058c4", "#4da3ff", "#003f8f", "#2f8bff", "#1a63c9"
 const azulDe = (nombre: string) => AZULES[[...nombre].reduce((s, c) => s + c.charCodeAt(0), 0) % AZULES.length];
 const corto = (t: string, n = 46) => (t.length > n ? `${t.slice(0, n - 1).trimEnd()}…` : t);
 const COMENTARIOS_A_LA_VISTA = 3;
+const IDEAS: { c: Categoria; texto: string }[] = [
+  { c: "General", texto: "Me presento: quién soy y qué voy a construir con IA" },
+  { c: "Victorias", texto: "Mi primera victoria con el programa" },
+  { c: "Preguntas", texto: "Me he quedado atascado en…" },
+];
 
 export function Avatar({ autor, chico }: { autor: Autor; chico?: boolean }) {
   return (
@@ -179,6 +184,12 @@ export function Feed({ iniciales: posts, fallo, directos, maestro, yo, equipo, m
   const [tipo, setTipo] = useState<Categoria>("General");
   const [comoEquipo, setComoEquipo] = useState(equipo);
   const { ocupado, aviso, hacer } = useAccion();
+  const tituloRef = useRef<HTMLInputElement>(null);
+  // Ideas para estrenar el muro vacío: rellenan la caja de publicar con su tipo (Cristian, 3 nov)
+  const empezarCon = (c: Categoria, texto: string) => {
+    setTipo(c); setFiltro(null); setAbierto(true);
+    if (tituloRef.current) { tituloRef.current.value = texto; tituloRef.current.focus(); }
+  };
 
   const visibles = posts.filter((p) => filtro === null || p.categoria === filtro);
   const cuantas = (c: Categoria) => posts.filter((p) => p.categoria === c).length;
@@ -208,7 +219,9 @@ export function Feed({ iniciales: posts, fallo, directos, maestro, yo, equipo, m
           <h1 className="pd-titular">Aquí se celebran <em>los clientes cerrados</em></h1>
           <div className="gente">
             {caras.length > 0 && <span className="caras">{caras.map((a) => <Avatar key={a.nombre} autor={a} chico />)}</span>}
-            <span className="vivo" aria-hidden="true" /><span><b>{miembros.activosHoy} {miembros.activosHoy === 1 ? "activo" : "activos"} hoy</b> · {miembros.total} {miembros.total === 1 ? "miembro" : "miembros"}</span>
+            {miembros.total > 0
+              ? <><span className="vivo" aria-hidden="true" /><span><b>{miembros.activosHoy} {miembros.activosHoy === 1 ? "activo" : "activos"} hoy</b> · {miembros.total} {miembros.total === 1 ? "miembro" : "miembros"}</span></>
+              : <span><b>Recién abierta</b> · sé de los primeros en publicar</span>}
           </div>
         </div>
         <div className="historias" role="group" aria-label="Ver por tipo">
@@ -239,7 +252,7 @@ export function Feed({ iniciales: posts, fallo, directos, maestro, yo, equipo, m
           <form className="composer-c pd-vidrio" onSubmit={enviar}>
             <div className="fila">
               <Avatar autor={equipo && comoEquipo ? { nombre: "Equipo Maestria", iniciales: "CM", nivel: 0, color: "" } : yo} />
-              <input name="titulo" maxLength={200} placeholder={`Comparte algo con la comunidad, ${nombre}…`} onFocus={() => setAbierto(true)} autoComplete="off" aria-label="Título de tu publicación" />
+              <input ref={tituloRef} name="titulo" maxLength={200} placeholder={`Comparte algo con la comunidad, ${nombre}…`} onFocus={() => setAbierto(true)} autoComplete="off" aria-label="Título de tu publicación" />
             </div>
             {abierto && <textarea name="texto" maxLength={5000} placeholder="Cuenta tu avance, tu duda o tu victoria" aria-label="Texto de tu publicación" />}
             {abierto && equipo && (
@@ -261,7 +274,18 @@ export function Feed({ iniciales: posts, fallo, directos, maestro, yo, equipo, m
           {visibles.map((p) => <Post key={p.id} p={p} comoEquipo={equipo && comoEquipo} maestro={maestro} />)}
           {fallo
             ? <p className="aviso-c" role="alert">No se pudieron cargar las publicaciones. Recarga la página en un momento.</p>
-            : !visibles.length && <p className="vacio-c">Todavía no hay publicaciones en este canal.</p>}
+            : !visibles.length && (posts.length ? <p className="vacio-c">Todavía no hay publicaciones en este canal.</p> : (
+              <section className="pd-vidrio estrena-c">
+                <span className="pd-etiqueta">Comunidad recién abierta</span>
+                <h3>Estrena la comunidad</h3>
+                <p>Todavía no ha publicado nadie. Lo primero que se lee aquí marca el tono: elige una idea y escríbela a tu manera.</p>
+                <div className="ideas-c">
+                  {IDEAS.filter((i) => tipos.includes(i.c)).map((i) => (
+                    <button key={i.texto} type="button" onClick={() => empezarCon(i.c, i.texto)}><Icon nombre={ICONO[i.c]} />{i.texto}</button>
+                  ))}
+                </div>
+              </section>
+            ))}
         </div>
 
         <aside className="lateral-c">{lateral}</aside>
