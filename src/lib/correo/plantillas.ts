@@ -122,8 +122,8 @@ export function email6(sitio: string, d: { nombre: string }): Email {
 export function email7(sitio: string, d: { nombre: string; plan: "membresia" | "completo" }): Email {
   const club = d.plan === "membresia";
   const parrafos = club
-    ? ["Ya eres del <b>Club Código Maestria</b>. Tienes 6 módulos abiertos desde hoy y cada semana se abre uno nuevo.", "Empieza por <b>Primer paso Maestria</b> y pregúntale a Maestro lo que necesites."]
-    : ["Ya estás dentro del <b>programa completo</b>: módulos, Sistemas, directos L · X · V y entregables revisados.", "Empieza por <b>Primer paso Maestria</b> y apunta tu usuario de GitHub en Sistemas para recibir los repos."];
+    ? ["Ya eres del <b>Club Código Maestria</b>. Desde hoy tienes los primeros módulos abiertos y cada semana se abre uno nuevo.", "Empieza por <b>Primer paso Maestria</b> y pregúntale a Maestro lo que necesites."]
+    : ["Ya estás dentro del <b>programa completo</b>: módulos, Sistemas, directos los lunes, miércoles y viernes, y entregables revisados.", "Empieza por <b>Primer paso Maestria</b> y apunta tu usuario de GitHub en Sistemas para recibir los repos."];
   return {
     asunto: "Bienvenido a Código Maestria",
     html: base(sitio, `Bienvenido, ${esc(d.nombre)}, crack`, parrafos, { texto: "Empezar", url: `${sitio}/classroom` }),
