@@ -3,6 +3,7 @@
 // avisos de fin de acceso (14, 15, 18 y 23) dentro de «accesos», e «inactivos» (13).
 // Fase C: «ghl» (cola eventos_ghl → webhook). Cada uno guarda su última ejecución en ajustes.crons.
 import { timingSafeEqual } from "node:crypto";
+import { revalidateTag } from "next/cache";
 import { enviarPendientesGHL } from "@/lib/ghl/enviar";
 import { enviarPendientes } from "@/lib/correo/enviar";
 import { encolarEmail } from "@/lib/correo/enviar";
@@ -74,7 +75,14 @@ async function limpieza() {
   return data as { limites: number; solicitudes: number };
 }
 
-const TAREAS: Record<string, () => Promise<unknown>> = { emails: enviarPendientes, accesos, drip, inactivos: () => inactivos(), directos: () => avisosDirectos(), niveles, limpieza, ghl: enviarPendientesGHL };
+// La Biblioteca acaba de importarse (Action «Sincronizar con Programa» de biblioteca-maestria): su caché remota se
+// marca caducada y la siguiente visita la lee de nuevo de la base (expire 0: nadie ve la vieja después de importar)
+async function biblioteca() {
+  revalidateTag("biblioteca", { expire: 0 });
+  return { caducada: "biblioteca" };
+}
+
+const TAREAS: Record<string, () => Promise<unknown>> = { biblioteca, emails: enviarPendientes, accesos, drip, inactivos: () => inactivos(), directos: () => avisosDirectos(), niveles, limpieza, ghl: enviarPendientesGHL };
 
 export async function GET(req: Request, ctx: RouteContext<"/api/cron/[tarea]">): Promise<Response> {
   if (!autorizado(req)) return new Response("No autorizado", { status: 401 });

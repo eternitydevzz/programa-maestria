@@ -1,6 +1,7 @@
 // Lectura de la Biblioteca (Fase 6 · A3b). Es igual para los dos planes (§7.20: la ven entera el Club y el completo),
-// así que va con la caché del servidor ('use cache' + cacheTag('contenido'), plan técnico §6), leída con la clave del
-// servidor. Quién puede verla lo decide la página: con sesión y acceso (el layout ya corta a pausados y vencidos).
+// así que va con la caché remota ('use cache: remote', compartida por todas las instancias: antes, en memoria, cada
+// instancia nueva tardaba 825 ms en leerla), leída con la clave del servidor. La caducan el panel (cacheTag 'contenido')
+// y la Action de la Biblioteca al importar (cacheTag 'biblioteca' → GET /api/cron/biblioteca); si no, cada hora. Quién puede verla lo decide la página: con sesión y acceso (el layout ya corta a pausados y vencidos).
 // Los PDF no salen de aquí: /api/recursos/[slug] comprueba el acceso y da una URL firmada de 60 s.
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
@@ -19,9 +20,9 @@ export type RecursoTarjeta = {
 };
 
 export async function leerBiblioteca(): Promise<RecursoTarjeta[]> {
-  "use cache";
-  cacheLife("max");
-  cacheTag("contenido");
+  "use cache: remote";
+  cacheLife("hours"); // sin el aviso de la Action (o si falla), se renueva sola cada hora
+  cacheTag("contenido", "biblioteca");
   const { data, error } = await clienteAdmin().from("recursos")
     .select("tipo, slug, titulo, tema, d:datos->>d, pasos:datos->pasos, youtube:datos->>youtube, img:datos->>img, color:datos->>color, prompts:datos->prompts, portada:datos->>portada, orden:datos->orden, pags:datos->pags, url:datos->>url, para:datos->>para, repo:datos->>repo, licencia:datos->>licencia, estrellas:datos->estrellas, min:datos->min, cmds:datos->cmds")
     .order("titulo").limit(2000);
@@ -34,9 +35,9 @@ export async function leerBiblioteca(): Promise<RecursoTarjeta[]> {
 export type Recurso = { tipo: TipoRecurso; slug: string; titulo: string; tema: string | null; datos: Record<string, unknown> };
 
 export async function leerRecurso(slug: string): Promise<Recurso | null> {
-  "use cache";
-  cacheLife("max");
-  cacheTag("contenido");
+  "use cache: remote";
+  cacheLife("hours"); // sin el aviso de la Action (o si falla), se renueva sola cada hora
+  cacheTag("contenido", "biblioteca");
   const { data, error } = await clienteAdmin().from("recursos").select("tipo, slug, titulo, tema, datos").eq("slug", slug).maybeSingle();
   if (error) throw new Error(`No se pudo leer el recurso: ${error.message}`);
   return data as Recurso | null;
