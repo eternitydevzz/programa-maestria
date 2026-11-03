@@ -189,7 +189,8 @@
 .repro-barra { display: flex; align-items: center; gap: 8px; padding: 7px 8px 7px 12px; background: #071338; color: #fff; font-size: 13px; }
 .repro-barra a { flex: 1 1 auto; min-width: 0; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-decoration: none; }
 .repro-barra button { flex: none; width: 28px; height: 28px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .25); background: transparent; color: #fff; cursor: pointer; }
-@media (max-width: 560px) { .repro-mini { right: 16px; left: 16px; width: auto; bottom: 84px; } }
+/* En móvil, por encima del botón redondo de Maestro (abajo a 84 px, 46 de alto), sin taparlo (Cristian, 3 nov) */
+@media (max-width: 560px) { .repro-mini { right: 16px; left: 16px; width: auto; bottom: 142px; } }
 .repro-oculto { visibility: hidden; }
 .repro-barra a.repro-volver { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 999px; background: var(--blue); font-size: 15px; }
 
