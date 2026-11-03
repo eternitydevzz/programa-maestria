@@ -8,6 +8,7 @@ import { FijarPlan, FijarRol, FijarSecciones, Shell } from "@/components/Shell";
 import { exigirSesion, tieneAcceso, usuarioActual } from "@/lib/dal";
 import { SimularSemana } from "@/components/equipo/SimularSemana";
 import { MenuCuenta } from "@/components/MenuCuenta";
+import { SentryUsuario } from "@/components/SentryUsuario";
 import { Bienvenida } from "@/components/niveles/Bienvenida";
 import { Celebracion } from "@/components/niveles/Celebracion";
 import { FijarZona } from "@/components/perfil/FijarZona";
@@ -70,6 +71,7 @@ async function Puerta({ children }: { children: React.ReactNode }) {
     <>
       {/* Su email rebota (o el admin le quitó los emails): que lo cambie (Cristian, 1 nov). Solo a los alumnos: al equipo,
           nunca (Cristian, 3 nov) */}
+      <SentryUsuario id={yo.id} />
       {yo.email_rebota && yo.rol === "alumno" && (
         <Link href="/perfil#email" className="franja-impago">
           Tu email no es válido, cámbialo en tu perfil por favor. <b>Cambiar email →</b>

@@ -263,6 +263,13 @@ function accesoDe(item: { seccion?: Seccion }, vista: Vista | null, club: boolea
   return accesoA(vista.ajustes[item.seccion], vista.plan, vista.equipo);
 }
 
+// ¿La ve quien mira? Para los enlaces de otras pantallas a una sección (Subir de nivel…): sin ellos, no llevan a «no existe»
+export function useVeSeccion(seccion: Seccion): boolean {
+  const club = useSyncExternalStore(suscribirPlan, () => clubActual, () => false);
+  const vista = useSyncExternalStore(suscribirVista, () => vistaActual, () => null);
+  return accesoDe({ seccion }, vista, club) === "ve";
+}
+
 export function FijarPlan({ club }: { club: boolean }) {
   useEffect(() => {
     clubActual = club;

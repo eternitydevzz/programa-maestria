@@ -14,6 +14,8 @@ import { exigirSesion } from "@/lib/dal";
 import { leerProximoDirecto } from "@/lib/datos/directos";
 import { leerInicio } from "@/lib/datos/programa";
 import { leerRanking } from "@/lib/datos/ranking";
+import { esEquipo, leerSecciones } from "@/lib/datos/secciones";
+import { accesoA, type Seccion } from "@/lib/secciones/secciones";
 import { progresoNivel, resumenNivel } from "@/lib/niveles/resumen";
 import { debeProvocarError } from "@/lib/probar-error";
 import { clienteServidor } from "@/lib/supabase/servidor";
@@ -32,7 +34,9 @@ async function Contenido({ searchParams }: { searchParams: Promise<{ "probar-err
   // Provocar la página de error en academy (solo cuentas de prueba; Cristian, 1 nov)
   if (debeProvocarError(yo, (await searchParams)["probar-error"])) throw new Error("Error de prueba provocado con ?probar-error=1");
   const supabase = await clienteServidor();
-  const [d, rk, { data: tests }] = await Promise.all([leerInicio(yo), leerRanking("30d"), supabase.rpc("mis_tests")]);
+  const [d, rk, { data: tests }, secciones] = await Promise.all([leerInicio(yo), leerRanking("30d"), supabase.rpc("mis_tests"), leerSecciones()]);
+  // Sin enlaces a secciones ocultas desde el engranaje del menú: llevarían a «no existe» (Cristian, 3 nov)
+  const ve = (s: Seccion) => accesoA(secciones[s], yo.plan, esEquipo(yo)) === "ve";
   const directo = d.club ? null : await leerProximoDirecto();
   const nombre = yo.nombre.split(" ")[0];
   const enlace = (c: { slug: string; num: string }) => `/classroom/${c.slug}/${c.num}`;
@@ -66,10 +70,10 @@ async function Contenido({ searchParams }: { searchParams: Promise<{ "probar-err
             )}
             {test ? (
               <SubirNivel nivel={nivel} formas={formas} className="paso-mision"><span className="n">02</span>Aprobar el {test.titulo.replace(/^Test\b/, "test")}<small>+{test.puntos} pts</small></SubirNivel>
-            ) : (
+            ) : ve("ranking") && (
               <Link href="/ranking"><span className="n">02</span>Mirar cómo vas en el ranking<small>Ranking</small></Link>
             )}
-            <Link href="/comunidad"><span className="n">03</span>Contar en la Comunidad qué estás construyendo<small>{rk.reglas.comentario ? `+${rk.reglas.comentario} pts` : "Comunidad"}</small></Link>
+            {ve("comunidad") && <Link href="/comunidad"><span className="n">03</span>Contar en la Comunidad qué estás construyendo<small>{rk.reglas.comentario ? `+${rk.reglas.comentario} pts` : "Comunidad"}</small></Link>}
           </nav>
           <div className="pd-botones">
             <Link className="pd-boton-luz" href={d.continuar ? enlace(d.continuar) : "/classroom"}>{d.continuar ? "Continuar la clase" : "Ir al Classroom"} <Icon nombre="derecha" /></Link>
@@ -93,12 +97,12 @@ async function Contenido({ searchParams }: { searchParams: Promise<{ "probar-err
       </section>
 
       {/* Maestro como barra de mando: escribe y abre /maestro con la pregunta (no la envía: enviar gasta un uso) */}
-      <form className="mando pd-vidrio pd-entra d1" action="/maestro" method="get" role="search">
+      {ve("maestro") && <form className="mando pd-vidrio pd-entra d1" action="/maestro" method="get" role="search">
         <span className="chispa" aria-hidden="true"><Icon nombre="maestro" /></span>
         <input name="p" maxLength={500} placeholder="Pregúntale a Maestro lo que sea sobre tu negocio…" aria-label="Pregunta para Maestro" />
         <span className="sug">{SUGERENCIAS.map((s) => <Link key={s} href={`/maestro?p=${encodeURIComponent(s)}`}>{s}</Link>)}</span>
         <button type="submit" className="ir" aria-label="Preguntar a Maestro"><Icon nombre="derecha" /></button>
-      </form>
+      </form>}
 
       <Suspense fallback={null}>
         <AnuncioActivo />
@@ -126,15 +130,15 @@ async function Contenido({ searchParams }: { searchParams: Promise<{ "probar-err
             <h3>Directos, entregables revisados y Sistemas</h3>
             <p>Lunes, miércoles y viernes en vivo con el equipo, Simulador de ventas y 10 usos de Maestro al día.</p>
           </CandadoPlan>
-        ) : (
+        ) : ve("calendario") && (
           <ProximoDirecto directo={directo} className="pd-vidrio directo-d tarjeta" />
         )}
-        <Link className="pd-vidrio rk-d tarjeta" href="/ranking">
+        {ve("ranking") && <Link className="pd-vidrio rk-d tarjeta" href="/ranking">
           <span className="pd-etiqueta">Ranking · 30 días</span>
           {puesto ? <><span className="grande">{puesto}.º</span><p>{puesto === 1 ? "Vas primero. Que no te alcancen." : "Cada clase te acerca a los primeros."}</p></>
             : <><span className="grande">—</span><p>Aún no tienes puntos este mes. Completa una clase y entra en la tabla.</p></>}
           <span className="ver">Ver el ranking →</span>
-        </Link>
+        </Link>}
       </section>
 
       {ruta.length > 0 ? (

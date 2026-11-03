@@ -8,6 +8,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState, useTransition, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Icon } from "@/components/Icon";
+import { useVeSeccion } from "@/components/Shell";
 import { BarraProgreso } from "@/components/ui/BarraProgreso";
 import { Modal } from "@/components/ui/Modal";
 import { Insignia } from "@/components/niveles/Insignia";
@@ -35,6 +36,9 @@ export function SubirNivel({ nivel, formas, className = "btn blanco subir-nivel"
   const [aviso, setAviso] = useState("");
   const [ocupado, empezar] = useTransition();
   const [mudo, setMudo] = useState(false);
+  // Sin enlaces a secciones ocultas (engranaje del menú): llevarían a «no existe»
+  const veComunidad = useVeSeccion("comunidad");
+  const veCalendario = useVeSeccion("calendario");
   useEffect(() => { prepararSonidos(); }, []);
 
   const cargar = () => empezar(async () => {
@@ -88,7 +92,7 @@ export function SubirNivel({ nivel, formas, className = "btn blanco subir-nivel"
                     <div><b>Gana {formas.reglas.clase} puntos viendo un episodio</b>{!!formas.reglas.modulo && <small>y {formas.reglas.modulo} más al terminar un módulo</small>}</div>
                     {formas.continuar && <Link className="btn" href={formas.continuar} onClick={() => setAbierto(false)}>Continuar viendo</Link>}</li>
                 )}
-                {!!formas.reglas.comentario && (
+                {!!formas.reglas.comentario && veComunidad && (
                   <li><span className="ico"><Icon nombre="comunidad" /></span>
                     <div><b>Gana {formas.reglas.comentario} puntos comentando</b><small>En la comunidad</small></div>
                     <Link className="btn-sec" href="/comunidad" onClick={() => setAbierto(false)}>Comentar</Link></li>
@@ -98,7 +102,7 @@ export function SubirNivel({ nivel, formas, className = "btn blanco subir-nivel"
                     <div><b>Gana {formas.reglas.entregable_enviado} puntos enviando un entregable</b>{!!formas.reglas.entregable_aprobado && <small>y {formas.reglas.entregable_aprobado} más si lo aprueban</small>}</div>
                     {formas.continuar && <Link className="btn-sec" href={formas.continuar} onClick={() => setAbierto(false)}>Hacer la tarea</Link>}</li>
                 )}
-                {!formas.club && !!formas.reglas.directo && (
+                {!formas.club && !!formas.reglas.directo && veCalendario && (
                   <li><span className="ico"><Icon nombre="video" /></span>
                     <div><b>Gana {formas.reglas.directo} puntos entrando a un directo</b><small>Lunes, miércoles y viernes</small></div>
                     <Link className="btn-sec" href="/calendario" onClick={() => setAbierto(false)}>Ver directos</Link></li>
