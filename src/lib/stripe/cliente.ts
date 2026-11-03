@@ -33,3 +33,19 @@ export async function idPrecio(opcion: OpcionPago): Promise<string | null> {
   const tabla = (data?.valor as Record<string, Record<string, string | null>> | undefined)?.[esReal() ? "real" : "prueba"];
   return tabla?.[opcion] ?? null;
 }
+
+// Al confirmar un email nuevo (Cristian, 3 nov): el cliente de Stripe del alumno pasa a tener ese email (recibos y portal).
+// Sin cliente de Stripe o sin clave, nada. Si Stripe falla, se registra y sigue: el cambio de email ya está hecho.
+export async function emailAStripe(perfilId: string, email: string): Promise<"sin_cliente" | "actualizado" | "error"> {
+  if (!entorno().STRIPE_SECRET_KEY) return "sin_cliente";
+  const { data } = await clienteAdmin().from("perfiles").select("stripe_customer_id").eq("id", perfilId).maybeSingle();
+  const id = (data?.stripe_customer_id as string | null | undefined) ?? null;
+  if (!id) return "sin_cliente";
+  try {
+    await stripe().customers.update(id, { email });
+    return "actualizado";
+  } catch (e) {
+    console.error(JSON.stringify({ ruta: "stripe/email", perfil: perfilId, resultado: "error", error: e instanceof Error ? e.message : String(e) }));
+    return "error";
+  }
+}
