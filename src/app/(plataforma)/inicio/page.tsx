@@ -41,7 +41,7 @@ async function Contenido({ searchParams }: { searchParams: Promise<{ "probar-err
   const puesto = rk.filas.find((f) => f.soy_yo)?.puesto ?? null;
   // El test que toca: el primero de módulo sin aprobar (mejor el del módulo que está viendo)
   const deModulo = ((tests ?? []) as TestLista[]).filter((t) => t.tipo === "modulo" && !t.aprobado);
-  const test = deModulo.find((t) => t.modulo === d.continuar?.modulo) ?? deModulo[0] ?? null;
+  const test = deModulo.find((t) => t.modulo === d.continuar?.codigo) ?? deModulo[0] ?? null;
   const cine = d.destacada ?? d.continuar;
   const ruta = [d.continuar, ...d.ruta].filter((c): c is NonNullable<typeof c> => !!c);
   const proximo = d.mapa.find((m) => !m.abierto && m.abre);
@@ -65,7 +65,7 @@ async function Contenido({ searchParams }: { searchParams: Promise<{ "probar-err
               <Link className="ahora" href="/classroom"><span className="n">01</span>Repasar el Classroom: ya lo has visto todo<small>Classroom</small></Link>
             )}
             {test ? (
-              <SubirNivel nivel={nivel} formas={formas} className="paso-mision"><span className="n">02</span>Aprobar el test de {test.modulo ?? test.titulo}<small>+{test.puntos} pts</small></SubirNivel>
+              <SubirNivel nivel={nivel} formas={formas} className="paso-mision"><span className="n">02</span>Aprobar el {test.titulo.replace(/^Test\b/, "test")}<small>+{test.puntos} pts</small></SubirNivel>
             ) : (
               <Link href="/ranking"><span className="n">02</span>Mirar cómo vas en el ranking<small>Ranking</small></Link>
             )}

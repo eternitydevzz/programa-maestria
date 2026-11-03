@@ -107,7 +107,7 @@ export function SubirNivel({ nivel, formas, className = "btn blanco subir-nivel"
                   
                   <li key={t.id} className={t.tipo === "nivel" ? "de-nivel" : ""}><span className="ico"><Icon nombre={t.tipo === "nivel" ? "trofeo" : "check"} /></span>
                     <div>
-                      <b>{t.aprobado ? `${t.titulo}: aprobado` : t.tipo === "nivel" ? `Sube al instante aprobando «${t.titulo}»` : `Gana ${t.puntos} puntos aprobando el test de ${t.modulo}`}</b>
+                      <b>{t.aprobado ? `${t.titulo}: aprobado` : t.tipo === "nivel" ? `Sube al instante aprobando «${t.titulo}»` : `Gana ${t.puntos} puntos aprobando el ${t.titulo.replace(/^Test\b/, "test")}`}</b>
                       <small>{t.preguntas} preguntas · aprueba con 8 de 10{t.borrador ? " · borrador (solo el equipo)" : ""}</small>
                     </div>
                     <button type="button" className={t.aprobado ? "btn-sec" : "btn"} disabled={ocupado} onClick={() => hacer(t.id)}>{t.aprobado ? "Repetir" : "Hacer test"}</button></li>
