@@ -1,0 +1,22 @@
+/* Ficha de cada guía (guia-original.css): ajustes para academy, que no tiene la original (Cristian, 3 nov) */
+
+/* Índice «En esta guía»: en la original va fijo a la izquierda de la página desde 1360 px. En academy el contenido va
+   en una columna de 1168 px como mucho y hay menú lateral: el índice va 230 px a la izquierda de la columna de lectura,
+   pegado al bajar, y sale desde 1560 px, cuando ya no pisa el menú (medido: a 1600 px queda a 48 px de él) */
+.bib-o.guia-o { position: relative; }
+.bib-o.guia-o .g-indice { display: none; }
+@media (min-width: 1560px) {
+  .bib-o.guia-o .g-indice-col { position: absolute; top: 0; bottom: 0; left: calc(50% - 410px - 230px); width: 210px; }
+  .bib-o.guia-o .g-indice { display: flex; flex-direction: column; gap: 2px; position: sticky; top: 120px; left: auto; width: 210px;
+    max-height: calc(100vh - 160px); overflow-y: auto; }
+  .bib-o.guia-o .g-indice a { font-size: 13.5px; color: var(--muted); padding: 7px 12px; border-left: 2px solid var(--line); line-height: 1.35; }
+  .bib-o.guia-o .g-indice a:hover { color: var(--ink); }
+  .bib-o.guia-o .g-indice a.activo { color: var(--glow); border-left-color: var(--sky); font-weight: 600; }
+}
+
+/* Lo que academy pone a todo y la original no: interlineado del cuerpo y letra mono en las etiquetas (medido con
+   getComputedStyle, original contra academy) */
+.bib-o.guia-o .lectura { line-height: normal; }
+.bib-o.guia-o .g-uso-etq { font-family: inherit; }
+/* Móvil: academy ya deja su margen a los lados; sin quitar el de la original, la columna salía 17 px más estrecha */
+@media (max-width: 640px) { .bib-o.guia-o .lectura { padding-left: 0; padding-right: 0; } }

@@ -1,0 +1,182 @@
+/* Ficha de cada guía: copia exacta de la original (Biblioteca de recursos/web/guia.css), dentro de .bib-o (Cristian, 3 nov).
+   Generado con «node scripts/copiar-css-biblioteca.mjs --guia»: no editar a mano. Su modo claro ya está en biblioteca-original.css
+   (tema.css) y los ajustes para academy, en guia-ajustes.css. */
+.bib-o .lectura {max-width: 760px; margin: 0 auto; padding: 40px 16px 120px;}
+.bib-o .volver {display: inline-block; font: 600 12px "JetBrains Mono", monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 26px;}
+.bib-o .volver:hover {color: var(--glow);}
+.bib-o .meta {display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 13px;}
+.bib-o .lectura h1 {font-size: clamp(30px, 5vw, 46px); line-height: 1.08; letter-spacing: -.03em; margin: 16px 0 14px;}
+.bib-o .entradilla {font-size: 19px; line-height: 1.55; color: var(--ink); opacity: .85;}
+.bib-o .lectura section {margin-top: 44px;}
+.bib-o .lectura h2 {font-size: 24px; letter-spacing: -.02em; margin-bottom: 14px;}
+.bib-o .lectura p, .bib-o .lectura li {font-size: 16.5px; line-height: 1.7; color: #c9d6ea;}
+.bib-o .lectura p + p {margin-top: 12px;}
+.bib-o .lectura ul, .bib-o .lectura ol {margin: 12px 0 0 22px; display: grid; gap: 8px;}
+.bib-o .lectura b, .bib-o .lectura strong {color: #fff;}
+.bib-o .lectura .cmd {margin-top: 16px;}
+.bib-o .aviso {margin-top: 16px; padding: 14px 16px; border-left: 3px solid var(--sky); background: rgba(0, 112, 248, .08); border-radius: 0 12px 12px 0; font-size: 14.5px !important;}
+.bib-o details {border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; margin-top: 10px; background: var(--glass);}
+.bib-o summary {cursor: pointer; font-weight: 600; color: var(--ink);}
+.bib-o details p {margin-top: 10px;}
+.bib-o .rel {display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;}
+.bib-o .rel a {border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 8px;}
+.bib-o .rel a:hover {background: rgba(0, 112, 248, .14);}
+.bib-o .rel b {font-size: 15px; line-height: 1.3;}
+.bib-o .rel small {color: var(--muted);}
+.bib-o .lectura .cta-card {position: relative; left: auto; top: auto; translate: none; width: 100%; margin-top: 56px;}
+@media (max-width: 640px) {
+.bib-o .lectura {padding-top: 24px;}
+.bib-o .lectura h1 {font-size: 30px;}
+.bib-o .entradilla {font-size: 17px;}
+.bib-o .lectura p, .bib-o .lectura li {font-size: 16px;}
+.bib-o .rel {grid-template-columns: 1fr;}
+}
+.bib-o .rel .tipo {align-self: flex-start;}
+.bib-o .lectura {max-width: 820px;}
+.bib-o .g-etq {display: block; font: 600 11px "JetBrains Mono", monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--glow); margin-bottom: 12px;}
+.bib-o .g-portada {position: relative;}
+.bib-o .g-logos {display: flex; gap: 10px; margin-bottom: 18px;}
+.bib-o .placa-logo {width: 52px; height: 52px; border-radius: 15px; display: grid; place-items: center; flex: none;
+  background: linear-gradient(160deg, #fff, #eef4ff); box-shadow: 0 0 0 1px rgba(255, 255, 255, .6) inset, 0 10px 26px -10px rgba(0, 0, 0, .55), 0 0 0 4px rgba(77, 163, 255, .12);}
+.bib-o .placa-logo i {width: 58%; height: 58%; background: var(--c); -webkit-mask: var(--logo) center / contain no-repeat; mask: var(--logo) center / contain no-repeat;}
+.bib-o .g-portada .meta {flex-wrap: wrap;}
+.bib-o .g-dato {display: inline-flex; align-items: center; gap: 6px;}
+.bib-o .g-dato svg {width: 14px; height: 14px;}
+.bib-o .g-dato + .g-dato::before {content: "·"; margin-right: 6px; opacity: .6;}
+.bib-o .g-corto {margin-top: 30px; border-radius: 24px; padding: 26px 28px;}
+.bib-o .g-resumen {font-size: 18px !important; line-height: 1.6 !important; color: var(--ink) !important; font-weight: 500; padding-bottom: 22px; margin-bottom: 22px; border-bottom: 1px solid var(--line);}
+.bib-o .g-atajos {display: flex; flex-wrap: wrap; gap: 8px;}
+.bib-o .g-atajos a {padding: 9px 14px; border-radius: 12px; font-size: 14px; font-weight: 600; border: 1px solid var(--line); background: var(--glass); transition: border-color .2s, background .2s;}
+.bib-o .g-atajos a:hover {border-color: var(--sky); background: rgba(0, 112, 248, .14);}
+.bib-o .g-tags {display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px;}
+.bib-o .g-tags span {font-size: 12.5px; color: var(--muted); padding: 4px 10px; border-radius: 999px; background: var(--glass);}
+.bib-o .g-ficha {border-radius: 24px; padding: 26px 28px 10px;}
+.bib-o .g-etq-pastilla {display: inline-block; padding: 5px 11px; border-radius: 999px; background: rgba(0, 112, 248, .16);}
+.bib-o .g-ficha h2 {margin: 4px 0 14px !important; font-size: 22px !important;}
+.bib-o .g-ficha dl > div {display: grid; grid-template-columns: 170px 1fr; gap: 16px; padding: 15px 0; border-top: 1px solid var(--line);}
+.bib-o .g-ficha dt {font: 600 11.5px "JetBrains Mono", monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); padding-top: 3px;}
+.bib-o .g-ficha dd {font-size: 15.5px; line-height: 1.55; color: var(--ink);}
+.bib-o .g-ficha dd a, .bib-o .g-parte p a {color: var(--sky); text-decoration: underline; text-underline-offset: 3px;}
+.bib-o .g-usos {display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px;}
+.bib-o .g-uso {--c: 77, 163, 255; border-radius: 20px; padding: 22px; border: 1px solid rgba(var(--c), .4); background: linear-gradient(160deg, rgba(var(--c), .14), rgba(var(--c), .04));}
+.bib-o .g-uso-etq {display: inline-block; padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; background: rgba(var(--c), .2); color: rgb(var(--c));}
+.bib-o .g-uso h3 {font-size: 18px; margin: 14px 0 8px; letter-spacing: -.01em;}
+.bib-o .g-uso p {font-size: 15px !important; line-height: 1.55 !important; color: var(--muted) !important;}
+.bib-o .uso-azul {--c: 77, 163, 255;}
+.bib-o .uso-morado {--c: 164, 107, 255;}
+.bib-o .uso-verde {--c: 32, 201, 151;}
+.bib-o .uso-naranja {--c: 255, 154, 60;}
+.bib-o .uso-rosa {--c: 255, 95, 162;}
+.bib-o .g-num {display: block; font: 600 12px "JetBrains Mono", monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--glow); margin-bottom: 8px;}
+.bib-o .lectura section.g-parte {margin-top: 56px; scroll-margin-top: 100px;}
+.bib-o .lectura section[id] {scroll-margin-top: 100px;}
+.bib-o .g-parte h2 {font-size: 28px !important;}
+.bib-o .lectura ul.g-lista {list-style: none; margin: 16px 0 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;}
+.bib-o .g-tarjeta {display: flex; gap: 12px; align-items: flex-start; padding: 15px 16px; border-radius: 16px;}
+.bib-o .g-tarjeta div {display: flex; flex-direction: column; gap: 3px; font-size: 15px; line-height: 1.5;}
+.bib-o .g-tarjeta b {color: var(--ink); font-size: 15px;}
+.bib-o .g-tarjeta span {color: var(--muted); font-size: 14.5px;}
+.bib-o .g-check {flex: none; width: 24px; height: 24px; border-radius: 8px; display: grid; place-items: center; background: rgba(32, 201, 151, .16); color: #2fd9a5; margin-top: 1px;}
+.bib-o .g-check svg {width: 14px; height: 14px;}
+.bib-o .g-prompt {margin-top: 16px; border-radius: 18px; overflow: hidden;}
+.bib-o .g-prompt-cab {display: flex; align-items: center; gap: 10px; padding: 12px 12px 12px 16px; border-bottom: 1px solid var(--line);}
+.bib-o .g-prompt-cab i {width: 28px; height: 28px; border-radius: 9px; display: grid; place-items: center; background: rgba(0, 112, 248, .18); color: var(--glow);}
+.bib-o .g-prompt-cab i svg {width: 15px; height: 15px;}
+.bib-o .g-prompt-cab span {font-weight: 700; font-size: 14.5px;}
+.bib-o .g-prompt-cab button {margin-left: auto; border: 0; cursor: pointer; padding: 8px 14px; border-radius: 10px; font: 700 13px "Inter", sans-serif; color: #fff; background: var(--blue); box-shadow: 0 0 16px rgba(0, 112, 248, .45);}
+.bib-o .g-prompt-cab button.hecho {background: #1aa486; box-shadow: none;}
+.bib-o .g-prompt pre {margin: 0; padding: 16px; background: rgba(0, 0, 0, .28);}
+.bib-o .g-prompt code {white-space: pre-wrap; font: 13.5px/1.65 "JetBrains Mono", monospace; color: var(--ink); overflow-wrap: anywhere;}
+.bib-o .g-aviso {display: flex; gap: 12px; margin-top: 16px; padding: 14px 16px; border-radius: 14px; border: 1px solid rgba(255, 154, 60, .4); background: rgba(255, 154, 60, .1);}
+.bib-o .g-aviso i {flex: none; color: #ffad5c;}
+.bib-o .g-aviso i svg {width: 20px; height: 20px;}
+.bib-o .g-aviso p {font-size: 15px !important;}
+.bib-o .g-parte details {border-radius: 16px; padding: 16px 18px; margin-top: 10px;}
+.bib-o .relacionadas {margin-top: 64px;}
+.bib-o .rel a .placa-logo {width: 38px; height: 38px; border-radius: 11px;}
+.bib-o .g-indice {display: none;}
+@media (min-width: 1360px) {
+.bib-o .g-indice {display: flex; flex-direction: column; gap: 2px; position: fixed; top: 120px; left: max(24px, calc(50% - 410px - 250px)); width: 210px; max-height: calc(100vh - 160px); overflow-y: auto;}
+.bib-o .g-indice a {font-size: 13.5px; color: var(--muted); padding: 7px 12px; border-left: 2px solid var(--line); line-height: 1.35;}
+.bib-o .g-indice a:hover {color: var(--ink);}
+.bib-o .g-indice a.activo {color: var(--glow); border-left-color: var(--sky); font-weight: 600;}
+}
+@media (max-width: 640px) {
+.bib-o .g-logos .placa-logo {width: 44px; height: 44px; border-radius: 13px;}
+.bib-o .g-corto, .bib-o .g-ficha {padding: 20px 18px; border-radius: 20px;}
+.bib-o .g-resumen {font-size: 16.5px !important;}
+.bib-o .g-ficha dl > div {grid-template-columns: 1fr; gap: 4px; padding: 12px 0;}
+.bib-o .g-usos, .bib-o .lectura ul.g-lista {grid-template-columns: 1fr;}
+.bib-o .g-parte h2 {font-size: 23px !important;}
+.bib-o .g-prompt-cab button {padding: 7px 11px; font-size: 12.5px;}
+}
+.bib-o .g-portada {isolation: isolate; padding-top: 6px;}
+.bib-o .g-portada::before {content: ""; position: absolute; z-index: -1; left: -120px; top: -90px; width: 560px; height: 340px; border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--marca) 38%, transparent), transparent); filter: blur(30px); pointer-events: none;}
+.bib-o .g-portada .placa-logo:first-child {box-shadow: 0 0 0 1px rgba(255, 255, 255, .6) inset, 0 12px 30px -10px color-mix(in srgb, var(--marca) 70%, transparent), 0 0 0 4px color-mix(in srgb, var(--marca) 22%, transparent);}
+.bib-o .g-progreso {display: flex; align-items: center; gap: 12px; margin-top: 16px; font-size: 13.5px; color: var(--muted);}
+.bib-o .g-progreso b {color: var(--ink);}
+.bib-o .g-progreso i {flex: 1; max-width: 220px; height: 6px; border-radius: 6px; background: var(--glass-2); overflow: hidden;}
+.bib-o .g-progreso em {display: block; height: 100%; border-radius: 6px; background: linear-gradient(90deg, var(--blue), var(--glow)); transition: width .3s;}
+.bib-o .g-progreso.completo em {background: linear-gradient(90deg, #1aa486, #2fd9a5);}
+.bib-o .g-progreso.completo span::after {content: " · ¡Listo!"; color: #2fd9a5; font-weight: 700;}
+.bib-o .lectura ol.g-pasos {list-style: none; margin: 14px 0 0; display: flex; flex-direction: column;}
+.bib-o .g-pasos li {position: relative; display: flex; gap: 16px; padding-bottom: 22px;}
+.bib-o .g-pasos li:not(:last-child)::before {content: ""; position: absolute; left: 17px; top: 38px; bottom: 2px; width: 2px; background: linear-gradient(var(--blue), rgba(0, 112, 248, .15));}
+.bib-o .g-pasos button {flex: none; position: relative; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; cursor: pointer; display: grid; place-items: center;
+  color: #fff; background: var(--blue); box-shadow: 0 0 0 4px rgba(0, 112, 248, .18), 0 0 18px rgba(0, 112, 248, .45); transition: background .2s, box-shadow .2s, transform .15s;}
+.bib-o .g-pasos button:hover {transform: scale(1.06);}
+.bib-o .g-pasos button b {font-size: 15px;}
+.bib-o .g-pasos button i {display: none;}
+.bib-o .g-pasos button svg {width: 18px; height: 18px;}
+.bib-o .g-pasos li.hecho button {background: #1aa486; box-shadow: 0 0 0 4px rgba(26, 164, 134, .2), 0 0 18px rgba(26, 164, 134, .45);}
+.bib-o .g-pasos li.hecho button b {display: none;}
+.bib-o .g-pasos li.hecho button i {display: block;}
+.bib-o .g-pasos li.hecho p {opacity: .55; text-decoration: line-through; text-decoration-color: rgba(47, 217, 165, .6);}
+.bib-o .g-pasos p {padding-top: 6px; color: var(--ink) !important; transition: opacity .2s;}
+.bib-o .g-hueco {background: rgba(255, 200, 60, .2); color: #ffd36b; border: 1px dashed rgba(255, 200, 60, .55); border-radius: 6px; padding: 0 4px;}
+.bib-o .g-cmd {font: 600 .86em "JetBrains Mono", monospace; padding: 2px 7px; border-radius: 7px; white-space: nowrap;
+  color: var(--glow); background: rgba(0, 112, 248, .14); border: 1px solid rgba(77, 163, 255, .28);}
+.bib-o .g-tarjeta b .g-cmd {font-size: .92em;}
+.bib-o .g-num {display: flex; align-items: center; gap: 10px;}
+.bib-o .g-num i {width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; background: rgba(0, 112, 248, .16); border: 1px solid rgba(77, 163, 255, .3);}
+.bib-o .g-num svg {width: 16px; height: 16px;}
+.bib-o .g-ficha dt {display: flex; align-items: flex-start; gap: 10px;}
+.bib-o .g-ficha dt i {flex: none; width: 26px; height: 26px; margin-top: -4px; border-radius: 8px; display: grid; place-items: center; color: var(--glow); background: rgba(0, 112, 248, .14);}
+.bib-o .g-ficha dt svg {width: 15px; height: 15px;}
+.bib-o .g-ruta {--c: 77, 163, 255; display: block; margin-top: 64px; padding: 26px 28px; border-radius: 24px; border-color: rgba(var(--c), .45);
+  background: linear-gradient(150deg, rgba(var(--c), .2), rgba(var(--c), .04) 60%); transition: transform .2s, border-color .2s;}
+.bib-o .g-ruta:hover {transform: translateY(-3px); border-color: rgba(var(--c), .8);}
+.bib-o .g-ruta.g-ruta {--c: 0, 112, 248;}
+.bib-o .g-ruta-etq {color: var(--glow);}
+.bib-o .g-ruta-etq {display: flex; align-items: center; gap: 8px; font: 600 11.5px "JetBrains Mono", monospace; letter-spacing: .1em; text-transform: uppercase; color: rgb(var(--c));}
+.bib-o .g-ruta-etq svg {width: 16px; height: 16px;}
+.bib-o .g-ruta-barra {height: 5px; border-radius: 5px; margin: 12px 0 20px; background: var(--glass-2); overflow: hidden;}
+.bib-o .g-ruta-barra em {display: block; height: 100%; border-radius: 5px; background: rgb(var(--c));}
+.bib-o .g-ruta-sig {font-size: 13px; color: var(--muted);}
+.bib-o .g-ruta h3 {font-size: 24px; letter-spacing: -.02em; line-height: 1.2; margin: 4px 0 8px;}
+.bib-o .g-ruta p {color: var(--muted) !important; font-size: 15px !important;}
+.bib-o .g-ruta-boton {display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; padding: 11px 18px; border-radius: 12px; font-weight: 700; font-size: 14px; color: #fff; background: rgb(var(--c));}
+.bib-o .g-ruta-boton svg {width: 16px; height: 16px;}
+.bib-o .g-ruta + .relacionadas {margin-top: 48px;}
+@media (max-width: 640px) {
+.bib-o .g-portada::before {left: -80px; width: 380px; height: 260px;}
+.bib-o .g-ruta {padding: 20px 18px;}
+.bib-o .g-ruta h3 {font-size: 20px;}
+}
+.bib-o .g-atajos a em, .bib-o .g-atajos a svg {display: none;}
+@media (max-width: 640px) {
+.bib-o .g-atajos {flex-direction: column; flex-wrap: nowrap; gap: 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--glass);}
+.bib-o .g-atajos a {display: flex; align-items: center; gap: 12px; padding: 13px 14px; border: 0; border-radius: 0; background: none; font-size: 15px;}
+.bib-o .g-atajos a + a {border-top: 1px solid var(--line);}
+.bib-o .g-atajos a em {display: block; flex: none; font: 600 12px "JetBrains Mono", monospace; font-style: normal; color: var(--glow); width: 20px;}
+.bib-o .g-atajos a span {flex: 1; line-height: 1.35;}
+.bib-o .g-atajos a svg {display: block; flex: none; width: 16px; height: 16px; color: var(--muted);}
+.bib-o .g-atajos a:active {background: rgba(0, 112, 248, .14);}
+}
+.bib-o .placa-logo img {width: 60%; height: 60%; object-fit: contain;}
+.bib-o .placa-logo b {font: 800 20px/1 "Inter", sans-serif; letter-spacing: -.03em;}
+.bib-o .rel a .placa-logo b {font-size: 15px;}
+@media (max-width: 640px) {
+.bib-o .g-logos .placa-logo b {font-size: 17px;}
+}

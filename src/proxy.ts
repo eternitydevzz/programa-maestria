@@ -59,5 +59,5 @@ export async function proxy(request: NextRequest) {
 
 export const config = {
   // Todo menos los archivos estáticos (JS/CSS de Next, portadas, marca e iconos) y /monitoring (avisos a Sentry)
-  matcher: ["/((?!_next/static|_next/image|portadas/|marca/|icon\\.png|favicon\\.ico|monitoring).*)"],
+  matcher: ["/((?!_next/static|_next/image|portadas/|marca/|logos/|icon\\.png|favicon\\.ico|monitoring).*)"],
 };

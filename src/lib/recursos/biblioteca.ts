@@ -9,7 +9,7 @@ type Texto = string | undefined;
 export type FuenteBiblioteca = {
   CLASES: { t: string; id: string; url: string; img: string }[];
   GUIAS: { slug: string; t: string; d: Texto; cat: Texto; pags?: number; img: Texto; pdf: Texto }[];
-  GUIAS_WEB: { slug: string; t: string; d: Texto; tema: Texto; min?: number; post?: boolean; secciones?: unknown[]; faq?: unknown; ficha?: unknown; usos?: unknown; fichaNombre?: Texto }[];
+  GUIAS_WEB: { slug: string; t: string; d: Texto; tema: Texto; min?: number; post?: string | boolean; secciones?: unknown[]; faq?: unknown; ficha?: unknown; usos?: unknown; fichaNombre?: Texto }[];
   PROMPTS: { t: string; d: Texto; para: Texto; tema: Texto; prompts: { t: string; c: string }[] }[];
   HERRAMIENTAS: { tipo?: Texto; cat: Texto; repo?: Texto; url?: Texto; estrellas?: Texto; licencia?: Texto; t: string; d: Texto; para: Texto; cmds?: unknown[] }[];
   RUTAS: { id: string; color: Texto; t: string; d: Texto; pasos: string[] }[];
@@ -62,7 +62,7 @@ export function convertirBiblioteca(f: FuenteBiblioteca): FilaRecurso[] {
   }
   for (const g of f.GUIAS_WEB)
     poner(g.post ? "Post" : "Guía rápida", g.slug, g.t, g.tema, {
-      d: nulo(g.d), min: g.min ?? null, secciones: g.secciones ?? [], faq: g.faq ?? null, ficha: g.ficha ?? null, usos: g.usos ?? null, fichaNombre: g.fichaNombre ?? null,
+      d: nulo(g.d), min: g.min ?? null, post: typeof g.post === "string" ? nulo(g.post) : null, secciones: g.secciones ?? [], faq: g.faq ?? null, ficha: g.ficha ?? null, usos: g.usos ?? null, fichaNombre: g.fichaNombre ?? null,
     });
   for (const p of f.PROMPTS) poner("Prompts", p.t, p.t, p.tema, { d: nulo(p.d), para: nulo(p.para), prompts: p.prompts });
   for (const h of f.HERRAMIENTAS) {
