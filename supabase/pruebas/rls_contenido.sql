@@ -181,6 +181,8 @@ update public.clases_contenido set transcripcion = 'Hoy hablamos del zorroabiert
 update public.clases_contenido set transcripcion = 'El secreto del zorrocompleto solo para el completo.' where clase_id = (select m01_08 from ids);
 update public.clases_contenido set transcripcion = 'El zorrosemana llega en la semana dos.' where clase_id = (select m02_01 from ids);
 insert into public.recursos (tipo, slug, titulo, tema, datos) values ('Guía rápida', 'prueba-zorrobiblioteca', 'Guía zorrobiblioteca de prueba', 'Prueba', '{}');
+-- Las clases en vídeo de la Biblioteca se quitaron (Cristian, 3 nov): tampoco salen en el buscador
+insert into public.recursos (tipo, slug, titulo, tema, datos) values ('Clase', 'prueba-zorrovideo', 'Clase zorrovideo de prueba', 'Prueba', '{}');
 
 select pg_temp.como('00000000-0000-0000-0000-00000000000a');
 select pg_temp.ok((select count(*) from public.buscar('zorroabierto') where tipo = 'clase') = 1, 'buscar: el Club encuentra una palabra de la transcripción de una clase abierta');
@@ -188,6 +190,7 @@ select pg_temp.ok((select fragmento from public.buscar('zorroabierto') where tip
 select pg_temp.ok(not exists (select 1 from public.buscar('zorrocompleto')), 'buscar: al Club NO le sale (ni su fragmento) una clase «solo completo»');
 select pg_temp.ok(not exists (select 1 from public.buscar('zorrosemana')), 'buscar: al Club NO le sale una clase de un módulo aún cerrado');
 select pg_temp.ok((select count(*) from public.buscar('zorrobiblioteca') where tipo = 'recurso') = 1, 'buscar: el Club encuentra los recursos de la Biblioteca');
+select pg_temp.ok(not exists (select 1 from public.buscar('zorrovideo')), 'buscar: las clases en vídeo de la Biblioteca NO salen');
 select pg_temp.ok(not exists (select 1 from public.buscar('Jarvis OS') where tipo = 'sistema'), 'buscar: al Club NO le salen los Sistemas');
 
 select pg_temp.como('00000000-0000-0000-0000-00000000000b');
