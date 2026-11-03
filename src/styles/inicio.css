@@ -176,6 +176,8 @@ body:not(.captura) .inicio .nuevo { bottom: 64px; }   /* deja sitio a los botone
 .inicio-d .mando:focus-within { box-shadow: var(--sombra), 0 0 0 3px rgba(0, 112, 248, .25); }
 
 .inicio-d .trio { display: grid; grid-template-columns: 1.15fr 1fr .85fr; gap: 16px; margin-top: 16px; }
+/* Con una sección oculta (directo o ranking) quedan dos tarjetas: que llenen la fila sin hueco (Cristian, 3 nov) */
+@media (min-width: 1101px) { .inicio-d .trio:has(> :nth-child(2):last-child) { grid-template-columns: 1.15fr 1fr; } }
 .inicio-d .nivel-d { padding: 26px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 24px; align-items: center; }
 .inicio-d .nivel-d .pts { font-size: 46px; font-weight: 800; letter-spacing: -.05em; line-height: 1; margin: 10px 0 4px; }
 .inicio-d .nivel-d .pts small { font-size: 15px; color: #8cc6ff; font-weight: 600; letter-spacing: 0; }
