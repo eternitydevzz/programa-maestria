@@ -118,6 +118,24 @@ r = await enviar("checkout.session.completed", sesion({ ...deClub, opcion: "comp
 p = await perfil(deClub.email);
 ok(p?.plan === "completo" && p.fecha_alta === antes.fecha_alta && Boolean(p.acceso_hasta) && (await emails(deClub.email, 8)) === 1, "J · sube al completo: plan completo, mismo fecha_alta (el drip sigue) y email 8");
 
+// M · El Club se cancela AL MOMENTO desde Stripe (no desde el portal): conserva el acceso hasta el fin del mes pagado y
+// email 17; el cron lo pausa ese día (3 nov: antes se quedaba activo para siempre)
+const alMomento = { email: `cancela-ya-${t}@test.dev`, nombre: "Cancela Ya", opcion: "club_mensual", importe: 4700, sub: `sub_ya_${t}`, clave: `ya${t}` };
+await enviar("checkout.session.completed", sesion(alMomento));
+r = await enviar("customer.subscription.deleted", suscripcion(alMomento.sub, false, { status: "canceled", cancellation_details: { reason: "cancellation_requested" } }));
+p = await perfil(alMomento.email);
+ok(p?.estado === "cancela_al_final" && Math.abs(new Date(p.acceso_hasta).getTime() / 1000 - finPeriodo) < 2 && (await emails(alMomento.email, 17)) === 1, "M · Club cancelado al momento → acceso hasta el fin del mes pagado y email 17");
+await db.from("perfiles").update({ acceso_hasta: new Date(Date.now() - 60e3).toISOString() }).eq("email", alMomento.email);
+await cron("accesos");
+p = await perfil(alMomento.email);
+ok(p?.estado === "pausado", "M · llegado ese día, el cron lo pausa");
+
+// N · Al subir al completo, Stripe borra la suscripción del Club: el acceso del completo no se toca
+const accesoCompleto = (await perfil(deClub.email)).acceso_hasta;
+r = await enviar("customer.subscription.deleted", suscripcion(deClub.sub, false, { status: "canceled", cancellation_details: { reason: "cancellation_requested" } }));
+p = await perfil(deClub.email);
+ok(p?.estado === "activo" && p.plan === "completo" && p.acceso_hasta === accesoCompleto, "N · Club borrado al subir al completo → sigue activo con su fecha del completo");
+
 // K · Firma mala → 400
 r = await enviar("invoice.paid", factura(club.sub, `in_x_${t}`), { firma: false });
 ok(r.status === 400, "K · un webhook sin firma válida da 400");

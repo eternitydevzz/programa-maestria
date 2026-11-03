@@ -177,17 +177,31 @@ async function suscripcionCambiada(sub: Stripe.Subscription, creado: number): Pr
   return "aplicado";
 }
 
-// customer.subscription.deleted: fin de los plazos (no cambia nada: manda acceso_hasta) o fin por impago (pausado)
+// Qué pasa con el acceso al borrarse una suscripción. Fin de los plazos: nada (manda acceso_hasta). Por impago: se pausa
+// ya. Cancelada al final del periodo: nada (ya tiene acceso_hasta y el cron la pausa ese día). Club cancelado AL MOMENTO
+// (desde Stripe, no desde el portal): conserva el acceso hasta el fin del mes pagado (Cristian, 3 nov); antes se quedaba
+// activo para siempre. Si subió al completo, el Club borrado no toca su acceso.
+type SuscripcionBorrada = { plan: string; periodo: string; cuotas_total: number | null; cuotas_pagadas: number; impago_desde: string | null; perfiles: { plan: string; estado: string } };
+export function accesoAlBorrar(s: SuscripcionBorrada, motivo: string | null | undefined, fin: string | null): null | { pausar: true } | { accesoHasta: string } {
+  if (s.periodo === "plazos" && s.cuotas_total !== null && s.cuotas_pagadas >= s.cuotas_total) return null;
+  if (s.impago_desde || motivo === "payment_failed") return { pausar: true };
+  if (s.plan === "membresia" && s.perfiles.plan === "membresia" && s.perfiles.estado === "activo") return fin ? { accesoHasta: fin } : { pausar: true };
+  return null;
+}
+
+// customer.subscription.deleted: ver accesoAlBorrar
 async function suscripcionBorrada(sub: Stripe.Subscription): Promise<Resultado> {
   const s = await suscripcionDe(sub.id);
   if (!s) return "ignorado";
   const admin = clienteAdmin();
   await admin.from("suscripciones").update({ estado: "canceled" }).eq("id", s.id);
-  const plazosPagados = s.periodo === "plazos" && s.cuotas_total !== null && s.cuotas_pagadas >= s.cuotas_total;
-  if (plazosPagados) return "aplicado";
-  // Cancelada al final del periodo: el cron la pausa al llegar acceso_hasta. Por impago: se pausa ya.
-  if (s.impago_desde || sub.cancellation_details?.reason === "payment_failed") {
+  const accion = accesoAlBorrar(s, sub.cancellation_details?.reason, finPeriodo(sub));
+  if (accion && "pausar" in accion) {
     await admin.from("perfiles").update({ estado: "pausado" }).eq("id", s.alumno_id).neq("estado", "baja");
+  } else if (accion) {
+    // Como «cancelar al final» del portal: el cron la pausa al llegar acceso_hasta, y el email 17 le dice hasta cuándo
+    await admin.from("perfiles").update({ estado: "cancela_al_final", acceso_hasta: accion.accesoHasta }).eq("id", s.alumno_id).eq("estado", "activo");
+    await encolarEmail(17, s.perfiles.email, `17:${sub.id}:${accion.accesoHasta}`, { nombre: s.perfiles.nombre, accesoHasta: accion.accesoHasta });
   }
   return "aplicado";
 }
