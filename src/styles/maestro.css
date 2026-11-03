@@ -1,6 +1,6 @@
 /* Maestro (Fase 6 · A3a), copiado de maquetas/maestro.html (pantalla 9, §7.9 y §5.8): respuestas guardadas primero
    (no gastan usos) y, si no hay, IA. Sin cursivas. Todo con .z-maestro delante. */
-.z-maestro .chat { max-width: 820px; margin: 0 auto; display: grid; gap: 14px; }
+.z-maestro .chat { max-width: 920px; margin: 0 auto; display: grid; gap: 14px; }
 .z-maestro .tit { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin: 0 0 8px; }
 .z-maestro .tit h1 { font-size: clamp(26px, 3.4vw, 38px); letter-spacing: -.025em; line-height: 1.1; }
 .z-maestro .tit .mono { display: block; margin-bottom: 8px; }
@@ -39,7 +39,7 @@
 .z-maestro .limite .enlace { font-size: 14px; font-weight: 700; }
 
 /* De la versión anterior, se mantiene: códigos de módulo como enlace, puntos de «escribiendo» y énfasis en color */
-.z-maestro .ref-modulo { display: inline-block; padding: 0 6px; border-radius: 6px; font: 700 .86em var(--mono); color: var(--sky); background: rgba(0, 112, 248, .1); border: 1px solid rgba(0, 112, 248, .2); }
+.z-maestro .ref-modulo { display: inline; padding: 0 5px; border-radius: 6px; font-weight: 700; color: var(--sky); background: rgba(0, 112, 248, .1); border: 1px solid rgba(0, 112, 248, .2); }   /* el título del módulo (3 nov) */
 .z-maestro .ref-modulo:hover { background: rgba(0, 112, 248, .2); }
 .z-maestro .escribiendo { display: inline-flex; gap: 5px; padding: 4px 0; }
 .z-maestro .escribiendo i { width: 8px; height: 8px; border-radius: 50%; background: var(--sky); animation: punto 1.2s infinite ease-in-out; }
@@ -49,3 +49,16 @@
 .z-maestro .enfasis { font-style: normal; color: var(--sky); }
 @media (max-width: 560px) { .z-maestro .tit h1 { font-size: 26px; font-weight: 600; } .z-maestro .contador .barra { width: 100%; } }
 @media (prefers-reduced-motion: reduce) { .z-maestro .escribiendo i { animation: none; } }
+
+/* Portada en estilo D (Cristian, 3 nov): lienzo azul noche con aurora (premium.css), saludo y sugerencias a la izquierda
+   y los usos de IA de hoy a la derecha */
+.z-maestro .portada-m { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 28px; align-items: end; padding: 34px 34px 30px; margin-bottom: 6px; }
+.z-maestro .portada-m .pm-texto { display: grid; gap: 14px; }
+.z-maestro .portada-m .pd-titular { font-size: clamp(34px, 4vw, 52px); }
+.z-maestro .portada-m .sugeridas button { background: rgba(255, 255, 255, .08); border-color: rgba(140, 198, 255, .3); color: #e6f0ff; }
+.z-maestro .portada-m .sugeridas button:hover:not(:disabled) { background: rgba(77, 163, 255, .22); border-color: rgba(140, 198, 255, .6); }
+.z-maestro .pm-usos { display: grid; gap: 8px; padding: 18px; border-radius: 20px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(140, 198, 255, .22); }
+.z-maestro .pm-usos b { font-size: 40px; line-height: 1; letter-spacing: -.04em; }
+.z-maestro .pm-usos b small { font-size: 16px; color: #8cc6ff; font-weight: 600; }
+.z-maestro .pm-usos > small { color: #b9cbe6; font-size: 12.5px; }
+@media (max-width: 760px) { .z-maestro .portada-m { grid-template-columns: minmax(0, 1fr); padding: 24px 20px; border-radius: 24px; } }

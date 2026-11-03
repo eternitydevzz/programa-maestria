@@ -133,21 +133,24 @@ export function Maestro({ nombre, club, modulos, clases, usos: inicial, pregunta
   return (
     <Refs.Provider value={mapaRefs}>
     <div className="chat">
-      <div className="tit"><div><span className="mono">Herramientas IA</span><h1>Maestro</h1></div></div>
-      <div className="contador glass">
-        <span>Te quedan <b>{usos.quedan} de {usos.limite}</b> usos de IA hoy</span>
-        <BarraProgreso valor={usos.limite ? (usos.quedan / usos.limite) * 100 : 0} etiqueta="Usos de IA que te quedan hoy" />
-      </div>
-
-      <div className="msg">
-        <Avatar />
-        <div className="burbuja glass">
-          <div>Hola, {nombre}. Conozco los {modulos} módulos, las {clases} clases de tu plan y los Sistemas. Pregúntame lo que necesites de las clases.</div>
+      {/* Portada en estilo D (Cristian, 3 nov): saludo, preguntas sugeridas y los usos de IA de hoy */}
+      <section className="pd-lienzo portada-m pd-entra">
+        <div className="pd-aurora" aria-hidden="true"><i /><i /><i /></div><div className="pd-rejilla" aria-hidden="true" />
+        <div className="pm-texto">
+          <span className="pd-etiqueta">Herramientas IA · Tu tutor</span>
+          <h1 className="pd-titular">Pregúntale a <em>Maestro</em></h1>
+          <p className="pd-sub">Hola, {nombre}. Conozco los {modulos} módulos, las {clases} clases de tu plan y los Sistemas. Pregúntame lo que necesites de las clases.</p>
           <div className="sugeridas">
             {SUGERENCIAS.map((s) => <button key={s} type="button" disabled={pensando} onClick={() => preguntar(s)}>{s}</button>)}
           </div>
         </div>
-      </div>
+        <div className="pm-usos" role="group" aria-label="Usos de IA de hoy">
+          <span className="pd-etiqueta">Usos de IA hoy</span>
+          <b>{usos.quedan}<small> / {usos.limite}</small></b>
+          <BarraProgreso valor={usos.limite ? (usos.quedan / usos.limite) * 100 : 0} etiqueta="Usos de IA que te quedan hoy" />
+          <small>Las respuestas rápidas no gastan usos.</small>
+        </div>
+      </section>
 
       {turnos.map((t, i) => {
         if (t.role === "user") return <div key={i} className="msg yo"><span className="yo-av" aria-hidden="true">{nombre.slice(0, 1).toUpperCase()}</span><div className="burbuja">{t.content}</div></div>;
