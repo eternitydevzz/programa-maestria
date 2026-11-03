@@ -36,6 +36,7 @@ type Props = {
   vistaPrevia?: boolean;   // panel: se ve igual, pero marcar, los pasos y las notas no se guardan
   entregable?: ReactNode;  // formulario del entregable (Fase 4, de servidor: llega de la página; null en el Club y el equipo)
   equipo?: boolean;        // editor y admin: todas las pestañas, aunque estén vacías, para rellenarlas (Cristian, 2 nov)
+  preguntasMaestro?: string[];   // 2-3 preguntas de esta clase con respuesta guardada: abren Maestro (Cristian, 3 nov)
 };
 
 const tamano = (b: number) => (b < 1024 * 1024 ? `${Math.max(1, Math.round(b / 1024))} KB` : `${(b / 1024 / 1024).toFixed(1).replace(".", ",")} MB`);
@@ -293,6 +294,12 @@ export function VistaClase(p: Props) {
           </div>
         </div>
         {aviso && <p className="login-error" role="alert">{aviso}</p>}
+        {!!p.preguntasMaestro?.length && (
+          <div className="preguntas-maestro glass">
+            <span className="mono"><Icon nombre="maestro" /> Pregúntale a Maestro</span>
+            <div>{p.preguntasMaestro.map((q) => <Link key={q} href={`/maestro?p=${encodeURIComponent(q)}`}>{q}</Link>)}</div>
+          </div>
+        )}
 
         <div className="pestanas glass" role="tablist" aria-label="Contenido de la clase">
           {pestanas.map((t) => (

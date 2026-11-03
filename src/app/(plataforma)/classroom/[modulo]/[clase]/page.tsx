@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 import { CANDADOS, SoloCompleto } from "@/components/planes/SoloCompleto";
-import { accesoSeccion } from "@/lib/datos/secciones";
+import { accesoSeccion, esEquipo, leerSecciones } from "@/lib/datos/secciones";
+import { accesoA } from "@/lib/secciones/secciones";
+import { clienteAdmin } from "@/lib/supabase/admin";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { CabeceraClase, ClaseCerrada } from "@/components/clase/PartesClase";
 import { AdminClase, type EntregableClase } from "@/components/clase/AdminClase";
 import { VistaClase } from "@/components/clase/VistaClase";
 import { Entregable } from "@/components/entregables/Entregable";
-import { exigirSesion } from "@/lib/dal";
+import { exigirSesion, type Perfil } from "@/lib/dal";
 import { idDeClase, leerClaseCompleta, leerModulo, vistaDe } from "@/lib/datos/programa";
 
 import { leerArbol } from "@/lib/datos/contenido";
@@ -33,6 +35,15 @@ async function leerEntregables(claseId: string): Promise<EntregableClase[]> {
   const { data: perfiles } = ids.length ? await supabase.from("perfiles").select("id, nombre").in("id", ids) : { data: [] };
   const nombre = new Map((perfiles ?? []).map((p) => [p.id as string, p.nombre as string]));
   return filas.map((e) => ({ id: e.id as string, alumno: nombre.get(e.alumno_id as string) ?? "Alumno", estado: e.estado as string, fecha: e.creado_en as string }));
+}
+
+// Las preguntas de esta clase con respuesta guardada (Maestro sin IA; Cristian, 3 nov), si el alumno ve Maestro. La
+// tabla solo la lee el equipo (RLS): aquí solo salen los textos de las preguntas publicadas, con la clave del servidor.
+async function preguntasMaestro(yo: Perfil, claseId: string): Promise<string[]> {
+  if (accesoA((await leerSecciones()).maestro, yo.plan, esEquipo(yo)) !== "ve") return [];
+  const { data } = await clienteAdmin().from("respuestas_guardadas").select("pregunta").eq("clase_id", claseId).eq("estado", "publicada")
+    .order("usos", { ascending: false }).limit(3);
+  return (data ?? []).map((r) => r.pregunta as string);
 }
 
 export const metadata: Metadata = { title: "Clase" };
@@ -64,13 +75,13 @@ async function Contenido({ params }: { params: Params }) {
     );
   }
   const equipo = yo.rol === "editor" || yo.rol === "admin";
-  const [todo, eq] = await Promise.all([contenido, equipo ? datosEquipo(m.id, actual.id, yo.rol === "admin") : null]);
+  const [todo, eq, preguntas] = await Promise.all([contenido, equipo ? datosEquipo(m.id, actual.id, yo.rol === "admin") : null, preguntasMaestro(yo, actual.id)]);
   if (!todo) notFound();
   return (
     <>
       {cabecera({ duracion: todo.duracion, activo: todo.activo })}
       {eq && <AdminClase arbol={eq.arbol} claseId={actual.id} moduloSlug={m.slug} moduloId={m.id} entregables={eq.entregables} />}
-      <VistaClase modulo={m} clases={datos.clases} actual={actual} club={v.plan === "membresia"} {...todo} equipo={equipo && !v.sim}
+      <VistaClase modulo={m} clases={datos.clases} actual={actual} club={v.plan === "membresia"} {...todo} equipo={equipo && !v.sim} preguntasMaestro={preguntas}
         entregable={<Suspense fallback={null}><Entregable claseId={actual.id} /></Suspense>} />
     </>
   );

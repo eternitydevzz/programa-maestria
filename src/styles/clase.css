@@ -271,3 +271,11 @@
 .z-clase .editar-pestana { display: flex; justify-content: flex-end; align-items: center; gap: 12px; flex-wrap: wrap; }
 .z-clase .editar-pestana.vacia { justify-content: space-between; padding: 14px 16px; border-radius: 14px; border: 1px dashed rgba(0, 112, 248, .4); background: rgba(0, 112, 248, .05); }
 .z-clase .editar-pestana p { color: var(--muted); font-size: 14.5px !important; margin: 0; }
+
+/* Preguntas de la clase con respuesta guardada: abren Maestro con la pregunta escrita (Cristian, 3 nov) */
+.z-clase .preguntas-maestro { display: grid; gap: 10px; padding: 14px 16px; border-radius: 18px; margin-top: 12px; }
+.z-clase .preguntas-maestro .mono { display: inline-flex; align-items: center; gap: 8px; color: var(--glow); }
+.z-clase .preguntas-maestro .mono svg { width: 15px; height: 15px; }
+.z-clase .preguntas-maestro > div { display: flex; flex-wrap: wrap; gap: 8px; }
+.z-clase .preguntas-maestro a { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--glass-2); font-size: 13.5px; color: var(--ink); }
+.z-clase .preguntas-maestro a:hover { border-color: rgba(77, 163, 255, .55); color: var(--sky); }

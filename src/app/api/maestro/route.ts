@@ -21,7 +21,7 @@ import { clienteServidor } from "@/lib/supabase/servidor";
 
 export const maxDuration = 60;
 
-const MODELO_POR_DEFECTO: Modelo = "claude-opus-5-5";
+const MODELO_POR_DEFECTO: Modelo = "claude-sonnet-5-5";   // Sonnet 5.5 (Cristian, 3 nov)
 
 const INSTRUCCIONES = `Eres Maestro, el tutor de Código Maestria: un programa en español para aprender a instalar sistemas de IA y venderlos a negocios.
 Ayudas al alumno a ubicarse: qué módulo o clase ver, qué activo se lleva de cada clase, qué entregar, qué sistema usar y cuándo son los directos.
