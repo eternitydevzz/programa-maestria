@@ -27,7 +27,9 @@ async function Tarjeta() {
         ? `Tu programa terminó el ${fin}. Puedes renovarlo o pasar al Club.`
         : "Tu acceso está en pausa. Escríbenos y lo revisamos.";
   return (
-    <div className="caja glass aparece">
+    <div className="caja pd-lienzo aparece">
+      {/* Estilo D (Cristian, 3 nov): la misma tarjeta azul noche que el acceso */}
+      <div className="pd-aurora" aria-hidden="true"><i /><i /><i /></div><div className="pd-rejilla" aria-hidden="true" />
       <span className="pausa" aria-hidden="true">⏸</span>
       <h1>Tu acceso está pausado</h1>
       <p>{motivo}</p>

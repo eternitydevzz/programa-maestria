@@ -19,7 +19,9 @@ export function CajaAcceso({ titulo, texto, children }: { titulo: string; texto?
             Código Maestr<b>IA</b>
           </span>
         </div>
-        <section className="login-caja glass aparece">
+        {/* Estilo D (Cristian, 3 nov): la tarjeta azul noche con aurora de la marca (premium.css) */}
+        <section className="login-caja pd-lienzo aparece">
+          <div className="pd-aurora" aria-hidden="true"><i /><i /><i /></div><div className="pd-rejilla" aria-hidden="true" />
           <h1>{titulo}</h1>
           {texto && <p>{texto}</p>}
           {children}

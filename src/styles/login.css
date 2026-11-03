@@ -45,3 +45,18 @@
 .login-marca b { color: var(--sky); }
 .login-marca small { display: block; font: 600 9.5px var(--mono); letter-spacing: .14em; color: var(--muted); margin-top: 2px; }
 .login-legal { margin-top: 14px; text-align: center; font-size: 13px; }
+
+/* Acceso en estilo D (Cristian, 3 nov): tarjeta pd-lienzo (azul noche con aurora) con texto claro y campos de cristal
+   oscuro; igual en claro y en oscuro, como la tarjeta del programa completo de Planes */
+.login-caja.pd-lienzo { color: #fff; }
+.login-caja.pd-lienzo > p, .login-caja.pd-lienzo .login-nota, .login-caja.pd-lienzo .login-ok p, .login-caja.pd-lienzo .login-enlaces span,
+.login-caja.pd-lienzo .login-form label > span small { color: #b9cbe6; }
+.login-caja.pd-lienzo .login-form label { color: #e6f0ff; }
+.login-caja.pd-lienzo .login-form input { color: #fff; background: rgba(255, 255, 255, .07); border-color: rgba(140, 198, 255, .3); }
+.login-caja.pd-lienzo .login-form input::placeholder { color: #8ea6c8; }
+.login-caja.pd-lienzo .login-form input:focus { border-color: #4da3ff; box-shadow: 0 0 0 4px rgba(77, 163, 255, .2); }
+.login-caja.pd-lienzo .login-clave button { color: #b9cbe6; border-color: rgba(140, 198, 255, .3); }
+.login-caja.pd-lienzo .login-enlaces a, .login-caja.pd-lienzo .login-enlaces .enlace, .login-caja.pd-lienzo .login-ok a, .login-caja.pd-lienzo a { color: #8cc6ff; }
+.login-caja.pd-lienzo .login-error { color: #ff9aa8; }
+.login-caja.pd-lienzo .login-ok-icono { color: #4be38a; }
+.login-caja.pd-lienzo .btn-sec { color: #fff; background: rgba(255, 255, 255, .08); border-color: rgba(140, 198, 255, .3); }
