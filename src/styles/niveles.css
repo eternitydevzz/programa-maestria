@@ -174,3 +174,51 @@
 .z-panel .aj-ia .aj-par { display: flex; gap: 6px; width: min(440px, 62%); }
 .z-panel .aj-ia .aj-par input { flex: 1 1 0; width: auto; min-width: 0; }
 @media (max-width: 560px) { .z-panel .aj-ia .fila-aj input.ancho, .z-panel .aj-ia .fila-aj textarea.ancho, .z-panel .aj-ia .aj-par { width: 100%; } .z-panel .aj-ia .aj-dias { justify-content: flex-start; } }
+
+/* Perfil D (boceto perfil-d.html, elegido por Cristian el 2 nov): pasaporte fijo a la izquierda (pd-lienzo de
+   premium.css) y a la derecha pestañas, sellos e historia */
+.z-perfil .perfil-d { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 18px; align-items: start; }
+.z-perfil .pasaporte { position: sticky; top: 92px; padding: 26px 24px 22px; display: grid; gap: 18px; }
+.z-perfil .pp-quien { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 16px; align-items: center; }
+.z-perfil .pp-foto { position: relative; width: 104px; height: 104px; border-radius: 22px; display: grid; place-items: center; font: 800 36px var(--sans); color: #fff;
+  background: linear-gradient(145deg, #4da3ff, #0058c4); box-shadow: 0 14px 30px -12px rgba(0, 112, 248, .7), inset 0 1px 0 rgba(255, 255, 255, .4); }
+.z-perfil .pp-foto img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+.z-perfil .pp-sello { position: absolute; right: -10px; bottom: -10px; }
+.z-perfil .pp-quien small { display: block; font: 600 10px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: #8cc6ff; }
+.z-perfil .pp-quien h2 { font-size: 24px; letter-spacing: -.03em; line-height: 1.1; margin: 4px 0; color: #fff; overflow-wrap: anywhere; }
+.z-perfil .pp-quien p { color: #b9cbe6; font-size: 14px; }
+.z-perfil .pp-quien p b { color: #fff; }
+.z-perfil .pp-nivel > div { display: flex; justify-content: space-between; font: 600 11px var(--mono); color: #b9cbe6; margin-bottom: 8px; }
+.z-perfil .pp-nivel { position: relative; }
+.z-perfil .pp-nivel::after { content: ""; display: block; height: 4px; border-radius: 4px; background: rgba(255, 255, 255, .14); }
+.z-perfil .pp-nivel i { position: absolute; left: 0; bottom: 0; height: 4px; border-radius: 4px; background: linear-gradient(90deg, #0070f8, #8cc6ff); z-index: 1; }
+.z-perfil .pp-cifras { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid rgba(140, 198, 255, .2); border-bottom: 1px solid rgba(140, 198, 255, .2); }
+.z-perfil .pp-cifras div { display: grid; gap: 4px; text-align: center; padding: 14px 0; }
+.z-perfil .pp-cifras div + div { border-left: 1px solid rgba(140, 198, 255, .2); }
+.z-perfil .pp-cifras b { font: 700 22px var(--mono); color: #fff; }
+.z-perfil .pp-cifras small { font: 600 10px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: #8cc6ff; }
+.z-perfil .pp-plan { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.z-perfil .pp-plan b { display: block; color: #fff; font-size: 15px; }
+.z-perfil .pp-plan small { color: #b9cbe6; font-size: 13px; }
+.z-perfil .pp-estado { flex: none; display: inline-flex; align-items: center; gap: 6px; font: 600 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: #8cc6ff; }
+.z-perfil .pp-estado::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 8px currentColor; }
+.z-perfil .pp-estado.verde { color: #4be38a; } .z-perfil .pp-estado.rojo { color: #ff6b81; } .z-perfil .pp-estado.naranja { color: #ffb36b; }
+.z-perfil .pp-subir { width: 100%; justify-content: center; }
+.z-perfil .pp-mrz { font: 500 11px var(--mono); letter-spacing: .14em; color: rgba(140, 198, 255, .45); white-space: nowrap; overflow: hidden; text-overflow: clip; }
+.z-perfil .perfil-der { display: grid; gap: 16px; min-width: 0; }
+.z-perfil .pestanas-p { display: flex; gap: 4px; padding: 6px; border-radius: 999px; overflow-x: auto; scrollbar-width: none; }
+.z-perfil .pestanas-p button { flex: none; padding: 10px 18px; border-radius: 999px; border: 0; background: none; font: 600 14.5px var(--sans); color: var(--muted); cursor: pointer; }
+.z-perfil .pestanas-p button[aria-selected="true"] { background: var(--blue); color: #fff; box-shadow: 0 8px 18px -8px rgba(0, 112, 248, .8); }
+.z-perfil .historia-p { padding: 24px; display: grid; gap: 18px; }
+.z-perfil .historia-p ol { list-style: none; padding: 0; margin: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 12px; }
+.z-perfil .historia-p li { display: grid; gap: 4px; position: relative; padding-top: 26px; }
+.z-perfil .historia-p li i { position: absolute; top: 0; left: 0; width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--line); background: var(--glass-2); }
+.z-perfil .historia-p li.hecho i { border-color: var(--blue); background: var(--blue); box-shadow: 0 0 0 4px rgba(0, 112, 248, .18); }
+.z-perfil .historia-p li::before { content: ""; position: absolute; top: 7px; left: 20px; right: -8px; height: 2px; background: var(--line); }
+.z-perfil .historia-p li:last-child::before { display: none; }
+.z-perfil .historia-p li.hecho::before { background: var(--blue); }
+.z-perfil .historia-p small { font: 600 10.5px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.z-perfil .historia-p b { font-size: 15px; }
+.z-perfil .historia-p span { color: var(--muted); font-size: 13px; }
+@media (max-width: 1100px) { .z-perfil .perfil-d { grid-template-columns: minmax(0, 1fr); } .z-perfil .pasaporte { position: static; } }
+@media (max-width: 640px) { .z-perfil .historia-p ol { grid-auto-flow: row; } .z-perfil .historia-p li::before { display: none; } .z-perfil .pp-quien { grid-template-columns: 84px minmax(0, 1fr); } .z-perfil .pp-foto { width: 84px; height: 84px; font-size: 30px; } }
