@@ -54,7 +54,7 @@ function Tarjeta({ m, club, hoy, indice, edicion }: { m: ModuloTarjeta; club: bo
       <div className={`img${candadoPlan ? " con-candado" : ""}`}>
         {m.portada ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={m.portada} alt="" loading={indice < 6 ? "eager" : "lazy"} width={640} height={360} />
+          <img src={m.portada} {...versiones(m.portada)} alt="" loading={indice < 6 ? "eager" : "lazy"} width={640} height={360} />
         ) : (
           <div className="portada-texto">{m.titulo}</div>
         )}
@@ -111,7 +111,7 @@ function Fila({ m, hoy, primera, edicion }: { m: ModuloTarjeta; hoy: string; pri
       <div className="min">
         {m.portada ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={m.portada} alt="" loading="lazy" width={224} height={126} />
+          <img src={pequena(m.portada)} alt="" loading="lazy" width={224} height={126} />
         ) : (
           <div className="portada-texto" />
         )}
@@ -137,6 +137,15 @@ function Fila({ m, hoy, primera, edicion }: { m: ModuloTarjeta; hoy: string; pri
 }
 
 const FILAS_AL_ENTRAR = 5;
+
+// Portadas de public/portadas: también a 640 px en public/portadas/640 (auditoría 3 nov: las 6 primeras pesaban 1,2 MB).
+// La tarjeta mide unos 380 px: con pantalla normal baja la de 640 y con retina, la de 1280. Las subidas desde el panel
+// (Supabase) se quedan como están.
+const LOCAL = /^\/portadas\/([\w-]+\.webp)$/;
+const pequena = (url: string) => url.replace(LOCAL, "/portadas/640/$1");
+const versiones = (url: string) => LOCAL.test(url)
+  ? { srcSet: `${pequena(url)} 640w, ${url} 1280w`, sizes: "(max-width: 560px) 82vw, (max-width: 900px) 50vw, 380px" }
+  : {};
 
 export function Modulos({ modulos, club, hoy, edicion, nivel = null, reglas = {} }: Props) {
   const [todas, setTodas] = useState(false);
