@@ -1,6 +1,7 @@
 // Fase C · logo de los emails (1 nov): Resend avisa (Insights) de que una imagen fuera del dominio que envía puede
 // parecer sospechosa a Gmail. Decisión de Cristian (1 nov): el logo va incrustado en el email (CID) en los que manda la
-// app; las 2 plantillas de Supabase (1 y 2) solo admiten HTML y siguen con el logo del bucket público «marca».
+// app; las plantillas de Supabase solo admiten HTML y enlazan el logo desde academy, ya abierta al público
+// (lanzamiento, 2 nov: antes iban al bucket público «marca»).
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
@@ -19,9 +20,9 @@ describe("logo de los emails", () => {
   it("el logo incrustado es el PNG de public/marca/logo.png", () => {
     expect(LOGO_PNG_BASE64).toBe(readFileSync(join(process.cwd(), "public/marca/logo.png")).toString("base64"));
   });
-  it("las plantillas de Supabase siguen con el logo del bucket público", () => {
-    for (const f of ["invitacion.html", "recuperar.html"]) {
-      expect(readFileSync(join(process.cwd(), "supabase/templates", f), "utf8")).toContain("/storage/v1/object/public/marca/logo.png");
+  it("las plantillas de Supabase llevan el logo desde academy", () => {
+    for (const f of ["invitacion.html", "recuperar.html", "cambiar-email.html"]) {
+      expect(readFileSync(join(process.cwd(), "supabase/templates", f), "utf8")).toContain('src="https://academy.codigomaestria.com/marca/logo.png"');
     }
   });
 });
