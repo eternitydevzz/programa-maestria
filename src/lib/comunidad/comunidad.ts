@@ -47,7 +47,12 @@ export type PublicacionVista = Publicacion & {
   real?: { comentarios: ComentarioVista[]; ultimoComentario: string | null; meGustaYo: boolean; puedoBorrar: boolean; puedoFijar: boolean };
 };
 
-const autorDe = (nombre: string, comoEquipo: boolean): Autor => ({ nombre, iniciales: comoEquipo ? "CM" : iniciales(nombre), nivel: 0, color: "", ...(comoEquipo ? { rol: "Equipo" } : {}) });
+// Nombre corto «Nombre I.», como el Ranking (nombre_corto() de la base; Cristian, 3 nov). El del equipo, tal cual
+export const nombreCorto = (nombre: string): string => {
+  const [n, ap] = nombre.trim().split(/\s+/);
+  return ap ? `${n} ${ap[0]!.toUpperCase()}.` : (n ?? "");
+};
+const autorDe = (nombre: string, comoEquipo: boolean): Autor => ({ nombre: comoEquipo ? nombre : nombreCorto(nombre), iniciales: comoEquipo ? "CM" : iniciales(nombre), nivel: 0, color: "", ...(comoEquipo ? { rol: "Equipo" } : {}) });
 
 // Filas de la base de datos → lo que pinta el muro. Las fijadas primero (y entre ellas, los Anuncios: la bienvenida va la
 // primera); después, de la más nueva a la más vieja.

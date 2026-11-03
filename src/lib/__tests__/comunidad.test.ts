@@ -1,6 +1,6 @@
 // Comunidad real (Jose, 3 nov): validación al publicar y comentar, «hace cuánto», y filas de la base de datos → muro.
 import { describe, expect, it } from "vitest";
-import { aVista, esquemaComentar, esquemaPublicar, haceCuanto, iniciales, mensajeError, type FilaComentario, type FilaPublicacion } from "../comunidad/comunidad";
+import { aVista, esquemaComentar, esquemaPublicar, haceCuanto, iniciales, mensajeError, nombreCorto, type FilaComentario, type FilaPublicacion } from "../comunidad/comunidad";
 
 const AHORA = new Date("2026-11-03T12:00:00Z");
 const hace = (min: number) => new Date(AHORA.getTime() - min * 60_000).toISOString();
@@ -93,5 +93,13 @@ describe("mensajes de error", () => {
     expect(mensajeError("demasiadas")).toContain("Espera un rato");
     expect(mensajeError("solo_equipo")).toContain("equipo");
     expect(mensajeError(undefined)).toContain("No se ha podido guardar");
+  });
+});
+
+describe("nombre corto en la comunidad (Cristian, 3 nov)", () => {
+  it("«Nombre I.» como el Ranking; un solo nombre, tal cual", () => {
+    expect(nombreCorto("Ana García López")).toBe("Ana G.");
+    expect(nombreCorto("  luis  pérez ")).toBe("luis P.");
+    expect(nombreCorto("Cristian")).toBe("Cristian");
   });
 });
