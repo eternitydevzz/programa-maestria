@@ -6,7 +6,7 @@ import { useMemo, useState, useSyncExternalStore, type CSSProperties } from "rea
 import { Icon } from "@/components/Icon";
 import { Modal } from "@/components/ui/Modal";
 import type { DirectoAlumno } from "@/lib/datos/directos";
-import { enlaceGoogle, enZona, serie, ventana, type ConfigDirectos } from "@/lib/directos/horario";
+import { enlaceGoogle, enZona, serie, tituloDelDia, ventana, type ConfigDirectos } from "@/lib/directos/horario";
 export { ProximoMini } from "./ProximoMini";
 
 const DIAS_SEMANA = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"];
@@ -181,7 +181,7 @@ export function Calendario({ directos, config }: { directos: DirectoAlumno[]; co
           <span className="mono">Semana tipo</span>
           {config.dias.map((dia) => (
             <div className="dia-t" key={dia} title={`Todos los ${DIAS_LARGOS[dia]} · ${config.hora} en Nueva York`}>
-              <b>{LETRA[dia]}</b>{config.titulo ?? "Directo"}<span>{horaLocal}</span>
+              <b>{LETRA[dia]}</b>{tituloDelDia(directos, dia, ahora.getTime())}<span>{horaLocal}</span>
             </div>
           ))}
           <p className="zona">Hora de tu zona: {zona}</p>

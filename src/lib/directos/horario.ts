@@ -39,6 +39,15 @@ export function enZona(iso: string, zona: string): { dia: string; hora: string; 
   return { dia, hora, clave };
 }
 
+// «Semana tipo» del Calendario (Cristian, 3 nov): el título del próximo directo de ese día de la semana (en Nueva York),
+// no el título general del ajuste; si no hay ninguno programado, «Directo»
+const DIA_NY = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+export function tituloDelDia(directos: { titulo: string; inicio: string; duracion_min: number }[], dia: number, ahora: number): string {
+  const d = directos.find((x) => DIA_NY.indexOf(new Date(x.inicio).toLocaleDateString("en-US", { weekday: "short", timeZone: "America/New_York" })) === dia
+    && ventana(x.inicio, x.duracion_min, ahora) !== "terminado");
+  return d?.titulo ?? "Directo";
+}
+
 export const zonaValida = (zona: string): boolean => {
   try {
     new Intl.DateTimeFormat("es", { timeZone: zona });
