@@ -147,3 +147,33 @@ button.m-item { border: 0; background: none; width: 100%; font: inherit; font-si
 .m-engranaje svg { width: 15px; height: 15px; }
 .m-engranaje:hover { color: var(--sky); border-color: var(--line); background: var(--glass-2); }
 .plegado .m-estado, .plegado .m-engranaje { display: none; }
+
+/* Cabecera (Cristian, 3 nov): buscador a la izquierda del todo; a la derecha campanita, tema y el avatar con su menú
+   («Mi perfil», «Ver como alumno» y «Cerrar sesión»). En claro, cristal blanco limpio en vez del degradado */
+.cab { gap: 12px; padding: 8px 8px 8px 10px; }
+.cab .buscador-global .bg-pildora { max-width: 460px; }
+:root:not([data-tema="oscuro"]) .cab.glass { background: rgba(255, 255, 255, .72); border: 1px solid rgba(255, 255, 255, .9);
+  backdrop-filter: blur(22px) saturate(160%); -webkit-backdrop-filter: blur(22px) saturate(160%);
+  box-shadow: inset 0 1px 0 #fff, 0 10px 30px -18px rgba(10, 40, 110, .35); }
+:root:not([data-tema="oscuro"]) .cab .bg-pildora { background: rgba(240, 246, 255, .9); border-color: rgba(0, 70, 160, .12); }
+:root:not([data-tema="oscuro"]) .cab .redondo { background: transparent; border-color: transparent; color: #36507a; }
+:root:not([data-tema="oscuro"]) .cab .redondo:hover { background: rgba(0, 112, 248, .1); }
+.micuenta { position: relative; }
+.micuenta-boton { position: relative; display: grid; padding: 2px; border-radius: 999px; border: 2px solid transparent; background: none; cursor: pointer; }
+.micuenta-boton:hover, .micuenta-boton[aria-expanded="true"] { border-color: rgba(0, 112, 248, .35); }
+.micuenta-sim { position: absolute; right: 0; bottom: 0; width: 11px; height: 11px; border-radius: 50%; background: #ff9a3c; border: 2px solid #fff; }
+.micuenta-menu { position: absolute; right: 0; top: calc(100% + 10px); z-index: 60; width: 248px; padding: 8px; border-radius: 18px; display: grid; gap: 2px;
+  background: var(--glass-2); border: 1px solid var(--line); box-shadow: 0 24px 50px -20px rgba(10, 40, 110, .45); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); }
+.micuenta-menu[hidden] { display: none; }
+[data-tema="oscuro"] .micuenta-menu { background: rgba(8, 20, 52, .96); }
+.micuenta-quien { display: grid; gap: 2px; padding: 8px 10px 10px; margin-bottom: 4px; border-bottom: 1px solid var(--line); }
+.micuenta-quien b { font-size: 14px; }
+.micuenta-quien small { font-size: 12px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.micuenta-menu a, .micuenta-menu form > button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 10px; border-radius: 10px; border: 0; background: none;
+  font: 500 14px var(--sans); color: var(--ink); text-align: left; cursor: pointer; text-decoration: none; }
+.micuenta-menu a:hover, .micuenta-menu form > button:hover { background: rgba(0, 112, 248, .1); }
+.micuenta-menu svg { width: 16px; height: 16px; color: var(--muted); }
+.micuenta-vercomo { padding: 4px 6px; }
+.micuenta-vercomo .ver-como, .micuenta-vercomo .ver-como > button { width: 100%; justify-content: center; }
+.micuenta-vercomo .ver-como .vc-corto { display: none; }
+.micuenta-vercomo .ver-como .vc-largo { display: inline; }

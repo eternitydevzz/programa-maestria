@@ -9,7 +9,6 @@ import { Campanita } from "@/components/notificaciones/Campanita";
 import { ProveedorSubirPlan, useSubirPlan } from "@/components/planes/PopupSubirPlan";
 import { ProveedorReproductor } from "@/components/video/ReproductorGlobal";
 import { EngranajeSeccion, etiquetaSeccion } from "@/components/EngranajeSeccion";
-import { salir } from "@/lib/acciones/acceso";
 import type { Plan } from "@/lib/dal";
 import { accesoA, porDefecto, type Acceso, type AjustesSecciones, type Seccion } from "@/lib/secciones/secciones";
 
@@ -185,14 +184,6 @@ function NavegacionActiva({ onNavegar, club, rol }: { onNavegar: () => void; clu
   return <Navegacion onNavegar={onNavegar} activa={actual?.href} club={club} rol={rol} enPanel={ruta.startsWith("/admin")} ruta={ruta} />;
 }
 
-// Páginas que no están en el menú lateral
-const OTRAS: [string, string][] = [["/perfil", "Perfil"], ["/admin", "Panel"], ["/biblioteca", "Biblioteca"], ["/recursos", "Biblioteca"], ["/notificaciones", "Avisos"]];
-
-function TituloPagina() {
-  const { ruta, actual } = useActual();
-  return <>{actual?.label ?? OTRAS.find(([r]) => ruta.startsWith(r))?.[1] ?? "Código Maestria"}</>;
-}
-
 function BotonMaestro() {
   const { ruta } = useActual();
   const club = useSyncExternalStore(suscribirPlan, () => clubActual, () => false);
@@ -334,15 +325,11 @@ function Marco({ children, avance, usuario }: { children: ReactNode; avance: Rea
           <button type="button" className="redondo menu-boton" aria-label="Abrir menú" onClick={() => setAbierto(true)}>
             <Icon nombre="menu" />
           </button>
-          <h1>
-            <Suspense fallback="Código Maestria">
-              <TituloPagina />
-            </Suspense>
-          </h1>
+          {/* Buscador a la izquierda del todo; a la derecha campanita, tema y el avatar con su menú (Cristian, 3 nov) */}
+          <Suspense fallback={null}>
+            <Buscador />
+          </Suspense>
           <div className="der">
-            <Suspense fallback={null}>
-              <Buscador />
-            </Suspense>
             <Suspense fallback={null}>
               <Campanita />
             </Suspense>
@@ -355,11 +342,6 @@ function Marco({ children, avance, usuario }: { children: ReactNode; avance: Rea
               <Icon nombre={tema === "oscuro" ? "sol" : "luna"} />
             </button>
             {usuario}
-            <form action={salir}>
-              <button type="submit" className="btn-sec salir">
-                Cerrar sesión
-              </button>
-            </form>
           </div>
         </header>
         <main className="pagina">{children}</main>

@@ -7,6 +7,7 @@ import { AvanceTarjeta } from "@/components/Progreso";
 import { FijarPlan, FijarRol, FijarSecciones, Shell } from "@/components/Shell";
 import { exigirSesion, tieneAcceso, usuarioActual } from "@/lib/dal";
 import { SimularSemana } from "@/components/equipo/SimularSemana";
+import { MenuCuenta } from "@/components/MenuCuenta";
 import { Bienvenida } from "@/components/niveles/Bienvenida";
 import { Celebracion } from "@/components/niveles/Celebracion";
 import { FijarZona } from "@/components/perfil/FijarZona";
@@ -47,16 +48,17 @@ async function Usuario() {
   if (!yo) return null;
   const iniciales = yo.nombre.split(" ").slice(0, 2).map((p) => p[0]?.toUpperCase()).join("");
   const foto = await urlFoto(yo);
+  // «Ver como alumno» (A2): solo editor y admin, dentro del menú del avatar (Cristian, 3 nov)
+  const sim = yo.rol === "editor" || yo.rol === "admin" ? (await vistaDe(yo)).sim : null;
   return (
-    <>
-      {/* «Ver como alumno» (A2): solo editor y admin */}
-      {(yo.rol === "editor" || yo.rol === "admin") && <SimularSemana actual={(await vistaDe(yo)).sim} />}
-      <div className="usuario">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <i className="avatar">{foto ? <img src={foto} alt="" /> : iniciales}</i>
-        <span>{yo.nombre}</span>
-      </div>
-    </>
+    <MenuCuenta
+      nombre={yo.nombre}
+      email={yo.email}
+      // eslint-disable-next-line @next/next/no-img-element
+      avatar={<i className="avatar">{foto ? <img src={foto} alt="" /> : iniciales}</i>}
+      verComo={yo.rol === "editor" || yo.rol === "admin" ? <SimularSemana actual={sim} /> : undefined}
+      simulando={Boolean(sim)}
+    />
   );
 }
 
