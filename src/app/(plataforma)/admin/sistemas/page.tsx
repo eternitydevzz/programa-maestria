@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PortadaD } from "@/components/ui/PortadaD";
 import { Suspense } from "react";
 import { GithubPendientes } from "@/components/panel/GithubPendientes";
 import { Sistemas, type FilaSistemaPanel } from "@/components/panel/Sistemas";
@@ -32,12 +33,7 @@ async function Contenido() {
 export default function PaginaSistemas() {
   return (
     <>
-      <div className="titulo-sec primero">
-        <div>
-          <span className="mono">Panel</span>
-          <h2>Sistemas</h2>
-        </div>
-      </div>
+      <PortadaD etiqueta="Panel" titulo="Sistemas" texto="Las guías de los 9 sistemas que replican los alumnos del completo." />
       <Suspense fallback={<p className="cargando">Cargando los sistemas…</p>}>
         <Contenido />
       </Suspense>

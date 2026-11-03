@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { PortadaD } from "@/components/ui/PortadaD";
 import { Calendario } from "@/components/calendario/Calendario";
 import { CANDADOS, SoloCompleto } from "@/components/planes/SoloCompleto";
 import { accesoSeccion } from "@/lib/datos/secciones";
@@ -18,13 +19,7 @@ async function Contenido() {
 export default function PaginaCalendario() {
   return (
     <>
-      <div className="titulo-sec primero">
-        <div>
-          <span className="mono">Calendario</span>
-          <h2>Directos en vivo</h2>
-          <p className="sub-cal">Lunes, miércoles y viernes a las 7 PM de Nueva York. Las horas salen en la tuya.</p>
-        </div>
-      </div>
+      <PortadaD etiqueta="Calendario" titulo="Directos" resalta="en vivo" texto="Lunes, miércoles y viernes a las 7 PM de Nueva York. Las horas salen en la tuya." />
       <Suspense fallback={<p className="cargando">Cargando…</p>}>
         <Contenido />
       </Suspense>

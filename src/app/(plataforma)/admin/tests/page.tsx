@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PortadaD } from "@/components/ui/PortadaD";
 import { Suspense } from "react";
 import { Tests, type TestPanel } from "@/components/panel/Tests";
 import { exigirRol } from "@/lib/dal";
@@ -23,12 +24,7 @@ async function Contenido() {
 export default function PaginaTests() {
   return (
     <>
-      <div className="titulo-sec primero">
-        <div>
-          <span className="mono">Panel</span>
-          <h2>Tests</h2>
-        </div>
-      </div>
+      <PortadaD etiqueta="Panel" titulo="Tests" texto="Las preguntas de los tests de cada módulo y de cada nivel." />
       <Suspense fallback={<p className="cargando">Cargando tests…</p>}>
         <Contenido />
       </Suspense>

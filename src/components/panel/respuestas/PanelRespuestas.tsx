@@ -125,7 +125,7 @@ export function PanelRespuestas({ inicial, modulos, sinIA, preguntas30 }: { inic
         <div>
           <span className="mono">Panel</span>
           <h2>Respuestas de Maestro</h2>
-          <p className="sub">Maestro responde primero con estas (no gastan usos de IA). Solo si ninguna se parece a la pregunta, usa la IA.</p>
+          <p className="sub">Maestro responde primero con estas (no gastan usos de IA). Si ninguna se parece, busca en las clases y en la Biblioteca; si tampoco encuentra nada, usa la IA.</p>
         </div>
         <div className="acciones-pc">
           <span className="tipo verde" title={`${preguntas30} preguntas en los últimos 30 días`}>

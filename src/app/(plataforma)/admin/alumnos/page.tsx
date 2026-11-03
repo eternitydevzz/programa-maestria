@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PortadaD } from "@/components/ui/PortadaD";
 import { Suspense } from "react";
 import { Alumnos } from "@/components/panel/Alumnos";
 import { BotonesAlta } from "@/components/panel/BotonesAlta";
@@ -35,12 +36,7 @@ async function Contenido({ searchParams }: Props) {
 export default function PaginaAlumnos({ searchParams }: Props) {
   return (
     <>
-      <div className="titulo-sec primero">
-        <div>
-          <span className="mono">Panel</span>
-          <h2>Alumnos</h2>
-        </div>
-      </div>
+      <PortadaD etiqueta="Panel" titulo="Alumnos" texto="Altas, planes, accesos y progreso de cada alumno." />
       <Suspense fallback={<p className="cargando">Cargando alumnos…</p>}>
         <Contenido searchParams={searchParams} />
       </Suspense>

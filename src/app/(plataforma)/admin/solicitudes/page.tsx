@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PortadaD } from "@/components/ui/PortadaD";
 import { Suspense } from "react";
 import { TablaSolicitudes, type FilaSolicitud } from "@/components/panel/Solicitudes";
 import { exigirRol } from "@/lib/dal";
@@ -24,13 +25,7 @@ async function Contenido() {
 export default function PaginaSolicitudes() {
   return (
     <>
-      <div className="titulo-sec primero">
-        <div>
-          <span className="mono">Panel</span>
-          <h2>Solicitudes</h2>
-          <p className="sub">Las más viejas primero. El rol no se elige aquí: solo en Equipo.</p>
-        </div>
-      </div>
+      <PortadaD etiqueta="Panel" titulo="Solicitudes" texto="Las más viejas primero. El rol no se elige aquí: solo en Equipo." />
       <Suspense fallback={<p className="cargando">Cargando solicitudes…</p>}>
         <Contenido />
       </Suspense>

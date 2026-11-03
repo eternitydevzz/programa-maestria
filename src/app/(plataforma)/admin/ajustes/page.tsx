@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PortadaD } from "@/components/ui/PortadaD";
 import { Suspense } from "react";
 import { AjustesEmails } from "@/components/panel/AjustesEmails";
 import { AjustesIAPanel } from "@/components/panel/AjustesIAPanel";
@@ -26,12 +27,7 @@ async function Contenido() {
 export default function PaginaAjustes() {
   return (
     <>
-      <div className="titulo-sec primero">
-        <div>
-          <span className="mono">Panel</span>
-          <h2>Ajustes</h2>
-        </div>
-      </div>
+      <PortadaD etiqueta="Panel" titulo="Ajustes" texto="Secciones, emails, IA y todo lo que se puede cambiar sin tocar código." />
       <Suspense fallback={<p className="cargando">Cargando los ajustes…</p>}>
         <Contenido />
       </Suspense>

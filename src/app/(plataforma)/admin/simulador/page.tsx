@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PortadaD } from "@/components/ui/PortadaD";
 import { Suspense } from "react";
 import { SimuladorPanel, type FilaEscenario } from "@/components/panel/SimuladorPanel";
 import { exigirRol } from "@/lib/dal";
@@ -22,12 +23,7 @@ async function Contenido() {
 export default function PaginaSimuladorPanel() {
   return (
     <>
-      <div className="titulo-sec primero">
-        <div>
-          <span className="mono">Panel</span>
-          <h2>Simulador</h2>
-        </div>
-      </div>
+      <PortadaD etiqueta="Panel" titulo="Simulador" texto="Los escenarios de las llamadas de venta." />
       <Suspense fallback={<p className="cargando">Cargando los escenarios…</p>}>
         <Contenido />
       </Suspense>

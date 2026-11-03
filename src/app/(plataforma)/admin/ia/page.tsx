@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PortadaD } from "@/components/ui/PortadaD";
 import { Suspense } from "react";
 import { PanelIA, type DatosIA } from "@/components/panel/PanelIA";
 import { exigirRol } from "@/lib/dal";
@@ -19,12 +20,7 @@ async function Contenido() {
 export default function PaginaIA() {
   return (
     <>
-      <div className="titulo-sec primero">
-        <div>
-          <span className="mono">Panel</span>
-          <h2>IA</h2>
-        </div>
-      </div>
+      <PortadaD etiqueta="Panel" titulo="IA" texto="Lo que se gasta en IA y dónde." />
       <Suspense fallback={<p className="cargando">Cargando el gasto de IA…</p>}>
         <Contenido />
       </Suspense>

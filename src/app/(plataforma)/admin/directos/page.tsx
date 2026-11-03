@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PortadaD } from "@/components/ui/PortadaD";
 import { Suspense } from "react";
 import { Directos } from "@/components/panel/Directos";
 import { exigirRol } from "@/lib/dal";
@@ -21,12 +22,7 @@ async function Contenido({ searchParams }: Props) {
 export default function PaginaDirectos({ searchParams }: Props) {
   return (
     <>
-      <div className="titulo-sec primero">
-        <div>
-          <span className="mono">Panel</span>
-          <h2>Directos</h2>
-        </div>
-      </div>
+      <PortadaD etiqueta="Panel" titulo="Directos" texto="Los directos de lunes, miércoles y viernes, sus enlaces y sus grabaciones." />
       <Suspense fallback={<p className="cargando">Cargando los directos…</p>}>
         <Contenido searchParams={searchParams} />
       </Suspense>

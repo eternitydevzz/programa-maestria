@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PortadaD } from "@/components/ui/PortadaD";
 import { Suspense } from "react";
 import { Equipo } from "@/components/panel/Equipo";
 import { exigirRol } from "@/lib/dal";
@@ -15,12 +16,7 @@ async function Contenido() {
 export default function PaginaEquipo() {
   return (
     <>
-      <div className="titulo-sec primero">
-        <div>
-          <span className="mono">Panel</span>
-          <h2>Equipo</h2>
-        </div>
-      </div>
+      <PortadaD etiqueta="Panel" titulo="Equipo" texto="Quién del equipo entra al panel y qué puede hacer." />
       <Suspense fallback={<p className="cargando">Cargando el equipo…</p>}>
         <Contenido />
       </Suspense>

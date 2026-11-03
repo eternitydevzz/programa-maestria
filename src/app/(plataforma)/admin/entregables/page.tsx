@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PortadaD } from "@/components/ui/PortadaD";
 import { Suspense } from "react";
 import { Bandeja } from "@/components/entregables/Bandeja";
 import { exigirRol } from "@/lib/dal";
@@ -30,12 +31,7 @@ async function Contenido({ searchParams }: Props) {
 export default function PaginaEntregables({ searchParams }: Props) {
   return (
     <>
-      <div className="titulo-sec primero">
-        <div>
-          <span className="mono">Panel</span>
-          <h2>Entregables</h2>
-        </div>
-      </div>
+      <PortadaD etiqueta="Panel" titulo="Entregables" texto="Las tareas que envían los alumnos, para revisar." />
       <Suspense fallback={<p className="cargando">Cargando entregables…</p>}>
         <Contenido searchParams={searchParams} />
       </Suspense>
