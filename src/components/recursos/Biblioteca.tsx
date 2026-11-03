@@ -1,7 +1,10 @@
 "use client";
 // Índice de la Biblioteca (Fase 6 · A3b, maquetas/biblioteca.html): buscador de toda la Biblioteca, chips con la
 // cifra de cada sección y las 10 secciones en orden, cada una con sus primeras tarjetas y «Ver todos (N)».
+// Como biblioteca.codigomaestria.com, cada sección tiene su vista (?seccion=rutas…): solo ella, con todas sus tarjetas
+// (Cristian, 3 nov: «la original tiene una pestaña para cada una»). Sin sección, la portada con un poco de cada una.
 import Link from "next/link";
+import { usePathname, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { Icon } from "@/components/Icon";
 import { BotonCopiar } from "@/components/ui/BloquePrompt";
@@ -101,7 +104,12 @@ export function Biblioteca({ recursos }: { recursos: RecursoTarjeta[] }) {
   const titulos = new Map(recursos.map((r) => [r.slug, r.titulo]));
   const de = (tipo: TipoRecurso) => recursos.filter((r) => r.tipo === tipo && coincide(`${r.titulo} ${r.d ?? ""} ${r.tema ?? ""}`, busca));
   const total = recursos.filter((r) => SECCIONES.some((s) => s.tipo === r.tipo)).length;
-  const vistas = SECCIONES.map((s) => ({ ...s, items: de(s.tipo) }));
+  const seccion = useSearchParams().get("seccion");
+  const elegida = SECCIONES.find((s) => s.id === seccion) ?? null;
+  const ruta = usePathname();
+  // Buscando: en toda la Biblioteca. Con una sección elegida: solo ella y entera
+  const sola = elegida && !buscando;
+  const vistas = SECCIONES.filter((s) => !sola || s.id === elegida.id).map((s) => ({ ...s, items: de(s.tipo) }));
 
   return (
     <>
@@ -118,19 +126,23 @@ export function Biblioteca({ recursos }: { recursos: RecursoTarjeta[] }) {
           <input type="search" value={busca} onChange={(e) => setBusca(e.target.value)} placeholder="Busca en toda la Biblioteca: guías, prompts, skills…" aria-label="Buscar en la Biblioteca" />
         </label>
         <div className="chips" role="group" aria-label="Secciones">
-          <button type="button" className="chip" aria-pressed="true" onClick={() => scrollTo({ top: 0, behavior: "smooth" })}>Todo <span>{total}</span></button>
-          {vistas.map((s) => <a key={s.id} className="chip" href={`#${s.id}`}>{s.chip} <span>{buscando ? s.items.length : recursos.filter((r) => r.tipo === s.tipo).length}</span></a>)}
+          <Link className="chip" aria-current={!elegida ? "page" : undefined} href={ruta}>Todo <span>{total}</span></Link>
+          {SECCIONES.map((s) => (
+            <Link key={s.id} className="chip" aria-current={elegida?.id === s.id ? "page" : undefined} href={`${ruta}?seccion=${s.id}`}>
+              {s.chip} <span>{buscando ? de(s.tipo).length : recursos.filter((r) => r.tipo === s.tipo).length}</span>
+            </Link>
+          ))}
         </div>
         {buscando && !vistas.some((s) => s.items.length) && <p className="sin-resultados">No hay nada con «{busca}». Prueba con otra palabra.</p>}
       </div>
 
       {vistas.filter((s) => s.items.length).map((s, i) => (
         <section key={s.id} className="sec-b" id={s.id}>
-          <div className="tit"><div><span className="mono">{String(i + 1).padStart(2, "0")} · {s.etq}</span><h2>{s.h2}</h2></div></div>
+          <div className="tit"><div><span className="mono">{sola ? `${s.items.length} · ${s.etq}` : `${String(i + 1).padStart(2, "0")} · ${s.etq}`}</span><h2>{s.h2}</h2></div></div>
           {s.tipo === "Ruta" && <div className="tres">{s.items.map((r) => <Ruta key={r.slug} r={r} titulos={titulos} />)}</div>}
           {s.tipo === "Clase" && <div className="cuatro vids">{s.items.map((r) => <Video key={r.slug} r={r} />)}</div>}
           {s.tipo === "Prompts" && (
-            <ListaRecogida n={s.n} buscando={buscando} className="lista-pack">{s.items.map((r) => <Pack key={r.slug} r={r} />)}</ListaRecogida>
+            <ListaRecogida n={s.n} buscando={buscando || !!sola} className="lista-pack">{s.items.map((r) => <Pack key={r.slug} r={r} />)}</ListaRecogida>
           )}
           {s.tipo === "Repo" && (
             <>
@@ -138,11 +150,11 @@ export function Biblioteca({ recursos }: { recursos: RecursoTarjeta[] }) {
                 <span className="num">{s.items.length}</span>
                 <div><h3>Mapa de oportunidades: {s.items.length} repos para instalar y vender</h3><p>Herramientas open source evaluadas por facilidad de instalación y de venta, con precios de setup y mensualidad.</p></div>
               </div>
-              <ListaRecogida n={s.n} buscando={buscando} etiqueta="los repos" className="tres">{s.items.map((r) => <Tarjeta key={r.slug} r={r} />)}</ListaRecogida>
+              <ListaRecogida n={s.n} buscando={buscando || !!sola} etiqueta="los repos" className="tres">{s.items.map((r) => <Tarjeta key={r.slug} r={r} />)}</ListaRecogida>
             </>
           )}
           {!["Ruta", "Clase", "Prompts", "Repo"].includes(s.tipo) && (
-            <ListaRecogida n={s.n} buscando={buscando} className={s.cols}>{s.items.map((r) => <Tarjeta key={r.slug} r={r} />)}</ListaRecogida>
+            <ListaRecogida n={s.n} buscando={buscando || !!sola} className={s.cols}>{s.items.map((r) => <Tarjeta key={r.slug} r={r} />)}</ListaRecogida>
           )}
         </section>
       ))}

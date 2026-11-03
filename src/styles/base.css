@@ -120,8 +120,8 @@ button { font: inherit; color: inherit; }
 }
 .chip span { margin-left: 6px; opacity: .6; font-weight: 500; }
 .chip:hover { color: var(--ink); }
-.chip[aria-pressed="true"] { color: #fff; background: var(--blue); border-color: var(--blue); }
-[data-tema="oscuro"] .chip[aria-pressed="true"] { background: rgba(0, 112, 248, .25); border-color: var(--sky); }
+.chip[aria-pressed="true"], .chip[aria-current="page"] { color: #fff; background: var(--blue); border-color: var(--blue); }
+[data-tema="oscuro"] .chip[aria-pressed="true"], [data-tema="oscuro"] .chip[aria-current="page"] { background: rgba(0, 112, 248, .25); border-color: var(--sky); }
 
 .tipo {
   display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; border-radius: 999px;

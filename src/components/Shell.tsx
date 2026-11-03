@@ -139,7 +139,7 @@ function MenuBiblioteca({ onNavegar, ruta, club }: { onNavegar: () => void; ruta
       </summary>
       <div className="m-sub">
         {SECCIONES_BIBLIOTECA.map(([id, texto, n]) => (
-          <Link key={id} href={`/biblioteca#${id}`} onClick={onNavegar}>{texto}<em>{n}</em></Link>
+          <Link key={id} href={`/biblioteca?seccion=${id}`} onClick={onNavegar}>{texto}<em>{n}</em></Link>
         ))}
       </div>
     </details>
