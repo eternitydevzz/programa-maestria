@@ -136,12 +136,13 @@ button.m-item { border: 0; background: none; width: 100%; font: inherit; font-si
 :root:not([data-tema="oscuro"]) .cab .buscar, :root:not([data-tema="oscuro"]) .cab .redondo, :root:not([data-tema="oscuro"]) .cab .salir { background: rgba(255, 255, 255, .38); border-color: rgba(255, 255, 255, .65); }
 
 /* Engranaje de las secciones del menú, solo el admin (Cristian, 2 nov) */
-.m-fila { display: flex; align-items: flex-start; gap: 4px; }
-.m-fila > .m-item, .m-fila > .m-desp { flex: 1; min-width: 0; }
-/* Nombres largos con etiqueta («Simulador de ventas» + «Oculta»): el nombre baja de línea en vez de pisar la etiqueta (Cristian, 3 nov) */
+.m-fila { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 4px; align-items: start; }
+.m-fila > .m-item, .m-fila > .m-desp { grid-column: 1; grid-row: 1; min-width: 0; }
+.m-fila > .m-engranaje { grid-column: 2; grid-row: 1; }
 .m-fila > .m-item { white-space: normal; line-height: 1.25; }
-.m-fila > .m-item > span { min-width: 0; }
-.m-estado { flex: none; align-self: center; font: 600 10.5px var(--mono); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); padding: 2px 6px; border-radius: 999px; border: 1px solid var(--line); }
+/* La etiqueta («Oculta», «Solo Club»…) va debajo del nombre, a la altura del texto: así no pisa nombres largos como
+   «Simulador de ventas» (Cristian, 3 nov) */
+.m-estado { grid-column: 1; grid-row: 2; justify-self: start; margin: -3px 0 5px 38px; font: 600 9.5px var(--mono); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); padding: 1px 6px; border-radius: 999px; border: 1px solid var(--line); }
 .m-engranaje { flex: none; width: 28px; height: 28px; margin-top: 5px; display: grid; place-items: center; border-radius: 9px; border: 1px solid transparent; background: none; color: var(--muted); cursor: pointer; }
 .m-engranaje svg { width: 15px; height: 15px; }
 .m-engranaje:hover { color: var(--sky); border-color: var(--line); background: var(--glass-2); }
