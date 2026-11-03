@@ -2,7 +2,7 @@
 // marca email_rebota en los perfiles de esas direcciones (la cola deja de escribirles; la ficha del alumno lo avisa).
 // Marcar dos veces no cambia nada, así que un reenvío de Resend no necesita tabla de eventos. Si falla, 500 y Resend reintenta.
 import { entorno } from "@/lib/entorno";
-import { emailsQueRebotan, firmaResendValida } from "@/lib/correo/webhook-resend";
+import { dominioDe, emailsQueRebotan, firmaResendValida } from "@/lib/correo/webhook-resend";
 import { clienteAdmin } from "@/lib/supabase/admin";
 
 export async function POST(req: Request): Promise<Response> {
@@ -17,14 +17,14 @@ export async function POST(req: Request): Promise<Response> {
     return Response.json({ ok: false, error: { codigo: "firma", mensaje: "Firma no válida." } }, { status: 400 });
   }
 
-  let evento: { type?: string; data?: { to?: unknown; bounce?: { type?: unknown } } } | null = null;
+  let evento: { type?: string; data?: { from?: unknown; to?: unknown; bounce?: { type?: unknown } } } | null = null;
   try {
     evento = JSON.parse(cuerpo);
   } catch {
     return Response.json({ ok: false, error: { codigo: "datos", mensaje: "Cuerpo no válido." } }, { status: 400 });
   }
 
-  const emails = emailsQueRebotan(evento);
+  const emails = emailsQueRebotan(evento, dominioDe(entorno().RESEND_FROM));
   if (!emails.length) return Response.json({ ok: true, datos: { resultado: "ignorado" } });
 
   const { data, error } = await clienteAdmin().from("perfiles").update({ email_rebota: true }).in("email", emails).select("id");

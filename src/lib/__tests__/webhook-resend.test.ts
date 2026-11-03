@@ -2,7 +2,7 @@
 // rebote fijo y spam). El ejemplo de firma es el oficial de Svix (docs.svix.com/receiving/verifying-payloads/how-manual).
 import { describe, expect, it } from "vitest";
 import { asuntoPrueba } from "../correo/prueba";
-import { emailsQueRebotan, firmaResendValida } from "../correo/webhook-resend";
+import { dominioDe, emailsQueRebotan, firmaResendValida } from "../correo/webhook-resend";
 
 const SECRETO = "whsec_plJ3nmyCDGBKInavdOK15jsl";
 const CUERPO = '{"event_type":"ping","data":{"success":true}}';
@@ -35,19 +35,33 @@ describe("firmaResendValida", () => {
 });
 
 describe("emailsQueRebotan", () => {
+  const D = "academy.codigomaestria.com";
+  const DE = "Código Maestria <info@academy.codigomaestria.com>";
   it("rebote fijo → sus destinatarios, en minúsculas", () => {
-    expect(emailsQueRebotan({ type: "email.bounced", data: { to: ["Ana@Ejemplo.com"], bounce: { type: "Permanent" } } })).toEqual(["ana@ejemplo.com"]);
+    expect(emailsQueRebotan({ type: "email.bounced", data: { from: DE, to: ["Ana@Ejemplo.com"], bounce: { type: "Permanent" } } }, D)).toEqual(["ana@ejemplo.com"]);
   });
   it("rebote temporal → nada", () => {
-    expect(emailsQueRebotan({ type: "email.bounced", data: { to: ["ana@ejemplo.com"], bounce: { type: "Temporary" } } })).toEqual([]);
+    expect(emailsQueRebotan({ type: "email.bounced", data: { from: DE, to: ["ana@ejemplo.com"], bounce: { type: "Temporary" } } }, D)).toEqual([]);
   });
   it("marcado como spam → sus destinatarios", () => {
-    expect(emailsQueRebotan({ type: "email.complained", data: { to: ["ana@ejemplo.com"] } })).toEqual(["ana@ejemplo.com"]);
+    expect(emailsQueRebotan({ type: "email.complained", data: { from: DE, to: ["ana@ejemplo.com"] } }, D)).toEqual(["ana@ejemplo.com"]);
+  });
+  it("email de otra app de la cuenta de Resend (u otro dominio) → nada (Cristian, 3 nov)", () => {
+    const fijo = { type: "email.bounced", bounce: { type: "Permanent" } };
+    expect(emailsQueRebotan({ type: fijo.type, data: { from: "Eternity <no-reply@eternity.llc>", to: ["info@eternity.llc"], bounce: fijo.bounce } }, D)).toEqual([]);
+    expect(emailsQueRebotan({ type: fijo.type, data: { from: "x@codigomaestria.com", to: ["a@b.com"], bounce: fijo.bounce } }, D)).toEqual([]);
+    expect(emailsQueRebotan({ type: fijo.type, data: { to: ["a@b.com"], bounce: fijo.bounce } }, D)).toEqual([]);
+    expect(emailsQueRebotan({ type: fijo.type, data: { from: DE, to: ["a@b.com"], bounce: fijo.bounce } }, "")).toEqual([]);
   });
   it("otros eventos o datos raros → nada", () => {
-    expect(emailsQueRebotan({ type: "email.delivered", data: { to: ["ana@ejemplo.com"] } })).toEqual([]);
-    expect(emailsQueRebotan({ type: "email.bounced", data: { bounce: { type: "Permanent" } } })).toEqual([]);
-    expect(emailsQueRebotan(null)).toEqual([]);
+    expect(emailsQueRebotan({ type: "email.delivered", data: { from: DE, to: ["ana@ejemplo.com"] } }, D)).toEqual([]);
+    expect(emailsQueRebotan({ type: "email.bounced", data: { from: DE, bounce: { type: "Permanent" } } }, D)).toEqual([]);
+    expect(emailsQueRebotan(null, D)).toEqual([]);
+  });
+  it("dominioDe saca el dominio del remitente", () => {
+    expect(dominioDe(DE)).toBe(D);
+    expect(dominioDe("info@Academy.CodigoMaestria.com")).toBe(D);
+    expect(dominioDe("sin arroba")).toBe("");
   });
 });
 

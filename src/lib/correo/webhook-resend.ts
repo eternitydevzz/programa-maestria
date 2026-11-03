@@ -23,11 +23,17 @@ export function firmaResendValida({ secreto, cuerpo, id, timestamp, firma, ahora
   });
 }
 
-type Evento = { type?: unknown; data?: { to?: unknown; bounce?: { type?: unknown } } } | null | undefined;
+type Evento = { type?: unknown; data?: { from?: unknown; to?: unknown; bounce?: { type?: unknown } } } | null | undefined;
 
-// Las direcciones que hay que marcar como «rebota» según el evento (vacío si no toca)
-export function emailsQueRebotan(evento: Evento): string[] {
+// El dominio de un remitente («Código Maestria <info@academy.codigomaestria.com>» → academy.codigomaestria.com)
+export const dominioDe = (remitente: string): string => remitente.match(/@([^\s>]+)/)?.[1]?.toLowerCase() ?? "";
+
+// Las direcciones que hay que marcar como «rebota» según el evento (vacío si no toca). La cuenta de Resend la comparten
+// otras apps de eternity y el webhook recibe sus eventos: solo cuentan los emails enviados desde nuestro dominio
+// (el 2 nov, un rebote de un email de otra app marcó al admin) (Cristian, 3 nov)
+export function emailsQueRebotan(evento: Evento, dominio: string): string[] {
   if (!evento || !Array.isArray(evento.data?.to)) return [];
+  if (!dominio || typeof evento.data?.from !== "string" || dominioDe(evento.data.from) !== dominio.toLowerCase()) return [];
   const fijo = evento.type === "email.bounced" && evento.data?.bounce?.type === "Permanent";
   if (!fijo && evento.type !== "email.complained") return [];
   return evento.data.to.filter((x): x is string => typeof x === "string").map((x) => x.trim().toLowerCase());
