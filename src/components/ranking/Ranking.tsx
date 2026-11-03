@@ -17,7 +17,7 @@ const inicial = (n: string) => n.trim().charAt(0).toUpperCase() || "·";
 function fichas(r: ReglasPuntos, completo: boolean) {
   const base = comoSeGanan(r, completo);
   const test = r.test ? { texto: "Test de módulo aprobado", puntos: r.test } : null;
-  const comentar = r.comentario ? { texto: "Comentar en la comunidad", puntos: r.comentario } : null;
+  const comentar = r.comentario ? { texto: "Comentar en la comunidad (hasta 5 al día)", puntos: r.comentario } : null;
   return [base[0], test, ...base.slice(1), comentar].filter((x): x is { texto: string; puntos: number } => !!x);
 }
 

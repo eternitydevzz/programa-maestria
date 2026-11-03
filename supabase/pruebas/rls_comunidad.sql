@@ -47,6 +47,26 @@ select pg_temp.ok((select autor_nombre = 'Equipo Maestria' from public.comentari
 delete from public.comentarios where texto = '¡Bienvenido!';
 select pg_temp.ok((select count(*) from public.comentarios where texto = '¡Bienvenido!') = 0, 'equipo: borra el comentario de un alumno');
 
+-- 4b) Puntos por comentar (Cristian, 3 nov): +5 (ajustes.puntos.comentario) una vez por publicación, como mucho 5 al día,
+-- no en lo propio y no el equipo
+select pg_temp.yo_mismo();
+select pg_temp.ok((select count(*) = 1 and sum(puntos) = (select (valor ->> 'comentario')::int from public.ajustes where clave = 'puntos')
+  from public.puntos where alumno_id = '00000000-0000-0000-0000-00000000000b' and motivo = 'comentario'), 'comentar suma los puntos de comentario');
+select pg_temp.como('00000000-0000-0000-0000-00000000000b');
+insert into public.comentarios (publicacion_id, texto) values ((select id from c_ids where clave = 'club'), 'Otra vez yo');
+select pg_temp.como('00000000-0000-0000-0000-00000000000a');
+insert into public.comentarios (publicacion_id, texto) values ((select id from c_ids where clave = 'club'), 'Gracias a todos');
+select pg_temp.como('00000000-0000-0000-0000-00000000000d');
+insert into public.publicaciones (categoria, titulo) select 'General', 'Tope ' || n from generate_series(1, 6) n;
+select pg_temp.como('00000000-0000-0000-0000-00000000000b');
+insert into public.comentarios (publicacion_id, texto) select id, 'Comento' from public.publicaciones where titulo like 'Tope %';
+select pg_temp.yo_mismo();
+select pg_temp.ok((select count(*) from public.puntos where alumno_id = '00000000-0000-0000-0000-00000000000b' and motivo = 'comentario') = 5,
+  'como mucho 5 comentarios con puntos al día (y uno por publicación)');
+select pg_temp.ok(not exists (select 1 from public.puntos where alumno_id = '00000000-0000-0000-0000-00000000000a' and motivo = 'comentario'), 'comentar en lo propio NO suma');
+select pg_temp.ok(not exists (select 1 from public.puntos where alumno_id = '00000000-0000-0000-0000-00000000000d' and motivo = 'comentario'), 'el equipo NO suma por comentar');
+select pg_temp.ok(not has_function_privilege('authenticated', 'public.puntos_por_comentario()', 'execute'), 'nadie llama a mano a los puntos por comentar');
+
 -- 5) Cada uno borra lo suyo; el anónimo no ve nada
 select pg_temp.como('00000000-0000-0000-0000-00000000000a');
 select pg_temp.ok((select count(*) from public.publicaciones where titulo = 'Bienvenida' and fijada) = 1, 'Club ve la bienvenida fijada');

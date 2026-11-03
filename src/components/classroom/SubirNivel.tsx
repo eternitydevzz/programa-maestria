@@ -94,7 +94,7 @@ export function SubirNivel({ nivel, formas, className = "btn blanco subir-nivel"
                 )}
                 {!!formas.reglas.comentario && veComunidad && (
                   <li><span className="ico"><Icon nombre="comunidad" /></span>
-                    <div><b>Gana {formas.reglas.comentario} puntos comentando</b><small>En la comunidad</small></div>
+                    <div><b>Gana {formas.reglas.comentario} puntos comentando</b><small>En la comunidad, hasta 5 al día</small></div>
                     <Link className="btn-sec" href="/comunidad" onClick={() => setAbierto(false)}>Comentar</Link></li>
                 )}
                 {!formas.club && !!formas.reglas.entregable_enviado && (
