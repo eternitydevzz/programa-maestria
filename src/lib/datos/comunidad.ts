@@ -23,14 +23,15 @@ export async function leerCabecera(): Promise<CabeceraComunidad> {
   return { miembros: fila?.miembros ?? 0, activosHoy: fila?.activos_hoy ?? 0, lideres };
 }
 
-export async function leerComunidad(yo: Perfil): Promise<PublicacionVista[]> {
+// null = no se pudo leer (el muro avisa en vez de decir «no hay publicaciones»)
+export async function leerComunidad(yo: Perfil): Promise<PublicacionVista[] | null> {
   const supabase = await clienteServidor();
   const { data: publicaciones, error } = await supabase.from("publicaciones")
     .select("id, autor_id, autor_nombre, como_equipo, categoria, titulo, texto, fijada, creada_en")
     .order("fijada", { ascending: false }).order("creada_en", { ascending: false }).limit(LIMITE);
   if (error) {
     console.error("No se pudo leer la comunidad", error.message);
-    return [];
+    return null;
   }
   const ids = (publicaciones ?? []).map((p) => p.id);
   if (!ids.length) return [];

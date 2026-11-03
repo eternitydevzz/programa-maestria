@@ -3,7 +3,7 @@
 // cinta de actividad, canales a la izquierda, el muro en el centro (el anuncio como cartel, la pregunta como bocadillo con
 // enlace a Maestro) y el lateral a la derecha. Comunidad real (Jose, 3 nov): publicar, comentar, «me gusta», borrar y fijar
 // se guardan en la base de datos, con el mismo formato que tenía la demo (lib/demo, ya no se enseña).
-// Sin el acceso a «Directos»: el Calendario está oculto por ahora (Jose, 3 nov).
+// El acceso a «Directos» y el enlace a Maestro, solo si el alumno ve esas secciones (engranaje; Cristian, 3 nov).
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, useTransition, type CSSProperties, type FormEvent, type ReactNode } from "react";
@@ -34,14 +34,19 @@ export function Avatar({ autor, chico }: { autor: Autor; chico?: boolean }) {
 }
 
 // Lo que comparten todas las acciones del muro: se espera a la base de datos, se refresca y, si falla, se dice por qué
+// (y alFallar deshace lo que se cambió en pantalla)
 function useAccion() {
   const router = useRouter();
   const [ocupado, empezar] = useTransition();
   const [aviso, setAviso] = useState("");
-  const hacer = (accion: () => Promise<Resultado>, alAcabar?: () => void) => empezar(async () => {
+  const hacer = (accion: () => Promise<Resultado>, alAcabar?: () => void, alFallar?: () => void) => empezar(async () => {
     setAviso("");
-    const r = await accion();
-    if (!r.ok) return setAviso(r.error.mensaje);
+    // Sin red o con el servidor caído la acción lanza en vez de devolver un fallo: se trata igual
+    const r = await accion().catch((): Resultado => ({ ok: false, error: { codigo: "red", mensaje: "No se pudo guardar. Revisa tu conexión e inténtalo de nuevo." } }));
+    if (!r.ok) {
+      alFallar?.();
+      return setAviso(r.error.mensaje);
+    }
     alAcabar?.();
     router.refresh();
   });
@@ -137,26 +142,39 @@ function Quien({ p }: { p: PublicacionVista }) {
 
 // Todas con el mismo formato (Jose, 3 nov): la fijada lleva su marca, la pregunta su bocadillo y su enlace a Maestro, y la
 // victoria su filo verde. Los comentarios se abren al pulsar su botón.
-function Post({ p, meGusta, onMeGusta, comoEquipo }: { p: PublicacionVista; meGusta: boolean; onMeGusta: () => void; comoEquipo: boolean }) {
+function Post({ p, comoEquipo, maestro }: { p: PublicacionVista; comoEquipo: boolean; maestro: boolean }) {
   const [abierto, setAbierto] = useState(false);
+  // «Me gusta» al momento; si la base de datos falla, el corazón vuelve a como estaba y el aviso sale aquí (Cristian, 3 nov)
+  const [mio, setMio] = useState<boolean | null>(null);
+  const meGusta = mio ?? p.real?.meGustaYo ?? false;
+  const { aviso, hacer } = useAccion();
+  const alternar = () => {
+    const quiero = !meGusta;
+    setMio(quiero);
+    if (p.real) hacer(() => alternarMeGusta(p.id, quiero), undefined, () => setMio(null));   // la demo solo cambia en pantalla
+  };
   const clases = ["post-c", "pd-vidrio", p.fijada && "fijada-c", p.categoria === "Preguntas" && "bocadillo", p.categoria === "Victorias" && "victoria"].filter(Boolean).join(" ");
   return (
     <article className={clases}>
       <Quien p={p} />
       <h3>{p.titulo}</h3>{p.texto && <p>{p.texto}</p>}
       {p.clase && <Link href={p.clase.href} className="post-clase"><Icon nombre="classroom" /> {p.clase.etiqueta}</Link>}
-      {p.categoria === "Preguntas" && <Link className="a-maestro" href={`/maestro?p=${encodeURIComponent(p.titulo)}`}><Icon nombre="maestro" /> Pregúntaselo también a Maestro →</Link>}
-      <Pie p={p} meGusta={meGusta} onMeGusta={onMeGusta} abierto={abierto} onComentarios={() => setAbierto((a) => !a)} />
+      {p.categoria === "Preguntas" && maestro && <Link className="a-maestro" href={`/maestro?p=${encodeURIComponent(p.titulo)}`}><Icon nombre="maestro" /> Pregúntaselo también a Maestro →</Link>}
+      <Pie p={p} meGusta={meGusta} onMeGusta={alternar} abierto={abierto} onComentarios={() => setAbierto((a) => !a)} />
+      {aviso && <p className="aviso-c" role="alert">{aviso}</p>}
       {abierto && p.real && <Comentarios p={p} comoEquipo={comoEquipo} />}
     </article>
   );
 }
 
-type Props = { iniciales: PublicacionVista[]; yo: Autor; equipo: boolean; miembros: { total: number; activosHoy: number }; caras: Autor[]; lateral: ReactNode };
+// fallo: no se pudieron leer las publicaciones (se avisa en vez de decir que no hay). directos / maestro: si las ve.
+type Props = {
+  iniciales: PublicacionVista[]; fallo: boolean; directos: boolean; maestro: boolean; yo: Autor; equipo: boolean;
+  miembros: { total: number; activosHoy: number }; caras: Autor[]; lateral: ReactNode;
+};
 
-export function Feed({ iniciales: posts, yo, equipo, miembros, caras, lateral }: Props) {
+export function Feed({ iniciales: posts, fallo, directos, maestro, yo, equipo, miembros, caras, lateral }: Props) {
   const [filtro, setFiltro] = useState<Categoria | null>(null);
-  const [meGusta, setMeGusta] = useState<Record<string, boolean>>({});
   const [abierto, setAbierto] = useState(false);
   const [tipo, setTipo] = useState<Categoria>("General");
   const [comoEquipo, setComoEquipo] = useState(equipo);
@@ -164,12 +182,6 @@ export function Feed({ iniciales: posts, yo, equipo, miembros, caras, lateral }:
 
   const visibles = posts.filter((p) => filtro === null || p.categoria === filtro);
   const cuantas = (c: Categoria) => posts.filter((p) => p.categoria === c).length;
-  const marcado = (p: PublicacionVista) => meGusta[p.id] ?? p.real?.meGustaYo ?? false;
-  const alternar = (p: PublicacionVista) => {
-    const quiero = !marcado(p);
-    setMeGusta((a) => ({ ...a, [p.id]: quiero }));
-    if (p.real) hacer(() => alternarMeGusta(p.id, quiero));   // la demo solo cambia en pantalla
-  };
   const nombre = yo.nombre.split(" ")[0];
   const frases = posts.slice(0, 8).map((p) => ({ id: p.id, quien: p.autor.nombre.split(" ")[0], que: `${VERBO[p.categoria]} ${corto(p.titulo)}` }));
   const tipos: Categoria[] = equipo ? ["Anuncios", ...CATEGORIAS_ALUMNO] : [...CATEGORIAS_ALUMNO];
@@ -205,6 +217,7 @@ export function Feed({ iniciales: posts, yo, equipo, miembros, caras, lateral }:
               <span className="aro"><span><Icon nombre={ICONO[c]} /></span><em>{cuantas(c)}</em></span>{c}
             </button>
           ))}
+          {directos && <Link className="historia" href="/calendario"><span className="aro"><span><Icon nombre="video" /></span></span>Directos</Link>}
         </div>
         {frases.length > 0 && (
           <div className="cinta" aria-hidden="true">
@@ -245,8 +258,10 @@ export function Feed({ iniciales: posts, yo, equipo, miembros, caras, lateral }:
             </div>
             {aviso && <p className="aviso-c" role="alert">{aviso}</p>}
           </form>
-          {visibles.map((p) => <Post key={p.id} p={p} meGusta={marcado(p)} onMeGusta={() => alternar(p)} comoEquipo={equipo && comoEquipo} />)}
-          {!visibles.length && <p className="vacio-c">Todavía no hay publicaciones en este canal.</p>}
+          {visibles.map((p) => <Post key={p.id} p={p} comoEquipo={equipo && comoEquipo} maestro={maestro} />)}
+          {fallo
+            ? <p className="aviso-c" role="alert">No se pudieron cargar las publicaciones. Recarga la página en un momento.</p>
+            : !visibles.length && <p className="vacio-c">Todavía no hay publicaciones en este canal.</p>}
         </div>
 
         <aside className="lateral-c">{lateral}</aside>
