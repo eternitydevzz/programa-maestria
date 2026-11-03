@@ -7,7 +7,6 @@ import { BarraProgreso } from "../BarraProgreso";
 import { coincide } from "../BuscadorSeccion";
 import { Candado } from "../Candado";
 import { Ficha } from "../Ficha";
-import { IrDirectoA } from "../IrDirectoA";
 import { ListaRecogida } from "../ListaRecogida";
 import { Modal } from "../Modal";
 import { TituloSeccion } from "../TituloSeccion";
@@ -44,11 +43,9 @@ describe("componentes de ui", () => {
     expect(html(<UsosTarjetas usos={[]} />)).toBe("");
     expect(html(<UsosTarjetas usos={[{ color: "verde", etiqueta: "Ventas", titulo: "Cerrar", texto: "Más citas" }]} />)).toContain('class="g-uso uso-verde"');
   });
-  it("Aviso, TituloSeccion e IrDirectoA", () => {
+  it("Aviso y TituloSeccion", () => {
     expect(html(<Aviso>no pegues claves</Aviso>)).toContain("<b>Ojo:</b> no pegues claves");
     expect(html(<TituloSeccion mono="01 · Guías" titulo="Empieza aquí" verTodos={{ href: "/x" }} />)).toContain("Ver todos →");
-    expect(html(<IrDirectoA atajos={[]} />)).toBe("");
-    expect(html(<IrDirectoA atajos={[{ id: "ficha", etq: "Ficha" }]} />)).toContain('href="#ficha"');
   });
   it("Modal: cerrado no pinta nada; abierto es un diálogo con su botón de cerrar", () => {
     expect(html(<Modal abierto={false} onCerrar={() => {}}>x</Modal>)).toBe("");
