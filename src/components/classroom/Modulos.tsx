@@ -36,8 +36,8 @@ function Tarjeta({ m, club, hoy, indice, edicion }: { m: ModuloTarjeta; club: bo
   const pct = pctDe(m);
   const nuevo = m.abre && diasEntre(m.abre, hoy) >= 0 && diasEntre(m.abre, hoy) < 7 && m.orden > 6;
   const href = candadoPlan ? undefined : enlaceClase(m, m.siguienteClase?.num ?? m.primeraClase);
-  const meta = m.esBonus ? ["Bonus", m.codigo, !proximamente && `${m.clasesTotal} ${m.clasesTotal === 1 ? "grabación" : "grabaciones"}`].filter(Boolean).join(" · ")
-    : m.clasesTotal === 0 ? "Nuevo módulo" : [m.codigo, `${m.clasesTotal} clases`].filter(Boolean).join(" · ");
+  const meta = m.esBonus ? ["Bonus", !proximamente && `${m.clasesTotal} ${m.clasesTotal === 1 ? "grabación" : "grabaciones"}`].filter(Boolean).join(" · ")
+    : m.clasesTotal === 0 ? "Nuevo módulo" : `${m.clasesTotal} clases`;   // sin el código del módulo (Cristian, 3 nov)
   const oculto = edicion?.modulos[m.id]?.oculto;
   const estado = oculto ? <span className="estado"><i />Oculto</span>
     : proximamente ? null
@@ -118,7 +118,7 @@ function Fila({ m, hoy, primera, edicion }: { m: ModuloTarjeta; hoy: string; pri
         <Icon nombre="candado" />
       </div>
       <div>
-        <div className="meta">{m.codigo} · {m.clasesTotal} clases</div>
+        <div className="meta">{m.clasesTotal} clases</div>
         <h3>{m.titulo}</h3>
         {m.borrador && <Etiqueta className="borrador">Borrador</Etiqueta>}
       </div>

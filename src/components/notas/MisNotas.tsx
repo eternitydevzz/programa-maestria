@@ -39,7 +39,7 @@ export function MisNotas({ notas, zona }: { notas: MiNota[]; zona: string }) {
           <Chip activo={!modulo} contador={notas.length} onClick={() => setModulo("")}>Todas</Chip>
           {todos.map((g) => (
             <Chip key={g.modulo.codigo} activo={modulo === g.modulo.codigo} contador={g.notas.length} onClick={() => setModulo(g.modulo.codigo)}>
-              {g.modulo.codigo}
+              {g.modulo.titulo}
             </Chip>
           ))}
         </Chips>
@@ -48,14 +48,13 @@ export function MisNotas({ notas, zona }: { notas: MiNota[]; zona: string }) {
       {vista.map((g) => (
         <section key={g.modulo.codigo} className="notas-mod">
           <div className="notas-mod-tit">
-            <span className="mono">{g.modulo.codigo}</span>
             <h3>{g.modulo.titulo}</h3>
             <small>{g.notas.length} {g.notas.length === 1 ? "nota" : "notas"}</small>
           </div>
           <div className="notas-lista">
             {g.notas.map((n) => (
               <Link key={n.claseId} className="nota glass tarjeta" href={`/classroom/${n.modulo.slug}/${n.clase.num}`}>
-                <span className="mono">{n.modulo.codigo} · Clase {n.clase.num}</span>
+                <span className="mono">Clase {n.clase.num}</span>
                 <h4>{n.clase.titulo}</h4>
                 <p>{trozo(n.texto)}</p>
                 <small>Editada el {fecha(n.actualizada, zona)} · Ir a la clase →</small>

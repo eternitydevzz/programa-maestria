@@ -15,7 +15,7 @@ export function CabeceraClase({ m, num, total, titulo, grupo, duracion, activo }
       <nav className="ruta" aria-label="Estás en">
         <Link href="/classroom">Classroom</Link>
         <i aria-hidden="true">›</i>
-        <span>{m.codigo} · {m.titulo}</span>
+        <span>{m.titulo}</span>
         <i aria-hidden="true">›</i>
         <b>Clase {num} de {String(total).padStart(2, "0")}</b>
         {(grupo || duracion || activo) && <span className="sep" aria-hidden="true" />}

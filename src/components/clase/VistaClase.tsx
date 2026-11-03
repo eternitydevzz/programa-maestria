@@ -204,7 +204,7 @@ export function VistaClase(p: Props) {
   };
 
   const copiarClaude = async () => {
-    const ok = await copiarTexto(textoParaClaude({ modulo: `${p.modulo.codigo} · ${p.modulo.titulo}`, clase: `Clase ${p.actual.num} · ${p.actual.titulo}`, resumen: c?.resumen ?? null, transcripcion: c?.transcripcion ?? null, checklist: c?.checklist ?? [], prompts: c?.prompts ?? [] }));
+    const ok = await copiarTexto(textoParaClaude({ modulo: p.modulo.titulo, clase: `Clase ${p.actual.num} · ${p.actual.titulo}`, resumen: c?.resumen ?? null, transcripcion: c?.transcripcion ?? null, checklist: c?.checklist ?? [], prompts: c?.prompts ?? [] }));
     setCopiado(ok);
     setAviso(ok ? "" : "Tu navegador no deja copiar. Selecciona el texto a mano.");
     if (ok) setTimeout(() => setCopiado(false), 2000);

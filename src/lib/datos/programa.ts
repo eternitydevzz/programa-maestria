@@ -188,7 +188,7 @@ export async function leerClaseCompleta(yo: Perfil, claseId: string) {
   };
 }
 
-export type Avance = { hechas: number; total: number; proximo: { codigo: string; dias: number } | null };
+export type Avance = { hechas: number; total: number; proximo: { codigo: string; titulo: string; dias: number } | null };
 
 // Tarjeta «Tu avance» del menú: clases de su plan completadas y próximo módulo que se abre
 export async function leerAvance(yo: Perfil): Promise<Avance> {
@@ -199,7 +199,7 @@ export async function leerAvance(yo: Perfil): Promise<Avance> {
   const hoy = new Date(`${v.hoy}T00:00:00`);   // el día del alumno (o el simulado)
   const siguiente = normales.filter((m) => !m.abierto && !m.proximamente && m.abre).sort((a, b) => a.abre!.localeCompare(b.abre!))[0];
   const proximo = siguiente
-    ? { codigo: siguiente.codigo, dias: Math.max(1, Math.round((new Date(`${siguiente.abre}T00:00:00`).getTime() - hoy.getTime()) / 86_400_000)) }
+    ? { codigo: siguiente.codigo, titulo: siguiente.titulo, dias: Math.max(1, Math.round((new Date(`${siguiente.abre}T00:00:00`).getTime() - hoy.getTime()) / 86_400_000)) }
     : null;
   return { hechas, total, proximo };
 }

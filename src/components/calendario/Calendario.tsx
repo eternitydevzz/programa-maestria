@@ -147,7 +147,7 @@ function Lista({ directos, ahora, zona, onElegir }: { directos: DirectoAlumno[];
         return (
           <button key={d.id} type="button" className="fila-dir" style={{ "--c": color(d) } as CSSProperties} onClick={() => onElegir(d)}>
             <span className="cuando"><b>{z.hora}</b>{z.dia}</span>
-            <span className="que"><strong>{d.titulo}</strong>{d.modulo ? <small>{d.modulo.codigo} · {d.modulo.titulo}</small> : d.host ? <small>con {d.host}</small> : null}</span>
+            <span className="que"><strong>{d.titulo}</strong>{d.modulo ? <small>{d.modulo.titulo}</small> : d.host ? <small>con {d.host}</small> : null}</span>
             {d.tipo === "especial" && <span className="tipo morado">Especial</span>}
           </button>
         );

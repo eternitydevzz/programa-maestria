@@ -18,7 +18,7 @@ export async function NuevaClase() {
     <AvisoNuevaClase
       clave={`${c.slug}/${c.num}@${c.publicada_en}`}
       enlace={`/classroom/${c.slug}/${c.num}`}
-      titulo={`${c.codigo} · Clase ${c.num} · ${c.titulo}`}
+      titulo={`Clase ${c.num} · ${c.titulo}`}
       portada={c.portada}
     />
   );

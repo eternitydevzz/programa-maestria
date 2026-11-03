@@ -30,7 +30,7 @@ async function IrAPrimeraClase({ params }: { params: Params }) {
         <Link href="/classroom">
           <Icon nombre="izquierda" /> Volver al Classroom
         </Link>
-        <span className="mono">{[m.codigo, m.fase === null ? null : `Fase ${m.fase}`].filter(Boolean).join(" · ")}</span>
+        {m.fase !== null && <span className="mono">Fase {m.fase}</span>}
         <h1>{m.titulo}</h1>
       </section>
       <section className="clase-cerrada glass aparece">

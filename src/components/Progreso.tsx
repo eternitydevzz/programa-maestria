@@ -51,7 +51,7 @@ export const useHechos = guias.useLista;
 export const alternarHecho = guias.alternar;
 
 // Tarjeta «Tu avance» del menú (sin la semana, decisión 18): clases de su plan y próximo desbloqueo
-export function AvanceTarjeta({ hechas, total, proximo }: { hechas: number; total: number; proximo: { codigo: string; dias: number } | null }) {
+export function AvanceTarjeta({ hechas, total, proximo }: { hechas: number; total: number; proximo: { codigo: string; titulo: string; dias: number } | null }) {
   const pct = total ? Math.round((hechas / total) * 100) : 0;
   return (
     <div className="avance glass">
@@ -64,7 +64,7 @@ export function AvanceTarjeta({ hechas, total, proximo }: { hechas: number; tota
       </div>
       {proximo && (
         <p>
-          Próximo desbloqueo: <b>{proximo.codigo}</b> · en {proximo.dias} {proximo.dias === 1 ? "día" : "días"}
+          Próximo desbloqueo: <b>{proximo.titulo}</b> · en {proximo.dias} {proximo.dias === 1 ? "día" : "días"}
         </p>
       )}
     </div>

@@ -144,12 +144,13 @@ select pg_temp.ok(not has_function_privilege('anon', 'public.ranking(text)', 'ex
 -- «Club Semana 2» se dio de alta hace 8 días: M02 se le abrió ayer → notificación + email 9, una sola vez.
 -- Lo abierto el primer día (M01…) no se avisa.
 select pg_temp.ok(public.avisar_modulos_abiertos() >= 1, 'el cron del drip avisa de los módulos recién abiertos');
-select pg_temp.ok(exists (select 1 from public.notificaciones where alumno_id = '00000000-0000-0000-0000-00000000000e' and tipo = 'modulo' and texto like '%M02%')
+select pg_temp.ok(exists (select 1 from public.notificaciones where alumno_id = '00000000-0000-0000-0000-00000000000e' and tipo = 'modulo'
+    and texto = 'Se abrió un módulo nuevo: ' || (select titulo from public.modulos where codigo = 'M02'))   -- sin el código (3 nov)
   and exists (select 1 from public.emails_salida where clave_unica like '9:00000000-0000-0000-0000-00000000000e:%'),
   'M02 abierto en la semana 2: notificación y email 9');
 select pg_temp.ok(not exists (select 1 from public.notificaciones where tipo = 'modulo'
     and alumno_id in ('00000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-00000000000b', '00000000-0000-0000-0000-00000000000e')
-    and texto like '%M01 %'), 'lo abierto el día del alta NO se avisa');
+    and texto = 'Se abrió un módulo nuevo: ' || (select titulo from public.modulos where codigo = 'M01')), 'lo abierto el día del alta NO se avisa');
 select pg_temp.ok(public.avisar_modulos_abiertos() = 0, 'el aviso de un módulo no se repite');
 select pg_temp.ok(not has_function_privilege('authenticated', 'public.avisar_modulos_abiertos()', 'execute'), 'solo el servidor lanza el aviso del drip');
 

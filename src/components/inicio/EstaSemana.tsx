@@ -55,7 +55,7 @@ export async function EstaSemana({ yo, club, numero }: { yo: Perfil; club: boole
           entregable ? (
             <Link className="t glass tarjeta" href={entregable.clase ? `/classroom/${entregable.clase.slug}/${entregable.clase.num}` : "/classroom"}>
               <span className="mono">Tu último entregable</span>
-              <h3>{entregable.clase ? `${entregable.clase.titulo} (${entregable.clase.codigo} · Clase ${entregable.clase.num})` : "Entregable"}</h3>
+              <h3>{entregable.clase ? `${entregable.clase.titulo} (Clase ${entregable.clase.num})` : "Entregable"}</h3>
               <div className="estado">
                 <span className={`tipo ${ESTADO_ENTREGABLE[entregable.estado].color}`}>{ESTADO_ENTREGABLE[entregable.estado].texto}</span>
                 <span className="fecha-ent">Enviado el {new Date(entregable.creado_en).toLocaleDateString("es-ES", { day: "numeric", month: "long" })}</span>

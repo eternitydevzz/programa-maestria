@@ -60,7 +60,7 @@ async function Contenido({ searchParams }: { searchParams: Promise<{ "probar-err
           <p className="pd-sub">No veas 1.000 horas de vídeo: dale 1.000 horas de trabajo a la IA. Tu misión de hoy:</p>
           <nav className="mision" aria-label="Tu misión de hoy">
             {d.continuar ? (
-              <Link className="ahora" href={enlace(d.continuar)}><span className="n">01</span>Ver {d.continuar.codigo} · Clase {d.continuar.num} · {d.continuar.titulo}<small>{rk.reglas.clase ? `+${rk.reglas.clase} pts` : "Ahora"}</small></Link>
+              <Link className="ahora" href={enlace(d.continuar)}><span className="n">01</span>Ver {d.continuar.modulo} · Clase {d.continuar.num} · {d.continuar.titulo}<small>{rk.reglas.clase ? `+${rk.reglas.clase} pts` : "Ahora"}</small></Link>
             ) : (
               <Link className="ahora" href="/classroom"><span className="n">01</span>Repasar el Classroom: ya lo has visto todo<small>Classroom</small></Link>
             )}
@@ -87,7 +87,7 @@ async function Contenido({ searchParams }: { searchParams: Promise<{ "probar-err
               )}
               <span className="play"><Icon nombre="play" /></span>
             </Link>
-            <div className="datos"><h2>{cine.titulo}</h2><small>{d.destacada ? "Clase destacada" : "Te toca"} · {cine.codigo} · {cine.num}</small></div>
+            <div className="datos"><h2>{cine.titulo}</h2><small>{d.destacada ? "Clase destacada" : "Te toca"} · {cine.modulo} · Clase {cine.num}</small></div>
           </div>
         )}
       </section>
@@ -143,7 +143,7 @@ async function Contenido({ searchParams }: { searchParams: Promise<{ "probar-err
           <section className="ruta-d">
             {ruta.map((c, i) => (
               <Link key={c.id} className={`pd-vidrio paso-d tarjeta${i === 0 ? " ahora" : ""}`} href={enlace(c)}>
-                <span className="n">{c.num}</span><small>{i === 0 ? "Ahora" : `${c.codigo} · Clase ${c.num}`}</small><b>{c.titulo}</b>
+                <span className="n">{c.num}</span><small>{i === 0 ? "Ahora" : `Clase ${c.num}`}</small><b>{c.titulo}</b>
               </Link>
             ))}
           </section>
@@ -159,7 +159,7 @@ async function Contenido({ searchParams }: { searchParams: Promise<{ "probar-err
             <div><span className="pd-etiqueta">Tu programa</span><h2>{d.mapa.length} módulos, un cielo que se enciende</h2></div>
             <div className="leyenda">
               <span><i />Abiertos · {abiertos}</span>
-              {proximo && <span><i className="p" />{proximo.codigo} · {dias === 0 ? "hoy" : dias === 1 ? "mañana" : `en ${dias} días`}</span>}
+              {proximo && <span><i className="p" />{proximo.titulo} · {dias === 0 ? "hoy" : dias === 1 ? "mañana" : `en ${dias} días`}</span>}
               <span><i className="c" />Por llegar · {d.mapa.length - abiertos}</span>
             </div>
           </div>
@@ -170,8 +170,8 @@ async function Contenido({ searchParams }: { searchParams: Promise<{ "probar-err
             </svg>
             {d.mapa.map((m, i) => (
               <span key={m.codigo} role="listitem" className={`estrella${m.abierto ? " on" : ""}${m.enCurso ? " curso" : ""}${m === proximo ? " prox" : ""}`}
-                style={{ left: `${xy(i).x}%`, top: `${xy(i).y}%` }} title={`${m.codigo} · ${m.titulo}${m.abierto ? "" : m.abre ? ` · abre el ${new Date(m.abre).toLocaleDateString("es-ES", { day: "numeric", month: "long" })}` : ""}`}>
-                <b /><span className={i % 2 ? "arriba" : undefined}>{m.codigo}</span>
+                style={{ left: `${xy(i).x}%`, top: `${xy(i).y}%` }} title={`${m.titulo}${m.abierto ? "" : m.abre ? ` · abre el ${new Date(m.abre).toLocaleDateString("es-ES", { day: "numeric", month: "long" })}` : ""}`}>
+                <b /><span className={i % 2 ? "arriba" : undefined}>{i + 1}</span>
               </span>
             ))}
           </div>

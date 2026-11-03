@@ -26,6 +26,7 @@ async function Contenido({ searchParams }: { searchParams: Promise<{ p?: string 
       clases={clases.filter((c) => !(club && c.solo_completo)).length}
       usos={{ quedan: Math.max(0, u.limite - u.usados), limite: u.limite }}
       pregunta={typeof p === "string" ? p.slice(0, 500) : ""}
+      refs={modulos.map((m) => ({ codigo: m.codigo, titulo: m.titulo, slug: m.slug }))}
     />
   );
 }

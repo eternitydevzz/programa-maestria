@@ -3,7 +3,7 @@
 // reales del plan, respuestas con su origen («Respuesta rápida · no gasta tus usos» o «IA · usó 1 de tus usos de hoy»),
 // 👍 / 👎, «No me sirve, pregúntale a la IA» y el aviso de límite (en el Club, con el popup de subir de plan).
 import Link from "next/link";
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { Icon } from "@/components/Icon";
 import { useSubirPlan } from "@/components/planes/PopupSubirPlan";
 import { BarraProgreso } from "@/components/ui/BarraProgreso";
@@ -12,19 +12,29 @@ import { usoDevuelto } from "@/lib/maestro/maestro";
 
 type Fuente = "guardada" | "ia" | "limite" | "sin_ia" | "tope";   // tope: las 50 respuestas guardadas del día (L3.7)
 type Turno = { role: "user" | "assistant"; content: string; error?: boolean; fuente?: Fuente; pregunta?: string; voto?: boolean };
-type Props = { nombre: string; club: boolean; modulos: number; clases: number; usos: { quedan: number; limite: number }; pregunta?: string };
+type Props = { nombre: string; club: boolean; modulos: number; clases: number; usos: { quedan: number; limite: number }; pregunta?: string; refs: RefModulo[] };
 
-const SUGERENCIAS = ["¿Qué tengo que hacer esta semana?", "Resúmeme M04 en 5 puntos", "¿Qué stack elijo en M13?"];
+// Sin códigos de módulo a la vista (Cristian, 3 nov)
+const SUGERENCIAS = ["¿Qué tengo que hacer esta semana?", "Resúmeme el módulo de Claude Code en 5 puntos", "¿Qué stack elijo para crear apps con IA?"];
+
+// Los módulos que la IA nombra por su código (M04, B01): en pantalla salen con su título y enlazan a su página
+export type RefModulo = { codigo: string; titulo: string; slug: string };
+const Refs = createContext<Map<string, RefModulo>>(new Map());
 
 // Negritas (**texto**), énfasis (*texto*, en color: sin cursiva) y códigos de módulo (M04, B01) convertidos en enlaces
+// con el título del módulo (el código no se enseña; Cristian, 3 nov)
 function Enlinea({ texto }: { texto: string }) {
+  const refs = useContext(Refs);
   const partes = texto.split(/(\*\*[^*]+\*\*|\*[^*\s][^*]*\*|\b[MB]\d{2}\b)/g);
   return (
     <>
       {partes.map((p, i) => {
         if (p.length > 4 && p.startsWith("**") && p.endsWith("**")) return <strong key={i}><Enlinea texto={p.slice(2, -2)} /></strong>;
         if (p.length > 2 && p.startsWith("*") && p.endsWith("*")) return <span key={i} className="enfasis"><Enlinea texto={p.slice(1, -1)} /></span>;
-        if (/^[MB]\d{2}$/.test(p)) return <Link key={i} href={p.startsWith("B") ? "/calendario" : `/classroom/${p.toLowerCase()}`} className="ref-modulo">{p}</Link>;
+        if (/^[MB]\d{2}$/.test(p)) {
+          const r = refs.get(p);
+          return r ? <Link key={i} href={`/classroom/${r.slug}`} className="ref-modulo">{r.titulo}</Link> : "este módulo";
+        }
         return p;
       })}
     </>
@@ -53,7 +63,8 @@ function Respuesta({ texto }: { texto: string }) {
 const Avatar = () => <span className="m-av" aria-hidden="true"><Icon nombre="maestro" /></span>;
 
 // pregunta: la que llega desde Inicio (?p=), escrita en la caja pero sin enviar (enviar gasta un uso)
-export function Maestro({ nombre, club, modulos, clases, usos: inicial, pregunta = "" }: Props) {
+export function Maestro({ nombre, club, modulos, clases, usos: inicial, pregunta = "", refs }: Props) {
+  const mapaRefs = useMemo(() => new Map(refs.map((r) => [r.codigo, r])), [refs]);
   const [turnos, setTurnos] = useState<Turno[]>([]);
   const [texto, setTexto] = useState(pregunta);
   const [pensando, setPensando] = useState(false);
@@ -120,6 +131,7 @@ export function Maestro({ nombre, club, modulos, clases, usos: inicial, pregunta
   const ultimaPregunta = [...turnos].reverse().find((t) => t.role === "user")?.content ?? "";
 
   return (
+    <Refs.Provider value={mapaRefs}>
     <div className="chat">
       <div className="tit"><div><span className="mono">Herramientas IA</span><h1>Maestro</h1></div></div>
       <div className="contador glass">
@@ -177,5 +189,6 @@ export function Maestro({ nombre, club, modulos, clases, usos: inicial, pregunta
         Maestro usa IA (Claude) y puede equivocarse. Para dudas de tu caso, {club ? "agenda una llamada" : "llévalas al directo"}. Tus preguntas nos ayudan a mejorar las respuestas.
       </p>
     </div>
+    </Refs.Provider>
   );
 }

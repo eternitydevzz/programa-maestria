@@ -46,7 +46,8 @@ export function mapaDelPrograma(cat: Catalogo, plan: "membresia" | "completo" | 
   ].join("\n");
 }
 
-// Respuesta guardada: el texto y, si va unida a una clase, dónde verlo (la pantalla convierte «M04» en enlace)
+// Respuesta guardada: el texto y, si va unida a una clase, dónde verlo (la pantalla cambia «M04» por el título del
+// módulo con su enlace; el código no se ve)
 export const textoGuardada = (respuesta: string, clase: { codigo: string; num: string } | null) =>
   clase ? `${respuesta}\n\nMás en ${clase.codigo} · Clase ${clase.num}.` : respuesta;
 
