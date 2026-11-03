@@ -4,7 +4,7 @@
 import { describe, expect, it } from "vitest";
 import {
   esquemaEscenario, esquemaEvaluacion, esquemaPeticion, escenarioListo, instruccionesPersonaje, MAX_TURNOS, mensajesConversacion,
-  puedeSeguir, TIMBRE, transcripcionTexto, type Escenario, type Turno,
+  puedeSeguir, saludoInicial, TIMBRE, transcripcionTexto, type Escenario, type Turno,
 } from "../simulador/reglas";
 
 const U = "6f1c2d3e-4a5b-4c6d-8e7f-9a0b1c2d3e4f";
@@ -45,6 +45,14 @@ describe("la conversación para Claude", () => {
     expect(t).toContain("Too expensive | No time");
     expect(t).toContain("easy");
     expect(instruccionesPersonaje({ ...ESC, dificultad: "dificil" }, "cierre")).toContain("closing call");
+  });
+  it("el saludo del panel abre la llamada y va en las instrucciones; sin saludo, lo inventa Claude (Cristian, 3 nov)", () => {
+    const conNombre = { ...ESC, textos: { ...ESC.textos, saludo: " Smile Dental, this is Dr. Smith. " } };
+    expect(saludoInicial(conNombre)).toBe("Smile Dental, this is Dr. Smith.");
+    expect(instruccionesPersonaje(conNombre, "cierre")).toContain("How you answered the phone: Smile Dental, this is Dr. Smith.");
+    const sin = { ...ESC, textos: { ...ESC.textos, saludo: "  " } };
+    expect(saludoInicial(sin)).toBeNull();
+    expect(instruccionesPersonaje(sin, "cierre")).not.toContain("How you answered");
   });
   it("la transcripción para la ayuda y la evaluación", () => {
     expect(transcripcionTexto([{ rol: "cliente", texto: "Hello?" }, { rol: "alumno", texto: "Hi" }])).toBe("CLIENTE: Hello?\nALUMNO: Hi");

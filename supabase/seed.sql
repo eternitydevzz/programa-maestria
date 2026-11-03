@@ -174,7 +174,7 @@ insert into public.clases (modulo_id, grupo_id, num, titulo, tipo, activo, orden
 select m.id, g.id, '06', 'Anatomía de un prompt: la fórmula de 5 partes', 'grabada', 'Plantilla de prompt propia', 6, 'publicada', false
 from public.modulos m join public.grupos g on g.modulo_id = m.id and g.orden = 3 where m.slug = 'm03';
 insert into public.clases (modulo_id, grupo_id, num, titulo, tipo, activo, orden, estado, solo_completo)
-select m.id, g.id, '07', '[Título pendiente]', 'grabada', '5 prompts ejecutados', 7, 'publicada', false
+select m.id, g.id, '07', 'Práctica guiada: 5 prompts para tu negocio', 'grabada', '5 prompts ejecutados', 7, 'publicada', false
 from public.modulos m join public.grupos g on g.modulo_id = m.id and g.orden = 3 where m.slug = 'm03';
 insert into public.clases (modulo_id, grupo_id, num, titulo, tipo, activo, orden, estado, solo_completo)
 select m.id, g.id, '08', 'Progresión de aprendizaje: de prompt suelto a sistema', 'grabada', 'Mapa de progresión', 8, 'publicada', false
@@ -189,10 +189,10 @@ insert into public.clases (modulo_id, grupo_id, num, titulo, tipo, activo, orden
 select m.id, g.id, '11', 'Cómo crear contenido con IA (introducción)', 'grabada', '3 piezas de contenido', 11, 'publicada', false
 from public.modulos m join public.grupos g on g.modulo_id = m.id and g.orden = 4 where m.slug = 'm03';
 insert into public.clases (modulo_id, grupo_id, num, titulo, tipo, activo, orden, estado, solo_completo)
-select m.id, g.id, '12', '[Título pendiente]', 'grabada', null, 12, 'publicada', true
+select m.id, g.id, '12', 'Errores comunes al usar IA y cómo evitarlos', 'grabada', null, 12, 'publicada', true
 from public.modulos m join public.grupos g on g.modulo_id = m.id and g.orden = 5 where m.slug = 'm03';
 insert into public.clases (modulo_id, grupo_id, num, titulo, tipo, activo, orden, estado, solo_completo)
-select m.id, g.id, '13', '[Título pendiente]', 'recurso', null, 13, 'publicada', true
+select m.id, g.id, '13', 'Cierre del módulo: tu rutina de IA para el día a día', 'recurso', null, 13, 'publicada', true
 from public.modulos m join public.grupos g on g.modulo_id = m.id and g.orden = 6 where m.slug = 'm03';
 insert into public.modulos (slug, codigo, titulo, fase, portada, orden, drip_membresia_semana, drip_completo_semana, estado)
 values ('m04', 'M04', 'Diagnóstico Maestria: dónde se pierde la venta', 1, '/portadas/m4.webp', 9, 4, 4, 'publicada');
@@ -207,7 +207,7 @@ insert into public.clases (modulo_id, grupo_id, num, titulo, tipo, activo, orden
 select m.id, g.id, '02', 'Las fugas de ingreso: los 8 puntos donde se pierde una venta', 'grabada', 'Checklist de fugas', 2, 'publicada', false
 from public.modulos m join public.grupos g on g.modulo_id = m.id and g.orden = 1 where m.slug = 'm04';
 insert into public.clases (modulo_id, grupo_id, num, titulo, tipo, activo, orden, estado, solo_completo)
-select m.id, g.id, '03', '[Título pendiente]', 'grabada', 'Cuestionario de levantamiento', 3, 'publicada', false
+select m.id, g.id, '03', 'El cuestionario de levantamiento: qué preguntarle al cliente', 'grabada', 'Cuestionario de levantamiento', 3, 'publicada', false
 from public.modulos m join public.grupos g on g.modulo_id = m.id and g.orden = 1 where m.slug = 'm04';
 insert into public.clases (modulo_id, grupo_id, num, titulo, tipo, activo, orden, estado, solo_completo)
 select m.id, g.id, '04', 'Métricas mínimas que debes pedir (y cómo pedirlas)', 'grabada', 'Hoja de métricas del cliente', 4, 'publicada', false

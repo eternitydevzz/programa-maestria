@@ -54,9 +54,14 @@ Business: ${sinEtiquetas(e.negocio)}${e.ciudad ? ` in ${sinEtiquetas(e.ciudad)}`
 Who you are: ${sinEtiquetas(t.personaje ?? "")}
 Context: ${sinEtiquetas(t.contexto ?? "")}
 Your real pain (only reveal it if they ask good questions): ${sinEtiquetas(t.dolor ?? "")}
-Objections you raise: ${(t.objeciones ?? []).map(sinEtiquetas).join(" | ")}
+Objections you raise: ${(t.objeciones ?? []).map(sinEtiquetas).join(" | ")}${t.saludo?.trim() ? `
+How you answered the phone: ${sinEtiquetas(t.saludo.trim())}` : ""}
 </escenario>`;
 }
+
+// La primera frase del cliente: «Cómo coge el teléfono» del panel, tal cual (así el negocio se llama como en el
+// escenario); sin saludo, la inventa Claude (Cristian, 3 nov)
+export const saludoInicial = (e: Escenario): string | null => e.textos.saludo?.trim() || null;
 
 // La conversación para Claude: lo del alumno, marcado como dato. La API exige que empiece el usuario: como abre el
 // cliente («Hello?»), delante va el timbre del teléfono

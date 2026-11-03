@@ -194,7 +194,7 @@
             },
             {
               "num": "07",
-              "titulo": "[Título pendiente]",
+              "titulo": "Práctica guiada: 5 prompts para tu negocio",
               "tipo": "grabada",
               "activo": "5 prompts ejecutados"
             },
@@ -234,7 +234,7 @@
           "clases": [
             {
               "num": "12",
-              "titulo": "[Título pendiente]",
+              "titulo": "Errores comunes al usar IA y cómo evitarlos",
               "tipo": "grabada",
               "activo": null
             }
@@ -245,7 +245,7 @@
           "clases": [
             {
               "num": "13",
-              "titulo": "[Título pendiente]",
+              "titulo": "Cierre del módulo: tu rutina de IA para el día a día",
               "tipo": "recurso",
               "activo": null
             }
@@ -280,7 +280,7 @@
             },
             {
               "num": "03",
-              "titulo": "[Título pendiente]",
+              "titulo": "El cuestionario de levantamiento: qué preguntarle al cliente",
               "tipo": "grabada",
               "activo": "Cuestionario de levantamiento"
             }

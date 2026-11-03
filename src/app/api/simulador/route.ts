@@ -6,7 +6,7 @@
 import { esClub, tieneAcceso, usuarioActual } from "@/lib/dal";
 import { mismoOrigen } from "@/lib/pagos/origen";
 import { ayuda, evaluar, respuestaPersonaje, simuladorConectado } from "@/lib/simulador/claude";
-import { MAX_AYUDAS, escenarioListo, esquemaPeticion, puedeSeguir, type Escenario, type Objetivo, type Turno } from "@/lib/simulador/reglas";
+import { MAX_AYUDAS, escenarioListo, esquemaPeticion, puedeSeguir, saludoInicial, type Escenario, type Objetivo, type Turno } from "@/lib/simulador/reglas";
 import { clienteAdmin } from "@/lib/supabase/admin";
 import { clienteServidor } from "@/lib/supabase/servidor";
 
@@ -34,7 +34,7 @@ export async function POST(req: Request): Promise<Response> {
       const { data: quedan, error } = await supabase.rpc("consumir_llamada_simulador");
       if (error) return fallo(403, "no_permitido", "El Simulador está en el programa completo.");
       if (quedan === -1) return fallo(429, "limite", "Has hecho tus llamadas de hoy. Vuelve mañana.");
-      const saludo = await respuestaPersonaje(e as Escenario, p.data.objetivo, [], yo.id);
+      const saludo = saludoInicial(e as Escenario) ?? await respuestaPersonaje(e as Escenario, p.data.objetivo, [], yo.id);
       const turnos: Turno[] = [{ rol: "cliente", texto: saludo }];
       const { data: ll } = await admin.from("simulador_llamadas").insert({ alumno_id: yo.id, escenario_id: e.id, objetivo: p.data.objetivo, transcripcion: turnos }).select("id").single();
       return bien({ llamadaId: ll?.id, turnos, quedan });
