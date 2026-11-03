@@ -111,7 +111,7 @@ const useActual = () => {
 // Biblioteca (maqueta marca.js): grupo plegable con sus 10 secciones; abierto dentro de la Biblioteca y sus fichas
 // Con las cifras de la importación del 31 oct (scripts/importar-biblioteca.mjs), como la maqueta
 const SECCIONES_BIBLIOTECA: [string, string, number][] = [
-  ["rutas", "Rutas", 5], ["clases", "Clases en vídeo", 4], ["guias", "Guías PDF", 58], ["rapidas", "Guías rápidas", 313], ["prompts", "Prompts", 116],
+  ["rutas", "Rutas", 5], ["guias", "Guías PDF", 58], ["rapidas", "Guías rápidas", 313], ["prompts", "Prompts", 116],
   ["skills", "Skills y plugins", 66], ["mcp", "MCP", 19], ["herramientas", "Herramientas", 66], ["posts", "De mis posts", 20], ["repos", "Mapa de repos", 64],
 ];
 // La ruta llega de NavegacionActiva (dentro de Suspense): aquí no se lee la URL, porque el menú de carga va fuera

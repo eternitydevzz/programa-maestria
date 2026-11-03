@@ -378,3 +378,5 @@
    «body.con-menu main > section:not(#inicio)») y sin el margen de 90 px de la sección sola */
 .bib-o > section:first-child { margin-top: 0; }
 .bib-o > section + section { margin-top: 36px; }
+/* Sin la clase destacada (Cristian, 3 nov: fuera «Clases en vídeo»): la tarjeta de recursos ocupa 2 columnas y no queda hueco */
+.bib-o .bento.sin-video .b-num { grid-column: span 2; }

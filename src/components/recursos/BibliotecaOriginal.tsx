@@ -2,7 +2,7 @@
 // La Biblioteca dentro de academy, copia exacta de la original (Biblioteca de recursos/recursos.html; Cristian, 3 nov:
 // «Copia exacta de la original»). Mismo marcado y mismas clases que la original, con su CSS encerrado en .bib-o
 // (styles/biblioteca-original.css, generado por scripts/copiar-css-biblioteca.mjs). Una vista por sección (?seccion=…),
-// como su menú: Inicio (bento, clases, ruta recomendada y últimos posts) o una sección sola con su filtro por tema, su
+// como su menú: Inicio (bento, ruta recomendada y últimos posts; sin «Clases en vídeo» desde el 3 nov) o una sección sola con su filtro por tema, su
 // buscador y «Ver todos». Los datos son los de Supabase (los mismos que la original, copiados por la GitHub Action).
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -107,53 +107,33 @@ export function BibliotecaOriginal({ recursos, nombre }: { recursos: RecursoTarj
   const seccion = useSearchParams().get("seccion") ?? "inicio";
   const de = (tipo: RecursoTarjeta["tipo"]) => recursos.filter((r) => r.tipo === tipo);
   const porSlug = new Map(recursos.map((r) => [r.slug, r]));
-  const [clases, guias, rapidas, prompts, skills, mcp, herramientas, posts, rutas, repos] =
-    (["Clase", "Guía", "Guía rápida", "Prompts", "Skill", "MCP", "Herramienta", "Post", "Ruta", "Repo"] as const).map(de);
-  const total = clases.length + guias.length + rapidas.length + prompts.length + skills.length + mcp.length + herramientas.length + posts.length;
+  // Sin «Clases en vídeo» (Cristian, 3 nov: «quita esta sección»; ni en el menú ni en Inicio)
+  const [guias, rapidas, prompts, skills, mcp, herramientas, posts, rutas, repos] =
+    (["Guía", "Guía rápida", "Prompts", "Skill", "MCP", "Herramienta", "Post", "Ruta", "Repo"] as const).map(de);
+  const total = guias.length + rapidas.length + prompts.length + skills.length + mcp.length + herramientas.length + posts.length;
   const item = (r: RecursoTarjeta, nodo: Item["nodo"], cat = r.tema ?? ""): Item => ({ key: r.slug, cat, buscar: buscable(r), nodo });
   const herrs = (lista: RecursoTarjeta[]) => lista.map((r) => item(r, (c) => <Herr key={r.slug} r={r} clase={c} tipo={r.tema ?? r.tipo} meta={[r.estrellas && `★ ${r.estrellas}`, r.licencia].filter(Boolean).join(" · ")} />));
-
-  const listaClases = (
-    <div className="clases">
-      {clases.map((c) => (
-        <Link key={c.slug} className="clase glass" href={`/recursos/${c.slug}`}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <div className="img"><img src={c.img ?? ""} alt="" /><span className="play">{Svg.play}</span></div><h3>{c.titulo}</h3>
-        </Link>
-      ))}
-    </div>
-  );
-  const destacada = clases[3] ?? clases[0];
 
   const vistas: Record<string, ReactNode> = {
     inicio: (
       <>
         <section id="inicio">
-          <div className="bento">
+          <div className="bento sin-video">
             <div className="b b-hero glass">
               <div>
                 <span className="mono" style={{ color: "var(--glow)" }}>Biblioteca · incluida en tu plan</span>
                 <h1 className="saludo">Bienvenido{nombre && ` ${nombre}`} a la Biblioteca de Maestria, dentro tendrás todo lo que uso para <em>Vender Sistemas IA en USA</em>.</h1>
-                <p>Clases, guías, prompts, skills y MCP en un solo sitio.</p>
+                <p>Guías, prompts, skills y MCP en un solo sitio.</p>
               </div>
-              <Link className="btn" href="?seccion=clases" style={{ alignSelf: "flex-start" }}>Explorar la biblioteca ↓</Link>
+              <Link className="btn" href="?seccion=rutas" style={{ alignSelf: "flex-start" }}>Explorar la biblioteca ↓</Link>
             </div>
-            {destacada && (
-              <Link className="b b-video glass" href={`/recursos/${destacada.slug}`}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={destacada.youtube ? `https://i.ytimg.com/vi/${destacada.youtube}/maxresdefault.jpg` : destacada.img ?? ""} alt="" />
-                <span className="play">{Svg.play}</span><div className="txt"><span className="tipo">Clase destacada</span><h3>{destacada.titulo}</h3></div>
-              </Link>
-            )}
             <a className="b b-red glass" href={REDES.ig} target="_blank" rel="noopener">{Svg.ig}<div><strong>Instagram</strong><small>@cristianews.ai</small></div></a>
             <a className="b b-red glass" href={REDES.yt} target="_blank" rel="noopener">{Svg.yt}<div><strong>YouTube</strong><small>@CristianNewsAI</small></div></a>
             <div className="b b-num glass"><b>{total}</b><span>recursos</span></div>
-            <div className="b b-num glass"><b>{clases.length}</b><span>clases en vídeo</span></div>
           </div>
         </section>
-        <section id="clases"><Tit mono="01 · Clases en vídeo" h2="Empieza por aquí" />{listaClases}</section>
         <section id="ruta-recomendada">
-          <Tit mono="02 · Paso a paso" h2="Ruta recomendada" />
+          <Tit mono="01 · Paso a paso" h2="Ruta recomendada" />
           <p className="sub">Tres guías en orden. El resto de la biblioteca sigue disponible en el menú.</p>
           <div className="e-pasos">
             {EMPIEZA.map((s) => porSlug.get(s)).filter((g): g is RecursoTarjeta => !!g).map((g, i) => (
@@ -162,7 +142,7 @@ export function BibliotecaOriginal({ recursos, nombre }: { recursos: RecursoTarj
           </div>
         </section>
         <section id="ultimos-posts">
-          <Tit mono="03 · Instagram" h2="Últimos posts de Instagram" />
+          <Tit mono="02 · Instagram" h2="Últimos posts de Instagram" />
           <p className="sub">Lo que prometí en mis últimos posts, listo para usar.</p>
           <div className="herrs">{posts.slice(0, 4).map((g) => <GuiaLeer key={g.slug} r={g} clase="" tipo={`Palabra · ${g.tema ?? ""}`} />)}</div>
           <Link className="ver-todos chip" href="?seccion=posts">Ver todos los posts →</Link>
@@ -186,10 +166,9 @@ export function BibliotecaOriginal({ recursos, nombre }: { recursos: RecursoTarj
         </div>
       </section>
     ),
-    clases: <section id="clases"><Tit mono="01 · Clases en vídeo" h2="Empieza por aquí" />{listaClases}</section>,
     guias: (
       <section id="guias">
-        <Tit mono="02 · Guías" h2="Guías paso a paso" />
+        <Tit mono="01 · Guías" h2="Guías paso a paso" />
         <Lista clase="guias" filtro orden={CATEGORIAS_GUIAS} recoge={9} etiqueta="las guías" buscar="Busca en las guías…" items={[
           ...guias.slice(0, 2), null, ...guias.slice(2),
         ].map((g) => g ? item(g, (c) => (
@@ -211,23 +190,23 @@ export function BibliotecaOriginal({ recursos, nombre }: { recursos: RecursoTarj
     ),
     rapidas: (
       <section id="guias-web">
-        <Tit mono="03 · Guías para leer aquí" h2="Guías rápidas" />
+        <Tit mono="02 · Guías para leer aquí" h2="Guías rápidas" />
         <Lista clase="herrs" filtro todas="Todas" recoge={6} etiqueta="las guías rápidas" buscar="Busca en las guías rápidas…"
           items={rapidas.map((g) => item(g, (c) => <GuiaLeer key={g.slug} r={g} clase={c} tipo={`Guía · ${g.tema ?? ""}`} />))} />
       </section>
     ),
-    skills: <section id="skills"><Tit mono="04 · Skills y plugins" h2="Skills para tu Claude" /><Lista clase="herrs" recoge={6} etiqueta="las skills" buscar="Busca una skill: diseño, SEO, memoria…" items={herrs(skills)} /></section>,
-    mcp: <section id="mcp"><Tit mono="05 · MCP" h2="Conecta Claude con tus apps" /><Lista clase="herrs" recoge={6} etiqueta="los MCP" buscar="Busca un MCP: n8n, Excel, navegador…" items={herrs(mcp)} /></section>,
-    herramientas: <section id="herramientas"><Tit mono="06 · Herramientas" h2="Apps, librerías y otros agentes" /><Lista clase="herrs" recoge={6} etiqueta="las herramientas" buscar="Busca una herramienta: vídeo, voz, datos…" items={herrs(herramientas)} /></section>,
+    skills: <section id="skills"><Tit mono="03 · Skills y plugins" h2="Skills para tu Claude" /><Lista clase="herrs" recoge={6} etiqueta="las skills" buscar="Busca una skill: diseño, SEO, memoria…" items={herrs(skills)} /></section>,
+    mcp: <section id="mcp"><Tit mono="04 · MCP" h2="Conecta Claude con tus apps" /><Lista clase="herrs" recoge={6} etiqueta="los MCP" buscar="Busca un MCP: n8n, Excel, navegador…" items={herrs(mcp)} /></section>,
+    herramientas: <section id="herramientas"><Tit mono="05 · Herramientas" h2="Apps, librerías y otros agentes" /><Lista clase="herrs" recoge={6} etiqueta="las herramientas" buscar="Busca una herramienta: vídeo, voz, datos…" items={herrs(herramientas)} /></section>,
     prompts: (
       <section id="prompts">
-        <Tit mono="07 · Prompts" h2="Prompts para copiar y pegar" />
+        <Tit mono="06 · Prompts" h2="Prompts para copiar y pegar" />
         <Lista clase="herrs" filtro todas="Todos" recoge={6} etiqueta="los packs" buscar="Busca un prompt: CV, finanzas, fotos…" items={prompts.map((p) => item(p, (c) => <Pack key={p.slug} r={p} clase={c} />))} />
       </section>
     ),
     posts: (
       <section id="posts">
-        <Tit mono="08 · De mis posts" h2="Lo que prometí en mis vídeos" />
+        <Tit mono="07 · De mis posts" h2="Lo que prometí en mis vídeos" />
         <div className="herrs">{posts.map((g) => <GuiaLeer key={g.slug} r={g} clase="" tipo={`Palabra · ${g.tema ?? ""}`} />)}</div>
       </section>
     ),
