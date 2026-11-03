@@ -2,9 +2,10 @@
 // «Subir de nivel» del Classroom (Cristian, 2 nov): popup con el nivel, los puntos, cuánto falta para el siguiente y los
 // tests que tiene a mano. El test se hace aquí mismo: 10 preguntas de 4 respuestas, se aprueba con el 80 %. Corrige la
 // base de datos (las respuestas correctas no llegan al navegador); al aprobar suma los puntos y la página se recarga.
+// Con los sonidos de la Biblioteca al elegir, al aprobar y al suspender, y su botón de silenciar (Cristian, 3 nov).
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState, useTransition, type ReactNode } from "react";
+import { useEffect, useState, useTransition, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Icon } from "@/components/Icon";
 import { BarraProgreso } from "@/components/ui/BarraProgreso";
@@ -13,6 +14,7 @@ import { Insignia } from "@/components/niveles/Insignia";
 import type { ClaveInsignia } from "@/lib/niveles/insignias";
 import type { ReglasPuntos } from "@/lib/ranking";
 import { empezarTest, enviarTest, misTests, type Correccion, type TestLista, type TestParaHacer } from "@/lib/acciones/tests";
+import { alternarSilencio, estaSilenciado, prepararSonidos, sonido } from "@/lib/sonidos";
 
 // nombre: siempre con nombre (por debajo de 300 puntos, «Curioso» / «Curiosa»: el nivel de entrada; Cristian, 2 nov)
 export type NivelResumen = { clave: ClaveInsignia; nombre: string; puntos: number; siguiente: string | null; siguientePuntos: number | null; faltan: number } | null;
@@ -32,6 +34,8 @@ export function SubirNivel({ nivel, formas, className = "btn blanco subir-nivel"
   const [nota, setNota] = useState<Correccion | null>(null);
   const [aviso, setAviso] = useState("");
   const [ocupado, empezar] = useTransition();
+  const [mudo, setMudo] = useState(false);
+  useEffect(() => { prepararSonidos(); }, []);
 
   const cargar = () => empezar(async () => {
     const r = await misTests();
@@ -47,10 +51,12 @@ export function SubirNivel({ nivel, formas, className = "btn blanco subir-nivel"
     setResp(r.datos.preguntas.map(() => null));
     setPaso(0);
     setNota(null);
+    setMudo(estaSilenciado());
   });
   const corregir = () => test && empezar(async () => {
     const r = await enviarTest(test.id, resp as number[]);
     if (!r.ok) return setAviso(r.error.mensaje);
+    if (r.datos.aprobado) sonido.aprobar(); else sonido.suspender();
     setNota(r.datos);
     if (r.datos.puntos > 0) router.refresh();   // el nivel y los puntos nuevos
   });
@@ -115,6 +121,7 @@ export function SubirNivel({ nivel, formas, className = "btn blanco subir-nivel"
             const q = test.preguntas[paso];
             const ultima = paso === total - 1;
             const elegir = (j: number) => {
+              sonido.elegir();
               setResp((r) => r.map((x, k) => (k === paso ? j : x)));
               if (!ultima) setTimeout(() => setPaso((n) => Math.min(n + 1, total - 1)), 350);   // pasa sola a la siguiente
             };
@@ -123,6 +130,9 @@ export function SubirNivel({ nivel, formas, className = "btn blanco subir-nivel"
                 <div className="test-cab">
                   <span className="mono">{test.titulo}</span>
                   <span className="contador">Pregunta {paso + 1} de {total}</span>
+                  <button type="button" className="sonido-test" aria-pressed={mudo} aria-label={mudo ? "Activar sonido" : "Silenciar sonido"} title={mudo ? "Activar sonido" : "Silenciar sonido"} onClick={() => setMudo(alternarSilencio())}>
+                    <Icon nombre={mudo ? "silencio" : "volumen"} />
+                  </button>
                 </div>
                 <BarraProgreso valor={((paso + (resp[paso] !== null ? 1 : 0)) / total) * 100} etiqueta="Progreso del test" />
                 <h2 id="subir-nivel" key={paso} className="pregunta">{q.p}</h2>

@@ -4,6 +4,7 @@
 // enseñarse (no al cerrarla): así sale una sola vez aunque el alumno se vaya con el enlace de descarga o cambie de página.
 import { useEffect, useState } from "react";
 import { Modal } from "@/components/ui/Modal";
+import { prepararSonidos, sonido } from "@/lib/sonidos";
 import { celebracionVista } from "@/lib/acciones/niveles";
 import type { ClaveNivel } from "@/lib/niveles/insignias";
 import { Insignia } from "./Insignia";
@@ -12,6 +13,8 @@ export function CelebracionModal({ clave, nombre, codigo }: { clave: ClaveNivel;
   const [abierto, setAbierto] = useState(true);
   useEffect(() => {
     void celebracionVista();
+    prepararSonidos();
+    sonido.subirNivel();   // suena si el audio ya está abierto (tras el test, sí; al cargar la página, el navegador no deja)
   }, []);
   const cerrar = () => setAbierto(false);
   return (

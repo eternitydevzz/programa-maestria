@@ -288,6 +288,11 @@
 /* Test de una pregunta cada vez (Cristian, 2 nov) */
 .nivel-pop .test-cab { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-right: 52px; }   /* hueco para el ✕ */
 .nivel-pop .test-cab .contador { font: 600 12.5px var(--mono); color: var(--muted); }
+/* Silenciar los sonidos del test (como el botón del cuestionario de la Biblioteca; Cristian, 3 nov) */
+.nivel-pop .test-cab .contador { margin-left: auto; }
+.nivel-pop .sonido-test { flex: none; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 10px; border: 1px solid var(--line); background: var(--glass-2); color: var(--muted); cursor: pointer; }
+.nivel-pop .sonido-test svg { width: 16px; height: 16px; }
+.nivel-pop .sonido-test:hover { color: var(--sky); }
 .nivel-pop .pregunta { font-size: 21px; line-height: 1.3; letter-spacing: -.015em; margin: 8px 0 4px; animation: pregunta-entra .3s ease; }
 .nivel-pop .opciones { display: grid; gap: 8px; }
 .nivel-pop .opciones button { display: flex; gap: 12px; align-items: center; width: 100%; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--line); background: var(--glass); color: var(--ink); font: 500 15.5px var(--sans); text-align: left; cursor: pointer; transition: border-color .15s, background .15s, transform .15s; animation: pregunta-entra .3s ease; }
