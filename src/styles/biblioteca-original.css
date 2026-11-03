@@ -378,5 +378,7 @@
    «body.con-menu main > section:not(#inicio)») y sin el margen de 90 px de la sección sola */
 .bib-o > section:first-child { margin-top: 0; }
 .bib-o > section + section { margin-top: 36px; }
-/* Sin la clase destacada (Cristian, 3 nov: fuera «Clases en vídeo»): la tarjeta de recursos ocupa 2 columnas y no queda hueco */
+/* Sin la clase destacada (Cristian, 3 nov: fuera «Clases en vídeo»): la bienvenida ocupa todo el ancho y debajo va la
+   fila de tarjetas de la original (Instagram, YouTube y recursos, esta de 2 columnas), sin huecos */
+.bib-o .bento.sin-video .b-hero { grid-column: 1 / -1; grid-row: auto; }
 .bib-o .bento.sin-video .b-num { grid-column: span 2; }
