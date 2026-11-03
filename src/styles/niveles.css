@@ -148,7 +148,8 @@
 
 /* Panel → Ajustes → Maestro, Simulador e IA (C3): .lista-aj y .fila-aj ya están en panel-b.css; aquí los campos */
 /* La columna no crece más que la pantalla (en 390 px medía 450 y la página se salía; Cristian, 3 nov) */
-.z-panel .aj-ia { grid-template-columns: minmax(0, 1fr); }
+.z-panel .aj-ia, .z-panel .aj-ia .lista-aj { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 560px) { .z-panel .aj-ia .fila-aj input.ancho, .z-panel .aj-ia .fila-aj textarea.ancho { width: 100%; } }
 .z-panel .aj-ia { display: grid; gap: 12px; }
 .z-panel .aj-ia .fila-aj { flex-wrap: nowrap; font-weight: 400; }
 .z-panel .aj-ia .fila-aj input, .z-panel .aj-ia .fila-aj select { flex: none; width: 96px; padding: 7px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--glass-2); font: 400 16px var(--sans); color: var(--ink); }
