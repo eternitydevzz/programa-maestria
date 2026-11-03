@@ -12,7 +12,7 @@ import {
   separarEntrega,
   simularPrerevision,
 } from "../entregables/reglas";
-import { esquemaPeriodo, progresoNivel } from "../ranking";
+import { esquemaPeriodo, progresoNivel, soloConPuntos } from "../ranking";
 
 vi.mock("server-only", () => ({}));
 
@@ -96,6 +96,11 @@ describe("ranking", () => {
     expect(esquemaPeriodo.parse(undefined)).toBe("30d");
     expect(esquemaPeriodo.parse("7d")).toBe("7d");
     expect(esquemaPeriodo.parse("1 año")).toBe("30d");
+  });
+  it("sin alumnos con 0 puntos, tampoco tú (Cristian, 3 nov)", () => {
+    const fila = (nombre: string, puntos: number, soy_yo = false) => ({ puesto: 1, nombre, foto_url: null, nivel: null, nivel_nombre: null, puntos, soy_yo });
+    expect(soloConPuntos([fila("Ana G.", 50), fila("Tú", 0, true), fila("Luis P.", 0)]).map((f) => f.nombre)).toEqual(["Ana G."]);
+    expect(soloConPuntos([fila("Tú", 10, true)])).toHaveLength(1);
   });
 });
 

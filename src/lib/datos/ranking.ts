@@ -1,6 +1,6 @@
 // Ranking y nivel (Fase 4): por funciones de la base de datos que nunca devuelven ids ni emails (0503). Con la sesión.
 import "server-only";
-import type { FilaRanking, MiNivel, NivelRanking, Periodo, ReglasPuntos } from "@/lib/ranking";
+import { soloConPuntos, type FilaRanking, type MiNivel, type NivelRanking, type Periodo, type ReglasPuntos } from "@/lib/ranking";
 import { clienteAdmin } from "@/lib/supabase/admin";
 import { clienteServidor } from "@/lib/supabase/servidor";
 
@@ -24,7 +24,7 @@ export async function leerRanking(periodo: Periodo): Promise<{ filas: FilaRankin
   ]);
   if (filas.error) throw new Error(`No se pudo leer el ranking: ${filas.error.message}`);
   return {
-    filas: await firmarFotos((filas.data ?? []) as FilaRanking[]),
+    filas: await firmarFotos(soloConPuntos((filas.data ?? []) as FilaRanking[])),
     niveles: (niveles.data ?? []) as NivelRanking[],
     yo: (yo.data as MiNivel | null) ?? null,
     reglas: (reglas.data as ReglasPuntos | null) ?? {},

@@ -13,6 +13,10 @@ export const esquemaPeriodo = z.enum(["7d", "30d", "siempre"]).catch("30d");
 
 export type FilaRanking = { puesto: number; nombre: string; foto_url: string | null; nivel: string | null; nivel_nombre: string | null; puntos: number; soy_yo: boolean };
 
+// En la tabla, el podio y el mini ranking de Inicio solo salen alumnos con puntos; tampoco «Tú» con 0 (Cristian, 3 nov).
+// ranking() de la base sí devuelve tu fila aunque tengas 0.
+export const soloConPuntos = (filas: FilaRanking[]): FilaRanking[] => filas.filter((f) => f.puntos > 0);
+
 export type NivelRanking = { nivel: string; m: string; f: string; puntos: number; alumnos: number };
 
 // Lo que devuelve mi_nivel() (técnico §3.6)
