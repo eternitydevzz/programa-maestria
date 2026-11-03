@@ -116,14 +116,16 @@ select pg_temp.yo_mismo();
 -- A3a (Fase 6 · Maestro): respuestas guardadas según el plan y el drip, usos del día y 👍 / 👎
 -- (cada llamada que cambia algo en su propia sentencia)
 select pg_temp.yo_mismo();
-insert into public.respuestas_guardadas (pregunta, respuesta, clase_id, origen, estado) values
-  ('¿Cómo creo mi primera app con IA paso a paso?', 'R abierta', (select m01_01 from ids), 'equipo', 'publicada'),
-  ('¿Cuál es el truco secreto del episodio del completo?', 'R solo completo', (select m01_08 from ids), 'equipo', 'publicada'),
-  ('¿Qué reglas tiene el pacto del alumno del programa?', 'R semana 2', (select m02_01 from ids), 'equipo', 'publicada'),
-  ('¿Esta pregunta está todavía en borrador sin publicar?', 'R borrador', (select m01_01 from ids), 'ia_clase', 'borrador');
+insert into public.respuestas_guardadas (pregunta, variantes, respuesta, clase_id, origen, estado) values
+  ('¿Cómo creo mi primera app con IA paso a paso?', array['¿Qué necesito para montar una aplicación sin saber programar?', '¿Cuál es el primer paso para crear algo con inteligencia artificial?', 'Explícame cómo arrancar un proyecto de software con Claude'],
+   'R abierta', (select m01_01 from ids), 'equipo', 'publicada'),
+  ('¿Cuál es el truco secreto del episodio del completo?', '{}', 'R solo completo', (select m01_08 from ids), 'equipo', 'publicada'),
+  ('¿Qué reglas tiene el pacto del alumno del programa?', '{}', 'R semana 2', (select m02_01 from ids), 'equipo', 'publicada'),
+  ('¿Esta pregunta está todavía en borrador sin publicar?', '{}', 'R borrador', (select m01_01 from ids), 'ia_clase', 'borrador');
 
 select pg_temp.como('00000000-0000-0000-0000-00000000000a');
 select pg_temp.ok((select respuesta from public.buscar_respuesta_guardada('como creo mi primera app con ia paso a paso')) = 'R abierta', 'Maestro: el Club encuentra una respuesta guardada de una clase abierta (sin tildes ni signos)');
+select pg_temp.ok((select respuesta from public.buscar_respuesta_guardada('¿Qué necesito para montar una aplicación sin saber programar?')) = 'R abierta', 'Maestro: con variantes, una variante también la encuentra (cada frase se compara sola; 3 nov)');
 select pg_temp.ok(not exists (select 1 from public.buscar_respuesta_guardada('¿Cuál es el truco secreto del episodio del completo?')), 'Maestro: al Club NO le sale una respuesta de un episodio «solo completo»');
 select pg_temp.ok(not exists (select 1 from public.buscar_respuesta_guardada('¿Qué reglas tiene el pacto del alumno del programa?')), 'Maestro: al Club NO le sale una respuesta de un módulo que aún no se le ha abierto');
 select pg_temp.ok(not exists (select 1 from public.buscar_respuesta_guardada('¿Esta pregunta está todavía en borrador sin publicar?')), 'Maestro: un borrador no sale');
