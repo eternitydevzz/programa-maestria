@@ -8,15 +8,19 @@ import { clienteAdmin } from "@/lib/supabase/admin";
 export async function fotosDe(ids: string[]): Promise<Record<string, string>> {
   const unicos = [...new Set(ids)].filter(Boolean);
   if (!unicos.length) return {};
-  const admin = clienteAdmin();
-  const { data: perfiles, error } = await admin.from("perfiles").select("id, foto_url").in("id", unicos);
+  const { data: perfiles, error } = await clienteAdmin().from("perfiles").select("id, foto_url").in("id", unicos);
   if (error) {
     console.error("No se pudieron leer las fotos de la comunidad", error.message);
     return {};
   }
-  const rutas = (perfiles ?? []).filter((p) => p.foto_url?.startsWith(`${p.id}/`)).map((p) => ({ id: p.id as string, ruta: p.foto_url as string }));
+  return firmarPropias((perfiles ?? []) as { id: string; foto_url: string | null }[]);
+}
+
+// id → URL firmada de 1 hora, de filas que ya traen su foto_url (Panel → Alumnos, Cristian 4 nov). Solo la de su carpeta.
+export async function firmarPropias(filas: { id: string; foto_url: string | null }[]): Promise<Record<string, string>> {
+  const rutas = filas.filter((p) => p.foto_url?.startsWith(`${p.id}/`)).map((p) => ({ id: p.id, ruta: p.foto_url as string }));
   if (!rutas.length) return {};
-  const { data } = await admin.storage.from("fotos-perfil").createSignedUrls(rutas.map((r) => r.ruta), 3600);
+  const { data } = await clienteAdmin().storage.from("fotos-perfil").createSignedUrls(rutas.map((r) => r.ruta), 3600);
   const firmada = new Map((data ?? []).filter((d) => d.signedUrl && !d.error).map((d) => [d.path, d.signedUrl]));
   return Object.fromEntries(rutas.flatMap((r) => (firmada.get(r.ruta) ? [[r.id, firmada.get(r.ruta)!]] : [])));
 }

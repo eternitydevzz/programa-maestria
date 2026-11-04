@@ -20,8 +20,15 @@ export function haceCuanto(iso: string | null): string {
   const d = Math.floor((Date.now() - new Date(iso).getTime()) / 86_400_000);
   return d <= 0 ? "hoy" : d === 1 ? "ayer" : `hace ${d} días`;
 }
-export function Mini({ f, grande }: { f: Pick<FilaAlumno, "id" | "nombre">; grande?: boolean }) {
-  return <span className={`mini${grande ? " grande" : ""}`} style={{ background: color(f.id) }} aria-hidden="true">{f.nombre.trim().charAt(0).toUpperCase()}</span>;
+// Con foto, la foto (Cristian, 4 nov); sin foto, la inicial de color
+export function Mini({ f, grande }: { f: Pick<FilaAlumno, "id" | "nombre"> & { foto?: string | null }; grande?: boolean }) {
+  return (
+    <span className={`mini${grande ? " grande" : ""}${f.foto ? " con-foto" : ""}`} style={{ background: color(f.id) }} aria-hidden="true">
+      {/* URL firmada de 1 hora del bucket privado (como el Ranking) */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      {f.foto ? <img src={f.foto} alt="" loading="lazy" /> : f.nombre.trim().charAt(0).toUpperCase()}
+    </span>
+  );
 }
 
 type Props = { filas: FilaAlumno[]; filtro: Filtro; abierto: string | null; ficha: ReactNode; esAdmin: boolean; acciones: ReactNode };

@@ -6,6 +6,7 @@ export type FilaAlumno = {
   id: string; nombre: string; email: string; foto_url: string | null; rol: string; plan: string | null; origen: string; estado: string;
   fecha_alta: string; acceso_hasta: string | null; acceso_gratis: boolean; ultimo_acceso: string | null; email_rebota: boolean;
   semana: number | null; avance: number | null; puntos: number; nivel: string | null; tiene_acceso: boolean; borrado_pedido: boolean;
+  foto?: string | null;   // URL firmada de su foto (leerAlumnos); foto_url es la ruta del bucket
 };
 
 export const FILTROS = [

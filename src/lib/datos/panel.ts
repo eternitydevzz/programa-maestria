@@ -5,6 +5,7 @@ import { zonaValida } from "@/lib/directos/horario";
 import type { FilaAlumno } from "@/lib/panel/filtros";
 import { negocio, tasaBajas, type FilaSuscripcion } from "@/lib/panel/negocio";
 import { miMundo } from "@/lib/datos/mundo";
+import { firmarPropias } from "@/lib/foto-perfil";
 import { clienteAdmin } from "@/lib/supabase/admin";
 import { clienteServidor } from "@/lib/supabase/servidor";
 
@@ -47,7 +48,10 @@ export async function leerAlumnos(): Promise<FilaAlumno[]> {
   const supabase = await clienteServidor();
   const { data, error } = await supabase.rpc("panel_alumnos");
   if (error) throw new Error(`No se pudo leer la lista de alumnos: ${error.message}`);
-  return (data ?? []) as FilaAlumno[];
+  // Con su foto (Cristian, 4 nov): firmada 1 hora; sin foto, la inicial de color
+  const filas = (data ?? []) as FilaAlumno[];
+  const fotos = await firmarPropias(filas);
+  return filas.map((f) => ({ ...f, foto: fotos[f.id] ?? null }));
 }
 
 export type Ficha = {

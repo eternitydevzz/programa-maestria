@@ -14,6 +14,8 @@
 .z-panel .nombre-av { display: flex; align-items: center; gap: 10px; white-space: nowrap; color: inherit; text-decoration: none; font-weight: 600; }
 .z-panel .mini { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 700; color: #fff; flex: none; }
 .z-panel .mini.grande { width: 48px; height: 48px; font-size: 18px; }
+.z-panel .mini.con-foto { overflow: hidden; }
+.z-panel .mini.con-foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .z-panel .tabla td.num { text-align: right; }
 .z-panel .tabla tr.abierta td { background: rgba(0, 112, 248, .08); }
 .z-panel .tenue { color: var(--muted); font-size: 12.5px; font-weight: 400; }
