@@ -30,6 +30,8 @@
 .pon-foto p { color: var(--muted); font-size: 15px; line-height: 1.55; }
 .pon-foto .foto-perfil { margin-top: 8px; }
 .pon-foto .foto-perfil .btn-sec { background: var(--blue); color: #fff; border-color: var(--blue); }
+/* Sin foto no se usa nada, tampoco Maestro: fuera el botón flotante mientras sale «Pon tu foto» (Cristian, 4 nov) */
+body:has(.pon-foto) .flota-maestro { display: none; }
 .z-perfil .cara .foto-perfil .foto-grande { width: 76px; height: 76px; font-size: 30px; background: linear-gradient(135deg, #a46bff, #6a2bd9); }
 .z-perfil .dos-c { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
 .z-perfil .campo input { font: 400 16px var(--sans); color: var(--ink); background: var(--glass-2); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; width: 100%; min-width: 0; }
