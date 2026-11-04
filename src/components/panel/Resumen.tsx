@@ -7,7 +7,7 @@ import { dolaresPanel } from "@/lib/panel/negocio";
 type Props = {
   r: Datos;
   modulos: { codigo: string; titulo: string; avance: number; alumnos: number }[];
-  entregables: { alumno: string; clase: string; estado: string }[];
+  entregables: { alumno: string; foto: string | null; clase: string; estado: string }[];
   solicitudes: { nombre: string; creado_en: string }[];
 };
 
@@ -81,7 +81,10 @@ export function Resumen({ r, modulos, entregables, solicitudes }: Props) {
               <div className="lista-p">
                 {entregables.map((e, i) => (
                   <div key={i}>
-                    <span className="mini" style={{ background: COLORES[i % COLORES.length] }}>{e.alumno.charAt(0).toUpperCase()}</span>
+                    <span className={`mini${e.foto ? " con-foto" : ""}`} style={{ background: COLORES[i % COLORES.length] }}>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      {e.foto ? <img src={e.foto} alt="" loading="lazy" /> : e.alumno.charAt(0).toUpperCase()}
+                    </span>
                     {e.alumno.split(" ")[0]} · {e.clase}
                     <span className={`tipo ${ESTADO[e.estado]?.[1] ?? ""}`}>{ESTADO[e.estado]?.[0] ?? e.estado}</span>
                   </div>
