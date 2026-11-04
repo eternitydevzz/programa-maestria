@@ -307,7 +307,7 @@ export function Feed({ iniciales: posts, fallo, directos, maestro, yo, equipo, m
                       <Icon nombre={ICONO[tipo]} />{EN_SINGULAR[tipo]}<Icon nombre="abajo" />
                     </button>
                     {menuTipo && (
-                      <div className="menu-tipo-c pd-vidrio" role="menu">
+                      <div className="menu-tipo-c" role="menu">
                         {tipos.map((c) => (
                           <button key={c} type="button" role="menuitemradio" aria-checked={tipo === c} className={`tipo-${TIPO_CSS[c]}`} onClick={() => { setTipo(c); setMenuTipo(false); }}>
                             <Icon nombre={ICONO[c]} /><span>{EN_SINGULAR[c]}<small>{AYUDA[c].titulo}</small></span>
