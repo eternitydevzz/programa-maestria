@@ -404,7 +404,8 @@
 
 @media (max-width: 760px) {
   /* 2) Mientras escribe en la Comunidad, el botón flotante de Maestro no tapa «Publicar» ni «Comentar» */
-  body:has(.z-comunidad .composer-c, .z-comunidad .comentar-c textarea:focus) .flota-maestro { display: none; }
+  /* (con comentarios abiertos, siempre: al pulsar enviar el campo pierde el foco y Maestro volvería a salir bajo el dedo) */
+  body:has(.z-comunidad .composer-c, .z-comunidad .comentar-c) .flota-maestro { display: none; }
 }
 
 @media (max-width: 560px) {
@@ -413,6 +414,8 @@
   .z-comunidad .campo-comentar-c { flex-direction: column; align-items: stretch; gap: 0; padding: 0 6px 4px; border-radius: 18px; }
   .z-comunidad .campo-comentar-c textarea { width: 100%; }
   .z-comunidad .campo-comentar-c .adjuntar-c { align-self: flex-start; }
+  /* Con los botones abajo a la izquierda, el selector de clases se abre hacia la derecha (si no, se salía de la pantalla) */
+  .z-comunidad .adjuntar-c.chico .elegir-clase-c { left: 0; right: auto; }
   .z-comunidad .comentarios-c .borrador-c { padding-left: 0; }
   /* 4) Cabecera: el nombre en una línea (con «…» si no cabe) y el tipo solo con su icono */
   .z-comunidad .post-cab strong { flex-wrap: nowrap; white-space: nowrap; min-width: 0; }
