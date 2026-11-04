@@ -12,6 +12,8 @@ import { SentryUsuario } from "@/components/SentryUsuario";
 import { Bienvenida } from "@/components/niveles/Bienvenida";
 import { Celebracion } from "@/components/niveles/Celebracion";
 import { FijarZona } from "@/components/perfil/FijarZona";
+import { PonTuFoto } from "@/components/perfil/PonTuFoto";
+import { tieneFoto } from "@/lib/foto-obligatoria";
 import { FijarPopupSubirPlan } from "@/components/planes/PopupSubirPlan";
 import { leerPopupSubirPlan } from "@/lib/datos/ajustes-panel";
 import { leerAvance, vistaDe } from "@/lib/datos/programa";
@@ -67,6 +69,16 @@ async function Puerta({ children }: { children: React.ReactNode }) {
   const yo = await exigirSesion();
   // Pausado o vencido: página aparte, sin menú, como maquetas/pausado.html (L5, Cristian 31 oct)
   if (!tieneAcceso(yo)) redirect("/pausado");
+  // Sin foto, primero la foto (Cristian, 4 nov): todos, también el equipo y quien ya había entrado antes
+  if (!tieneFoto(yo)) {
+    const iniciales = yo.nombre.split(" ").slice(0, 2).map((p) => p[0]?.toUpperCase()).join("");
+    return (
+      <>
+        <SentryUsuario id={yo.id} />
+        <PonTuFoto nombre={yo.nombre} iniciales={iniciales} />
+      </>
+    );
+  }
   return (
     <>
       {/* Su email rebota (o el admin le quitó los emails): que lo cambie (Cristian, 1 nov). Solo a los alumnos: al equipo,

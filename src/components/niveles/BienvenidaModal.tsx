@@ -117,7 +117,8 @@ export function BienvenidaModal({ nombre, club, tratamiento, tabla, ganar, modul
           {paso === 5 && (
             <>
               <span className="mono">5 de 5 · Tu perfil</span>
-              <h2>Pon tu foto y <em>listo, crack</em></h2>
+              {/* La foto ya la puso antes de entrar (foto obligatoria, Cristian 4 nov) */}
+              <h2>Tu perfil, <em>listo</em></h2>
               <p>En tu Perfil están tu plan, tus certificados y tus avisos por email.{club ? "" : " Pon también tu usuario de GitHub para recibir los 9 Sistemas."}</p>
             </>
           )}

@@ -87,6 +87,17 @@ describe("foto de perfil", () => {
   });
 });
 
+describe("foto obligatoria al entrar (Cristian, 4 nov)", () => {
+  it("solo cuenta la foto de su propia carpeta", async () => {
+    const { tieneFoto } = await import("../foto-obligatoria");
+    const id = "11111111-1111-4111-8111-111111111111";
+    expect(tieneFoto({ id, foto_url: `${id}/abc.webp` })).toBe(true);
+    expect(tieneFoto({ id, foto_url: null })).toBe(false);
+    expect(tieneFoto({ id, foto_url: "" })).toBe(false);
+    expect(tieneFoto({ id, foto_url: "22222222-2222-4222-8222-222222222222/otra.webp" })).toBe(false);
+  });
+});
+
 describe("enlaces de entregables", () => {
   it("solo acepta https:// con dominio", async () => {
     const { enlaceHttps } = await import("../validacion");
