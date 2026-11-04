@@ -17,8 +17,10 @@ const inicial = (n: string) => n.trim().charAt(0).toUpperCase() || "·";
 function fichas(r: ReglasPuntos, completo: boolean) {
   const base = comoSeGanan(r, completo);
   const test = r.test ? { texto: "Test de módulo aprobado", puntos: r.test } : null;
+  // Publicar, también (Cristian, 4 nov)
+  const publicar = r.publicacion ? { texto: "Publicar en la comunidad (hasta 3 al día)", puntos: r.publicacion } : null;
   const comentar = r.comentario ? { texto: "Comentar en la comunidad (hasta 5 al día)", puntos: r.comentario } : null;
-  return [base[0], test, ...base.slice(1), comentar].filter((x): x is { texto: string; puntos: number } => !!x);
+  return [base[0], test, ...base.slice(1), publicar, comentar].filter((x): x is { texto: string; puntos: number } => !!x);
 }
 
 function Cara({ f }: { f: FilaRanking }) {

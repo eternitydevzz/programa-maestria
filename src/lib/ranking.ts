@@ -33,7 +33,7 @@ export type MiNivel = {
 };
 
 // Cómo se ganan (ajustes.puntos); los de entregables y directos, solo en el completo
-export type ReglasPuntos = Partial<Record<"clase" | "modulo" | "entregable_enviado" | "entregable_aprobado" | "directo" | "comentario" | "test", number>>;
+export type ReglasPuntos = Partial<Record<"clase" | "modulo" | "entregable_enviado" | "entregable_aprobado" | "directo" | "comentario" | "publicacion" | "test", number>>;
 export function comoSeGanan(p: ReglasPuntos, completo: boolean): { texto: string; puntos: number }[] {
   const filas: [keyof ReglasPuntos, string, boolean][] = [
     ["clase", "Clase completada", true],

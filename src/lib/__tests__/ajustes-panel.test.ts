@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { esquemaDirectos, esquemaDuracion, esquemaPopup, esquemaPuntos, estable, POPUP_POR_DEFECTO, popupConDefecto } from "../panel/ajustes-panel";
 
 const DIRECTOS = { dias: [5, 1, 3], hora: "19:00", duracion_min: 60, titulo: "Directo L · X · V", enlace_sala: "" };
-const PUNTOS = { clase: 10, modulo: 50, entregable_enviado: 20, entregable_aprobado: 30, directo: 20, comentario: 5, test: 50 };
+const PUNTOS = { clase: 10, modulo: 50, entregable_enviado: 20, entregable_aprobado: 30, directo: 20, comentario: 10, publicacion: 10, test: 50 };
 
 describe("Ajustes del panel", () => {
   it("duración del completo: entero de 1 a 36", () => {

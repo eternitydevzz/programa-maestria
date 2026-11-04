@@ -86,6 +86,17 @@ select pg_temp.ok((select count(*) = 0 from storage.objects where bucket_id = 'c
 select pg_temp.yo_mismo();
 select pg_temp.ok((select not public from storage.buckets where id = 'comunidad'), 'el bucket comunidad es privado');
 
+-- 4d) Puntos por publicar (migración 202611040002, Cristian 4 nov): +10 (ajustes.puntos.publicacion), solo alumnos, no como
+-- equipo, como mucho 3 publicaciones con puntos al día; comentar pasa a 10
+select pg_temp.como('00000000-0000-0000-0000-00000000000a');
+insert into public.publicaciones (categoria, titulo) select 'General', 'Tope club ' || n from generate_series(1, 4) n;
+select pg_temp.yo_mismo();
+select pg_temp.ok((select (valor ->> 'publicacion')::int = 10 and (valor ->> 'comentario')::int = 10 from public.ajustes where clave = 'puntos'), 'publicar y comentar valen 10');
+select pg_temp.ok((select count(*) = 3 and sum(puntos) = 30 from public.puntos where alumno_id = '00000000-0000-0000-0000-00000000000a' and motivo = 'publicacion'),
+  'publicar suma 10, como mucho 3 al día');
+select pg_temp.ok(not exists (select 1 from public.puntos where alumno_id = '00000000-0000-0000-0000-00000000000d' and motivo = 'publicacion'), 'el equipo NO suma por publicar');
+select pg_temp.ok(not has_function_privilege('authenticated', 'public.puntos_por_publicacion()', 'execute'), 'nadie llama a mano a los puntos por publicar');
+
 -- 5) Cada uno borra lo suyo; el anónimo no ve nada
 select pg_temp.como('00000000-0000-0000-0000-00000000000a');
 select pg_temp.ok((select count(*) from public.publicaciones where titulo = 'Bienvenida' and fijada) = 1, 'Club ve la bienvenida fijada');

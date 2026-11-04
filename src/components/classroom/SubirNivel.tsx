@@ -92,10 +92,13 @@ export function SubirNivel({ nivel, formas, className = "btn blanco subir-nivel"
                     <div><b>Gana {formas.reglas.clase} puntos viendo un episodio</b>{!!formas.reglas.modulo && <small>y {formas.reglas.modulo} más al terminar un módulo</small>}</div>
                     {formas.continuar && <Link className="btn" href={formas.continuar} onClick={() => setAbierto(false)}>Continuar viendo</Link>}</li>
                 )}
-                {!!formas.reglas.comentario && veComunidad && (
+                {(!!formas.reglas.comentario || !!formas.reglas.publicacion) && veComunidad && (
                   <li><span className="ico"><Icon nombre="comunidad" /></span>
-                    <div><b>Gana {formas.reglas.comentario} puntos comentando</b><small>En la comunidad, hasta 5 al día</small></div>
-                    <Link className="btn-sec" href="/comunidad" onClick={() => setAbierto(false)}>Comentar</Link></li>
+                    <div><b>Gana puntos en la comunidad</b><small>{[
+                      formas.reglas.publicacion ? `${formas.reglas.publicacion} por publicar (hasta 3 al día)` : null,
+                      formas.reglas.comentario ? `${formas.reglas.comentario} por comentar (hasta 5 al día)` : null,
+                    ].filter(Boolean).join(" · ")}</small></div>
+                    <Link className="btn-sec" href="/comunidad" onClick={() => setAbierto(false)}>Ir a la comunidad</Link></li>
                 )}
                 {!formas.club && !!formas.reglas.entregable_enviado && (
                   <li><span className="ico"><Icon nombre="enviar" /></span>
