@@ -9,7 +9,7 @@ import { useRouter } from "next/navigation";
 import { useRef, useState, useTransition, type CSSProperties, type FormEvent, type ReactNode } from "react";
 import { Icon } from "@/components/Icon";
 import { alternarMeGusta, borrarComentario, borrarPublicacion, comentar, fijarPublicacion, publicar } from "@/lib/acciones/comunidad";
-import { CATEGORIAS_ALUMNO, type PublicacionVista } from "@/lib/comunidad/comunidad";
+import { CATEGORIAS_ALUMNO, FOTO_EQUIPO, type PublicacionVista } from "@/lib/comunidad/comunidad";
 import { CATEGORIAS, type Autor, type Categoria } from "@/lib/demo";
 import type { Resultado } from "@/lib/validacion";
 
@@ -29,10 +29,14 @@ const IDEAS: { c: Categoria; texto: string }[] = [
   { c: "Preguntas", texto: "Me he quedado atascado en…" },
 ];
 
+// Con foto (la actual del autor, firmada; el equipo, el logo), la foto; sin foto, las iniciales (Cristian, 4 nov)
 export function Avatar({ autor, chico }: { autor: Autor; chico?: boolean }) {
+  const equipo = autor.foto === FOTO_EQUIPO;
   return (
-    <span className={`av${chico ? " chico" : ""}`} style={{ "--av": azulDe(autor.nombre) } as CSSProperties} title={autor.nombre}>
-      {autor.iniciales}
+    <span className={`av${chico ? " chico" : ""}${autor.foto ? " con-foto" : ""}${equipo ? " equipo" : ""}`} style={{ "--av": azulDe(autor.nombre) } as CSSProperties} title={autor.nombre}>
+      {/* URL firmada de 1 hora del bucket privado: next/image la cachearía más que la firma (como el Ranking) */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      {autor.foto ? <img src={autor.foto} alt="" loading="lazy" /> : autor.iniciales}
       {!chico && autor.nivel > 0 && <i className="nv">{autor.nivel}</i>}
     </span>
   );
@@ -251,7 +255,7 @@ export function Feed({ iniciales: posts, fallo, directos, maestro, yo, equipo, m
         <div className="muro">
           <form className="composer-c pd-vidrio" onSubmit={enviar}>
             <div className="fila">
-              <Avatar autor={equipo && comoEquipo ? { nombre: "Equipo Maestria", iniciales: "CM", nivel: 0, color: "" } : yo} />
+              <Avatar autor={equipo && comoEquipo ? { nombre: "Equipo Maestria", iniciales: "CM", nivel: 0, color: "", foto: FOTO_EQUIPO } : yo} />
               <input ref={tituloRef} name="titulo" maxLength={200} placeholder={`Comparte algo con la comunidad, ${nombre}…`} onFocus={() => setAbierto(true)} autoComplete="off" aria-label="Título de tu publicación" />
             </div>
             {abierto && <textarea name="texto" maxLength={5000} placeholder="Cuenta tu avance, tu duda o tu victoria" aria-label="Texto de tu publicación" />}

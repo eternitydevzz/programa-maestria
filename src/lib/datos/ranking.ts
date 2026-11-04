@@ -6,7 +6,7 @@ import { clienteServidor } from "@/lib/supabase/servidor";
 
 // foto_url es una ruta del bucket privado fotos-perfil (ranking() solo la da si es de la carpeta del propio alumno):
 // se firma aquí, 1 hora, como src/lib/foto-perfil.ts. Sin firma, la fila enseña la inicial.
-async function firmarFotos(filas: FilaRanking[]): Promise<FilaRanking[]> {
+export async function firmarFotos(filas: FilaRanking[]): Promise<FilaRanking[]> {
   const rutas = [...new Set(filas.map((f) => f.foto_url).filter((r): r is string => Boolean(r)))];
   if (!rutas.length) return filas;
   const { data } = await clienteAdmin().storage.from("fotos-perfil").createSignedUrls(rutas, 3600);

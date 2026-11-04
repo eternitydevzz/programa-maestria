@@ -1,6 +1,6 @@
 // Comunidad real (Jose, 3 nov): validación al publicar y comentar, «hace cuánto», y filas de la base de datos → muro.
 import { describe, expect, it } from "vitest";
-import { aVista, esquemaComentar, esquemaPublicar, haceCuanto, iniciales, mensajeError, nombreCorto, type FilaComentario, type FilaPublicacion } from "../comunidad/comunidad";
+import { FOTO_EQUIPO, aVista, esquemaComentar, esquemaPublicar, haceCuanto, iniciales, mensajeError, nombreCorto, type FilaComentario, type FilaPublicacion } from "../comunidad/comunidad";
 
 const AHORA = new Date("2026-11-03T12:00:00Z");
 const hace = (min: number) => new Date(AHORA.getTime() - min * 60_000).toISOString();
@@ -77,6 +77,17 @@ describe("filas → muro", () => {
     const [p] = aVista({ publicaciones: [pub({ como_equipo: true, autor_nombre: "Equipo Maestria" })], comentarios: [], meGusta: [] }, { id: "otro", equipo: true }, AHORA);
     expect(p.autor).toMatchObject({ nombre: "Equipo Maestria", iniciales: "CM", rol: "Equipo" });
     expect(p.real).toMatchObject({ puedoBorrar: true, puedoFijar: true });
+  });
+  it("fotos (Cristian, 4 nov): la foto actual de cada autor en publicaciones, comentarios y caras; el equipo, el logo; sin foto, nada", () => {
+    const [p] = aVista({
+      publicaciones: [pub({ autor_id: "alumno-1" })],
+      comentarios: [com({ autor_id: "alumno-2" }), com({ id: "c2", autor_id: "equipo-1", autor_nombre: "Equipo Maestria", como_equipo: true }), com({ id: "c3", autor_id: "alumno-3", autor_nombre: "Sin Foto" })],
+      meGusta: [],
+      fotos: { "alumno-1": "https://firmada/1", "alumno-2": "https://firmada/2", "equipo-1": "https://firmada/no-se-usa" },
+    }, { id: "yo", equipo: false }, AHORA);
+    expect(p.autor.foto).toBe("https://firmada/1");
+    expect(p.real?.comentarios.map((c) => c.autor.foto)).toEqual(["https://firmada/2", FOTO_EQUIPO, undefined]);
+    expect(p.quienesComentan.map((a) => a.foto)).toEqual(["https://firmada/2", FOTO_EQUIPO, undefined]);
   });
   it("me gusta: el muro suma el mío aparte para no contarlo dos veces", () => {
     const [p] = aVista({

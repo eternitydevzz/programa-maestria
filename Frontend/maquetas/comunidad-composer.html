@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="es" data-tema="claro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boceto · Caja de publicar</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Boceto de la caja de publicar de la Comunidad (Cristian, 4 nov). Dos propuestas, A y B, cada una cerrada y abierta,
+   como alumno y como equipo, en claro y oscuro. Las fotos son de ejemplo (pravatar); si no cargan, salen las iniciales. */
+:root {
+  --sans: Inter, system-ui, sans-serif; --mono: "JetBrains Mono", monospace;
+  --blue: #0070f8; --sky: #0058c4; --ink: #0b1630; --muted: #5b6b86; --line: rgba(11, 22, 48, .09);
+  --card: rgba(255, 255, 255, .82); --card-2: rgba(255, 255, 255, .6); --hundido: rgba(11, 22, 48, .035);
+  --sombra: 0 1px 2px rgba(11, 22, 48, .06), 0 18px 40px -22px rgba(0, 50, 140, .35);
+  --fondo: #eaf1fb;
+  --c-general: #0070f8; --c-victoria: #12a37f; --c-pregunta: #7a5af8; --c-entregable: #e08a00; --c-anuncio: #0b1630;
+}
+[data-tema="oscuro"] {
+  --ink: #eaf2ff; --muted: #93a6c6; --line: rgba(160, 200, 255, .12); --sky: #6fb3ff;
+  --card: rgba(10, 22, 52, .82); --card-2: rgba(16, 32, 70, .7); --hundido: rgba(255, 255, 255, .04);
+  --sombra: 0 1px 0 rgba(255, 255, 255, .04) inset, 0 24px 50px -24px rgba(0, 0, 0, .7);
+  --fondo: #050d24; --c-anuncio: #eaf2ff;
+}
+* { box-sizing: border-box; margin: 0; }
+body { font-family: var(--sans); color: var(--ink); background: var(--fondo); min-height: 100vh; padding: 28px 16px 60px; transition: background .3s; }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: url("assets/bandera.png") center / cover; opacity: .35; filter: blur(2px); }
+[data-tema="oscuro"] body::before { opacity: .12; }
+button { font: inherit; cursor: pointer; }
+.envoltorio { max-width: 1180px; margin: 0 auto; display: grid; gap: 22px; }
+
+/* Barra de control del boceto (no es parte del diseño) */
+.control { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; padding: 14px 18px; border-radius: 16px; background: var(--card); box-shadow: var(--sombra); font-size: 13px; }
+.control h1 { font-size: 15px; margin-right: auto; }
+.control .grupo { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 3px; border-radius: 999px; background: var(--hundido); }
+.control .grupo button { border: 0; background: none; padding: 6px 12px; border-radius: 999px; font-weight: 600; color: var(--muted); font-size: 12.5px; }
+.control .grupo button.si { background: var(--blue); color: #fff; }
+
+.propuestas { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start; }
+@media (max-width: 960px) { .propuestas { grid-template-columns: minmax(0, 1fr); } }
+.propuestas > *, .envoltorio > * { min-width: 0; }
+.a-pie { flex-wrap: wrap; }
+.etq { display: flex; align-items: baseline; gap: 10px; margin-bottom: 10px; }
+.etq b { font: 700 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--sky); }
+.etq span { font-size: 13px; color: var(--muted); }
+.porque { margin-top: 12px; font-size: 13px; line-height: 1.55; color: var(--muted); padding: 0 4px; }
+.porque li { margin-left: 18px; }
+
+/* Piezas comunes */
+.caja { position: relative; border-radius: 22px; background: var(--card); box-shadow: var(--sombra); backdrop-filter: blur(18px) saturate(150%); -webkit-backdrop-filter: blur(18px) saturate(150%); border: 1px solid var(--line); }
+.foto { flex: none; width: 44px; height: 44px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; font: 700 14px var(--sans); color: #fff; background: linear-gradient(135deg, #4da3ff, #0058c4); box-shadow: 0 0 0 2px var(--card), 0 0 0 3.5px rgba(0, 112, 248, .25); }
+.foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.foto.chica { width: 30px; height: 30px; font-size: 11px; }
+.foto.equipo { background: #040b26; padding: 7px; }
+.foto.equipo img { object-fit: contain; }
+.btn { display: inline-flex; align-items: center; gap: 8px; border: 0; border-radius: 999px; padding: 10px 20px; font-weight: 700; font-size: 14px; color: #fff; background: var(--blue); box-shadow: 0 10px 22px -10px rgba(0, 112, 248, .8); transition: transform .15s, opacity .2s; }
+.btn:hover { transform: translateY(-1px); }
+.btn[disabled] { opacity: .45; box-shadow: none; transform: none; cursor: not-allowed; }
+.btn svg { width: 16px; height: 16px; }
+.texto-btn { border: 0; background: none; color: var(--muted); font-weight: 600; font-size: 14px; padding: 10px 6px; }
+.texto-btn:hover { color: var(--ink); }
+svg.i { width: 16px; height: 16px; flex: none; }
+.contador { font: 600 11.5px var(--mono); color: var(--muted); white-space: nowrap; }
+
+/* ---------------- Propuesta A: «Limpia» ---------------- */
+.a-cerrada { display: flex; align-items: center; gap: 12px; padding: 12px 12px 12px 14px; }
+.a-cerrada .falso { flex: 1; text-align: left; border: 1px solid var(--line); background: var(--hundido); border-radius: 999px; padding: 12px 18px; color: var(--muted); font-size: 14.5px; transition: border-color .2s; }
+.a-cerrada .falso:hover { border-color: rgba(0, 112, 248, .45); }
+.a-cerrada .rapidos { display: flex; gap: 4px; }
+.a-cerrada .rapidos button { width: 40px; height: 40px; border-radius: 50%; border: 0; display: grid; place-items: center; background: none; color: var(--c); transition: background .2s; }
+.a-cerrada .rapidos button:hover { background: var(--hundido); }
+.a-cerrada .rapidos svg { width: 19px; height: 19px; }
+
+.a-abierta { padding: 18px 20px 16px; display: grid; gap: 14px; }
+.a-cab { display: flex; align-items: center; gap: 12px; }
+.a-cab .quien { display: grid; gap: 4px; min-width: 0; }
+.a-cab .quien b { font-size: 14.5px; }
+.selector { display: inline-flex; align-items: center; gap: 6px; justify-self: start; padding: 4px 10px 4px 8px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--c) 35%, transparent); background: color-mix(in srgb, var(--c) 9%, transparent); color: var(--c); font-weight: 600; font-size: 12.5px; position: relative; }
+.selector svg { width: 14px; height: 14px; }
+.menu-tipo { position: absolute; top: calc(100% + 6px); left: 0; z-index: 5; display: none; min-width: 210px; padding: 6px; border-radius: 14px; background: var(--card); box-shadow: var(--sombra); border: 1px solid var(--line); backdrop-filter: blur(18px); }
+.menu-tipo.abierto { display: grid; }
+.menu-tipo button { display: flex; align-items: center; gap: 10px; text-align: left; border: 0; background: none; padding: 9px 10px; border-radius: 10px; font-size: 13.5px; font-weight: 600; color: var(--ink); }
+.menu-tipo button:hover { background: var(--hundido); }
+.menu-tipo button svg { color: var(--c); }
+.menu-tipo small { display: block; font-weight: 500; font-size: 11.5px; color: var(--muted); }
+.cambiar-quien { margin-left: auto; display: inline-flex; padding: 3px; gap: 2px; border-radius: 999px; background: var(--hundido); border: 1px solid var(--line); }
+.cambiar-quien button { display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; padding: 4px 10px 4px 4px; border-radius: 999px; font-size: 12px; font-weight: 600; color: var(--muted); }
+.cambiar-quien button .foto { width: 22px; height: 22px; font-size: 9px; box-shadow: none; }
+.cambiar-quien button.foto-equipo .foto { padding: 3px; }
+.cambiar-quien button.si { background: var(--card); color: var(--ink); box-shadow: 0 1px 4px rgba(0, 0, 0, .12); }
+.campo-titulo { width: 100%; border: 0; outline: none; background: none; font: 700 19px/1.3 var(--sans); letter-spacing: -.015em; color: var(--ink); }
+.campo-titulo::placeholder { color: color-mix(in srgb, var(--muted) 75%, transparent); }
+.campo-texto { width: 100%; min-height: 96px; border: 0; outline: none; background: none; resize: vertical; font: 15px/1.6 var(--sans); color: var(--ink); }
+.campo-texto::placeholder { color: color-mix(in srgb, var(--muted) 70%, transparent); }
+.a-pie { display: flex; align-items: center; gap: 8px; padding-top: 12px; border-top: 1px solid var(--line); }
+.a-pie .extras { display: flex; gap: 2px; }
+.a-pie .extras button { width: 36px; height: 36px; border-radius: 10px; border: 0; background: none; color: var(--muted); display: grid; place-items: center; }
+.a-pie .extras button:hover { background: var(--hundido); color: var(--sky); }
+.a-pie .derecha { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+.a-pie .contador { margin-right: 6px; }
+
+/* ---------------- Propuesta B: «Elige primero qué compartes» ---------------- */
+.b { overflow: hidden; }
+.b-tipos { display: flex; gap: 4px; padding: 8px; border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
+.b-tipos button { flex: 1; min-width: max-content; display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 9px 12px; border: 0; border-radius: 14px; background: none; color: var(--muted); font-size: 13px; font-weight: 600; transition: background .2s, color .2s; }
+.b-tipos button svg { color: var(--c); }
+.b-tipos button:hover { background: var(--hundido); }
+.b-tipos button.si { color: var(--c); background: color-mix(in srgb, var(--c) 11%, transparent); box-shadow: inset 0 -2px 0 var(--c); }
+.b-cuerpo { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 14px; padding: 16px 20px 6px; }
+.b-cuerpo .campos { display: grid; gap: 6px; }
+.b .falso { align-self: center; text-align: left; border: 1px solid var(--line); background: var(--hundido); border-radius: 999px; padding: 12px 18px; color: var(--muted); font-size: 14.5px; margin-bottom: 10px; }
+.b .falso:hover { border-color: rgba(0, 112, 248, .45); }
+.pista { display: flex; gap: 8px; align-items: flex-start; font-size: 12.5px; line-height: 1.45; color: var(--muted); padding: 8px 12px; border-radius: 12px; background: color-mix(in srgb, var(--c) 7%, transparent); }
+.pista svg { color: var(--c); margin-top: 1px; }
+.b-pie { display: flex; align-items: center; gap: 10px; padding: 12px 20px 16px; }
+.b-pie .como { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--muted); }
+.interruptor { position: relative; width: 34px; height: 20px; border-radius: 999px; border: 0; background: var(--line); transition: background .2s; padding: 0; }
+.interruptor::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .25); transition: transform .2s; }
+.interruptor.si { background: var(--blue); } .interruptor.si::after { transform: translateX(14px); }
+.b-pie .como b { color: var(--ink); }
+.b-pie .derecha { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+
+/* Cómo queda publicada (para ver la foto en contexto) */
+.post { padding: 18px 20px; display: grid; gap: 10px; margin-top: 14px; }
+.post .cab { display: flex; gap: 12px; align-items: center; }
+.post .cab b { font-size: 14.5px; display: flex; gap: 6px; align-items: center; }
+.post .cab small { display: block; color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+.post h3 { font-size: 17px; letter-spacing: -.015em; }
+.post p { color: var(--muted); font-size: 14.5px; line-height: 1.55; }
+.marca-tipo { font: 700 10px var(--mono); letter-spacing: .08em; text-transform: uppercase; padding: 3px 8px; border-radius: 6px; color: var(--c); background: color-mix(in srgb, var(--c) 11%, transparent); }
+.rol { font: 700 9px var(--mono); letter-spacing: .08em; padding: 2px 6px; border-radius: 6px; background: var(--blue); color: #fff; }
+
+/* «Solo azules» (decisión del 2 nov para los avatares): todos los tipos en tonos de la marca */
+[data-colores="azules"] { --c-victoria: #0058c4; --c-pregunta: #4da3ff; --c-entregable: #003f8f; }
+[data-tema="oscuro"][data-colores="azules"] { --c-victoria: #6fb3ff; --c-pregunta: #9fd0ff; --c-entregable: #4da3ff; }
+
+/* ---------------- Muro y Líderes ---------------- */
+.muro-boceto { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 22px; align-items: start; }
+@media (max-width: 960px) { .muro-boceto { grid-template-columns: minmax(0, 1fr); } }
+.muro-boceto > * { min-width: 0; }
+.muro-col { display: grid; gap: 16px; }
+.muro-col .post { margin: 0; padding: 20px 22px; gap: 12px; overflow: hidden; box-shadow: var(--sombra), inset 3px 0 0 var(--c); }
+.post .marca-tipo { display: inline-flex; align-items: center; gap: 5px; }
+.post .marca-tipo svg { width: 13px; height: 13px; }
+.post.fijado { padding-top: 0; }
+.franja-fijado { display: flex; align-items: center; gap: 7px; margin: 0 -22px 4px; padding: 9px 22px; font: 700 10.5px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: #fff; background: linear-gradient(90deg, #040b26, #0058c4); }
+.franja-fijado svg { width: 13px; height: 13px; }
+.foto.con-nivel { position: relative; overflow: visible; }
+.foto.con-nivel img { border-radius: 50%; }
+.foto.con-nivel::after { content: "3"; position: absolute; right: -4px; bottom: -4px; min-width: 18px; height: 18px; border-radius: 999px; display: grid; place-items: center; font: 700 10px var(--mono); color: #fff; background: var(--blue); border: 2px solid var(--card); }
+.adj-imagen { margin: 2px 0 0; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); }
+.img-falsa { aspect-ratio: 16 / 9; max-height: 340px; width: 100%; display: grid; place-items: center; background: linear-gradient(135deg, #bfe0ff, #4da3ff 45%, #0058c4); color: #fff; font: 600 12px var(--mono); text-align: center; padding: 10px; }
+.adj-clase, .adj-enlace { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 14px; border: 1px solid var(--line); background: var(--hundido); text-decoration: none; color: var(--ink); }
+.adj-clase:hover, .adj-enlace:hover { border-color: rgba(0, 112, 248, .4); }
+.adj-clase .mini { flex: none; width: 64px; height: 40px; border-radius: 9px; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, #040b26, #0058c4); }
+.adj-clase small { display: block; font: 600 10.5px var(--mono); color: var(--sky); letter-spacing: .04em; }
+.adj-clase b { font-size: 14px; }
+.adj-clase .flecha-d { margin-left: auto; transform: rotate(-90deg); color: var(--muted); }
+.adj-enlace { flex-direction: column; align-items: flex-start; gap: 2px; }
+.adj-enlace .dominio { font: 600 11px var(--mono); color: var(--muted); }
+.adj-enlace b { font-size: 14px; color: var(--sky); }
+.a-maestro { display: flex; gap: 10px; align-items: center; padding: 11px 14px; border-radius: 14px; font-size: 13px; font-weight: 600; color: var(--sky); background: rgba(0, 112, 248, .07); text-decoration: none; }
+.pie { display: flex; align-items: center; gap: 6px; padding-top: 12px; border-top: 1px solid var(--line); }
+.reac { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; border: 0; background: none; color: var(--muted); font-weight: 600; font-size: 13px; }
+.reac:hover { background: var(--hundido); color: var(--ink); }
+.reac.si { color: #ff3b5c; } .reac.si svg { fill: currentColor; }
+.reac.abierta { color: var(--sky); background: rgba(0, 112, 248, .08); }
+.apilados { margin-left: auto; display: flex; align-items: center; }
+.apilados .foto { margin-left: -8px; box-shadow: 0 0 0 2px var(--card); }
+.apilados .foto:first-child { margin-left: 0; }
+.apilados em { font-style: normal; font-size: 12px; color: var(--muted); margin-left: 8px; }
+.foto.chica.equipo { padding: 4px; }
+.comentarios { display: grid; gap: 10px; padding-top: 12px; border-top: 1px solid var(--line); }
+.com { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 10px; }
+.com > div { padding: 9px 13px; border-radius: 4px 14px 14px 14px; background: var(--hundido); }
+.com b { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; font-size: 13.5px; }
+.com b small { font-weight: 500; font-size: 12px; color: var(--muted); }
+.com p { font-size: 14px; line-height: 1.5; margin-top: 2px; color: var(--ink); }
+.comentar { display: flex; gap: 10px; align-items: center; }
+.comentar input { flex: 1; min-width: 0; padding: 10px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--hundido); color: var(--ink); font: 14px var(--sans); outline: none; }
+.comentar input:focus { border-color: var(--blue); }
+.btn.peque { padding: 9px; }
+
+.lideres { padding: 18px; display: grid; gap: 14px; }
+.lid-cab { display: flex; align-items: center; justify-content: space-between; }
+.lid-cab > b { font-size: 16px; letter-spacing: -.01em; }
+.grupo-mini { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--hundido); }
+.grupo-mini button { border: 0; background: none; padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 600; color: var(--muted); }
+.grupo-mini button.si { background: var(--card); color: var(--ink); box-shadow: 0 1px 4px rgba(0, 0, 0, .12); }
+.podio { display: grid; grid-template-columns: repeat(3, 1fr); align-items: end; gap: 8px; padding: 6px 0 2px; }
+.podio > div { position: relative; display: grid; justify-items: center; gap: 3px; padding: 14px 6px 12px; border-radius: 16px; background: var(--hundido); text-align: center; }
+.podio .p1 { padding-top: 20px; background: linear-gradient(180deg, rgba(0, 112, 248, .14), var(--hundido)); }
+.podio .foto.grande { width: 52px; height: 52px; font-size: 16px; }
+.podio .p1 .foto.grande { width: 64px; height: 64px; box-shadow: 0 0 0 3px var(--card), 0 0 0 5px var(--blue); }
+.podio em { position: absolute; top: -9px; font-style: normal; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font: 700 11px var(--mono); color: #fff; background: var(--sky); box-shadow: 0 0 0 2px var(--card); }
+.podio .p1 em { background: var(--blue); }
+.podio b { font-size: 13.5px; margin-top: 4px; }
+.podio small { font: 700 12px var(--mono); color: var(--sky); }
+.resto { list-style: none; padding: 0; display: grid; gap: 2px; }
+.resto li { display: grid; grid-template-columns: 22px 30px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 7px 8px; border-radius: 12px; font-size: 14px; }
+.resto .n { font: 700 12px var(--mono); color: var(--muted); }
+.resto b { font: 700 12.5px var(--mono); color: var(--sky); }
+.resto li.yo { background: rgba(0, 112, 248, .08); box-shadow: inset 2px 0 0 var(--blue); }
+.resto li.yo .nom { font-weight: 700; }
+.ver-ranking { font-size: 13px; font-weight: 600; color: var(--sky); text-decoration: none; }
+
+.oculto { display: none !important; }
+@media (max-width: 560px) {
+  .a-cerrada .rapidos { display: none; }
+  .cambiar-quien button span { display: none; } .cambiar-quien button { padding: 4px; }
+  .b-cuerpo { grid-template-columns: 1fr; } .b-cuerpo > .foto { display: none; }
+  .b-pie { flex-wrap: wrap; } .b-pie .derecha { width: 100%; justify-content: flex-end; }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-general" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></symbol>
+  <symbol id="i-victoria" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></symbol>
+  <symbol id="i-pregunta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></symbol>
+  <symbol id="i-entregable" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 15l2 2 4-4"/></symbol>
+  <symbol id="i-anuncio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h3l6 4V6L7 10H4a1 1 0 0 0-1 1zM17 8a5 5 0 0 1 0 8"/></symbol>
+  <symbol id="i-enviar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></symbol>
+  <symbol id="i-imagen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></symbol>
+  <symbol id="i-enlace" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol>
+  <symbol id="i-clase" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></symbol>
+  <symbol id="i-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5M9 3h6l-1 6 4 4H6l4-4z"/></symbol>
+  <symbol id="i-corazon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/></symbol>
+  <symbol id="i-maestro" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 4.6L19 8.3l-3.5 3.4.8 4.8L12 14.3l-4.3 2.2.8-4.8L5 8.3l4.8-.7z"/></symbol>
+  <symbol id="i-bombilla" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></symbol>
+</svg>
+
+<div class="envoltorio">
+  <div class="control">
+    <h1>Boceto · Caja de publicar de la Comunidad</h1>
+    <div class="grupo" data-ctl="rol"><button class="si" data-v="alumno">Alumno</button><button data-v="equipo">Equipo</button></div>
+    <div class="grupo" data-ctl="estado"><button data-v="cerrada">Cerrada</button><button class="si" data-v="abierta">Abierta</button></div>
+    <div class="grupo" data-ctl="tema"><button class="si" data-v="claro">Claro</button><button data-v="oscuro">Oscuro</button></div>
+    <div class="grupo" data-ctl="colores"><button class="si" data-v="tipo">Color por tipo</button><button data-v="azules">Solo azules</button></div>
+  </div>
+
+  <div class="propuestas">
+    <!-- ============ A ============ -->
+    <section>
+      <div class="etq"><b>Propuesta A</b><span>Limpia, como una red social</span></div>
+
+      <div class="caja a-cerrada vista-cerrada">
+        <span class="foto" data-foto="yo"></span>
+        <button class="falso" data-abrir>¿Qué quieres compartir, <span data-nombre>Lucas</span>?</button>
+        <div class="rapidos">
+          <button style="--c:var(--c-victoria)" title="Victoria" data-abrir="victoria"><svg class="i"><use href="#i-victoria"/></svg></button>
+          <button style="--c:var(--c-pregunta)" title="Pregunta" data-abrir="pregunta"><svg class="i"><use href="#i-pregunta"/></svg></button>
+          <button style="--c:var(--c-entregable)" title="Entregable" data-abrir="entregable"><svg class="i"><use href="#i-entregable"/></svg></button>
+        </div>
+      </div>
+
+      <form class="caja a-abierta vista-abierta" onsubmit="return false">
+        <div class="a-cab">
+          <span class="foto" data-foto="autor"></span>
+          <div class="quien">
+            <b data-autor>Lucas Martín</b>
+            <button type="button" class="selector" data-selector style="--c:var(--c-general)">
+              <svg class="i"><use href="#i-general"/></svg><span data-tipo-nombre>General</span><svg class="i"><use href="#i-flecha"/></svg>
+              <span class="menu-tipo" data-menu></span>
+            </button>
+          </div>
+          <div class="cambiar-quien solo-equipo">
+            <button type="button" class="si" data-como="yo"><span class="foto" data-foto="yo"></span><span>Tú</span></button>
+            <button type="button" class="foto-equipo" data-como="equipo"><span class="foto equipo" data-foto="equipo"></span><span>Equipo</span></button>
+          </div>
+        </div>
+        <input class="campo-titulo" maxlength="200" placeholder="Título" data-titulo>
+        <textarea class="campo-texto" maxlength="5000" data-texto placeholder="Cuenta tu avance, tu duda o tu victoria…"></textarea>
+        <div class="a-pie">
+          <div class="extras">
+            <button type="button" title="Añadir imagen"><svg class="i"><use href="#i-imagen"/></svg></button>
+            <button type="button" title="Enlazar una clase"><svg class="i"><use href="#i-clase"/></svg></button>
+            <button type="button" title="Añadir enlace"><svg class="i"><use href="#i-enlace"/></svg></button>
+          </div>
+          <div class="derecha">
+            <span class="contador" data-contador>0 / 5000</span>
+            <button type="button" class="texto-btn" data-cerrar>Cancelar</button>
+            <button class="btn" data-publicar disabled><svg class="i"><use href="#i-enviar"/></svg>Publicar</button>
+          </div>
+        </div>
+      </form>
+
+      <ul class="porque">
+        <li>Cerrada ocupa una sola línea con tu foto y 3 atajos (Victoria, Pregunta, Entregable).</li>
+        <li>Abierta: tu foto y tu nombre arriba y, debajo, «General ▾» para elegir el tipo. Así se libera la fila de 5 chips.</li>
+        <li>El título se distingue del texto: más grande y en negrita.</li>
+        <li>Equipo: el selector «Tú / Equipo» sustituye a la casilla suelta.</li>
+        <li>«Publicar» sale apagado hasta que hay título.</li>
+      </ul>
+    </section>
+
+    <!-- ============ B ============ -->
+    <section>
+      <div class="etq"><b>Propuesta B</b><span>Primero eliges qué compartes</span></div>
+
+      <form class="caja b" onsubmit="return false">
+        <div class="b-tipos" role="tablist" data-pestanas></div>
+        <div class="b-cuerpo">
+          <span class="foto" data-foto="autor"></span>
+          <div class="campos vista-abierta">
+            <input class="campo-titulo" maxlength="200" data-titulo>
+            <textarea class="campo-texto" maxlength="5000" data-texto style="min-height:80px"></textarea>
+            <div class="pista" data-pista style="--c:var(--c-general)"><svg class="i"><use href="#i-bombilla"/></svg><span></span></div>
+          </div>
+          <button type="button" class="falso vista-cerrada" data-abrir data-falso-b>Comparte algo con la comunidad…</button>
+        </div>
+        <div class="b-pie vista-abierta">
+          <span class="como solo-equipo"><button type="button" class="interruptor si" data-interruptor aria-label="Publicar como Equipo Maestria"></button>Como <b>Equipo Maestria</b></span>
+          <div class="derecha">
+            <span class="contador" data-contador>0 / 5000</span>
+            <button type="button" class="texto-btn" data-cerrar>Cancelar</button>
+            <button class="btn" data-publicar disabled><svg class="i"><use href="#i-enviar"/></svg>Publicar</button>
+          </div>
+        </div>
+      </form>
+
+      <ul class="porque">
+        <li>Arriba van las pestañas con icono y color: cada tipo se reconoce de un vistazo, también en el muro.</li>
+        <li>El texto de ayuda y la pista cambian según el tipo. Ejemplo para Pregunta: «Di qué intentaste y qué pasó».</li>
+        <li>Equipo: un interruptor «Como Equipo Maestria» en lugar de la casilla.</li>
+        <li>Gana si quieres guiar más al alumno sobre qué escribir.</li>
+      </ul>
+    </section>
+  </div>
+
+  <!-- ============ Muro y Líderes (Cristian, 4 nov: también se rediseñan) ============ -->
+  <section>
+    <div class="etq"><b>Muro y Líderes</b><span>publicaciones con foto, adjuntos (imagen, clase, enlace) y la tarjeta de Líderes</span></div>
+    <div class="muro-boceto">
+      <div class="muro-col">
+        <!-- Anuncio fijado -->
+        <article class="caja post fijado" style="--c:var(--c-anuncio)">
+          <div class="franja-fijado"><svg class="i"><use href="#i-pin"/></svg>Fijado por el equipo</div>
+          <div class="cab"><span class="foto equipo" data-foto="equipo"></span><div><b>Equipo Maestria <span class="rol">EQUIPO</span></b><small>hace 1 día</small></div><span class="marca-tipo" style="margin-left:auto"><svg class="i"><use href="#i-anuncio"/></svg>Anuncio</span></div>
+          <h3>Nuevo módulo abierto: Director AI</h3>
+          <p>Ya lo tenéis en el Classroom. El miércoles lo vemos en directo a las 7 PM (Nueva York).</p>
+          <a class="adj-clase" href="#" onclick="return false">
+            <span class="mini"><svg class="i"><use href="#i-clase"/></svg></span>
+            <span><small>Director AI · Clase 1</small><b>Cómo dirigir a tus agentes de IA</b></span>
+            <svg class="i flecha-d"><use href="#i-flecha"/></svg>
+          </a>
+          <div class="pie">
+            <button class="reac si"><svg class="i"><use href="#i-corazon"/></svg>12</button>
+            <button class="reac"><svg class="i"><use href="#i-general"/></svg>4</button>
+            <span class="apilados"><span class="foto chica" data-foto="daniel"></span><span class="foto chica" data-foto="yo"></span><span class="foto chica" data-foto="roberto"></span><em>Último comentario hace 3 h</em></span>
+          </div>
+        </article>
+
+        <!-- Victoria con imagen -->
+        <article class="caja post" style="--c:var(--c-victoria)">
+          <div class="cab"><span class="foto con-nivel" data-foto="daniel"></span><div><b>Daniel R.</b><small>hace 2 h · Mago</small></div><span class="marca-tipo" style="margin-left:auto"><svg class="i"><use href="#i-victoria"/></svg>Victoria</span></div>
+          <h3>Cerré mi primer cliente con el sistema de citas</h3>
+          <p>Un dentista de Newark. Le monté el agente de WhatsApp en 2 días siguiendo el módulo de Maestria Systems.</p>
+          <figure class="adj-imagen"><div class="img-falsa"><span>Imagen adjunta · 16:9 · se amplía al tocarla</span></div></figure>
+          <div class="pie">
+            <button class="reac"><svg class="i"><use href="#i-corazon"/></svg>23</button>
+            <button class="reac abierta"><svg class="i"><use href="#i-general"/></svg>2</button>
+            <span class="apilados"><span class="foto chica equipo" data-foto="equipo"></span><span class="foto chica" data-foto="yo"></span><em>hace 20 min</em></span>
+          </div>
+          <div class="comentarios">
+            <div class="com"><span class="foto chica equipo" data-foto="equipo"></span><div><b>Equipo Maestria <span class="rol">EQUIPO</span><small>hace 1 h</small></b><p>¡Enhorabuena, Daniel! Así se hace 🔥</p></div></div>
+            <div class="com"><span class="foto chica" data-foto="yo"></span><div><b>Lucas M.<small>hace 20 min</small></b><p>¿Cuánto le cobraste al mes?</p></div></div>
+            <div class="comentar"><span class="foto chica" data-foto="yo"></span><input placeholder="Escribe un comentario…"><button class="btn peque"><svg class="i"><use href="#i-enviar"/></svg></button></div>
+          </div>
+        </article>
+
+        <!-- Pregunta con enlace -->
+        <article class="caja post" style="--c:var(--c-pregunta)">
+          <div class="cab"><span class="foto" data-foto="yo"></span><div><b>Lucas M.</b><small>hace 5 h · Aprendiz</small></div><span class="marca-tipo" style="margin-left:auto"><svg class="i"><use href="#i-pregunta"/></svg>Pregunta</span></div>
+          <h3>¿Qué MCP me sirve para Google Drive?</h3>
+          <p>Quiero que mi agente lea los documentos de un cliente. Probé con el conector oficial y me pide permisos de más.</p>
+          <a class="adj-enlace" href="#" onclick="return false"><span class="dominio">github.com</span><b>modelcontextprotocol / servers · Google Drive</b></a>
+          <a class="a-maestro" href="#" onclick="return false"><svg class="i"><use href="#i-maestro"/></svg>Pregúntaselo también a Maestro →</a>
+          <div class="pie">
+            <button class="reac"><svg class="i"><use href="#i-corazon"/></svg>3</button>
+            <button class="reac"><svg class="i"><use href="#i-general"/></svg>Comentar</button>
+          </div>
+        </article>
+      </div>
+
+      <aside class="lado-col">
+        <section class="caja lideres">
+          <div class="lid-cab"><b>Líderes</b><div class="grupo-mini"><button class="si">30 días</button><button>Siempre</button></div></div>
+          <div class="podio">
+            <div class="p2"><span class="foto grande" data-foto="yo"></span><em>2</em><b>Lucas</b><small>+50</small></div>
+            <div class="p1"><span class="foto grande" data-foto="daniel"></span><em>1</em><b>Daniel</b><small>+690</small></div>
+            <div class="p3"><span class="foto grande" data-foto="roberto"></span><em>3</em><b>Roberto</b><small>+35</small></div>
+          </div>
+          <ol class="resto">
+            <li><span class="n">4</span><span class="foto chica" data-foto="luis"></span><span class="nom">Luis</span><b>+20</b></li>
+            <li class="yo"><span class="n">7</span><span class="foto chica" data-foto="yo"></span><span class="nom">Tú</span><b>+5</b></li>
+          </ol>
+          <a class="ver-ranking" href="#" onclick="return false">Ver el ranking completo →</a>
+        </section>
+      </aside>
+    </div>
+    <ul class="porque">
+      <li><b>Fotos reales en todas partes:</b> en publicaciones, comentarios, caras de «último comentario» y Líderes. Si alguien no tiene foto, salen sus iniciales.</li>
+      <li><b>El tipo, arriba a la derecha</b>, con su icono y su color: el mismo color que en la caja de publicar y una línea fina a la izquierda de la tarjeta.</li>
+      <li><b>Fijado:</b> una franja arriba («Fijado por el equipo») en vez del 📌 suelto.</li>
+      <li><b>Adjuntos:</b> una imagen por publicación (16:9, se amplía al tocarla), una tarjeta de clase con su módulo y una tarjeta de enlace con el dominio.</li>
+      <li><b>Líderes:</b> podio con las 3 primeras fotos grandes, debajo del 4.º en adelante y tu puesto («Tú») marcado aunque no estés arriba. Pestañas «30 días» y «Siempre».</li>
+      <li>En la fila «Tú» y en la pestaña «Siempre» hay datos de ejemplo: hoy la tarjeta solo enseña los líderes de 30 días.</li>
+    </ul>
+  </section>
+</div>
+
+<script>
+const FOTOS = { yo: "https://i.pravatar.cc/120?img=12", daniel: "https://i.pravatar.cc/120?img=33", roberto: "https://i.pravatar.cc/120?img=59", luis: "https://i.pravatar.cc/120?img=68", equipo: "assets/logo.png" };
+const INICIALES = { yo: "LM", daniel: "DR", roberto: "RO", luis: "LU", equipo: "CM" };
+const TIPOS = [
+  { id: "general", nombre: "General", c: "var(--c-general)", ayuda: "Cuenta tu avance, tu duda o tu victoria…", titulo: "¿De qué quieres hablar?", pista: "Preséntate o cuenta en qué estás trabajando esta semana." },
+  { id: "victoria", nombre: "Victoria", c: "var(--c-victoria)", ayuda: "Qué lograste, cómo y con qué clase…", titulo: "¿Qué has conseguido?", pista: "Un cliente cerrado, un sistema instalado, tu primer pago. Las victorias suman puntos y motivan al resto." },
+  { id: "pregunta", nombre: "Pregunta", c: "var(--c-pregunta)", ayuda: "Qué intentaste, qué pasó y dónde te atascaste…", titulo: "¿En qué te has atascado?", pista: "Di qué intentaste y qué pasó. Si añades la clase, te ayudarán antes." },
+  { id: "entregable", nombre: "Entregable", c: "var(--c-entregable)", ayuda: "Enlace a tu entregable y qué quieres que revisemos…", titulo: "¿Qué entregable compartes?", pista: "Pon el enlace y lo que quieres que te revisen." },
+  { id: "anuncio", nombre: "Anuncio", c: "var(--c-anuncio)", ayuda: "La novedad para todos los alumnos…", titulo: "Título del anuncio", pista: "Solo el equipo. Sale destacado arriba del muro.", equipo: true },
+];
+const estado = { rol: "alumno", abierta: true, tipo: "general", como: "equipo" };
+
+function pintarFoto(el, clave) {
+  el.innerHTML = "";
+  const img = new Image(); img.alt = ""; img.src = FOTOS[clave];
+  img.onerror = () => { el.textContent = INICIALES[clave]; };
+  el.appendChild(img);
+}
+const usaEquipo = () => estado.rol === "equipo" && estado.como === "equipo";
+const tiposVisibles = () => TIPOS.filter((t) => !t.equipo || estado.rol === "equipo");
+
+function pintar() {
+  document.documentElement.dataset.tema = document.querySelector('[data-ctl="tema"] .si').dataset.v;
+  document.documentElement.dataset.colores = document.querySelector('[data-ctl="colores"] .si').dataset.v;
+  ["roberto", "luis"].forEach((k) => document.querySelectorAll(`[data-foto="${k}"]`).forEach((e) => pintarFoto(e, k)));
+  const t = TIPOS.find((x) => x.id === estado.tipo) ?? TIPOS[0];
+  document.querySelectorAll(".solo-equipo").forEach((e) => e.classList.toggle("oculto", estado.rol !== "equipo"));
+  document.querySelectorAll(".vista-abierta").forEach((e) => e.classList.toggle("oculto", !estado.abierta));
+  document.querySelectorAll(".vista-cerrada").forEach((e) => e.classList.toggle("oculto", estado.abierta));
+  document.querySelectorAll('[data-foto="yo"]').forEach((e) => pintarFoto(e, "yo"));
+  document.querySelectorAll('[data-foto="daniel"]').forEach((e) => pintarFoto(e, "daniel"));
+  document.querySelectorAll('[data-foto="equipo"]').forEach((e) => pintarFoto(e, "equipo"));
+  document.querySelectorAll('[data-foto="autor"]').forEach((e) => { e.classList.toggle("equipo", usaEquipo()); pintarFoto(e, usaEquipo() ? "equipo" : "yo"); });
+  document.querySelectorAll("[data-autor]").forEach((e) => e.textContent = usaEquipo() ? "Equipo Maestria" : "Lucas Martín");
+  document.querySelectorAll("[data-nombre]").forEach((e) => e.textContent = "Lucas");
+  document.querySelectorAll("[data-como]").forEach((b) => b.classList.toggle("si", b.dataset.como === estado.como));
+  document.querySelectorAll("[data-interruptor]").forEach((b) => b.classList.toggle("si", estado.como === "equipo"));
+  // A: selector de tipo
+  document.querySelectorAll("[data-selector]").forEach((s) => { s.style.setProperty("--c", t.c); s.querySelector("[data-tipo-nombre]").textContent = t.nombre; s.querySelector("svg use").setAttribute("href", `#i-${t.id}`); });
+  document.querySelectorAll("[data-menu]").forEach((m) => {
+    m.innerHTML = tiposVisibles().map((x) => `<button type="button" data-elegir="${x.id}" style="--c:${x.c}"><svg class="i"><use href="#i-${x.id}"/></svg><span>${x.nombre}<small>${x.titulo}</small></span></button>`).join("");
+  });
+  // B: pestañas, textos y pista
+  const pest = document.querySelector("[data-pestanas]");
+  pest.innerHTML = tiposVisibles().map((x) => `<button type="button" role="tab" data-elegir="${x.id}" class="${x.id === t.id ? "si" : ""}" style="--c:${x.c}"><svg class="i"><use href="#i-${x.id}"/></svg>${x.nombre}</button>`).join("");
+  const b = document.querySelector(".b");
+  b.querySelector("[data-titulo]").placeholder = t.titulo;
+  b.querySelector("[data-texto]").placeholder = t.ayuda;
+  b.querySelector("[data-falso-b]").textContent = `${t.titulo.replace("Título del anuncio", "Escribe un anuncio")}`;
+  const pista = b.querySelector("[data-pista]"); pista.style.setProperty("--c", t.c); pista.querySelector("span").textContent = t.pista;
+  document.querySelectorAll("form").forEach(validar);
+}
+function validar(form) {
+  const ti = form.querySelector("[data-titulo]"), tx = form.querySelector("[data-texto]");
+  if (!ti) return;
+  form.querySelector("[data-publicar]").disabled = !ti.value.trim();
+  form.querySelector("[data-contador]").textContent = `${tx.value.length} / 5000`;
+}
+
+document.addEventListener("click", (e) => {
+  const ctl = e.target.closest(".control .grupo button");
+  if (ctl) {
+    ctl.parentElement.querySelectorAll("button").forEach((b) => b.classList.toggle("si", b === ctl));
+    const g = ctl.parentElement.dataset.ctl;
+    if (g === "rol") { estado.rol = ctl.dataset.v; if (estado.rol === "alumno" && estado.tipo === "anuncio") estado.tipo = "general"; }
+    if (g === "estado") estado.abierta = ctl.dataset.v === "abierta";
+    return pintar();
+  }
+  const abrir = e.target.closest("[data-abrir]");
+  if (abrir) { estado.abierta = true; if (abrir.dataset.abrir) estado.tipo = abrir.dataset.abrir; sincronizar(); pintar(); return; }
+  if (e.target.closest("[data-cerrar]")) { estado.abierta = false; sincronizar(); return pintar(); }
+  const elegir = e.target.closest("[data-elegir]");
+  if (elegir) { estado.tipo = elegir.dataset.elegir; document.querySelectorAll("[data-menu]").forEach((m) => m.classList.remove("abierto")); return pintar(); }
+  const sel = e.target.closest("[data-selector]");
+  if (sel) { sel.querySelector("[data-menu]").classList.toggle("abierto"); return; }
+  document.querySelectorAll("[data-menu]").forEach((m) => m.classList.remove("abierto"));
+  const como = e.target.closest("[data-como]");
+  if (como) { estado.como = como.dataset.como; return pintar(); }
+  if (e.target.closest("[data-interruptor]")) { estado.como = estado.como === "equipo" ? "yo" : "equipo"; return pintar(); }
+});
+document.addEventListener("input", (e) => { const f = e.target.closest("form"); if (f) validar(f); });
+function sincronizar() {
+  document.querySelectorAll('[data-ctl="estado"] button').forEach((b) => b.classList.toggle("si", (b.dataset.v === "abierta") === estado.abierta));
+}
+pintar();
+</script>
+</body>
+</html>

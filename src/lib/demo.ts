@@ -4,7 +4,7 @@
 export type Categoria = "Anuncios" | "Entregables" | "Preguntas" | "Victorias" | "General";
 export const CATEGORIAS: Categoria[] = ["Anuncios", "Entregables", "Preguntas", "Victorias", "General"];
 
-export type Autor = { nombre: string; iniciales: string; nivel: number; color: string; rol?: string };
+export type Autor = { nombre: string; iniciales: string; nivel: number; color: string; rol?: string; foto?: string | null };
 export type Publicacion = {
   id: string;
   autor: Autor;

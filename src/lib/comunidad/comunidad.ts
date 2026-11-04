@@ -52,13 +52,19 @@ export const nombreCorto = (nombre: string): string => {
   const [n, ap] = nombre.trim().split(/\s+/);
   return ap ? `${n} ${ap[0]!.toUpperCase()}.` : (n ?? "");
 };
-const autorDe = (nombre: string, comoEquipo: boolean): Autor => ({ nombre: comoEquipo ? nombre : nombreCorto(nombre), iniciales: comoEquipo ? "CM" : iniciales(nombre), nivel: 0, color: "", ...(comoEquipo ? { rol: "Equipo" } : {}) });
+// Foto del «Equipo Maestria»: el logo de la marca (public/marca/logo.png)
+export const FOTO_EQUIPO = "/marca/logo.png";
+const autorDe = (nombre: string, comoEquipo: boolean, foto?: string): Autor => ({
+  nombre: comoEquipo ? nombre : nombreCorto(nombre), iniciales: comoEquipo ? "CM" : iniciales(nombre), nivel: 0, color: "",
+  ...(comoEquipo ? { rol: "Equipo", foto: FOTO_EQUIPO } : foto ? { foto } : {}),
+});
 
 // Filas de la base de datos → lo que pinta el muro. Las fijadas primero (y entre ellas, los Anuncios: la bienvenida va la
-// primera); después, de la más nueva a la más vieja.
+// primera); después, de la más nueva a la más vieja. fotos: la foto ACTUAL de cada autor (id → URL firmada), no la que tenía
+// al publicar: al cambiar de foto se borra la vieja, y así quien pone su foto después la ve también en lo que ya publicó.
 const peso = (p: FilaPublicacion) => (p.fijada ? (p.categoria === "Anuncios" ? 2 : 1) : 0);
 export function aVista(
-  filas: { publicaciones: FilaPublicacion[]; comentarios: FilaComentario[]; meGusta: FilaMeGusta[] },
+  filas: { publicaciones: FilaPublicacion[]; comentarios: FilaComentario[]; meGusta: FilaMeGusta[]; fotos?: Record<string, string> },
   yo: { id: string; equipo: boolean },
   ahora: Date = new Date(),
 ): PublicacionVista[] {
@@ -68,12 +74,12 @@ export function aVista(
       const comentarios = filas.comentarios
         .filter((c) => c.publicacion_id === p.id)
         .sort((a, b) => a.creada_en.localeCompare(b.creada_en))
-        .map((c) => ({ id: c.id, autor: autorDe(c.autor_nombre, c.como_equipo), texto: c.texto, hace: haceCuanto(c.creada_en, ahora), puedoBorrar: yo.equipo || c.autor_id === yo.id }));
+        .map((c) => ({ id: c.id, autor: autorDe(c.autor_nombre, c.como_equipo, filas.fotos?.[c.autor_id]), texto: c.texto, hace: haceCuanto(c.creada_en, ahora), puedoBorrar: yo.equipo || c.autor_id === yo.id }));
       const gustos = filas.meGusta.filter((m) => m.publicacion_id === p.id);
       const meGustaYo = gustos.some((m) => m.alumno_id === yo.id);
       const ultimos = [...new Map(comentarios.slice(-3).map((c) => [c.autor.nombre, c.autor])).values()];
       return {
-        id: p.id, autor: autorDe(p.autor_nombre, p.como_equipo), hace: haceCuanto(p.creada_en, ahora), categoria: p.categoria,
+        id: p.id, autor: autorDe(p.autor_nombre, p.como_equipo, filas.fotos?.[p.autor_id]), hace: haceCuanto(p.creada_en, ahora), categoria: p.categoria,
         titulo: p.titulo, texto: p.texto, fijada: p.fijada,
         likes: gustos.length - (meGustaYo ? 1 : 0),   // el muro suma 1 si «me gusta» está marcado
         comentarios: comentarios.length, quienesComentan: ultimos,

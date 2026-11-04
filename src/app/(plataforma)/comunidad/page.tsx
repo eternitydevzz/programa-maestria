@@ -8,6 +8,7 @@ import { Avatar, Feed } from "@/components/comunidad/Feed";
 import { iniciales } from "@/lib/comunidad/comunidad";
 import { leerCabecera, leerComunidad } from "@/lib/datos/comunidad";
 import { exigirSesion } from "@/lib/dal";
+import { urlFoto } from "@/lib/foto-perfil";
 import type { Autor } from "@/lib/demo";
 
 export const metadata: Metadata = { title: "Comunidad" };
@@ -19,11 +20,11 @@ export const metadata: Metadata = { title: "Comunidad" };
 async function Contenido() {
   const yo = await exigirSesion("/comunidad");
   if ((await accesoSeccion(yo, "comunidad")) === "candado") return <SoloCompleto {...CANDADOS.comunidad} />;
-  const autor: Autor = { nombre: yo.nombre, iniciales: iniciales(yo.nombre), nivel: 0, color: "" };
-  const [publicaciones, cabecera, secciones] = await Promise.all([leerComunidad(yo), leerCabecera(), leerSecciones()]);
+  const [publicaciones, cabecera, secciones, miFoto] = await Promise.all([leerComunidad(yo), leerCabecera(), leerSecciones(), urlFoto(yo)]);
+  const autor: Autor = { nombre: yo.nombre, iniciales: iniciales(yo.nombre), nivel: 0, color: "", foto: miFoto };
   const ve = (s: "calendario" | "maestro") => accesoA(secciones[s], yo.plan, esEquipo(yo)) === "ve";
   const directos = ve("calendario");
-  const lideres: { autor: Autor; puntos: number }[] = cabecera.lideres.map((l) => ({ autor: { nombre: l.nombre, iniciales: iniciales(l.nombre), nivel: 0, color: "" }, puntos: l.puntos }));
+  const lideres: { autor: Autor; puntos: number }[] = cabecera.lideres.map((l) => ({ autor: { nombre: l.nombre, iniciales: iniciales(l.nombre), nivel: 0, color: "", foto: l.foto }, puntos: l.puntos }));
   return (
     <Feed
       iniciales={publicaciones ?? []}
