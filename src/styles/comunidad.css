@@ -394,8 +394,32 @@
 .z-comunidad .comentario-c .adj-clase-c, .z-comunidad .comentario-c .adj-enlace-c { margin-top: 6px; background: var(--glass-2); }
 .imagen-grande-c { display: block; max-width: 100%; max-height: 80vh; margin: 0 auto; border-radius: 12px; object-fit: contain; }
 
+/* ---------- Móvil (prueba en iPhone 390 px, 4 nov) ---------- */
+/* 1) Nada ensancha la página: las rejillas de la caja, el muro, las publicaciones y los comentarios crecían hasta caber la
+   línea más larga (el título de una clase o un enlace sin cortes) y la página pasaba de 390 a 441 px */
+.z-comunidad .muro, .z-comunidad .composer-c, .z-comunidad .post-c, .z-comunidad .comentarios-c, .z-comunidad .borrador-c { grid-template-columns: minmax(0, 1fr); }
+.z-comunidad .muro > *, .z-comunidad .composer-c > *, .z-comunidad .post-c > *, .z-comunidad .comentarios-c > *, .z-comunidad .borrador-c > * { min-width: 0; }
+.z-comunidad .post-c h3, .z-comunidad .post-c p { overflow-wrap: anywhere; }
+.z-comunidad .post-cab > div { min-width: 0; }
+
+@media (max-width: 760px) {
+  /* 2) Mientras escribe en la Comunidad, el botón flotante de Maestro no tapa «Publicar» ni «Comentar» */
+  body:has(.z-comunidad .composer-c, .z-comunidad .comentar-c textarea:focus) .flota-maestro { display: none; }
+}
+
 @media (max-width: 560px) {
   .z-comunidad .atajos-c { display: none; }
+  /* 3) Comentar: el campo arriba, a todo el ancho, y los botones de adjuntar debajo */
+  .z-comunidad .campo-comentar-c { flex-direction: column; align-items: stretch; gap: 0; padding: 0 6px 4px; border-radius: 18px; }
+  .z-comunidad .campo-comentar-c textarea { width: 100%; }
+  .z-comunidad .campo-comentar-c .adjuntar-c { align-self: flex-start; }
+  .z-comunidad .comentarios-c .borrador-c { padding-left: 0; }
+  /* 4) Cabecera: el nombre en una línea (con «…» si no cabe) y el tipo solo con su icono */
+  .z-comunidad .post-cab strong { flex-wrap: nowrap; white-space: nowrap; min-width: 0; }
+  .z-comunidad .post-cab strong { overflow: hidden; text-overflow: ellipsis; display: block; }
+  .z-comunidad .post-cab strong .rol { margin-left: 4px; vertical-align: 2px; }
+  .z-comunidad .marca-tipo { font-size: 0; gap: 0; padding: 5px; }
+  .z-comunidad .marca-tipo svg { width: 14px; height: 14px; }
   .z-comunidad .cambiar-quien span { display: none; } .z-comunidad .cambiar-quien button { padding: 3px; }
 }
 
