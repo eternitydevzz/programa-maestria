@@ -13,6 +13,24 @@ export function tipoImagen(b: Uint8Array): TipoImagen | null {
   return null;
 }
 
+// Imagen de la Comunidad (Cristian, 4 nov): mismo control que la foto de perfil, sin recortar: como mucho 1600 px de lado,
+// webp, sin metadatos ni GPS. El bucket «comunidad» admite hasta 2 MB: si pasa, se baja la calidad una vez.
+export async function prepararImagen(b: Uint8Array): Promise<{ ok: true; webp: Buffer } | { ok: false; mensaje: string }> {
+  if (b.length === 0) return { ok: false, mensaje: "Una de las imágenes está vacía." };
+  if (b.length > FOTO_MAX_BYTES) return { ok: false, mensaje: "Cada imagen puede pesar como mucho 5 MB." };
+  if (!tipoImagen(b)) return { ok: false, mensaje: "Las imágenes tienen que ser JPG, PNG o WebP." };
+  try {
+    const hacer = (calidad: number) => sharp(b, { limitInputPixels: 40_000_000 }).rotate()
+      .resize(1600, 1600, { fit: "inside", withoutEnlargement: true }).webp({ quality: calidad }).toBuffer();
+    let webp = await hacer(80);
+    if (webp.length > 2 * 1024 * 1024) webp = await hacer(60);
+    if (webp.length > 2 * 1024 * 1024) return { ok: false, mensaje: "Una de las imágenes es demasiado grande. Prueba con otra." };
+    return { ok: true, webp };
+  } catch {
+    return { ok: false, mensaje: "No hemos podido leer una de las imágenes. Prueba con otra." };
+  }
+}
+
 // Devuelve el webp listo para guardar o el motivo del rechazo (en palabras para el alumno)
 export async function prepararFoto(b: Uint8Array): Promise<{ ok: true; webp: Buffer } | { ok: false; mensaje: string }> {
   if (b.length === 0) return { ok: false, mensaje: "Elige una foto." };

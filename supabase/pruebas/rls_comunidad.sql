@@ -67,6 +67,25 @@ select pg_temp.ok(not exists (select 1 from public.puntos where alumno_id = '000
 select pg_temp.ok(not exists (select 1 from public.puntos where alumno_id = '00000000-0000-0000-0000-00000000000d' and motivo = 'comentario'), 'el equipo NO suma por comentar');
 select pg_temp.ok(not has_function_privilege('authenticated', 'public.puntos_por_comentario()', 'execute'), 'nadie llama a mano a los puntos por comentar');
 
+-- 4c) Adjuntos (migración 202611040001, Cristian 4 nov): hasta 4 imágenes de su carpeta, una clase y un enlace http(s);
+-- un comentario puede ser solo un adjunto; nadie escribe a mano en el bucket «comunidad»
+select pg_temp.como('00000000-0000-0000-0000-00000000000a');
+insert into public.publicaciones (categoria, titulo, imagenes, enlace, clase_id) values ('Victorias', 'Con adjuntos',
+  array['00000000-0000-0000-0000-00000000000a/uno.webp', '00000000-0000-0000-0000-00000000000a/dos-2.webp'], 'https://github.com/x/y?a=1',
+  (select id from public.clases limit 1));
+select pg_temp.ok((select cardinality(imagenes) = 2 and enlace = 'https://github.com/x/y?a=1' from public.publicaciones where titulo = 'Con adjuntos'), 'Club: publica con 2 imágenes y un enlace');
+select pg_temp.falla($$insert into public.publicaciones (titulo, imagenes) values ('Foto ajena', array['00000000-0000-0000-0000-00000000000b/x.webp'])$$, 'Club NO adjunta imágenes de otra carpeta');
+select pg_temp.falla($$insert into public.publicaciones (titulo, imagenes) values ('Cinco', array['00000000-0000-0000-0000-00000000000a/1.webp','00000000-0000-0000-0000-00000000000a/2.webp','00000000-0000-0000-0000-00000000000a/3.webp','00000000-0000-0000-0000-00000000000a/4.webp','00000000-0000-0000-0000-00000000000a/5.webp'])$$, 'Club NO adjunta más de 4 imágenes');
+select pg_temp.falla($$insert into public.publicaciones (titulo, imagenes) values ('Ruta rara', array['00000000-0000-0000-0000-00000000000a/../x.webp'])$$, 'Club NO adjunta rutas con ../');
+select pg_temp.falla($$insert into public.publicaciones (titulo, enlace) values ('Enlace malo', 'javascript:alert(1)')$$, 'Club NO pone enlaces que no son http(s)');
+insert into public.comentarios (publicacion_id, texto, imagenes) values ((select id from public.publicaciones where titulo = 'Con adjuntos'), '', array['00000000-0000-0000-0000-00000000000a/tres.webp']);
+select pg_temp.ok((select count(*) = 1 from public.comentarios where texto = '' and cardinality(imagenes) = 1), 'Club: comenta solo con una imagen');
+select pg_temp.falla($$insert into public.comentarios (publicacion_id, texto) values ((select id from public.publicaciones where titulo = 'Con adjuntos'), '   ')$$, 'Club NO comenta vacío sin adjuntos');
+select pg_temp.falla($$insert into storage.objects (bucket_id, name) values ('comunidad', '00000000-0000-0000-0000-00000000000a/a-mano.webp')$$, 'Club NO sube a mano al bucket comunidad');
+select pg_temp.ok((select count(*) = 0 from storage.objects where bucket_id = 'comunidad'), 'Club NO lista el bucket comunidad');
+select pg_temp.yo_mismo();
+select pg_temp.ok((select not public from storage.buckets where id = 'comunidad'), 'el bucket comunidad es privado');
+
 -- 5) Cada uno borra lo suyo; el anónimo no ve nada
 select pg_temp.como('00000000-0000-0000-0000-00000000000a');
 select pg_temp.ok((select count(*) from public.publicaciones where titulo = 'Bienvenida' and fijada) = 1, 'Club ve la bienvenida fijada');

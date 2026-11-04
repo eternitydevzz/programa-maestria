@@ -7,7 +7,7 @@ import { ProximoMini } from "@/components/calendario/Calendario";
 import { Feed } from "@/components/comunidad/Feed";
 import { Lideres } from "@/components/comunidad/Lideres";
 import { iniciales } from "@/lib/comunidad/comunidad";
-import { leerCabecera, leerComunidad } from "@/lib/datos/comunidad";
+import { clasesComunidad, leerCabecera, leerComunidad } from "@/lib/datos/comunidad";
 import { exigirSesion } from "@/lib/dal";
 import { urlFoto } from "@/lib/foto-perfil";
 import type { Autor } from "@/lib/demo";
@@ -21,7 +21,10 @@ export const metadata: Metadata = { title: "Comunidad" };
 async function Contenido() {
   const yo = await exigirSesion("/comunidad");
   if ((await accesoSeccion(yo, "comunidad")) === "candado") return <SoloCompleto {...CANDADOS.comunidad} />;
-  const [publicaciones, cabecera, secciones, miFoto] = await Promise.all([leerComunidad(yo), leerCabecera(), leerSecciones(), urlFoto(yo)]);
+  const clasesP = clasesComunidad(yo);
+  const [publicaciones, cabecera, secciones, miFoto, clases] = await Promise.all([
+    leerComunidad(yo, clasesP.then((c) => c.mapa)), leerCabecera(), leerSecciones(), urlFoto(yo), clasesP.catch(() => ({ mapa: {}, elegibles: [] })),
+  ]);
   const autor: Autor = { nombre: yo.nombre, iniciales: iniciales(yo.nombre), nivel: 0, color: "", foto: miFoto };
   const ve = (s: "calendario" | "maestro" | "ranking") => accesoA(secciones[s], yo.plan, esEquipo(yo)) === "ve";
   // Calendario oculto desde el engranaje: sin «Próximo directo» ni acceso a Directos para nadie, tampoco el equipo
@@ -35,6 +38,7 @@ async function Contenido() {
       directos={directos}
       maestro={ve("maestro")}
       yo={autor}
+      clases={clases.elegibles}
       equipo={esEquipo(yo)}
       miembros={{ total: cabecera.miembros, activosHoy: cabecera.activosHoy }}
       caras={caras}

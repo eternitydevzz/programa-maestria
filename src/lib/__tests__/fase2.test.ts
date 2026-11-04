@@ -69,6 +69,22 @@ describe("foto de perfil", () => {
     // cabecera de JPG pero contenido roto: sharp falla y se rechaza sin romper nada
     expect((await prepararFoto(new Uint8Array([0xff, 0xd8, 0xff, 0x00, 0x01]))).ok).toBe(false);
   });
+  it("imagen de la Comunidad (4 nov): webp de 1600 px como mucho, sin recortar ni agrandar; rechaza lo que no es imagen", async () => {
+    const sharp = (await import("sharp")).default;
+    const { prepararImagen, FOTO_MAX_BYTES } = await import("../fotos");
+    const grande = await sharp({ create: { width: 3200, height: 1800, channels: 3, background: "#12a37f" } }).jpeg().toBuffer();
+    const r = await prepararImagen(new Uint8Array(grande));
+    expect(r.ok).toBe(true);
+    if (r.ok) {
+      const m = await sharp(r.webp).metadata();
+      expect([m.format, m.width, m.height]).toEqual(["webp", 1600, 900]);
+    }
+    const chica = await sharp({ create: { width: 300, height: 200, channels: 3, background: "#fff" } }).png().toBuffer();
+    const r2 = await prepararImagen(new Uint8Array(chica));
+    if (r2.ok) expect((await sharp(r2.webp).metadata()).width).toBe(300);
+    expect((await prepararImagen(new TextEncoder().encode("<svg onload=alert(1)>"))).ok).toBe(false);
+    expect((await prepararImagen(new Uint8Array(FOTO_MAX_BYTES + 1))).ok).toBe(false);
+  });
 });
 
 describe("enlaces de entregables", () => {

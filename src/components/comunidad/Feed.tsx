@@ -9,7 +9,8 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useTransition, type CSSProperties, type FormEvent, type ReactNode } from "react";
 import { Icon } from "@/components/Icon";
 import { alternarMeGusta, borrarComentario, borrarPublicacion, comentar, fijarPublicacion, publicar } from "@/lib/acciones/comunidad";
-import { CATEGORIAS_ALUMNO, FOTO_EQUIPO, type PublicacionVista } from "@/lib/comunidad/comunidad";
+import { BotonesAdjuntar, Borrador, useAdjuntos, VerAdjuntos } from "@/components/comunidad/Adjuntos";
+import { CATEGORIAS_ALUMNO, FOTO_EQUIPO, type ClaseElegible, type PublicacionVista } from "@/lib/comunidad/comunidad";
 import { CATEGORIAS, type Autor, type Categoria } from "@/lib/demo";
 import type { Resultado } from "@/lib/validacion";
 
@@ -76,17 +77,23 @@ function useAccion() {
 // Quien escribe: yo o, si el equipo marca «Equipo», el Equipo Maestria con su logo
 const EQUIPO: Autor = { nombre: "Equipo Maestria", iniciales: "CM", nivel: 0, color: "", foto: FOTO_EQUIPO };
 
-function Comentarios({ p, comoEquipo, yo }: { p: PublicacionVista; comoEquipo: boolean; yo: Autor }) {
+function Comentarios({ p, comoEquipo, yo, clases }: { p: PublicacionVista; comoEquipo: boolean; yo: Autor; clases: ClaseElegible[] }) {
   const real = p.real!;
   const [todos, setTodos] = useState(false);
   const [texto, setTexto] = useState("");
+  const adj = useAdjuntos();
   const { ocupado, aviso, hacer } = useAccion();
   const ocultos = Math.max(0, real.comentarios.length - COMENTARIOS_A_LA_VISTA);
   const vista = todos ? real.comentarios : real.comentarios.slice(-COMENTARIOS_A_LA_VISTA);
+  const puedeEnviar = (texto.trim().length > 0 || adj.hay) && !adj.preparando;
+  const [avisoEnvio, setAvisoEnvio] = useState("");
   const enviar = (e: FormEvent) => {
     e.preventDefault();
-    if (!texto.trim()) return;
-    hacer(() => comentar({ publicacionId: p.id, texto, comoEquipo }), () => setTexto(""));
+    if (!puedeEnviar) return;
+    const envio = adj.paraEnviar();
+    if ("error" in envio) return setAvisoEnvio(envio.error ?? "");
+    setAvisoEnvio("");
+    hacer(() => comentar({ publicacionId: p.id, texto, comoEquipo, ...envio.datos }, envio.archivos), () => { setTexto(""); adj.vaciar(); });
   };
   return (
     <div className="comentarios-c">
@@ -96,17 +103,22 @@ function Comentarios({ p, comoEquipo, yo }: { p: PublicacionVista; comoEquipo: b
           <Avatar autor={c.autor} chico />
           <div>
             <strong>{c.autor.nombre} {c.autor.rol && <span className="rol">{c.autor.rol}</span>}<small>{c.hace}</small></strong>
-            <p>{c.texto}</p>
+            {c.texto && <p>{c.texto}</p>}
+            <VerAdjuntos adjuntos={c.adjuntos} />
             {c.puedoBorrar && <button type="button" className="enlace-c" disabled={ocupado} onClick={() => window.confirm("¿Borrar este comentario?") && hacer(() => borrarComentario(c.id))}>Borrar</button>}
           </div>
         </div>
       ))}
       <form className="comentar-c" onSubmit={enviar}>
         <Avatar autor={comoEquipo ? EQUIPO : yo} chico />
-        <textarea value={texto} onChange={(e) => setTexto(e.target.value)} maxLength={2000} rows={1} placeholder={real.comentarios.length ? "Escribe un comentario…" : "Sé el primero en comentar…"} aria-label={`Comentar en «${p.titulo}»`} />
-        <button type="submit" className="enviar-c" disabled={ocupado || !texto.trim()} aria-label={ocupado ? "Enviando…" : "Comentar"} title="Comentar"><Icon nombre="enviar" /></button>
+        <div className="campo-comentar-c">
+          <textarea value={texto} onChange={(e) => setTexto(e.target.value)} maxLength={2000} rows={1} placeholder={real.comentarios.length ? "Escribe un comentario…" : "Sé el primero en comentar…"} aria-label={`Comentar en «${p.titulo}»`} />
+          <BotonesAdjuntar a={adj} clases={clases} chico />
+        </div>
+        <button type="submit" className="enviar-c" disabled={ocupado || !puedeEnviar} aria-label={ocupado ? "Enviando…" : "Comentar"} title="Comentar"><Icon nombre="enviar" /></button>
       </form>
-      {aviso && <p className="aviso-c" role="alert">{aviso}</p>}
+      <Borrador a={adj} />
+      {(aviso || avisoEnvio) && <p className="aviso-c" role="alert">{avisoEnvio || aviso}</p>}
     </div>
   );
 }
@@ -167,7 +179,7 @@ function Quien({ p }: { p: PublicacionVista }) {
 
 // Todas con el mismo formato (boceto del 4 nov): una línea fina del color de su tipo a la izquierda; la fijada, una franja
 // arriba; la pregunta, su enlace a Maestro. Los comentarios se abren al pulsar su botón.
-function Post({ p, comoEquipo, maestro, yo }: { p: PublicacionVista; comoEquipo: boolean; maestro: boolean; yo: Autor }) {
+function Post({ p, comoEquipo, maestro, yo, clases }: { p: PublicacionVista; comoEquipo: boolean; maestro: boolean; yo: Autor; clases: ClaseElegible[] }) {
   const [abierto, setAbierto] = useState(false);
   // «Me gusta» al momento; si la base de datos falla, el corazón vuelve a como estaba y el aviso sale aquí (Cristian, 3 nov)
   const [mio, setMio] = useState<boolean | null>(null);
@@ -178,17 +190,17 @@ function Post({ p, comoEquipo, maestro, yo }: { p: PublicacionVista; comoEquipo:
     setMio(quiero);
     if (p.real) hacer(() => alternarMeGusta(p.id, quiero), undefined, () => setMio(null));   // la demo solo cambia en pantalla
   };
-  const clases = ["post-c", "pd-vidrio", `tipo-${TIPO_CSS[p.categoria]}`, p.fijada && "fijada-c"].filter(Boolean).join(" ");
+  const css = ["post-c", "pd-vidrio", `tipo-${TIPO_CSS[p.categoria]}`, p.fijada && "fijada-c"].filter(Boolean).join(" ");
   return (
-    <article className={clases}>
+    <article className={css}>
       {p.fijada && <div className="franja-fijado"><Icon nombre="pin" />Fijado por el equipo</div>}
       <Quien p={p} />
       <h3>{p.titulo}</h3>{p.texto && <p>{p.texto}</p>}
-      {p.clase && <Link href={p.clase.href} className="post-clase"><Icon nombre="classroom" /> {p.clase.etiqueta}</Link>}
+      <VerAdjuntos adjuntos={p.adjuntos} />
       {p.categoria === "Preguntas" && maestro && <Link className="a-maestro" href={`/maestro?p=${encodeURIComponent(p.titulo)}`}><Icon nombre="maestro" /> Pregúntaselo también a Maestro →</Link>}
       <Pie p={p} meGusta={meGusta} onMeGusta={alternar} abierto={abierto} onComentarios={() => setAbierto((a) => !a)} />
       {aviso && <p className="aviso-c" role="alert">{aviso}</p>}
-      {abierto && p.real && <Comentarios p={p} comoEquipo={comoEquipo} yo={yo} />}
+      {abierto && p.real && <Comentarios p={p} comoEquipo={comoEquipo} yo={yo} clases={clases} />}
     </article>
   );
 }
@@ -197,9 +209,12 @@ function Post({ p, comoEquipo, maestro, yo }: { p: PublicacionVista; comoEquipo:
 type Props = {
   iniciales: PublicacionVista[]; fallo: boolean; directos: boolean; maestro: boolean; yo: Autor; equipo: boolean;
   miembros: { total: number; activosHoy: number }; caras: Autor[]; lateral: ReactNode;
+  clases: ClaseElegible[];   // las que se pueden adjuntar (las que ya puede abrir)
 };
 
-export function Feed({ iniciales: posts, fallo, directos, maestro, yo, equipo, miembros, caras, lateral }: Props) {
+export function Feed({ iniciales: posts, fallo, directos, maestro, yo, equipo, miembros, caras, lateral, clases }: Props) {
+  const adj = useAdjuntos();
+  const [avisoEnvio, setAvisoEnvio] = useState("");
   const [filtro, setFiltro] = useState<Categoria | null>(null);
   const [abierto, setAbierto] = useState(false);
   const [tipo, setTipo] = useState<Categoria>("General");
@@ -236,9 +251,12 @@ export function Feed({ iniciales: posts, fallo, directos, maestro, yo, equipo, m
 
   const enviar = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!titulo.trim()) return;
-    hacer(() => publicar({ categoria: tipo, titulo, texto, comoEquipo: equipo && comoEquipo }), () => {
-      setTitulo(""); setTexto("");
+    if (!titulo.trim() || adj.preparando) return;
+    const envio = adj.paraEnviar();
+    if ("error" in envio) return setAvisoEnvio(envio.error ?? "");
+    setAvisoEnvio("");
+    hacer(() => publicar({ categoria: tipo, titulo, texto, comoEquipo: equipo && comoEquipo, ...envio.datos }, envio.archivos), () => {
+      setTitulo(""); setTexto(""); adj.vaciar();
       setFiltro(null);
       cerrar();
     });
@@ -326,15 +344,17 @@ export function Feed({ iniciales: posts, fallo, directos, maestro, yo, equipo, m
               </div>
               <input name="titulo" className="titulo-c" value={titulo} onChange={(e) => setTitulo(e.target.value)} maxLength={200} placeholder={AYUDA[tipo].titulo} autoComplete="off" aria-label="Título de tu publicación" />
               <textarea name="texto" className="texto-c" value={texto} onChange={(e) => setTexto(e.target.value)} maxLength={5000} placeholder={AYUDA[tipo].texto} aria-label="Texto de tu publicación" />
+              <Borrador a={adj} />
               <div className="pie-c">
+                <BotonesAdjuntar a={adj} clases={clases} />
                 <span className="contador-c">{texto.length} / 5000</span>
                 <button type="button" className="cancelar-c" onClick={cerrar}>Cancelar</button>
-                <button type="submit" className="btn" disabled={ocupado || !titulo.trim()}><Icon nombre="enviar" /> {ocupado ? "Publicando…" : "Publicar"}</button>
+                <button type="submit" className="btn" disabled={ocupado || !titulo.trim() || adj.preparando}><Icon nombre="enviar" /> {ocupado ? "Publicando…" : "Publicar"}</button>
               </div>
-              {aviso && <p className="aviso-c" role="alert">{aviso}</p>}
+              {(aviso || avisoEnvio) && <p className="aviso-c" role="alert">{avisoEnvio || aviso}</p>}
             </form>
           )}
-          {visibles.map((p) => <Post key={p.id} p={p} comoEquipo={equipo && comoEquipo} maestro={maestro} yo={yo} />)}
+          {visibles.map((p) => <Post key={p.id} p={p} comoEquipo={equipo && comoEquipo} maestro={maestro} yo={yo} clases={clases} />)}
           {fallo
             ? <p className="aviso-c" role="alert">No se pudieron cargar las publicaciones. Recarga la página en un momento.</p>
             : !visibles.length && (posts.length ? <p className="vacio-c">Todavía no hay publicaciones en este canal.</p> : (

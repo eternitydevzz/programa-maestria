@@ -1,6 +1,6 @@
 // Comunidad real (Jose, 3 nov): validación al publicar y comentar, «hace cuánto», y filas de la base de datos → muro.
 import { describe, expect, it } from "vitest";
-import { FOTO_EQUIPO, aLideres, aVista, esquemaComentar, esquemaPublicar, haceCuanto, iniciales, mensajeError, nombreCorto, type FilaComentario, type FilaPublicacion } from "../comunidad/comunidad";
+import { FOTO_EQUIPO, aLideres, aVista, dominioDe, textoOAdjunto, esquemaComentar, esquemaPublicar, haceCuanto, iniciales, mensajeError, nombreCorto, type FilaComentario, type FilaPublicacion } from "../comunidad/comunidad";
 
 const AHORA = new Date("2026-11-03T12:00:00Z");
 const hace = (min: number) => new Date(AHORA.getTime() - min * 60_000).toISOString();
@@ -8,10 +8,11 @@ const ID = "00000000-0000-4000-8000-000000000001";
 
 const pub = (p: Partial<FilaPublicacion>): FilaPublicacion => ({
   id: ID, autor_id: "alumno-1", autor_nombre: "Valentina Ríos", como_equipo: false, categoria: "General",
-  titulo: "Hola", texto: "", fijada: false, creada_en: hace(10), ...p,
+  titulo: "Hola", texto: "", fijada: false, creada_en: hace(10), imagenes: [], clase_id: null, enlace: null, ...p,
 });
 const com = (c: Partial<FilaComentario>): FilaComentario => ({
-  id: "c1", publicacion_id: ID, autor_id: "alumno-2", autor_nombre: "Diego Fernández", como_equipo: false, texto: "¡Bienvenida!", creada_en: hace(5), ...c,
+  id: "c1", publicacion_id: ID, autor_id: "alumno-2", autor_nombre: "Diego Fernández", como_equipo: false, texto: "¡Bienvenida!", creada_en: hace(5),
+  imagenes: [], clase_id: null, enlace: null, ...c,
 });
 
 describe("validación", () => {
@@ -96,6 +97,40 @@ describe("filas → muro", () => {
     }, { id: "yo", equipo: false }, AHORA);
     expect(p.real?.meGustaYo).toBe(true);
     expect(p.likes + 1).toBe(2);
+  });
+});
+
+describe("adjuntos (Cristian, 4 nov)", () => {
+  it("enlace: solo http(s), recortado; vacío = sin enlace", () => {
+    const base = { categoria: "General", titulo: "x", texto: "", comoEquipo: false };
+    expect(esquemaPublicar.parse({ ...base, enlace: "  https://github.com/a  " }).enlace).toBe("https://github.com/a");
+    expect(esquemaPublicar.parse({ ...base, enlace: "" }).enlace).toBeNull();
+    expect(esquemaPublicar.parse(base).enlace).toBeNull();
+    expect(esquemaPublicar.safeParse({ ...base, enlace: "javascript:alert(1)" }).success).toBe(false);
+    expect(esquemaPublicar.safeParse({ ...base, enlace: "http://web.com" }).success).toBe(false);
+    expect(esquemaPublicar.safeParse({ ...base, enlace: "https://a.com/" + "x".repeat(500) }).success).toBe(false);
+    expect(esquemaPublicar.safeParse({ ...base, claseId: "no-uuid" }).success).toBe(false);
+  });
+  it("comentario: vale sin texto si lleva adjunto", () => {
+    expect(esquemaComentar.safeParse({ publicacionId: ID, texto: "", comoEquipo: false }).success).toBe(false);
+    expect(esquemaComentar.safeParse({ publicacionId: ID, texto: "", comoEquipo: false, enlace: "https://a.com" }).success).toBe(true);
+    expect(textoOAdjunto({ texto: " ", imagenes: 1, claseId: null, enlace: null })).toBe(true);
+    expect(textoOAdjunto({ texto: " ", imagenes: 0, claseId: null, enlace: null })).toBe(false);
+  });
+  it("dominio del enlace, sin www", () => {
+    expect(dominioDe("https://www.github.com/a/b")).toBe("github.com");
+    expect(dominioDe("roto")).toBe("roto");
+  });
+  it("muro: imágenes firmadas (solo las de la carpeta del autor), la clase que ve quien mira y el enlace con su dominio", () => {
+    const [p] = aVista({
+      publicaciones: [pub({ autor_id: "alumno-1", imagenes: ["alumno-1/a.webp", "otro/b.webp", "alumno-1/sin-firma.webp"], clase_id: "c-1", enlace: "https://www.notion.so/x" })],
+      comentarios: [com({ autor_id: "alumno-2", imagenes: ["alumno-2/c.webp"], clase_id: "c-oculta" })],
+      meGusta: [],
+      imagenes: { "alumno-1/a.webp": "https://f/a", "otro/b.webp": "https://f/b", "alumno-2/c.webp": "https://f/c" },
+      clases: { "c-1": { href: "/classroom/m/1", etiqueta: "Director AI · Clase 1", titulo: "Cómo dirigir" } },
+    }, { id: "yo", equipo: false }, AHORA);
+    expect(p.adjuntos).toEqual({ imagenes: ["https://f/a"], clase: { href: "/classroom/m/1", etiqueta: "Director AI · Clase 1", titulo: "Cómo dirigir" }, enlace: { url: "https://www.notion.so/x", dominio: "notion.so" } });
+    expect(p.real?.comentarios[0]?.adjuntos).toEqual({ imagenes: ["https://f/c"], clase: null, enlace: null });
   });
 });
 
