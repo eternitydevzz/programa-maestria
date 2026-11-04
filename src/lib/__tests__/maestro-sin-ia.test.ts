@@ -46,6 +46,10 @@ describe("cuándo sirve lo encontrado", () => {
     expect(utiles([enc("A", 3), enc("B", 3), enc("C", 3), enc("D", 3)], 5)).toHaveLength(3);
     expect(utiles([enc("A", 3)], 0)).toEqual([]);
   });
+  it("solo los que tocan tantas palabras como el mejor (4 nov)", () => {
+    expect(utiles([enc("A", 3), enc("B", 2), enc("C", 2)], 3).map((e) => e.titulo)).toEqual(["A"]);
+    expect(utiles([enc("A", 2), enc("B", 2), enc("C", 1)], 3).map((e) => e.titulo)).toEqual(["A", "B"]);
+  });
 });
 
 describe("el texto de la respuesta", () => {
@@ -71,10 +75,18 @@ describe("el texto de la respuesta", () => {
   it("módulo sin clases abiertas: lo dice y enlaza al módulo", () => {
     expect(textoModulo({ titulo: "Director AI", slug: "director-ai" }, [], [])).toBe("**Director AI** todavía no tiene clases abiertas para ti. [Ver el módulo →](/classroom/director-ai)");
   });
-  it("resultados: primero clases, luego Biblioteca; los asteriscos y corchetes del título no rompen el formato", () => {
+  it("resultados: primero el grupo del mejor resultado (4 nov); los asteriscos y corchetes del título no rompen el formato", () => {
     const t = textoEncontrados([enc("Recurso [beta]", 2, "recurso"), enc("Clase **uno**", 2)]);
     expect(t).toContain("En tus clases:\n- **Clase uno** — Resumen. [Ver clase →](/classroom/x/01)");
     expect(t).toContain("En la Biblioteca:\n- **Recurso beta** — Resumen. [Abrir →]");
-    expect(t.indexOf("En tus clases")).toBeLessThan(t.indexOf("En la Biblioteca"));
+    expect(t.indexOf("En la Biblioteca")).toBeLessThan(t.indexOf("En tus clases"));
+    const c = textoEncontrados([enc("Clase uno", 2), enc("Recurso", 2, "recurso")]);
+    expect(c.indexOf("En tus clases")).toBeLessThan(c.indexOf("En la Biblioteca"));
+  });
+  it("«¿Qué MCP me sirve para Google Drive?» (Cristian, 4 nov): el recurso que toca las 3 palabras va solo y primero", () => {
+    const t = textoEncontrados(utiles([enc("Cinco conectores MCP", 3, "recurso"), enc("Las mejores skills, MCPs", 2), enc("Los 7 niveles", 2)], 3));
+    expect(t).toContain("Cinco conectores MCP");
+    expect(t).not.toContain("Los 7 niveles");
+    expect(t).not.toContain("En tus clases");
   });
 });

@@ -45,10 +45,14 @@ export function moduloDeLaPregunta<M extends { titulo: string }>(pregunta: strin
 export type Encontrado = { tipo: "clase" | "recurso"; titulo: string; enlace: string; resumen: string | null; aciertos: number; rango: number };
 
 // Lo encontrado sirve si toca al menos la mitad de las palabras clave (con 1 o 2 palabras, todas). Si no, pasa a la IA.
+// Y de lo que sirve, solo lo que toca tantas palabras como el mejor (Cristian, 4 nov: en «¿Qué MCP me sirve para Google
+// Drive?» salían clases que tocaban 2 palabras delante del recurso que tocaba las 3).
 export function utiles(encontrados: Encontrado[], palabras: number, max = 3): Encontrado[] {
   if (!palabras) return [];
   const minimo = palabras <= 2 ? palabras : Math.ceil(palabras / 2);
-  return encontrados.filter((e) => e.aciertos >= minimo).slice(0, max);
+  const sirven = encontrados.filter((e) => e.aciertos >= minimo);
+  const mejor = Math.max(0, ...sirven.map((e) => e.aciertos));
+  return sirven.filter((e) => e.aciertos === mejor).slice(0, max);
 }
 
 // Primera frase o, si es larga, recortada por palabra (las respuestas son cortas: el detalle está en el enlace)
@@ -84,12 +88,15 @@ export function textoModulo(
   return partes.join("\n");
 }
 
-// El resto: los mejores resultados, primero las clases y luego la Biblioteca
+// El resto: los mejores resultados (ya vienen ordenados de mejor a peor), agrupados en clases y Biblioteca; primero el
+// grupo del mejor resultado (Cristian, 4 nov: antes iban siempre primero las clases)
 export function textoEncontrados(encontrados: Encontrado[]): string {
-  const clases = encontrados.filter((e) => e.tipo === "clase");
-  const recursos = encontrados.filter((e) => e.tipo === "recurso");
-  const partes = ["Esto es lo que tienes sobre eso:"];
-  if (clases.length) partes.push("", "En tus clases:", ...clases.map((e) => `- ${lineaEncontrado(e)}`));
-  if (recursos.length) partes.push("", "En la Biblioteca:", ...recursos.map((e) => `- ${lineaEncontrado(e)}`));
-  return partes.join("\n");
+  const grupo = (tipo: Encontrado["tipo"], titulo: string) => {
+    const de = encontrados.filter((e) => e.tipo === tipo);
+    return de.length ? ["", titulo, ...de.map((e) => `- ${lineaEncontrado(e)}`)] : [];
+  };
+  const clases = grupo("clase", "En tus clases:");
+  const recursos = grupo("recurso", "En la Biblioteca:");
+  const primeroBiblioteca = encontrados[0]?.tipo === "recurso";
+  return ["Esto es lo que tienes sobre eso:", ...(primeroBiblioteca ? [...recursos, ...clases] : [...clases, ...recursos])].join("\n");
 }
