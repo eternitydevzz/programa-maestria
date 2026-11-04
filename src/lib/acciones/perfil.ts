@@ -1,7 +1,7 @@
 "use server";
 // Foto de perfil: la sube y la lee solo el servidor (bucket privado fotos-perfil, nombre aleatorio por subida)
 import { randomUUID } from "node:crypto";
-import { revalidatePath } from "next/cache";
+import { refresh, revalidatePath } from "next/cache";
 import { perfilParaAccion, tieneAcceso } from "@/lib/dal";
 import { prepararFoto } from "@/lib/fotos";
 import { clienteAdmin } from "@/lib/supabase/admin";
@@ -29,5 +29,8 @@ export async function subirFoto(_previo: Resultado | null, form: FormData): Prom
   // Solo la de su carpeta: foto_url lo puede escribir el alumno y esto borra con la clave de admin
   if (yo.foto_url?.startsWith(`${yo.id}/`) && yo.foto_url !== ruta) await admin.storage.from("fotos-perfil").remove([yo.foto_url]);
   revalidatePath("/perfil");
+  // Recarga la página en la que está: la pantalla «Pon tu foto» deja pasar en cuanto hay foto (Cristian, 4 nov).
+  // refresh() de next/cache, como dice la guía de Next 16 (03-api-reference/04-functions/refresh.md)
+  refresh();
   return { ok: true, datos: undefined };
 }

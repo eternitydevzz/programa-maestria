@@ -1,8 +1,7 @@
 "use client";
 // Foto de perfil. Antes de enviarla, el navegador la reduce a 1024 px en webp: así nunca pasa del límite de
 // tamaño de una petición. El servidor vuelve a comprobarlo todo (no se fía de esto).
-import { useRouter } from "next/navigation";
-import { startTransition, useActionState, useEffect, useRef, useState } from "react";
+import { startTransition, useActionState, useRef, useState } from "react";
 import { subirFoto } from "@/lib/acciones/perfil";
 
 async function reducir(f: File): Promise<File> {
@@ -20,15 +19,11 @@ async function reducir(f: File): Promise<File> {
   }
 }
 
-// recargar: al guardarla, vuelve a pedir la página (la pantalla «Pon tu foto» deja pasar en cuanto hay foto; 4 nov)
-export function FotoPerfil({ url, iniciales, recargar }: { url: string | null; iniciales: string; recargar?: boolean }) {
+// Al guardarla, subirFoto recarga la página con refresh() (así «Pon tu foto» deja pasar; 4 nov)
+export function FotoPerfil({ url, iniciales }: { url: string | null; iniciales: string }) {
   const [estado, accion, enviando] = useActionState(subirFoto, null);
   const [preparando, setPreparando] = useState(false);
   const entrada = useRef<HTMLInputElement>(null);
-  const router = useRouter();
-  useEffect(() => {
-    if (recargar && estado?.ok) router.refresh();
-  }, [estado, recargar, router]);
 
   async function elegir(e: React.ChangeEvent<HTMLInputElement>) {
     const f = e.target.files?.[0];
