@@ -220,7 +220,8 @@
 .z-comunidad .comentario-c .enlace-c { margin-top: 4px; font-size: 12px; }
 .z-comunidad .aviso-c { font-size: 13px; color: #ff6b81; }
 
-.z-comunidad .lateral-c { display: grid; gap: 16px; position: sticky; top: 92px; }
+/* Sin sticky (4 nov): con el podio de Líderes el lateral pasa del alto de la pantalla y se quedaba cortado por abajo */
+.z-comunidad .lateral-c { display: grid; gap: 16px; }
 .z-comunidad .directo-c { padding: 22px; display: grid; gap: 10px; }
 .z-comunidad .directo-c .vivo-mini small { color: #b9cbe6; }
 .z-comunidad .directo-c .vivo-mini strong { font-size: 19px; letter-spacing: -.02em; color: #fff; }
