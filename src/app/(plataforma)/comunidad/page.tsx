@@ -4,7 +4,8 @@ import { accesoSeccion, esEquipo, leerSecciones } from "@/lib/datos/secciones";
 import { accesoA } from "@/lib/secciones/secciones";
 import { Suspense } from "react";
 import { ProximoMini } from "@/components/calendario/Calendario";
-import { Avatar, Feed } from "@/components/comunidad/Feed";
+import { Feed } from "@/components/comunidad/Feed";
+import { Lideres } from "@/components/comunidad/Lideres";
 import { iniciales } from "@/lib/comunidad/comunidad";
 import { leerCabecera, leerComunidad } from "@/lib/datos/comunidad";
 import { exigirSesion } from "@/lib/dal";
@@ -22,9 +23,9 @@ async function Contenido() {
   if ((await accesoSeccion(yo, "comunidad")) === "candado") return <SoloCompleto {...CANDADOS.comunidad} />;
   const [publicaciones, cabecera, secciones, miFoto] = await Promise.all([leerComunidad(yo), leerCabecera(), leerSecciones(), urlFoto(yo)]);
   const autor: Autor = { nombre: yo.nombre, iniciales: iniciales(yo.nombre), nivel: 0, color: "", foto: miFoto };
-  const ve = (s: "calendario" | "maestro") => accesoA(secciones[s], yo.plan, esEquipo(yo)) === "ve";
+  const ve = (s: "calendario" | "maestro" | "ranking") => accesoA(secciones[s], yo.plan, esEquipo(yo)) === "ve";
   const directos = ve("calendario");
-  const lideres: { autor: Autor; puntos: number }[] = cabecera.lideres.map((l) => ({ autor: { nombre: l.nombre, iniciales: iniciales(l.nombre), nivel: 0, color: "", foto: l.foto }, puntos: l.puntos }));
+  const caras: Autor[] = cabecera.treinta.primeros.slice(0, 4).map((l) => ({ nombre: l.nombre, iniciales: iniciales(l.nombre), nivel: 0, color: "", foto: l.foto }));
   return (
     <Feed
       iniciales={publicaciones ?? []}
@@ -34,7 +35,7 @@ async function Contenido() {
       yo={autor}
       equipo={esEquipo(yo)}
       miembros={{ total: cabecera.miembros, activosHoy: cabecera.activosHoy }}
-      caras={lideres.slice(0, 4).map((l) => l.autor)}
+      caras={caras}
       lateral={
         <>
         {directos && (
@@ -52,18 +53,7 @@ async function Contenido() {
             <li><b>Anuncios</b><span>El equipo publica aquí las novedades del programa.</span></li>
           </ul>
         </section>
-        <section className="pd-vidrio lideres-c">
-          <span className="pd-etiqueta">Líderes · 30 días</span>
-          {lideres.map((l, i) => (
-            <div className="lider-c" key={l.autor.nombre}>
-              <b className="pos">{String(i + 1).padStart(2, "0")}</b>
-              <Avatar autor={l.autor} chico />
-              <span className="nombre">{l.autor.nombre}</span>
-              <small>+{l.puntos}</small>
-            </div>
-          ))}
-          {!lideres.length && <p className="vacio-c">Todavía no hay puntos este mes. Completa clases y entregables para salir aquí.</p>}
-        </section>
+        <Lideres treinta={cabecera.treinta} siempre={cabecera.siempre} verRanking={ve("ranking")} />
         </>
       }
     />

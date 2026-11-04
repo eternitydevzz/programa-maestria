@@ -1,7 +1,7 @@
 // Comunidad real: las últimas publicaciones con sus comentarios y sus «me gusta», con la sesión del alumno (RLS: solo lee
 // quien tiene la sección Comunidad abierta y el equipo). Las 50 más recientes, con las fijadas siempre arriba.
 import "server-only";
-import { aVista, type FilaComentario, type FilaMeGusta, type FilaPublicacion, type PublicacionVista } from "@/lib/comunidad/comunidad";
+import { aLideres, aVista, type Lider, type ListaLideres, type FilaComentario, type FilaMeGusta, type FilaPublicacion, type PublicacionVista } from "@/lib/comunidad/comunidad";
 import type { Perfil } from "@/lib/dal";
 import { firmarFotos } from "@/lib/datos/ranking";
 import { esEquipo } from "@/lib/datos/secciones";
@@ -12,18 +12,30 @@ import { clienteServidor } from "@/lib/supabase/servidor";
 const LIMITE = 50;
 const LIDERES = 5;
 
-export type CabeceraComunidad = { miembros: number; activosHoy: number; lideres: { nombre: string; puntos: number; foto: string | null }[] };
+export type CabeceraComunidad = { miembros: number; activosHoy: number; treinta: ListaLideres; siempre: ListaLideres };
 
-// Datos reales de la cabecera y del lateral: miembros y activos hoy (resumen_comunidad) y los 5 primeros del ranking de
-// 30 días con puntos (ranking('30d'), la misma función de la página Ranking: nombre corto, puntos y foto firmada)
+// Solo se firman las fotos que se van a enseñar: los primeros y mi fila
+async function lista(filas: FilaRanking[]): Promise<ListaLideres> {
+  const l = aLideres(filas, LIDERES);
+  const visibles = filas.filter((f) => f.puntos > 0 && (f.puesto <= (l.primeros.at(-1)?.puesto ?? 0) || f.soy_yo));
+  // ruta del bucket → URL firmada (por ruta y no por puesto: con empates dos filas comparten puesto)
+  const firmadas = new Map((await firmarFotos(visibles)).map((f, i) => [visibles[i]!.foto_url, f.foto_url]));
+  const conFoto = (x: Lider): Lider => ({ ...x, foto: (x.foto && firmadas.get(x.foto)) || null });
+  return { primeros: l.primeros.map(conFoto), yo: l.yo ? conFoto(l.yo) : null };
+}
+
+// Datos reales de la cabecera y del lateral: miembros y activos hoy (resumen_comunidad) y los Líderes de 30 días y de
+// siempre (ranking('30d') y ranking('siempre'), la misma función de la página Ranking: nombre corto, puntos, foto y soy_yo)
 export async function leerCabecera(): Promise<CabeceraComunidad> {
   const supabase = await clienteServidor();
-  const [resumen, ranking] = await Promise.all([supabase.rpc("resumen_comunidad"), supabase.rpc("ranking", { p_periodo: "30d" })]);
-  if (resumen.error || ranking.error) console.error("No se pudo leer la cabecera de la comunidad", resumen.error?.message ?? ranking.error?.message);
+  const [resumen, r30, rSiempre] = await Promise.all([
+    supabase.rpc("resumen_comunidad"), supabase.rpc("ranking", { p_periodo: "30d" }), supabase.rpc("ranking", { p_periodo: "siempre" }),
+  ]);
+  const error = resumen.error ?? r30.error ?? rSiempre.error;
+  if (error) console.error("No se pudo leer la cabecera de la comunidad", error.message);
   const fila = ((resumen.data ?? []) as { miembros: number; activos_hoy: number }[])[0];
-  const primeros = await firmarFotos(((ranking.data ?? []) as FilaRanking[]).filter((r) => r.puntos > 0).slice(0, LIDERES));
-  const lideres = primeros.map((r) => ({ nombre: r.nombre, puntos: r.puntos, foto: r.foto_url }));
-  return { miembros: fila?.miembros ?? 0, activosHoy: fila?.activos_hoy ?? 0, lideres };
+  const [treinta, siempre] = await Promise.all([lista((r30.data ?? []) as FilaRanking[]), lista((rSiempre.data ?? []) as FilaRanking[])]);
+  return { miembros: fila?.miembros ?? 0, activosHoy: fila?.activos_hoy ?? 0, treinta, siempre };
 }
 
 // null = no se pudo leer (el muro avisa en vez de decir «no hay publicaciones»)

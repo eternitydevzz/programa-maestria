@@ -1,6 +1,6 @@
 // Comunidad real (Jose, 3 nov): validación al publicar y comentar, «hace cuánto», y filas de la base de datos → muro.
 import { describe, expect, it } from "vitest";
-import { FOTO_EQUIPO, aVista, esquemaComentar, esquemaPublicar, haceCuanto, iniciales, mensajeError, nombreCorto, type FilaComentario, type FilaPublicacion } from "../comunidad/comunidad";
+import { FOTO_EQUIPO, aLideres, aVista, esquemaComentar, esquemaPublicar, haceCuanto, iniciales, mensajeError, nombreCorto, type FilaComentario, type FilaPublicacion } from "../comunidad/comunidad";
 
 const AHORA = new Date("2026-11-03T12:00:00Z");
 const hace = (min: number) => new Date(AHORA.getTime() - min * 60_000).toISOString();
@@ -96,6 +96,19 @@ describe("filas → muro", () => {
     }, { id: "yo", equipo: false }, AHORA);
     expect(p.real?.meGustaYo).toBe(true);
     expect(p.likes + 1).toBe(2);
+  });
+});
+
+describe("Líderes (Cristian, 4 nov)", () => {
+  const fila = (puesto: number, puntos: number, soy_yo = false) => ({ puesto, nombre: `N${puesto}`, foto_url: puesto === 1 ? "https://f/1" : null, nivel: null, nivel_nombre: null, puntos, soy_yo });
+  it("los 5 primeros con puntos y, aparte, mi fila", () => {
+    const l = aLideres([fila(1, 690), fila(2, 50), fila(3, 35), fila(4, 20), fila(5, 10), fila(6, 8), fila(7, 5, true), fila(8, 0)]);
+    expect(l.primeros.map((x) => x.puesto)).toEqual([1, 2, 3, 4, 5]);
+    expect(l.primeros[0]).toMatchObject({ nombre: "N1", puntos: 690, foto: "https://f/1", yo: false });
+    expect(l.yo).toMatchObject({ puesto: 7, puntos: 5, yo: true });
+  });
+  it("sin puntos no sale nadie, ni yo", () => {
+    expect(aLideres([fila(1, 0, true)])).toEqual({ primeros: [], yo: null });
   });
 });
 

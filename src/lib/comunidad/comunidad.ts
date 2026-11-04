@@ -2,6 +2,7 @@
 // Sin dependencias de servidor: se prueba con Vitest. Las publicaciones de demo (lib/demo) conviven debajo de momento.
 import { z } from "zod";
 import type { Autor, Categoria, Publicacion } from "@/lib/demo";
+import type { FilaRanking } from "@/lib/ranking";
 
 export const CATEGORIAS_ALUMNO = ["Victorias", "Preguntas", "Entregables", "General"] as const satisfies readonly Categoria[];
 
@@ -86,6 +87,15 @@ export function aVista(
         real: { comentarios, ultimoComentario: comentarios.at(-1)?.hace ?? null, meGustaYo, puedoBorrar: yo.equipo || p.autor_id === yo.id, puedoFijar: yo.equipo },
       };
     });
+}
+
+// Líderes del lateral (Cristian, 4 nov): las filas de ranking() → los N primeros con puntos y, aparte, mi fila (soy_yo).
+// La foto ya llega firmada (firmarFotos). Sin puntos no sale nadie.
+export type Lider = { puesto: number; nombre: string; puntos: number; foto: string | null; yo: boolean };
+export type ListaLideres = { primeros: Lider[]; yo: Lider | null };
+export function aLideres(filas: FilaRanking[], cuantos = 5): ListaLideres {
+  const con = filas.filter((f) => f.puntos > 0).map((f) => ({ puesto: f.puesto, nombre: f.nombre, puntos: f.puntos, foto: f.foto_url, yo: f.soy_yo }));
+  return { primeros: con.slice(0, cuantos), yo: con.find((l) => l.yo) ?? null };
 }
 
 // El código de error de la base de datos → un mensaje que entiende cualquiera

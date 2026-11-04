@@ -1,12 +1,12 @@
 "use client";
 // Comunidad «premium» (maqueta comunidad-d.html, elegida por Cristian el 2 nov): portada azul noche fina con historias y la
-// cinta de actividad, canales a la izquierda, el muro en el centro (el anuncio como cartel, la pregunta como bocadillo con
-// enlace a Maestro) y el lateral a la derecha. Comunidad real (Jose, 3 nov): publicar, comentar, «me gusta», borrar y fijar
+// cinta de actividad, canales a la izquierda, el muro en el centro y el lateral a la derecha. Caja de publicar, muro y
+// Líderes rediseñados el 4 nov (boceto comunidad-composer.html, Cristian: Propuesta A y color por tipo). Comunidad real (Jose, 3 nov): publicar, comentar, «me gusta», borrar y fijar
 // se guardan en la base de datos, con el mismo formato que tenía la demo (lib/demo, ya no se enseña).
 // El acceso a «Directos» y el enlace a Maestro, solo si el alumno ve esas secciones (engranaje; Cristian, 3 nov).
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useRef, useState, useTransition, type CSSProperties, type FormEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, useTransition, type CSSProperties, type FormEvent, type ReactNode } from "react";
 import { Icon } from "@/components/Icon";
 import { alternarMeGusta, borrarComentario, borrarPublicacion, comentar, fijarPublicacion, publicar } from "@/lib/acciones/comunidad";
 import { CATEGORIAS_ALUMNO, FOTO_EQUIPO, type PublicacionVista } from "@/lib/comunidad/comunidad";
@@ -18,6 +18,17 @@ const ICONO: Record<Categoria, NombreIcono> = { Anuncios: "megafono", Entregable
 // Lo que dice la cinta de actividad de cada tipo de publicación
 const VERBO: Record<Categoria, string> = { Anuncios: "anunció", Entregables: "subió su entregable:", Preguntas: "preguntó", Victorias: "compartió una victoria:", General: "publicó" };
 const EN_SINGULAR: Record<Categoria, string> = { Anuncios: "Anuncio", Entregables: "Entregable", Preguntas: "Pregunta", Victorias: "Victoria", General: "General" };
+// El color de cada tipo (boceto aprobado por Cristian el 4 nov: «color por tipo»), en comunidad.css como .tipo-*
+const TIPO_CSS: Record<Categoria, string> = { Anuncios: "anuncio", Entregables: "entregable", Preguntas: "pregunta", Victorias: "victoria", General: "general" };
+// Lo que se pide al escribir cada tipo
+const AYUDA: Record<Categoria, { titulo: string; texto: string }> = {
+  General: { titulo: "¿De qué quieres hablar?", texto: "Cuenta tu avance, tu duda o tu victoria…" },
+  Victorias: { titulo: "¿Qué has conseguido?", texto: "Qué lograste, cómo y con qué clase…" },
+  Preguntas: { titulo: "¿En qué te has atascado?", texto: "Qué intentaste, qué pasó y dónde te atascaste…" },
+  Entregables: { titulo: "¿Qué entregable compartes?", texto: "El enlace a tu entregable y qué quieres que te revisemos…" },
+  Anuncios: { titulo: "Título del anuncio", texto: "La novedad para todos los alumnos…" },
+};
+const ATAJOS: Categoria[] = ["Victorias", "Preguntas", "Entregables"];
 // Solo azules de la marca (Cristian, 2 nov): el color del avatar sale del nombre, no del de la demo
 const AZULES = ["#0070f8", "#0058c4", "#4da3ff", "#003f8f", "#2f8bff", "#1a63c9"];
 const azulDe = (nombre: string) => AZULES[[...nombre].reduce((s, c) => s + c.charCodeAt(0), 0) % AZULES.length];
@@ -30,14 +41,14 @@ const IDEAS: { c: Categoria; texto: string }[] = [
 ];
 
 // Con foto (la actual del autor, firmada; el equipo, el logo), la foto; sin foto, las iniciales (Cristian, 4 nov)
-export function Avatar({ autor, chico }: { autor: Autor; chico?: boolean }) {
+export function Avatar({ autor, chico, grande }: { autor: Autor; chico?: boolean; grande?: boolean }) {
   const equipo = autor.foto === FOTO_EQUIPO;
   return (
-    <span className={`av${chico ? " chico" : ""}${autor.foto ? " con-foto" : ""}${equipo ? " equipo" : ""}`} style={{ "--av": azulDe(autor.nombre) } as CSSProperties} title={autor.nombre}>
+    <span className={`av${chico ? " chico" : ""}${grande ? " grande" : ""}${autor.foto ? " con-foto" : ""}${equipo ? " equipo" : ""}`} style={{ "--av": azulDe(autor.nombre) } as CSSProperties} title={autor.nombre}>
       {/* URL firmada de 1 hora del bucket privado: next/image la cachearía más que la firma (como el Ranking) */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       {autor.foto ? <img src={autor.foto} alt="" loading="lazy" /> : autor.iniciales}
-      {!chico && autor.nivel > 0 && <i className="nv">{autor.nivel}</i>}
+      {!chico && !grande && autor.nivel > 0 && <i className="nv">{autor.nivel}</i>}
     </span>
   );
 }
@@ -62,7 +73,10 @@ function useAccion() {
   return { ocupado, aviso, hacer };
 }
 
-function Comentarios({ p, comoEquipo }: { p: PublicacionVista; comoEquipo: boolean }) {
+// Quien escribe: yo o, si el equipo marca «Equipo», el Equipo Maestria con su logo
+const EQUIPO: Autor = { nombre: "Equipo Maestria", iniciales: "CM", nivel: 0, color: "", foto: FOTO_EQUIPO };
+
+function Comentarios({ p, comoEquipo, yo }: { p: PublicacionVista; comoEquipo: boolean; yo: Autor }) {
   const real = p.real!;
   const [todos, setTodos] = useState(false);
   const [texto, setTexto] = useState("");
@@ -88,8 +102,9 @@ function Comentarios({ p, comoEquipo }: { p: PublicacionVista; comoEquipo: boole
         </div>
       ))}
       <form className="comentar-c" onSubmit={enviar}>
+        <Avatar autor={comoEquipo ? EQUIPO : yo} chico />
         <textarea value={texto} onChange={(e) => setTexto(e.target.value)} maxLength={2000} rows={1} placeholder={real.comentarios.length ? "Escribe un comentario…" : "Sé el primero en comentar…"} aria-label={`Comentar en «${p.titulo}»`} />
-        <button type="submit" className="btn peque" disabled={ocupado || !texto.trim()}><Icon nombre="enviar" /> {ocupado ? "Enviando…" : "Comentar"}</button>
+        <button type="submit" className="enviar-c" disabled={ocupado || !texto.trim()} aria-label={ocupado ? "Enviando…" : "Comentar"} title="Comentar"><Icon nombre="enviar" /></button>
       </form>
       {aviso && <p className="aviso-c" role="alert">{aviso}</p>}
     </div>
@@ -135,23 +150,24 @@ function Gestion({ p }: { p: PublicacionVista }) {
   );
 }
 
+// Cabecera (boceto aprobado el 4 nov): foto, nombre y hace cuánto; el tipo, con su icono y su color, a la derecha
 function Quien({ p }: { p: PublicacionVista }) {
   return (
     <div className="post-cab">
       <Avatar autor={p.autor} />
       <div>
         <strong>{p.autor.nombre} {p.autor.rol && <span className="rol">{p.autor.rol}</span>}</strong>
-        <small>{p.hace} · {p.categoria}</small>
+        <small>{p.hace}</small>
       </div>
-      {p.fijada && <span className="pin">📌 Fijado</span>}
+      <span className="marca-tipo"><Icon nombre={ICONO[p.categoria]} />{EN_SINGULAR[p.categoria]}</span>
       <Gestion p={p} />
     </div>
   );
 }
 
-// Todas con el mismo formato (Jose, 3 nov): la fijada lleva su marca, la pregunta su bocadillo y su enlace a Maestro, y la
-// victoria su filo verde. Los comentarios se abren al pulsar su botón.
-function Post({ p, comoEquipo, maestro }: { p: PublicacionVista; comoEquipo: boolean; maestro: boolean }) {
+// Todas con el mismo formato (boceto del 4 nov): una línea fina del color de su tipo a la izquierda; la fijada, una franja
+// arriba; la pregunta, su enlace a Maestro. Los comentarios se abren al pulsar su botón.
+function Post({ p, comoEquipo, maestro, yo }: { p: PublicacionVista; comoEquipo: boolean; maestro: boolean; yo: Autor }) {
   const [abierto, setAbierto] = useState(false);
   // «Me gusta» al momento; si la base de datos falla, el corazón vuelve a como estaba y el aviso sale aquí (Cristian, 3 nov)
   const [mio, setMio] = useState<boolean | null>(null);
@@ -162,16 +178,17 @@ function Post({ p, comoEquipo, maestro }: { p: PublicacionVista; comoEquipo: boo
     setMio(quiero);
     if (p.real) hacer(() => alternarMeGusta(p.id, quiero), undefined, () => setMio(null));   // la demo solo cambia en pantalla
   };
-  const clases = ["post-c", "pd-vidrio", p.fijada && "fijada-c", p.categoria === "Preguntas" && "bocadillo", p.categoria === "Victorias" && "victoria"].filter(Boolean).join(" ");
+  const clases = ["post-c", "pd-vidrio", `tipo-${TIPO_CSS[p.categoria]}`, p.fijada && "fijada-c"].filter(Boolean).join(" ");
   return (
     <article className={clases}>
+      {p.fijada && <div className="franja-fijado"><Icon nombre="pin" />Fijado por el equipo</div>}
       <Quien p={p} />
       <h3>{p.titulo}</h3>{p.texto && <p>{p.texto}</p>}
       {p.clase && <Link href={p.clase.href} className="post-clase"><Icon nombre="classroom" /> {p.clase.etiqueta}</Link>}
       {p.categoria === "Preguntas" && maestro && <Link className="a-maestro" href={`/maestro?p=${encodeURIComponent(p.titulo)}`}><Icon nombre="maestro" /> Pregúntaselo también a Maestro →</Link>}
       <Pie p={p} meGusta={meGusta} onMeGusta={alternar} abierto={abierto} onComentarios={() => setAbierto((a) => !a)} />
       {aviso && <p className="aviso-c" role="alert">{aviso}</p>}
-      {abierto && p.real && <Comentarios p={p} comoEquipo={comoEquipo} />}
+      {abierto && p.real && <Comentarios p={p} comoEquipo={comoEquipo} yo={yo} />}
     </article>
   );
 }
@@ -187,13 +204,29 @@ export function Feed({ iniciales: posts, fallo, directos, maestro, yo, equipo, m
   const [abierto, setAbierto] = useState(false);
   const [tipo, setTipo] = useState<Categoria>("General");
   const [comoEquipo, setComoEquipo] = useState(equipo);
+  const [titulo, setTitulo] = useState("");
+  const [texto, setTexto] = useState("");
+  const [menuTipo, setMenuTipo] = useState(false);
   const { ocupado, aviso, hacer } = useAccion();
-  const tituloRef = useRef<HTMLInputElement>(null);
-  // Ideas para estrenar el muro vacío: rellenan la caja de publicar con su tipo (Cristian, 3 nov)
-  const empezarCon = (c: Categoria, texto: string) => {
-    setTipo(c); setFiltro(null); setAbierto(true);
-    if (tituloRef.current) { tituloRef.current.value = texto; tituloRef.current.focus(); }
+  const cajaRef = useRef<HTMLFormElement>(null);
+  // Abrir la caja (con un tipo, si viene de un atajo o de una idea) y poner el cursor en el título
+  const abrir = (c?: Categoria, conTitulo?: string) => {
+    if (c) setTipo(c);
+    if (conTitulo !== undefined) setTitulo(conTitulo);
+    setAbierto(true);
+    requestAnimationFrame(() => cajaRef.current?.querySelector<HTMLInputElement>("input[name=titulo]")?.focus());
   };
+  // Ideas para estrenar el muro vacío: rellenan la caja de publicar con su tipo (Cristian, 3 nov)
+  const empezarCon = (c: Categoria, t: string) => { setFiltro(null); abrir(c, t); };
+  const cerrar = () => { setAbierto(false); setMenuTipo(false); };
+  // El menú de tipos se cierra al tocar fuera o con Esc
+  useEffect(() => {
+    if (!menuTipo) return;
+    const fuera = (e: MouseEvent) => { if (!(e.target as Element).closest(".selector-tipo")) setMenuTipo(false); };
+    const esc = (e: KeyboardEvent) => { if (e.key === "Escape") setMenuTipo(false); };
+    document.addEventListener("mousedown", fuera); document.addEventListener("keydown", esc);
+    return () => { document.removeEventListener("mousedown", fuera); document.removeEventListener("keydown", esc); };
+  }, [menuTipo]);
 
   const visibles = posts.filter((p) => filtro === null || p.categoria === filtro);
   const cuantas = (c: Categoria) => posts.filter((p) => p.categoria === c).length;
@@ -203,16 +236,14 @@ export function Feed({ iniciales: posts, fallo, directos, maestro, yo, equipo, m
 
   const enviar = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const form = e.currentTarget;
-    const datos = new FormData(form);
-    const titulo = String(datos.get("titulo") ?? "").trim();
-    if (!titulo) return;
-    hacer(() => publicar({ categoria: tipo, titulo, texto: String(datos.get("texto") ?? ""), comoEquipo: equipo && comoEquipo }), () => {
-      form.reset();
+    if (!titulo.trim()) return;
+    hacer(() => publicar({ categoria: tipo, titulo, texto, comoEquipo: equipo && comoEquipo }), () => {
+      setTitulo(""); setTexto("");
       setFiltro(null);
-      setAbierto(false);
+      cerrar();
     });
   };
+  const autorCaja = equipo && comoEquipo ? EQUIPO : yo;
 
   return (
     <>
@@ -253,29 +284,57 @@ export function Feed({ iniciales: posts, fallo, directos, maestro, yo, equipo, m
         </nav>
 
         <div className="muro">
-          <form className="composer-c pd-vidrio" onSubmit={enviar}>
-            <div className="fila">
-              <Avatar autor={equipo && comoEquipo ? { nombre: "Equipo Maestria", iniciales: "CM", nivel: 0, color: "", foto: FOTO_EQUIPO } : yo} />
-              <input ref={tituloRef} name="titulo" maxLength={200} placeholder={`Comparte algo con la comunidad, ${nombre}…`} onFocus={() => setAbierto(true)} autoComplete="off" aria-label="Título de tu publicación" />
-            </div>
-            {abierto && <textarea name="texto" maxLength={5000} placeholder="Cuenta tu avance, tu duda o tu victoria" aria-label="Texto de tu publicación" />}
-            {abierto && equipo && (
-              <label className="como-equipo"><input type="checkbox" checked={comoEquipo} onChange={(e) => setComoEquipo(e.target.checked)} /><span>Publicar y comentar como <b>Equipo Maestria</b></span></label>
-            )}
-            <div className="tipos">
-              <div className="chips" role="group" aria-label="Tipo de publicación">
-                {tipos.map((c) => (
-                  <button key={c} type="button" className={tipo === c ? "si" : undefined} aria-pressed={tipo === c} onClick={() => { setTipo(c); setAbierto(true); }}>{EN_SINGULAR[c]}</button>
+          {/* Caja de publicar, Propuesta A (Cristian, 4 nov): cerrada, una línea con tu foto y 3 atajos; abierta, tu foto y
+              tu nombre con el tipo debajo («General ▾»), el título grande y el texto. El equipo elige «Tú / Equipo». */}
+          {!abierto ? (
+            <div className="caja-cerrada pd-vidrio">
+              <Avatar autor={autorCaja} />
+              <button type="button" className="falso-c" onClick={() => abrir()}>¿Qué quieres compartir, {nombre}?</button>
+              <div className="atajos-c">
+                {ATAJOS.map((c) => (
+                  <button key={c} type="button" className={`tipo-${TIPO_CSS[c]}`} onClick={() => abrir(c)} title={EN_SINGULAR[c]} aria-label={`Publicar una ${EN_SINGULAR[c].toLowerCase()}`}><Icon nombre={ICONO[c]} /></button>
                 ))}
               </div>
-              <div className="acciones">
-                {abierto && <button type="button" className="btn-sec" onClick={() => setAbierto(false)}>Cancelar</button>}
-                <button type="submit" className="btn" disabled={ocupado}><Icon nombre="enviar" /> {ocupado ? "Publicando…" : "Publicar"}</button>
-              </div>
             </div>
-            {aviso && <p className="aviso-c" role="alert">{aviso}</p>}
-          </form>
-          {visibles.map((p) => <Post key={p.id} p={p} comoEquipo={equipo && comoEquipo} maestro={maestro} />)}
+          ) : (
+            <form ref={cajaRef} className="composer-c pd-vidrio" onSubmit={enviar}>
+              <div className="cab-c">
+                <Avatar autor={autorCaja} />
+                <div className="quien-c">
+                  <b>{autorCaja.nombre}</b>
+                  <div className="selector-tipo">
+                    <button type="button" className={`selector-c tipo-${TIPO_CSS[tipo]}`} aria-haspopup="menu" aria-expanded={menuTipo} onClick={() => setMenuTipo((m) => !m)}>
+                      <Icon nombre={ICONO[tipo]} />{EN_SINGULAR[tipo]}<Icon nombre="abajo" />
+                    </button>
+                    {menuTipo && (
+                      <div className="menu-tipo-c pd-vidrio" role="menu">
+                        {tipos.map((c) => (
+                          <button key={c} type="button" role="menuitemradio" aria-checked={tipo === c} className={`tipo-${TIPO_CSS[c]}`} onClick={() => { setTipo(c); setMenuTipo(false); }}>
+                            <Icon nombre={ICONO[c]} /><span>{EN_SINGULAR[c]}<small>{AYUDA[c].titulo}</small></span>
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </div>
+                {equipo && (
+                  <div className="cambiar-quien" role="group" aria-label="Publicar y comentar como">
+                    <button type="button" aria-pressed={!comoEquipo} onClick={() => setComoEquipo(false)}><Avatar autor={yo} chico /><span>Tú</span></button>
+                    <button type="button" aria-pressed={comoEquipo} onClick={() => setComoEquipo(true)}><Avatar autor={EQUIPO} chico /><span>Equipo</span></button>
+                  </div>
+                )}
+              </div>
+              <input name="titulo" className="titulo-c" value={titulo} onChange={(e) => setTitulo(e.target.value)} maxLength={200} placeholder={AYUDA[tipo].titulo} autoComplete="off" aria-label="Título de tu publicación" />
+              <textarea name="texto" className="texto-c" value={texto} onChange={(e) => setTexto(e.target.value)} maxLength={5000} placeholder={AYUDA[tipo].texto} aria-label="Texto de tu publicación" />
+              <div className="pie-c">
+                <span className="contador-c">{texto.length} / 5000</span>
+                <button type="button" className="cancelar-c" onClick={cerrar}>Cancelar</button>
+                <button type="submit" className="btn" disabled={ocupado || !titulo.trim()}><Icon nombre="enviar" /> {ocupado ? "Publicando…" : "Publicar"}</button>
+              </div>
+              {aviso && <p className="aviso-c" role="alert">{aviso}</p>}
+            </form>
+          )}
+          {visibles.map((p) => <Post key={p.id} p={p} comoEquipo={equipo && comoEquipo} maestro={maestro} yo={yo} />)}
           {fallo
             ? <p className="aviso-c" role="alert">No se pudieron cargar las publicaciones. Recarga la página en un momento.</p>
             : !visibles.length && (posts.length ? <p className="vacio-c">Todavía no hay publicaciones en este canal.</p> : (
