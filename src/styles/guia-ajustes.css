@@ -20,6 +20,7 @@
 .bib-o.guia-o .g-uso-etq { font-family: inherit; }
 /* Cada parte, sin tarjeta, como en la original (Cristian, 4 nov: el icono se montaba sobre la esquina): .g-parte es
    también el bloque de las guías de Sistemas (guia-visual.css) y le ponía fondo, borde y esquinas, pero sin relleno */
-.bib-o.guia-o .g-parte { border: 0; border-radius: 0; background: none; backdrop-filter: none; -webkit-backdrop-filter: none; padding: 0; }
+/* Solo backdrop-filter sin prefijo: con los dos, el compilador de CSS dejaba solo -webkit- y Chrome seguía desenfocando */
+.bib-o.guia-o .g-parte { border: 0; border-radius: 0; background: none; backdrop-filter: none; padding: 0; }
 /* Móvil: academy ya deja su margen a los lados; sin quitar el de la original, la columna salía 17 px más estrecha */
 @media (max-width: 640px) { .bib-o.guia-o .lectura { padding-left: 0; padding-right: 0; } }
