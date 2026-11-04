@@ -138,12 +138,13 @@ function Fila({ m, hoy, primera, edicion }: { m: ModuloTarjeta; hoy: string; pri
 
 const FILAS_AL_ENTRAR = 5;
 
-// Portadas de public/portadas: también a 640 px en public/portadas/640 (auditoría 3 nov: las 6 primeras pesaban 1,2 MB).
-// La tarjeta mide unos 380 px: con pantalla normal baja la de 640 y con retina, la de 1280. Las subidas desde el panel
-// (Supabase) se quedan como están.
+// Portadas a 640 px (auditoría 3 nov: las 6 primeras pesaban 1,2 MB): las de public/portadas en public/portadas/640 y
+// las subidas desde el panel (bucket «portadas», modulos/…) en modulos/640/… (Cristian, 4 nov). La tarjeta mide unos
+// 380 px: con pantalla normal baja la de 640 y con retina, la de 1280.
 const LOCAL = /^\/portadas\/([\w-]+\.webp)$/;
-const pequena = (url: string) => url.replace(LOCAL, "/portadas/640/$1");
-const versiones = (url: string) => LOCAL.test(url)
+const SUBIDA = /^(https:\/\/[^/]+\/storage\/v1\/object\/public\/portadas\/modulos)\/([\w-]+\.webp)$/;
+const pequena = (url: string) => url.replace(LOCAL, "/portadas/640/$1").replace(SUBIDA, "$1/640/$2");
+const versiones = (url: string) => LOCAL.test(url) || SUBIDA.test(url)
   ? { srcSet: `${pequena(url)} 640w, ${url} 1280w`, sizes: "(max-width: 560px) 82vw, (max-width: 900px) 50vw, 380px" }
   : {};
 

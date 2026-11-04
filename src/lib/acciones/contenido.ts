@@ -247,15 +247,21 @@ export async function subirPortada(id: string, form: FormData): Promise<Resultad
   if (!archivo.type.startsWith("image/")) return fallo("datos", "Sube una imagen (JPG, PNG o WebP).");
   if (archivo.size > 5 * 1024 * 1024) return fallo("datos", "La imagen pesa más de 5 MB.");
   let webp: Buffer;
+  let webp640: Buffer;
   try {
     webp = await sharp(Buffer.from(await archivo.arrayBuffer())).rotate().resize(1280, 720, { fit: "cover" }).webp({ quality: 82 }).toBuffer();
+    // Y la de 640 px (Cristian, 4 nov): el Classroom la usa en pantallas normales (Modulos.tsx, versiones)
+    webp640 = await sharp(webp).resize(640, 360).webp({ quality: 80 }).toBuffer();
   } catch {
     return fallo("datos", "No hemos podido leer esa imagen. Prueba con otra.");
   }
-  const ruta = `modulos/${id}-${Date.now()}.webp`;
+  const nombre = `${id}-${Date.now()}.webp`;
+  const ruta = `modulos/${nombre}`;
   const admin = clienteAdmin();
   const { error: e1 } = await admin.storage.from("portadas").upload(ruta, webp, { contentType: "image/webp", upsert: true });
   if (e1) return fallo("error", NO_GUARDADO);
+  const { error: e2 } = await admin.storage.from("portadas").upload(`modulos/640/${nombre}`, webp640, { contentType: "image/webp", upsert: true });
+  if (e2) return fallo("error", NO_GUARDADO);
   const portada = admin.storage.from("portadas").getPublicUrl(ruta).data.publicUrl;
   const supabase = await clienteServidor();
   const { data: antes } = await supabase.from("modulos").select("portada").eq("id", id).maybeSingle();
