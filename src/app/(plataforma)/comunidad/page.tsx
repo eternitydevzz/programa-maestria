@@ -24,7 +24,9 @@ async function Contenido() {
   const [publicaciones, cabecera, secciones, miFoto] = await Promise.all([leerComunidad(yo), leerCabecera(), leerSecciones(), urlFoto(yo)]);
   const autor: Autor = { nombre: yo.nombre, iniciales: iniciales(yo.nombre), nivel: 0, color: "", foto: miFoto };
   const ve = (s: "calendario" | "maestro" | "ranking") => accesoA(secciones[s], yo.plan, esEquipo(yo)) === "ve";
-  const directos = ve("calendario");
+  // Calendario oculto desde el engranaje: sin «Próximo directo» ni acceso a Directos para nadie, tampoco el equipo
+  // (que sí ve las secciones ocultas en el menú; Cristian, 4 nov)
+  const directos = ve("calendario") && !secciones.calendario.oculta;
   const caras: Autor[] = cabecera.treinta.primeros.slice(0, 4).map((l) => ({ nombre: l.nombre, iniciales: iniciales(l.nombre), nivel: 0, color: "", foto: l.foto }));
   return (
     <Feed
@@ -38,6 +40,8 @@ async function Contenido() {
       caras={caras}
       lateral={
         <>
+        {/* Líderes, lo primero del lateral (Cristian, 4 nov) */}
+        <Lideres treinta={cabecera.treinta} siempre={cabecera.siempre} verRanking={ve("ranking")} />
         {directos && (
           <section className="pd-lienzo directo-c">
             <div className="pd-aurora" aria-hidden="true"><i /><i /><i /></div>
@@ -53,7 +57,6 @@ async function Contenido() {
             <li><b>Anuncios</b><span>El equipo publica aquí las novedades del programa.</span></li>
           </ul>
         </section>
-        <Lideres treinta={cabecera.treinta} siempre={cabecera.siempre} verRanking={ve("ranking")} />
         </>
       }
     />
