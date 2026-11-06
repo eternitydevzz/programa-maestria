@@ -13,7 +13,6 @@ import { ReproductorBunny } from "@/components/clase/ReproductorBunny";
 import { abrirEditorEn } from "@/components/clase/eventos";
 import type { Pestana as PestanaEditor } from "@/components/panel/contenido/EditorClase";
 import { Pasos } from "@/components/ui/Pasos";
-import { cajaDeClase } from "@/lib/clase/caja";
 import { nivelesDiagrama, textoParaClaude, type ContenidoClase, type Diagrama } from "@/lib/clase/contenido";
 import type { ArchivoClase, ClaseLista, ModuloTarjeta, RecursoRel, SkillClase } from "@/lib/datos/programa";
 
@@ -136,7 +135,6 @@ type Pestana = "resumen" | "prompts" | "archivos" | "tarea" | "leer" | "transcri
 export function VistaClase(p: Props) {
   const { abrir } = useSubirPlan();
   const c = p.contenido;
-  const caja = cajaDeClase(p.actual.tipo, c?.bunny_video_id);
   const [hecha, setHecha] = useState(p.actual.hecha);
   const [hechaVista, ponerHecha] = useOptimistic(hecha);
   const [pasos, setPasos] = useState(new Set(p.pasos));
@@ -259,7 +257,7 @@ export function VistaClase(p: Props) {
   return (
     <div className="zona">
       <div className="lectura">
-        {caja === "video" ? (
+        {c?.bunny_video_id ? (
           <ReproductorBunny
             key={p.actual.id}
             claseId={p.actual.id}
@@ -268,19 +266,19 @@ export function VistaClase(p: Props) {
             portada={p.modulo.portada ? <img src={p.modulo.portada} alt="" /> : null}
             pie={<div className="pie"><span>Clase grabada{p.duracion ? ` · ${p.duracion} min` : ""}</span><span>Cargando el vídeo…</span></div>}
           />
-        ) : caja === "pendiente" ? (
+        ) : (
           <div className="video">
             {p.modulo.portada && (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={p.modulo.portada} alt="" />
             )}
-            <span className="play"><Icon nombre="play" /></span>
+            <span className="play"><Icon nombre={p.actual.tipo === "recurso" ? "descarga" : "play"} /></span>
             <div className="pie">
-              <span>Clase grabada{p.duracion ? ` · ${p.duracion} min` : ""}</span>
-              <span>Vídeo pendiente de subir</span>
+              <span>{p.actual.tipo === "recurso" ? "Recurso" : "Clase grabada"}{p.duracion ? ` · ${p.duracion} min` : ""}</span>
+              <span>{p.actual.tipo === "recurso" ? "Archivo pendiente de subir" : "Vídeo pendiente de subir"}</span>
             </div>
           </div>
-        ) : null}
+        )}
 
         {p.actual.borrador && <Etiqueta className="borrador">Borrador · solo lo ve el equipo</Etiqueta>}
 
