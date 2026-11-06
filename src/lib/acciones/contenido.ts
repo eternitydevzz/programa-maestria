@@ -8,6 +8,7 @@ import sharp from "sharp";
 import { z } from "zod";
 import { perfilParaAccion, type Perfil } from "@/lib/dal";
 import type { EstructuraModulo } from "@/lib/contenido/arbol";
+import { planClaseNueva } from "@/lib/contenido/clase-nueva";
 import { clienteAdmin } from "@/lib/supabase/admin";
 import { clienteServidor } from "@/lib/supabase/servidor";
 import { fallo, type Resultado } from "@/lib/validacion";
@@ -271,20 +272,29 @@ export async function subirPortada(id: string, form: FormData): Promise<Resultad
   return { ok: true, datos: { portada } };
 }
 
-// Clase nueva al final del módulo (en su último grupo), en borrador y sin contenido: se rellena después en su página.
-export async function crearClase(moduloId: string, tituloNuevo: string): Promise<Resultado<{ num: string }>> {
+// Clase nueva al final del módulo, en borrador y sin contenido: se rellena después en su página. Va en el último grupo
+// o, si se escribe «Grupo nuevo» (Cristian, 6 nov: el panel no tenía cómo crear grupos), en un grupo nuevo al final.
+export async function crearClase(moduloId: string, tituloNuevo: string, grupoNuevo = ""): Promise<Resultado<{ num: string }>> {
   const yo = await perfilParaAccion("editor", "admin");
   if (!yo) return fallo("sin_permiso", SIN_PERMISO);
-  const datos = z.object({ moduloId: uuid, titulo }).safeParse({ moduloId, titulo: tituloNuevo });
+  const datos = z.object({ moduloId: uuid, titulo, grupo: z.union([z.literal(""), titulo]) })
+    .safeParse({ moduloId, titulo: tituloNuevo, grupo: grupoNuevo.trim() });
   if (!datos.success) return fallo("datos", datos.error.issues[0]?.message ?? NO_GUARDADO);
   const supabase = await clienteServidor();
-  let { data: grupo } = await supabase.from("grupos").select("id").eq("modulo_id", moduloId).order("orden", { ascending: false }).limit(1).maybeSingle();
-  if (!grupo) ({ data: grupo } = await supabase.from("grupos").insert({ modulo_id: moduloId, nombre: "Clases", orden: 1 }).select("id").single());
+  const [{ data: clases }, { data: grupos }] = await Promise.all([
+    supabase.from("clases").select("num, orden").eq("modulo_id", moduloId),
+    supabase.from("grupos").select("id, orden").eq("modulo_id", moduloId).order("orden", { ascending: false }),
+  ]);
+  const plan = planClaseNueva((clases ?? []) as { num: string; orden: number }[], (grupos ?? []) as { orden: number }[]);
+  let grupo = datos.data.grupo ? null : (grupos?.[0] ?? null);
+  if (!grupo) {
+    const nombre = datos.data.grupo || "Clases";
+    ({ data: grupo } = await supabase.from("grupos").insert({ modulo_id: moduloId, nombre, orden: plan.ordenGrupo }).select("id, orden").single());
+    if (grupo) await auditar(yo, "crear_grupo", `grupo:${grupo.id}`, null, { modulo_id: moduloId, nombre });
+  }
   if (!grupo) return fallo("error", NO_GUARDADO);
-  const { data: clases } = await supabase.from("clases").select("num, orden").eq("modulo_id", moduloId);
-  const lista = clases ?? [];
-  const num = String(Math.max(0, ...lista.map((c) => Number(c.num) || 0)) + 1).padStart(2, "0");
-  const fila = { modulo_id: moduloId, grupo_id: grupo.id, num, titulo: datos.data.titulo, tipo: "grabada", estado: "borrador", orden: Math.max(0, ...lista.map((c) => c.orden as number)) + 1 };
+  const num = plan.num;
+  const fila = { modulo_id: moduloId, grupo_id: grupo.id, num, titulo: datos.data.titulo, tipo: "grabada", estado: "borrador", orden: plan.orden };
   const { data, error } = await supabase.from("clases").insert(fila).select("id").single();
   if (error || !data) return fallo("error", NO_GUARDADO);
   await auditar(yo, "crear_clase", `clase:${data.id}`, null, fila);

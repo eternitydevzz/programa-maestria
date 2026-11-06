@@ -40,6 +40,7 @@ export function AdminClase({ arbol, claseId, moduloSlug, moduloId, entregables }
     return () => removeEventListener(EVENTO_EDITAR, abrir);
   }, []);
   const [titulo, setTitulo] = useState("");
+  const [grupo, setGrupo] = useState("");
   const [aviso, setAviso] = useState("");
   const [ocupado, empezar] = useTransition();
   const cerrar = () => {
@@ -49,10 +50,11 @@ export function AdminClase({ arbol, claseId, moduloSlug, moduloId, entregables }
   };
   const nueva = () =>
     empezar(async () => {
-      const r = await crearClase(moduloId, titulo.trim());
+      const r = await crearClase(moduloId, titulo.trim(), grupo.trim());
       if (!r.ok) return setAviso(r.error.mensaje);
       setVentana("");
       setTitulo("");
+      setGrupo("");
       router.push(`/classroom/${moduloSlug}/${r.datos.num}`);
     });
   const enBody = (n: React.ReactNode) => (typeof document === "undefined" ? null : createPortal(n, document.body));
@@ -95,6 +97,9 @@ export function AdminClase({ arbol, claseId, moduloSlug, moduloId, entregables }
             <h2 id="nueva-clase">Nueva clase al final del módulo</h2>
             <label className="campo"><span>Título</span>
               <input value={titulo} onChange={(e) => setTitulo(e.target.value)} maxLength={120} autoFocus placeholder="Por ejemplo: Tu primer cliente en 7 días" />
+            </label>
+            <label className="campo"><span>Grupo nuevo (opcional)</span>
+              <input value={grupo} onChange={(e) => setGrupo(e.target.value)} maxLength={120} placeholder="Vacío: va en el último grupo del módulo" />
             </label>
             <small style={{ color: "var(--muted)" }}>Se crea en borrador: los alumnos no la ven hasta que la publiques en «Editar clase».</small>
             {aviso && <p className="login-error" role="alert">{aviso}</p>}
