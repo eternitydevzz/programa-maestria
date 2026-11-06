@@ -110,6 +110,7 @@ export function BibliotecaOriginal({ recursos, nombre }: { recursos: RecursoTarj
   // Sin «Clases en vídeo» (Cristian, 3 nov: «quita esta sección»; ni en el menú ni en Inicio)
   const [guias, rapidas, prompts, skills, mcp, herramientas, posts, rutas, repos] =
     (["Guía", "Guía rápida", "Prompts", "Skill", "MCP", "Herramienta", "Post", "Ruta", "Repo"] as const).map(de);
+  const pro = de("Maestria Pro");
   const total = guias.length + rapidas.length + prompts.length + skills.length + mcp.length + herramientas.length + posts.length;
   const item = (r: RecursoTarjeta, nodo: Item["nodo"], cat = r.tema ?? ""): Item => ({ key: r.slug, cat, buscar: buscable(r), nodo });
   const herrs = (lista: RecursoTarjeta[]) => lista.map((r) => item(r, (c) => <Herr key={r.slug} r={r} clase={c} tipo={r.tema ?? r.tipo} meta={[r.estrellas && `★ ${r.estrellas}`, r.licencia].filter(Boolean).join(" · ")} />));
@@ -208,6 +209,14 @@ export function BibliotecaOriginal({ recursos, nombre }: { recursos: RecursoTarj
       <section id="posts">
         <Tit mono="07 · De mis posts" h2="Lo que prometí en mis vídeos" />
         <div className="herrs">{posts.map((g) => <GuiaLeer key={g.slug} r={g} clase="" tipo={`Palabra · ${g.tema ?? ""}`} />)}</div>
+      </section>
+    ),
+    // Manuales solo para alumnos de Programa (Cristian, 6 nov), en su orden (data/maestria-pro)
+    pro: (
+      <section id="maestria-pro">
+        <Tit mono="Maestria Pro" h2="Manuales paso a paso para montar tus sistemas" />
+        <p className="sub">Solo para alumnos. Cada manual trae sus prompts para copiar y pegar en Claude Code.</p>
+        <div className="herrs">{pro.map((g) => <GuiaLeer key={g.slug} r={g} clase="" tipo={`Manual · ${g.tema ?? ""}`} />)}</div>
       </section>
     ),
     repos: (

@@ -2,7 +2,7 @@
 // «portfolio» de repos.html) a filas de la tabla «recursos», y el pintado seguro de su HTML. Sin dependencias ni
 // alias: lo usan scripts/importar-biblioteca.mjs (Node con tipos) y las páginas, y se prueba con Vitest.
 
-export type TipoRecurso = "Ruta" | "Clase" | "Guía" | "Guía rápida" | "Post" | "Prompts" | "Skill" | "MCP" | "Herramienta" | "Repo";
+export type TipoRecurso = "Ruta" | "Clase" | "Guía" | "Guía rápida" | "Post" | "Prompts" | "Skill" | "MCP" | "Herramienta" | "Repo" | "Maestria Pro";
 export type FilaRecurso = { tipo: TipoRecurso; slug: string; titulo: string; tema: string | null; datos: Record<string, unknown> };
 
 type Texto = string | undefined;

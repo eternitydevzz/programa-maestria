@@ -1,0 +1,253 @@
+{
+ "slug": "crear-videos-pro-estilos-hyperframes",
+ "t": "Copia el estilo de cualquier reel y edita tus vídeos con él",
+ "d": "Con Claude Code, nuestro kit Crear Vídeos Pro y HyperFrames: sacas la ficha de estilo de un reel y editas tu vídeo a cámara con ese estilo, paso a paso y aprobando cada parte.",
+ "tema": "Vídeo",
+ "min": 9,
+ "idea": [
+  "propio:crear-videos-pro"
+ ],
+ "secciones": [
+  {
+   "h": "Qué es HyperFrames y cómo encaja todo",
+   "p": [
+    "HyperFrames es una herramienta gratuita y de código abierto de HeyGen que convierte una página web (textos, colores, imágenes y animaciones) en un vídeo MP4. Claude escribe esa página por ti y HyperFrames la graba fotograma a fotograma. Así se hacen los subtítulos animados, los gráficos y los motions de nuestros vídeos.",
+    "Tú no tocas código: hablas con Claude Code y él usa nuestras skills, que saben qué pasos seguir y qué herramientas usar en cada momento."
+   ],
+   "lista": [
+    "Claude Code: el editor con el que hablas. Entiende lo que pides y lanza las herramientas.",
+    "Crear Vídeos Pro: nuestro kit en github.com/eternitydevzz/crear-videos-pro. Trae 5 skills, el Estilo Maestria, 6 estilos de otros creadores y el stock del equipo (música, sonidos, motions, logos y fuentes).",
+    "HyperFrames: el motor que monta los gráficos y los subtítulos y renderiza el vídeo final.",
+    "Whisper: transcribe lo que dices en tu propio ordenador, sin gastar créditos.",
+    "estilo.md: la ficha de un estilo. Es la receta con valores medidos (cortes, ritmo, subtítulos, colores, sonido) que Claude sigue al editar."
+   ]
+  },
+  {
+   "h": "Instalar",
+   "p": [
+    "Solo necesitas Claude con plan de pago (Pro, Max, Team o Enterprise) y Claude Code abierto. Le pasas el repo y Claude lo instala todo. Si te pide algo (la contraseña del ordenador o iniciar sesión en GitHub), hazlo tú."
+   ],
+   "pasos": [
+    "Abre Claude Code.",
+    "Copia y pega el prompt «Instalar».",
+    "Haz lo que Claude te pida y espera a que diga que está todo listo.",
+    "Abre una sesión nueva de Claude Code."
+   ],
+   "prompts": [
+    {
+     "t": "Instalar",
+     "c": "Mira el repo github.com/eternitydevzz/crear-videos-pro e instálamelo siguiendo su INSTALAR.md. Dime qué tengo que hacer yo."
+    }
+   ],
+   "aviso": "si Claude te pide tu clave de ScrapeCreators, no la escribas en el chat. Es opcional: sin ella todo funciona igual."
+  },
+  {
+   "h": "Paso 1: crea un estilo a partir de un reel",
+   "p": [
+    "Eliges un reel de Instagram cuya edición te guste y Claude saca su ficha de estilo. No hace falta escribir el comando: basta con pedirlo con tus palabras."
+   ],
+   "pasos": [
+    "Copia el link del reel en Instagram (botón compartir → Copiar enlace).",
+    "Abre Claude Code y pega el prompt «Crear el estilo» con el link y un nombre para el estilo.",
+    "Claude crea la carpeta ~/crear-videos/mis-estilos/[NOMBRE]/ y descarga el reel.",
+    "Saca fotogramas, cortes, medidas del audio y la transcripción. Te cuenta lo que ha encontrado.",
+    "Te hace 3 preguntas: qué quieres replicar, si tiene música y qué sonidos. Contéstalas con el prompt «Las 3 respuestas». Lo que digas tú sobre la música manda, porque Claude no oye el audio: lo mide.",
+    "Analiza los fotogramas y escribe el archivo estilo.md con las reglas medidas.",
+    "Te enseña la ficha con lo que salió mal, lo que no pudo comprobar y su puntuación. Léela y pide cambios si algo no cuadra."
+   ],
+   "prompts": [
+    {
+     "t": "Crear el estilo",
+     "c": "Copia el estilo de este reel: [PEGA AQUÍ EL LINK]. Llama al estilo [NOMBRE DEL ESTILO]."
+    },
+    {
+     "t": "Las 3 respuestas",
+     "c": "1. Lo que más quiero replicar: [subtítulos, ritmo de cortes, motions, colores…].\n2. Música: [sí / no / no lo sé].\n3. Sonidos: [en el segundo X suena un whoosh, un clic… o «ninguno»]."
+    },
+    {
+     "t": "Corregir la ficha",
+     "c": "En el estilo [NOMBRE DEL ESTILO], [lo que no cuadra: «los subtítulos van más abajo», «la palabra destacada es amarilla»…]. Compruébalo en los fotogramas y corrige el estilo.md."
+    }
+   ],
+   "aviso": "los reels son de otras personas. Sirven para estudiar cómo están editados, no para volver a publicarlos."
+  },
+  {
+   "h": "Qué hay dentro de un estilo.md",
+   "lista": [
+    "Resumen: unas 10 reglas con números concretos, no adjetivos.",
+    "Ritmo: cada cuántos segundos hay un corte y cuánto dura cada tipo de plano.",
+    "Transiciones y zoom: cortes secos, fundidos y acercamientos a la cara, con su segundo.",
+    "Subtítulos: posición, tamaño, color, palabras por bloque y cómo se destaca una palabra.",
+    "Gráficos y textos: qué aparece en pantalla, cuándo y cómo entra.",
+    "Color y sonido: fondo, acentos, volumen, silencios y efectos.",
+    "Receta: los pasos para replicarlo, en orden.",
+    "Zonas seguras de Instagram: dónde no poner nada para que no lo tapen los botones de la app.",
+    "Lo que no se pudo saber: nombres de fuentes o efectos. Se describen por lo que se ve, nunca se inventan."
+   ]
+  },
+  {
+   "h": "Paso 2: edita tu vídeo con un estilo",
+   "p": [
+    "Graba tu vídeo hablando a cámara y pídele a Claude que lo edite con uno de tus estilos o con uno del equipo. Claude va por fases y no hace el vídeo entero hasta que apruebas el plan y los primeros 10 segundos."
+   ],
+   "pasos": [
+    "Copia la ruta de tu vídeo. En Mac: clic derecho en el archivo, mantén pulsada la tecla Opción y elige «Copiar como nombre de ruta». En Windows: clic derecho → «Copiar como ruta».",
+    "Pega el prompt «Editar mi vídeo» con todos los datos en un solo mensaje. Si no sabes qué estilos hay, pídeselo antes con «Ver estilos».",
+    "Claude corta los silencios y te dice cuánto duraba el vídeo y cuánto dura ahora.",
+    "Saca los tiempos de cada palabra. Si le diste el guion y el audio no coincide, te pregunta qué dijiste de verdad.",
+    "Te enseña el plan de escenas: una tabla con cada momento, lo que dices y lo que se ve. Revísalo y apruébalo.",
+    "Te pide el material de cada gráfico (capturas, logos, clips). Déjalo en la carpeta material/ de tu vídeo.",
+    "Monta y renderiza solo los primeros 10 segundos. Míralos y dale tu opinión.",
+    "Cuando apruebes los 10 segundos, edita el vídeo completo y lo comprueba: subtítulos debajo de la barbilla, todo dentro de la zona segura y cada animación a tiempo con su palabra.",
+    "Te entrega «[TÍTULO] - pasada 1.mp4» y te cuenta qué salió mal, qué no comprobó, qué mejoraría y su puntuación.",
+    "Pide los cambios que quieras. Claude toca solo lo que pides y te entrega la pasada siguiente."
+   ],
+   "prompts": [
+    {
+     "t": "Ver estilos",
+     "c": "¿Qué estilos de edición tengo? Enséñame los del equipo y los míos."
+    },
+    {
+     "t": "Editar mi vídeo",
+     "c": "Edita mi vídeo [PEGA LA RUTA DEL VÍDEO] con el estilo [NOMBRE DEL ESTILO].\nGuion: [pega el guion o «no tengo»].\nMúsica: [ruta del archivo o «una del stock»], [recortada o entera].\nPalabra del CTA: [PALABRA].\nLogos que deben salir: [MARCAS o «ninguno»].\nMoneda si hablo de dinero: [€ / $ / no hablo de dinero]."
+    },
+    {
+     "t": "Aprobar el plan",
+     "c": "El plan está aprobado. Sigue con los primeros 10 segundos."
+    },
+    {
+     "t": "Opinar sobre los 10 segundos",
+     "c": "En los primeros 10 segundos cambia [lo que no te gusta]. Lo demás está bien. Cuando lo arregles, enséñamelo otra vez."
+    },
+    {
+     "t": "Pedir un cambio",
+     "c": "En la pasada [N], en el segundo [SEGUNDO], cambia [QUÉ]. Solo eso, no toques nada más."
+    },
+    {
+     "t": "Guardar lo aprendido en tu estilo",
+     "c": "El vídeo está aprobado. Actualiza mi estilo [NOMBRE DEL ESTILO] con lo que hemos decidido en esta edición."
+    }
+   ],
+   "aviso": "si el estilo vive de capturas y B-roll y no le das material, el vídeo solo llevará subtítulos, textos y formas animadas, y no se parecerá del todo a la referencia. Claude te avisará antes de seguir."
+  },
+  {
+   "h": "Qué estilo usar",
+   "lista": [
+    "YouTube horizontal y largo: Estilo Maestria · youtube.",
+    "Lecciones de un curso: Estilo Maestria · formacion.",
+    "Vídeo para la comunidad de WhatsApp: Estilo Maestria · whatsapp-comunidad.",
+    "Reel vertical con motions de interfaz: Estilo Maestria · edicion-claude.",
+    "Copiar a otro creador: uno de los 6 de estilos/creadores o uno tuyo de mis-estilos."
+   ]
+  },
+  {
+   "h": "Dónde queda cada cosa",
+   "lista": [
+    "Tus vídeos: ~/crear-videos/mis-videos/. Cada vídeo tiene su carpeta con el trabajo y las pasadas.",
+    "Tus estilos: ~/crear-videos/mis-estilos/. Cada estilo tiene su estilo.md, los fotogramas y los mosaicos.",
+    "Tu clave y ajustes: ~/.config/crear-videos/.",
+    "El kit: lo gestiona Claude Code. No guardes nada dentro, porque se sustituye entero al actualizar."
+   ]
+  },
+  {
+   "h": "Actualizar el kit",
+   "prompts": [
+    {
+     "t": "Actualizar",
+     "c": "Actualiza crear-videos-pro a la última versión."
+    }
+   ],
+   "p": [
+    "Después, abre una sesión nueva de Claude Code."
+   ],
+   "aviso": "no actualices HyperFrames por tu cuenta. Nuestros motores están probados con la versión 0.8.114."
+  }
+ ],
+ "faq": [
+  {
+   "q": "¿Necesito saber programar?",
+   "a": "No. Claude escribe el código del vídeo y HyperFrames lo renderiza. Tú describes lo que quieres y apruebas cada fase."
+  },
+  {
+   "q": "¿Tengo que usar la terminal?",
+   "a": "No. Todo se hace hablando con Claude: instalar, crear estilos, editar y actualizar."
+  },
+  {
+   "q": "¿Gasta créditos?",
+   "a": "La transcripción (Whisper) y el render (HyperFrames) se hacen en tu ordenador, sin créditos. Lo que sí cuenta es el uso de Claude Code de tu plan. La clave de ScrapeCreators solo se usa si falla la descarga normal del reel."
+  },
+  {
+   "q": "La skill no aparece en Claude Code",
+   "a": "Abre una sesión nueva de Claude Code. Si sigue sin salir, pídele a Claude: «Comprueba que crear-videos-pro y hyperframes están instalados y arréglalo»."
+  },
+  {
+   "q": "Mi ordenador tiene 8 GB de memoria, ¿sirve?",
+   "a": "Sí, pero va lento. Los renders largos se hacen por trozos."
+  },
+  {
+   "q": "¿Publica el vídeo por mí?",
+   "a": "No. Te entrega el MP4 y tú lo subes. Para dejarlo listo para Instagram o TikTok tienes la skill adaptar-para-subir: «Adáptalo para subir»."
+  },
+  {
+   "q": "¿Puedo usar la música y las fuentes del stock?",
+   "a": "La música, las fuentes de pago y los logos del stock son para uso interno del equipo. Para vídeos tuyos, usa música y fuentes con licencia."
+  }
+ ],
+ "fichaNombre": "Crear Vídeos Pro",
+ "ficha": [
+  [
+   "Qué es",
+   "Nuestro kit para Claude Code: copia el estilo de edición de un reel y edita tus vídeos con él usando HyperFrames."
+  ],
+  [
+   "Para quién",
+   "Quien graba vídeos a cámara y quiere editarlos con un estilo profesional sin aprender un editor."
+  ],
+  [
+   "Necesitas",
+   "Claude con plan de pago y Claude Code. Lo demás lo instala Claude."
+  ],
+  [
+   "Cuánto cuesta",
+   "El kit, HyperFrames y Whisper son gratis y funcionan en tu ordenador. Solo pagas tu plan de Claude."
+  ],
+  [
+   "Repo",
+   "github.com/eternitydevzz/crear-videos-pro"
+  ],
+  [
+   "Incluye",
+   "5 skills, el Estilo Maestria, 6 estilos de creadores, el stock del equipo y 11 prompts para copiar."
+  ],
+  [
+   "Lo que no hace",
+   "No publica por ti, no oye el audio (lo mide) y no sustituye tu ojo: apruebas el plan, los 10 primeros segundos y cada pasada."
+  ]
+ ],
+ "usos": [
+  {
+   "e": "Estilo",
+   "c": "azul",
+   "t": "Copiar un estilo",
+   "d": "La ficha medida de un reel que te gusta."
+  },
+  {
+   "e": "Editar",
+   "c": "verde",
+   "t": "Editar tu vídeo",
+   "d": "Silencios fuera, subtítulos palabra a palabra, motions, música y efectos."
+  },
+  {
+   "e": "Variaciones",
+   "c": "morado",
+   "t": "5 versiones",
+   "d": "Ganchos e inicios distintos para probar con Trial Reels."
+  },
+  {
+   "e": "Subir",
+   "c": "naranja",
+   "t": "Listo para publicar",
+   "d": "JPEG 1080 y vídeos sin metadatos, con tu ubicación."
+  }
+ ]
+}

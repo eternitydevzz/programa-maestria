@@ -1,0 +1,184 @@
+{
+ "slug": "conecta-zernio-calendario-de-contenido",
+ "t": "Conecta Zernio y monta tu calendario de contenido con Claude Code",
+ "d": "Conecta la API de Zernio sin saber programar: programa carruseles y vídeos con fecha y hora, míralos en un calendario mensual en vivo y responde por DM a quien comente tu palabra clave. 5 prompts para copiar y pegar en Claude Code.",
+ "tema": "Automatizar",
+ "min": 15,
+ "idea": [
+  "manual:zernio-api"
+ ],
+ "secciones": [
+  {
+   "h": "Qué vas a montar",
+   "p": [
+    "Al terminar tendrás en tu ordenador una carpeta con 4 piezas que trabajan juntas. Tú solo escribes los textos y pones las fotos; Claude Code escribe todo el código."
+   ],
+   "lista": [
+    "Conexión: tu ordenador habla con Zernio usando tu clave de la API.",
+    "Programador: sube tus fotos y vídeos y deja cada post programado con su fecha y hora.",
+    "Calendario: una página con tu mes entero, que lee Zernio en vivo y marca qué está programado, publicado o ha fallado.",
+    "Comentario → DM: quien comenta tu palabra clave recibe un DM con un botón a tu recurso."
+   ]
+  },
+  {
+   "h": "Antes de empezar",
+   "pasos": [
+    "Ten <b>Claude Code</b> instalado y abierto (en la app de escritorio de Claude, pestaña Code, o en la terminal).",
+    "Crea tu cuenta en <a href=\"https://zernio.com\" target=\"_blank\" rel=\"noopener\">zernio.com ↗</a> y conecta tu Instagram (o la red que uses) desde su panel. Se hace una sola vez.",
+    "Ve a <a href=\"https://zernio.com/dashboard/api-keys\" target=\"_blank\" rel=\"noopener\">Zernio → API keys ↗</a>, pulsa <b>Create API key</b> y cópiala en ese momento: Zernio no te la vuelve a enseñar. Empieza por <code>sk_</code>.",
+    "Guárdala en un sitio seguro (tu gestor de contraseñas) hasta el paso 1."
+   ],
+   "aviso": "La clave de la API es como la contraseña de tus redes: quien la tenga puede publicar por ti. No la pegues en el chat de Claude, ni en un grupo, ni en una captura. Si se te escapa, bórrala en Zernio y crea otra."
+  },
+  {
+   "h": "Paso 1 · Conecta la API",
+   "p": [
+    "Copia este prompt en Claude Code. Cuando te abra el archivo <code>.env</code>, pega tu clave donde pone PEGA_AQUI_TU_CLAVE, guarda y dile «listo».",
+    "Sabrás que funciona cuando te enseñe una tabla con tus cuentas conectadas."
+   ],
+   "prompts": [
+    {
+     "t": "Conectar Zernio a tu ordenador",
+     "c": "Quiero conectar mi cuenta de Zernio a mi ordenador para programar publicaciones sin entrar en la web. No sé programar: hazlo tú paso a paso y explícame en palabras sencillas qué haces.\n\n1. Crea la carpeta «calendario-contenido» en mi escritorio y trabaja siempre dentro de ella.\n2. Mi clave de la API de Zernio NO te la voy a pegar en el chat. Crea el archivo ~/.config/zernio/.env con una sola línea: ZERNIO_API_KEY=PEGA_AQUI_TU_CLAVE. Ábremelo para que yo pegue la clave y lo guarde. Avísame cuando lo tengas que esperar.\n3. Crea zernio.py: un cliente mínimo en Python sin librerías externas (solo urllib) que:\n   - lea la clave de ese archivo (nunca la escribas en el código ni la muestres en pantalla),\n   - llame a la API en https://zernio.com/api/v1 con la cabecera «Authorization: Bearer <clave>»,\n   - tenga una función call(método, ruta, cuerpo) que devuelva el JSON y, si hay error, muestre el código y el mensaje de Zernio,\n   - tenga una función upload(ruta_archivo) que suba una foto o un vídeo: POST /media/presign con filename y contentType, luego PUT del archivo a uploadUrl (sin la cabecera Authorization) y devuelva {\"type\": \"image\" o \"video\", \"url\": publicUrl}.\n4. Prueba la conexión llamando a GET /accounts y enséñame en una tabla mis cuentas conectadas: red, usuario, accountId y profileId.\n5. Guarda en zernio.py el accountId de mi cuenta de [RED, ej. Instagram] (@[TU USUARIO]) y el profileId, con un comentario que diga de qué cuenta son.\n\nSi algo de la API no lo tienes claro, búscalo en la documentación oficial de Zernio antes de inventarlo."
+    }
+   ],
+   "aviso": "Cambia lo que va en amarillo entre corchetes antes de enviar el prompt."
+  },
+  {
+   "h": "Paso 2 · Programa tus posts",
+   "p": [
+    "Prepara una carpeta por publicación con sus fotos o vídeos numerados en orden (1.jpg, 2.jpg…) y los textos de cada post. Luego pega este prompt.",
+    "Claude te enseñará la lista antes de programar y hará primero un solo post de prueba. Ábrelo en Zernio y comprueba la hora y las fotos antes de decirle que siga."
+   ],
+   "prompts": [
+    {
+     "t": "Programar publicaciones",
+     "c": "Ahora quiero programar publicaciones en Zernio desde la carpeta calendario-contenido, usando zernio.py.\n\n1. Crea posts.json: una lista donde cada publicación tiene fecha (AAAA-MM-DD), hora (HH:MM), carpeta (donde están sus fotos o vídeos), archivos (en orden: el primero es la portada), texto (el caption completo), palabra (la palabra que pido comentar, en mayúsculas) y zernio_id (vacío al principio).\n2. Mis fotos y vídeos están en [RUTA DE TU CARPETA, ej. ~/Descargas/CARRUSELES], una subcarpeta por publicación.\n3. Crea programar.py que, para cada publicación SIN zernio_id:\n   - suba sus archivos con zernio.upload,\n   - cree el post con POST /posts enviando content, scheduledFor, timezone «[TU ZONA HORARIA, ej. America/Mexico_City]», mediaItems y platforms con mi accountId,\n   - guarde el _id que devuelve Zernio en zernio_id y grabe posts.json después de CADA post (así, si algo se corta, no se duplica nada).\n   - Que acepte un número opcional: «python3 programar.py 1» programa solo el primero pendiente.\n4. Rellena posts.json con estas publicaciones (fecha, hora, carpeta, texto y palabra de cada una): [PEGA AQUÍ TUS POSTS].\n5. Antes de programar nada, enséñame la lista (fecha, hora, carpeta, nº de archivos y primera línea del texto) y espera mi «sí».\n6. Programa SOLO UNO de prueba y dime su estado y su hora en Zernio. Cuando yo confirme que en Zernio sale bien, programa el resto."
+    }
+   ],
+   "aviso": "Zernio guarda los archivos subidos 7 días hasta que los usas en un post. Por eso el programador sube cada archivo justo cuando crea el post."
+  },
+  {
+   "h": "Paso 3 · Tu calendario visual",
+   "p": [
+    "Este prompt crea la página del calendario. No guarda una copia: cada vez que la abres o pulsas «Actualizar», lee Zernio en ese momento, así que siempre ves lo real (también lo que programes desde la web de Zernio)."
+   ],
+   "prompts": [
+    {
+     "t": "Calendario mensual en vivo",
+     "c": "Quiero ver mi contenido en un calendario mensual bonito que lea Zernio en vivo, dentro de calendario-contenido.\n\n1. Crea server.py (Python, sin librerías externas) que:\n   - sirva index.html en http://localhost:8787,\n   - tenga la ruta /api/posts que pida a Zernio GET /posts?limit=100&page=N, recorra todas las páginas (usa pagination.pages) y devuelva para cada post: id, estado, fecha (si ya se publicó, la hora real de publishedAt; si no, scheduledFor), texto, fotos/vídeos (mediaItems) y redes con su enlace (platformPostUrl),\n   - si Zernio da error, devuelva el mensaje para verlo en la página.\n2. Crea index.html: calendario del mes que empieza en lunes, con botones de mes anterior, siguiente, Hoy y Actualizar.\n   - En cada día, sus posts con miniatura, hora y primera línea del texto.\n   - Un punto de color por estado: programado, publicado, falló, borrador y publicando.\n   - Arriba, contadores del mes: total, programados, publicados y fallidos.\n   - Al pulsar un post, una ventana con todas sus fotos o vídeos, el texto completo y el enlace a la publicación.\n   - Todas las horas en [TU ZONA HORARIA, ej. America/Mexico_City].\n   - Estilo: [DESCRIBE TU ESTILO, ej. oscuro con efecto cristal y azul]. Que se vea bien en el móvil.\n3. Arráncalo, ábremelo en el navegador y comprueba tú que salen mis posts reales antes de decirme que está listo.\n4. Explícame cómo lo vuelvo a abrir otro día (qué escribo y dónde)."
+    }
+   ],
+   "aviso": "El calendario solo funciona en tu ordenador mientras server.py está encendido. Si lo cierras, pide a Claude «arranca mi calendario»."
+  },
+  {
+   "h": "Paso 4 · Comentario → DM automático",
+   "p": [
+    "Es el «comenta GUÍA y te lo mando» de tus posts. Zernio responde al comentario en público y manda el DM con un botón. Con el filtro de seguidores, a quien no te sigue primero le pide que te siga."
+   ],
+   "prompts": [
+    {
+     "t": "Automatización comentario → DM",
+     "c": "Quiero que, cuando alguien comente la palabra clave de un post, Zernio le mande un DM automático con un botón a mi recurso. Hazlo en calendario-contenido con zernio.py.\n\n1. Crea automatizar.py que, para cada post de posts.json SIN automatizacion_id:\n   - lea el post en Zernio (GET /posts/<zernio_id>). Si ya está publicado, usa su platformPostId; si todavía no, usa postId (la automatización se activa sola cuando se publique),\n   - cree la automatización con POST /comment-automations enviando: profileId, accountId, name («POST <fecha> <PALABRA>»), keywords (la palabra en mayúsculas, minúsculas, con y sin tilde), matchMode «word» y typoTolerance true,\n   - respuesta pública al comentario (commentReply) más 3 variaciones (commentReplyVariations) para que no parezca un robot, con publicReplyPolicy «always»,\n   - dmMessage: «Hola {{first_name}}, presiona el botón de abajo para acceder a tu recurso.» y un botón tipo url con el título «[TEXTO DEL BOTÓN]» que lleve a [LINK DE TU RECURSO] con UTM (utm_source=instagram, utm_medium=dm, utm_campaign=post_<fecha>_<palabra>), y linkTracking true,\n   - [ELIGE: SOLO PARA SEGUIDORES / PARA TODOS]. Si es solo para seguidores: audience con followerStatus «follower» y whenUnknown «verify», y followGate con un mensaje que pida seguirme, un botón «Listo, ya te seguí ✅» y un mensaje por si todavía no me sigue,\n   - guarde automatizacion_id y el link con UTM en posts.json después de cada una.\n2. Antes de crear nada, enséñame el texto de la respuesta pública, el DM y el botón, y espera mi «sí».\n3. Crea SOLO UNA de prueba. Yo comento la palabra desde otra cuenta y te digo si llega el DM. Cuando funcione, crea el resto."
+    }
+   ],
+   "aviso": "Prueba siempre comentando desde OTRA cuenta: si comentas desde la tuya, no te llega el DM. Revisa también que tu plan de Zernio incluya las automatizaciones de comentarios."
+  },
+  {
+   "h": "Tu rutina cada semana",
+   "p": [
+    "Una vez montado, el día a día es: preparas carpetas y textos, pides a Claude «añade estos posts y prográmalos» y «crea sus automatizaciones», y una vez por semana pegas este prompt de revisión."
+   ],
+   "prompts": [
+    {
+     "t": "Revisión semanal",
+     "c": "Revisa mi calendario de Zernio desde calendario-contenido:\n1. ¿Hay posts fallidos o atascados en «publicando»? Dime cuáles y por qué falló cada uno (léelo de Zernio).\n2. ¿Qué días de los próximos 14 están vacíos?\n3. ¿Todos los posts programados tienen su automatización de comentario → DM?\nDame la respuesta en una tabla y NO cambies nada sin mi «sí»."
+    }
+   ]
+  },
+  {
+   "h": "Si algo falla",
+   "lista": [
+    "Error 401: la clave está mal copiada o la borraste en Zernio. Crea una nueva y pégala otra vez en ~/.config/zernio/.env.",
+    "Error de «cuenta ambigua»: tienes dos cuentas de la misma red. Pide a Claude que te enseñe el accountId de cada una y elige la buena.",
+    "El post sale a otra hora: revisa la zona horaria del prompt. Tiene que ser la tuya, por ejemplo America/Bogota o Europe/Madrid.",
+    "Un post sale como «falló»: pide a Claude «léeme de Zernio por qué falló este post». Suele ser el formato o el tamaño de un vídeo.",
+    "El DM no llega: comprueba que comentaste desde otra cuenta, con la palabra exacta, y que la automatización está activa en Zernio."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "¿Necesito saber programar?",
+   "a": "No. Claude Code escribe y prueba el código; tú copias los prompts, cambias lo amarillo, revisas lo que te enseña y dices «sí»."
+  },
+  {
+   "q": "¿Publica algo sin que yo lo vea?",
+   "a": "Solo lo que tú programas. Los prompts obligan a Claude a enseñarte la lista y hacer un solo post de prueba antes del resto."
+  },
+  {
+   "q": "¿Sirve para otras redes además de Instagram?",
+   "a": "Sí: Zernio publica en TikTok, YouTube, LinkedIn, X, Facebook, Threads y más. En el paso 1 di qué red quieres y Claude usará su accountId. La automatización comentario → DM con mensaje privado es de Instagram y Facebook; en otras redes solo responde en público."
+  },
+  {
+   "q": "¿Puedo hacerlo para un cliente?",
+   "a": "Sí. Conecta sus redes en su propio perfil de Zernio y usa una carpeta y un accountId distintos por cliente."
+  },
+  {
+   "q": "¿Y si ya programo desde la web de Zernio?",
+   "a": "El calendario también lo enseña, porque lee todo lo que hay en tu cuenta de Zernio."
+  }
+ ],
+ "ficha": [
+  [
+   "Qué es",
+   "Un manual con 5 prompts para conectar la API de Zernio a Claude Code y montar tu propio calendario de contenido."
+  ],
+  [
+   "Para quién",
+   "Quien publica a diario y quiere programar, ver y automatizar sus posts sin saber programar."
+  ],
+  [
+   "Necesitas",
+   "Claude Code, una cuenta de Zernio con tu red conectada y una clave de la API."
+  ],
+  [
+   "Tiempo",
+   "Unos 60 minutos la primera vez; después, minutos por semana."
+  ],
+  [
+   "Ojo",
+   "Tu clave de la API no se pega en el chat ni se comparte. Haz siempre un post y una automatización de prueba antes del resto."
+  ],
+  [
+   "Incluye",
+   "5 prompts: conectar, programar, calendario, comentario → DM y revisión semanal."
+  ]
+ ],
+ "usos": [
+  {
+   "e": "Programar",
+   "c": "azul",
+   "t": "Un mes listo en una tarde",
+   "d": "Subes carpetas y textos; Claude deja todo programado."
+  },
+  {
+   "e": "Calendario",
+   "c": "morado",
+   "t": "Todo tu mes de un vistazo",
+   "d": "Qué está programado, publicado o ha fallado, en vivo."
+  },
+  {
+   "e": "DM",
+   "c": "verde",
+   "t": "Comentarios que se vuelven leads",
+   "d": "Quien comenta tu palabra recibe tu recurso por DM."
+  },
+  {
+   "e": "Clientes",
+   "c": "naranja",
+   "t": "Un servicio que vender",
+   "d": "El mismo sistema para las redes de un negocio."
+  }
+ ]
+}

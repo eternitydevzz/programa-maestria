@@ -26,8 +26,8 @@ async function Contenido({ params }: { params: Params }) {
   if (!/^[a-z0-9-]{1,90}$/.test(slug)) notFound();
   const r = await leerRecurso(slug);
   if (!r) notFound();
-  // Guías rápidas y posts: la ficha de la original (guia.html; Cristian, 3 nov)
-  if (r.tipo === "Guía rápida" || r.tipo === "Post") return <Guia r={r} biblioteca={await leerBiblioteca()} />;
+  // Guías rápidas y posts: la ficha de la original (guia.html; Cristian, 3 nov). Y los manuales de Maestria Pro (misma forma)
+  if (r.tipo === "Guía rápida" || r.tipo === "Post" || r.tipo === "Maestria Pro") return <Guia r={r} biblioteca={await leerBiblioteca()} />;
   // Para los pasos de una ruta: el título de cada guía
   const titulos = r.tipo === "Ruta" ? new Map((await leerBiblioteca()).map((x) => [x.slug, x.titulo])) : new Map<string, string>();
   return <FichaRecurso r={r} titulos={titulos} portada={urlPortada(typeof r.datos.portada === "string" ? r.datos.portada : null)} />;
