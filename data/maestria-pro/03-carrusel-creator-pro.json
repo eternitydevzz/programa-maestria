@@ -1,0 +1,249 @@
+{
+ "slug": "carrusel-creator-pro-carruseles-con-tu-marca",
+ "t": "Copia carruseles virales y hazlos con tu marca",
+ "d": "Con Claude Code y nuestra app Carrusel Creator Pro: pegas el link de un carrusel que funciona (o tu guion) y sacas tu versión con tu cara, tu color y tu palabra clave, lista para subir. Prompts para copiar y pegar.",
+ "tema": "Contenido",
+ "min": 10,
+ "idea": [
+  "propio:carrusel-creator-pro"
+ ],
+ "secciones": [
+  {
+   "h": "Qué vas a montar",
+   "p": [
+    "Carrusel Creator Pro es nuestra app para crear carruseles de Instagram. Funciona en tu ordenador (Mac o Windows), dentro del navegador. Le das un carrusel viral o tu propio guion y te devuelve los slides con tu marca, en JPG 1080×1350, con la descripción y 5 variaciones en un ZIP.",
+    "Tú no tocas código: le pides cada paso a Claude Code con los prompts de este manual. Todo lo que hace Claude aparece también en la app, así que ahí ves los slides y descargas el ZIP."
+   ],
+   "lista": [
+    "Claude Code: con él hablas. Escribe la ficha de cada slide y la descripción, y lanza el motor.",
+    "Codex: dibuja los slides con tu cuenta de ChatGPT. Todos en una sola llamada.",
+    "ScrapeCreators: baja los slides del carrusel original (1 crédito por carrusel). Con tu propio guion no hace falta.",
+    "La ficha: lo que va a decir cada slide. La apruebas tú antes de gastar imágenes.",
+    "La app: carrusel.localhost:3000. Tu marca, tus clientes, tus carruseles y el botón para descargar el ZIP."
+   ]
+  },
+  {
+   "h": "Antes de empezar",
+   "lista": [
+    "Claude con plan de pago (Pro, Max, Team o Enterprise) y Claude Code.",
+    "ChatGPT de pago (Plus, Pro o Business) para Codex. Da unas 60 imágenes al día por cuenta: 5 o 6 carruseles.",
+    "Una clave de ScrapeCreators (scrapecreators.com), solo si vas a copiar carruseles de Instagram.",
+    "De 1 a 3 fotos tuyas y de 1 a 3 imágenes con el estilo que te gusta.",
+    "Mac con Homebrew, o Windows 10 u 11. Si en Mac falta Homebrew, Claude te lo dirá."
+   ]
+  },
+  {
+   "h": "Paso 1 · Instalar",
+   "p": [
+    "Le pasas el repo a Claude y lo instala todo. Si te pide algo (la contraseña del ordenador o iniciar sesión en ChatGPT con «codex login»), hazlo tú."
+   ],
+   "pasos": [
+    "Abre Claude Code.",
+    "Copia y pega el prompt «Instalar».",
+    "Haz lo que Claude te pida y espera a que diga que está todo listo.",
+    "Pega «Arrancar la app» y abre la dirección que te da, con Chrome.",
+    "Haz la bienvenida de la app (unos 3 minutos): tu nombre, tu Instagram, tu color, a quién le hablas, tus fotos, tus referencias de estilo y tu clave de ScrapeCreators.",
+    "Cierra Claude Code y abre una sesión nueva dentro de la carpeta carrusel-creator-pro. Desde ahí van todos los prompts siguientes."
+   ],
+   "prompts": [
+    {
+     "t": "Instalar",
+     "c": "Clona el repo github.com/eternitydevzz/carrusel-creator-pro en mi carpeta de usuario e instálamelo siguiendo su guía de instalación para mi sistema (Mac o Windows). Dime qué tengo que hacer yo."
+    },
+    {
+     "t": "Arrancar la app",
+     "c": "Arranca Carrusel Creator Pro y dime la dirección para abrirla."
+    }
+   ],
+   "aviso": "la clave de ScrapeCreators se pega en la app, nunca en el chat de Claude."
+  },
+  {
+   "h": "Paso 2 · Crea tu carrusel",
+   "p": [
+    "Elige cómo empiezas: copiando un carrusel de Instagram que ya funciona o con tu propio guion. Claude escribe la ficha, te la enseña y no genera nada hasta que la apruebas."
+   ],
+   "pasos": [
+    "Si copias uno de Instagram: copia su link (botón compartir → Copiar enlace).",
+    "Pega el prompt «Copiar un carrusel» o «Desde mi guion» con todos los datos en un solo mensaje.",
+    "Claude baja el original (si lo hay), escribe la ficha y la comprueba: frena cifras que no están en el original y textos demasiado largos.",
+    "Lee la ficha. Si algo no te gusta, pídelo con «Cambiar la ficha». Cuando esté bien, pega «Aprobar la ficha».",
+    "Codex genera todos los slides. Tarda de 5 a 12 minutos. Mientras, en la app ves cómo va."
+   ],
+   "prompts": [
+    {
+     "t": "Copiar un carrusel",
+     "c": "Crea un carrusel copiando este de Instagram: [PEGA AQUÍ EL LINK].\nLlámalo [NOMBRE, sin espacios].\nCliente: [NOMBRE DEL CLIENTE o «el mío»].\nPalabra que tiene que comentar la gente: [PALABRA].\nMi personaje sale en los slides: [sí / no].\nFondo: [oscuro / claro].\nEnséñame la ficha y dime cuántas imágenes vas a gastar antes de generar."
+    },
+    {
+     "t": "Desde mi guion",
+     "c": "Crea un carrusel con mi guion. Llámalo [NOMBRE, sin espacios].\nCliente: [NOMBRE DEL CLIENTE o «el mío»].\nPalabra que tiene que comentar la gente: [PALABRA].\nMi personaje sale en los slides: [sí / no].\nFondo: [oscuro / claro].\n\nSLIDE 1\n[texto de la portada]\n\nSLIDE 2\n[texto]\n\nSLIDE 3\n[texto]\n\nEnséñame la ficha y dime cuántas imágenes vas a gastar antes de generar."
+    },
+    {
+     "t": "Cambiar la ficha",
+     "c": "En la ficha de [NOMBRE], en el slide [N], cambia [QUÉ]. Enséñamela otra vez."
+    },
+    {
+     "t": "Aprobar la ficha",
+     "c": "La ficha está aprobada. Genera los slides."
+    }
+   ],
+   "aviso": "los carruseles virales son de otras personas. Sirven para copiar la estructura y la idea, no para volver a publicarlos tal cual."
+  },
+  {
+   "h": "Paso 3 · Revisa y corrige",
+   "p": [
+    "Mira cada slide en la app. Hoy salen bien a la primera unos 5 de cada 7, así que es normal corregir alguno. Cada corrección gasta 1 imagen y toca solo ese slide."
+   ],
+   "prompts": [
+    {
+     "t": "Corregir un slide",
+     "c": "En el carrusel [NOMBRE], corrige el slide [N]: [QUÉ CAMBIAR: «el titular se corta», «quita el icono de la derecha»…]. Solo ese slide."
+    },
+    {
+     "t": "Rehacer un slide con el diseño del original",
+     "c": "En el carrusel [NOMBRE], rehaz el slide [N] con el diseño del carrusel original."
+    },
+    {
+     "t": "La escena llega al borde",
+     "c": "En el carrusel [NOMBRE], el slide [N] llega al borde. Encoge la escena para que respire."
+    },
+    {
+     "t": "Ver cuántas imágenes me quedan",
+     "c": "¿Cuántas imágenes he gastado en las últimas 24 horas?"
+    }
+   ]
+  },
+  {
+   "h": "Paso 4 · Descripción, vídeo y cerrar",
+   "pasos": [
+    "Pide la descripción de Instagram con «Descripción». Lleva 5 hashtags y, si las pides, 5 variaciones.",
+    "Si quieres que un slide se mueva (oleadas, latidos, iconos que saltan), pega «Animar un slide». Claude te cuenta la idea y espera tu OK antes de montarla.",
+    "Cuando todo esté bien, pega «Cerrar». Deja los JPG limpios y con tu ubicación.",
+    "Descarga el ZIP desde la app y súbelo a Instagram."
+   ],
+   "prompts": [
+    {
+     "t": "Descripción",
+     "c": "Escribe la descripción de Instagram del carrusel [NOMBRE] y sus 5 variaciones."
+    },
+    {
+     "t": "Animar un slide",
+     "c": "Anima el slide [N] del carrusel [NOMBRE]. Cuéntame primero la idea en 2 o 3 líneas y, cuando te dé el OK, prueba con 1 segundo antes del vídeo completo."
+    },
+    {
+     "t": "Cerrar",
+     "c": "El carrusel [NOMBRE] está aprobado. Ciérralo y dime dónde descargo el ZIP."
+    }
+   ],
+   "aviso": "si corriges un slide que ya tenía vídeo, el vídeo se borra y hay que volver a animarlo."
+  },
+  {
+   "h": "Dónde queda cada cosa",
+   "lista": [
+    "Todo lo tuyo vive en la carpeta datos/ de la app: tu marca, tus fotos, tus claves y tus carruseles. Nunca se sube a GitHub.",
+    "Cada cliente tiene su carpeta en datos/perfiles/. Ahí están sus fichas y sus slides.",
+    "datos/usuario.md: donde Claude apunta tu nombre y tus gustos para recordarte en cada conversación."
+   ]
+  },
+  {
+   "h": "Actualizar la app",
+   "prompts": [
+    {
+     "t": "Actualizar",
+     "c": "Actualiza Carrusel Creator Pro a la última versión siguiendo su guía de instalación. No toques mi carpeta datos."
+    }
+   ],
+   "p": [
+    "Después, abre una sesión nueva de Claude Code dentro de la carpeta de la app."
+   ],
+   "aviso": "no actualices Codex por tu cuenta. La app está probada con Codex 0.158.0 y el instalador pone esa versión."
+  }
+ ],
+ "faq": [
+  {
+   "q": "¿Necesito saber programar?",
+   "a": "No. Claude escribe las fichas y lanza el motor, Codex dibuja y tú apruebas la ficha y el resultado."
+  },
+  {
+   "q": "¿Tengo que usar la terminal?",
+   "a": "No. Instalar, crear, corregir y actualizar se hace hablando con Claude. Solo iniciarás sesión en ChatGPT cuando Claude te lo pida."
+  },
+  {
+   "q": "¿Cuánto cuesta?",
+   "a": "La app es gratis. Usas tu plan de Claude, tu plan de ChatGPT (unas 60 imágenes al día) y 1 crédito de ScrapeCreators por cada carrusel que copias de Instagram."
+  },
+  {
+   "q": "Codex dice que está ocupado",
+   "a": "Solo corre una generación a la vez. Espera a que termine la que está en marcha; mientras, no se gasta nada."
+  },
+  {
+   "q": "¿Puedo llevar varios clientes?",
+   "a": "Sí. Cada cliente tiene su marca, sus fotos y su biblioteca de carruseles. Créalos y cámbialos desde la app, y di en el prompt para qué cliente es."
+  },
+  {
+   "q": "¿Publica por mí?",
+   "a": "No. Te deja el ZIP con los JPG y la descripción, y tú lo subes."
+  },
+  {
+   "q": "Una herramienta sale en rojo en Ajustes",
+   "a": "Pídele a Claude: «Comprueba la instalación de Carrusel Creator Pro con su guía y arregla lo que falte»."
+  }
+ ],
+ "fichaNombre": "Carrusel Creator Pro",
+ "ficha": [
+  [
+   "Qué es",
+   "Nuestra app para Claude Code: convierte un carrusel viral de Instagram, o tu guion, en un carrusel con tu marca listo para subir."
+  ],
+  [
+   "Para quién",
+   "Quien publica carruseles (para su marca o para clientes) y quiere hacerlos rápido sin diseñar."
+  ],
+  [
+   "Necesitas",
+   "Claude con plan de pago, ChatGPT de pago para Codex y, para copiar de Instagram, una clave de ScrapeCreators."
+  ],
+  [
+   "Cuánto cuesta",
+   "La app es gratis. Pagas tus planes de Claude y ChatGPT y 1 crédito de ScrapeCreators por carrusel copiado."
+  ],
+  [
+   "Repo",
+   "github.com/eternitydevzz/carrusel-creator-pro"
+  ],
+  [
+   "Incluye",
+   "App para Mac y Windows, varios clientes, animación de slides, descripción con 5 variaciones y 14 prompts para copiar."
+  ],
+  [
+   "Lo que no hace",
+   "No publica por ti, no acelera a Codex (5 a 12 minutos por carrusel) y no sustituye tu ojo: apruebas la ficha y el resultado."
+  ]
+ ],
+ "usos": [
+  {
+   "e": "Copiar",
+   "c": "azul",
+   "t": "Copiar un viral",
+   "d": "La estructura de un carrusel que ya funciona, con tu ángulo."
+  },
+  {
+   "e": "Guion",
+   "c": "morado",
+   "t": "Desde tu guion",
+   "d": "Escribes SLIDE 1, SLIDE 2… y sale el carrusel."
+  },
+  {
+   "e": "Animar",
+   "c": "verde",
+   "t": "Un slide con vídeo",
+   "d": "Oleadas, latidos o iconos que saltan."
+  },
+  {
+   "e": "Subir",
+   "c": "naranja",
+   "t": "Listo para publicar",
+   "d": "JPG 1080×1350 limpios, descripción y ZIP."
+  }
+ ]
+}
