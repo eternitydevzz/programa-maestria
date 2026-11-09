@@ -1,0 +1,108 @@
+{
+ "slug": "scrapecreators-guiones-de-tu-competencia",
+ "t": "Saca los guiones de tu competencia con ScrapeCreators",
+ "d": "Conecta ScrapeCreators a Claude y saca en minutos los reels que mejor le funcionan a cualquier cuenta, transcritos y ordenados en una tabla. Después conviértelos en una página para copiar y en guiones para tu nicho. 4 prompts para copiar y pegar.",
+ "tema": "Contenido",
+ "min": 10,
+ "secciones": [
+  {
+   "h": "Qué vas a montar",
+   "p": [
+    "Al terminar tendrás en tu ordenador los reels que mejor le funcionan a tu competencia, con su guion transcrito, y 5 guiones nuevos para tu nicho. La clave no es escribir el guion perfecto: es el volumen. Con esto sacas decenas de guiones en minutos y los grabas en una tarde."
+   ],
+   "lista": [
+    "Tabla CSV: los últimos reels de una cuenta con enlace, visitas, likes, comentarios y transcripción.",
+    "Página .html: solo los guiones, separados y con un botón para copiar cada uno.",
+    "Guiones nuevos: Claude analiza por qué funcionaron y te escribe 5 para tu nicho."
+   ]
+  },
+  {
+   "h": "Antes de empezar",
+   "pasos": [
+    "Ten <b>Claude Code</b> instalado y abierto (en la app de escritorio de Claude, pestaña Code, o en la terminal).",
+    "Entra en <a href=\"https://scrapecreators.com\" target=\"_blank\" rel=\"noopener\">scrapecreators.com ↗</a> y regístrate con tu cuenta de Google.",
+    "En su panel verás tu <b>API key</b>. Cópiala y guárdala en un sitio seguro hasta el paso 1."
+   ],
+   "aviso": "Tu API key es como una contraseña: quien la tenga gasta tus créditos. No la enseñes en vídeos, capturas ni grupos."
+  },
+  {
+   "h": "Paso 1 · Saca los mejores reels de una cuenta",
+   "p": [
+    "Copia este prompt en Claude Code. La primera vez te pedirá la API key de ScrapeCreators: pégala cuando te la pida. Si ya instalaste el repo de creación de vídeos, puede que ya la tenga.",
+    "Sabrás que funciona cuando te diga dónde ha guardado el CSV. Algunos reels salen «sin voz»: son los que solo llevan música."
+   ],
+   "prompts": [
+    {
+     "t": "Los mejores reels de un competidor",
+     "c": "Usa ScrapeCreators para revisar los últimos 15 reels de esta cuenta de Instagram: [ENLACE DEL PERFIL]. Transcríbelos y ponme en una tabla el enlace, la duración, las visitas, los likes, los comentarios, la descripción del reel y la transcripción (el guion). Ordénalos por comentarios y likes y guárdamelo en un archivo CSV en esta carpeta.\n\nSi no tienes mi API key de ScrapeCreators, pídemela. Si algo de la API no lo tienes claro, búscalo en la documentación oficial de ScrapeCreators antes de inventarlo. ¿Tienes alguna duda?"
+    },
+    {
+     "t": "Varias cuentas, solo lo del último mes",
+     "c": "Con ScrapeCreators, sácame los 15 reels con más comentarios de los últimos 30 días de estas cuentas: [ENLACE 1], [ENLACE 2], [ENLACE 3]. Transcríbelos y dámelos en un CSV con la cuenta, el enlace, las visitas, los likes, los comentarios y la transcripción."
+    }
+   ],
+   "aviso": "Cambia lo que va en amarillo entre corchetes antes de enviar el prompt."
+  },
+  {
+   "h": "Paso 2 · Míralo bonito",
+   "p": [
+    "El CSV lo puedes abrir en Google Sheets o Excel. Si eres más visual, pide a Claude una página .html: se queda en tu ordenador, pesa poco y la abres con doble clic."
+   ],
+   "prompts": [
+    {
+     "t": "Pasar el CSV a un .html visual",
+     "c": "Quiero que me crees un .html visual con este CSV: [NOMBRE DEL ARCHIVO]. Pon solo las transcripciones, cada guion separado para que se lea fácil y con un botón para copiarlo. Guárdalo en esta carpeta y dime cómo abrirlo."
+    }
+   ]
+  },
+  {
+   "h": "Paso 3 · Guiones para tu nicho",
+   "p": [
+    "Ahora puedes copiar los guiones tal cual para grabarlos o, mejor, pedir a Claude que entienda por qué funcionaron y te escriba los tuyos."
+   ],
+   "prompts": [
+    {
+     "t": "Analizar y crear 5 guiones",
+     "c": "Analiza los guiones de este archivo: [NOMBRE DEL CSV O DEL .HTML]. Dime por qué han funcionado (el gancho, la estructura y la llamada a la acción) y, a partir de eso, créame 5 guiones en español para mi nicho: [TU NICHO Y A QUIÉN LE HABLAS]."
+    }
+   ]
+  },
+  {
+   "h": "Si algo falla",
+   "lista": [
+    "Te dice que la clave está vacía: pégale otra vez tu API key de ScrapeCreators.",
+    "Error de clave no válida: cópiala de nuevo desde el panel de ScrapeCreators, entera y sin espacios.",
+    "Varios reels salen sin transcripción: no tienen voz, solo música. Es normal.",
+    "Tarda mucho: con muchas cuentas o muchos reels puede tardar unos minutos. Déjalo terminar."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "¿Cuánto cuesta ScrapeCreators?",
+   "a": "Al empezar te dan uso gratis; después se paga por uso. Revisa su precio actual en su web."
+  },
+  {
+   "q": "¿No es copiar?",
+   "a": "Toma la estructura y el gancho de lo que funciona y escribe tu contenido para tu nicho. Copiar frases exactas de otro, no."
+  },
+  {
+   "q": "¿Sirve para otras redes?",
+   "a": "Sí: ScrapeCreators también saca datos de TikTok, YouTube y otras redes. Dile a Claude de qué red es el enlace."
+  }
+ ],
+ "ficha": [
+  ["Qué es", "Un manual con 4 prompts para sacar los guiones de tu competencia con ScrapeCreators y Claude Code."],
+  ["Para quién", "Quien quiere subir mucho más contenido sin quedarse en blanco buscando ideas."],
+  ["Necesitas", "Claude Code y una cuenta de ScrapeCreators con su API key."],
+  ["Tiempo", "Unos 15 minutos la primera vez; después, 5 minutos por cuenta."],
+  ["Ojo", "Tu API key no se enseña en vídeos, capturas ni grupos."],
+  ["Incluye", "4 prompts: una cuenta, varias cuentas, página visual y guiones para tu nicho."]
+ ],
+ "usos": [
+  {"e": "Ideas", "c": "azul", "t": "Nunca más en blanco", "d": "Los reels que ya funcionan, con su guion."},
+  {"e": "Volumen", "c": "morado", "t": "Decenas de guiones en minutos", "d": "Para grabarlos todos en una tarde."},
+  {"e": "Análisis", "c": "verde", "t": "Por qué funcionan", "d": "Ganchos, estructura y llamada a la acción."},
+  {"e": "Clientes", "c": "naranja", "t": "Contenido para un negocio", "d": "Analiza a la competencia de tu cliente."}
+ ]
+}

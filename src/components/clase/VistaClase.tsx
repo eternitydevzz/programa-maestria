@@ -311,6 +311,8 @@ export function VistaClase(p: Props) {
 
         <section className="bloque glass" role="tabpanel" id="panel-resumen" aria-labelledby="pest-resumen" hidden={ver("resumen")}>
           {c?.resumen && (<><span className="mono">En corto</span><p className="resumen">{c.resumen}</p></>)}
+          {/* El primer recurso de «Sigue leyendo» es el de la clase (Cristian, 9 nov) */}
+          {RECURSOS_LISTOS && p.relacionados[0] && <Link href={`/recursos/${p.relacionados[0].slug}`} className="btn ver-recurso">Ver recurso <Icon nombre="derecha" /></Link>}
           {!!c?.checklist.length && (<><h2>Pasos de esta clase</h2><Pasos pasos={c.checklist} hechos={pasos} onAlternar={alternarPaso} /></>)}
           {c?.diagrama && (<><h2>Cómo encaja</h2><DiagramaClase d={c.diagrama} /></>)}
           {editar("resumen", !c?.resumen && !c?.checklist.length && !c?.diagrama, "resumen")}
