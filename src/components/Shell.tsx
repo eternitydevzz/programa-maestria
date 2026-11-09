@@ -113,7 +113,7 @@ const useActual = () => {
 const SECCIONES_BIBLIOTECA: [string, string, number][] = [
   ["rutas", "Rutas", 5], ["guias", "Guías PDF", 58], ["rapidas", "Guías rápidas", 313], ["prompts", "Prompts", 116],
   ["skills", "Skills y plugins", 66], ["mcp", "MCP", 19], ["herramientas", "Herramientas", 66], ["posts", "De mis posts", 20], ["repos", "Mapa de repos", 64],
-  ["pro", "Maestria Pro", 4],   // manuales solo de Programa (data/maestria-pro; Cristian, 6 nov). Un test exige que cuadre con esa carpeta
+  ["pro", "Maestria Pro", 5],   // manuales solo de Programa (data/maestria-pro; Cristian, 6 nov). Un test exige que cuadre con esa carpeta
 ];
 // La ruta llega de NavegacionActiva (dentro de Suspense): aquí no se lee la URL, porque el menú de carga va fuera
 function MenuBiblioteca({ onNavegar, ruta, club }: { onNavegar: () => void; ruta?: string; club: boolean }) {

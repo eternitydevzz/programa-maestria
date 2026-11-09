@@ -1,0 +1,124 @@
+{
+ "slug": "clones-con-heygen-tu-avatar-digital",
+ "t": "Crea tu clon digital con HeyGen (o el de tu cliente)",
+ "d": "Monta un avatar con tu cara y tu voz en HeyGen y crea vídeos sin grabarte cada vez. Cómo grabar el material para que el clon salga natural, cómo entrenarlo y cómo hacer tu primer vídeo. Sirve para ti o para venderlo como servicio.",
+ "tema": "Vídeo",
+ "min": 10,
+ "secciones": [
+  {
+   "h": "Qué vas a montar",
+   "p": [
+    "Al terminar tendrás en HeyGen un avatar que se parece a ti (o a tu cliente), habla con su voz y se mueve como él. Le subes un audio y te devuelve el vídeo. Una sesión de grabación con estudio y cámaras cuesta entre 500 y 1.000 dólares, más un día entero: con el clon te lo ahorras."
+   ],
+   "lista": [
+    "Avatar: tu cara y tu forma de moverte, entrenado con tus vídeos.",
+    "Voz: tu voz grabada (clonarla también se puede, pero sale más caro).",
+    "Vídeos: subes un audio y HeyGen crea el vídeo con tu avatar."
+   ]
+  },
+  {
+   "h": "Antes de empezar",
+   "pasos": [
+    "Crea tu cuenta en <a href=\"https://www.heygen.com\" target=\"_blank\" rel=\"noopener\">heygen.com ↗</a>. Para probar vale el plan gratis; para usarlo de verdad hace falta un plan de pago.",
+    "Ten una foto tuya buena y profesional, de frente.",
+    "Ten varios vídeos tuyos (o de tu cliente) hablando a cámara."
+   ],
+   "aviso": "HeyGen cambia sus menús a menudo. Si un botón no está donde dice este manual, busca la misma opción con otro nombre o pregúntale a Maestro."
+  },
+  {
+   "h": "Cómo grabar para que el clon salga natural",
+   "p": [
+    "Es lo más importante. La IA copia todo lo que ve: si en tus vídeos cierras mucho los ojos o miras hacia abajo, tu clon también lo hará."
+   ],
+   "lista": [
+    "Mira fijo a cámara, de frente. Es la versión que mejor clona.",
+    "No muevas la barbilla ni la cabeza hacia los lados. Los gestos con las manos sí valen.",
+    "Encuadre centrado: tu cara en el medio y sin cortes raros.",
+    "Evita vídeos de lado, mirando hacia abajo o con los ojos cerrados.",
+    "Cuantos más vídeos buenos le subas, mejor queda."
+   ]
+  },
+  {
+   "h": "Paso 1 · Crea tu avatar",
+   "pasos": [
+    "En HeyGen entra en <b>Avatar → Crear avatar</b> y elige que eres tú mismo.",
+    "Sube tu foto.",
+    "Sube una grabación de prueba y pulsa <b>Continuar</b>.",
+    "Elige la voz: lo más barato es grabar la tuya. Espera a que el avatar termine de crearse."
+   ],
+   "p": [
+    "Si los vídeos que tienes son largos o sale más gente, recórtalos antes con el prompt de abajo."
+   ],
+   "prompts": [
+    {
+     "t": "Recortar el vídeo para entrenar",
+     "c": "Recorta este vídeo: [RUTA DEL VÍDEO]. Quédate solo con las partes donde habla [NOMBRE] mirando de frente a cámara, sin otras personas, y dame los primeros 40 segundos en un archivo nuevo en la misma carpeta. Si hay partes donde mira hacia abajo o cierra mucho los ojos, quítalas."
+    }
+   ]
+  },
+  {
+   "h": "Paso 2 · Entrénalo con más vídeos",
+   "pasos": [
+    "Abre tu avatar y busca <b>Añadir más movimientos</b> (o una opción parecida).",
+    "Sube todas las grabaciones buenas que tengas, una detrás de otra. Tardan un rato en procesarse.",
+    "HeyGen te pedirá verificar tu identidad para que nadie te clone sin permiso. Hazlo: puede tardar unos días."
+   ],
+   "aviso": "Hay dos formas de crear vídeos: desde una foto o desde el movimiento de un vídeo. La del vídeo queda mucho más natural."
+  },
+  {
+   "h": "Paso 3 · Tu primer vídeo",
+   "pasos": [
+    "Cuando estés verificado, entra en tu avatar y pulsa <b>Crear vídeo</b>.",
+    "Ve a <b>Audio</b> y sube un audio grabado por ti (o por tu cliente, si es su clon).",
+    "Genera el vídeo y revísalo."
+   ],
+   "p": [
+    "Si no sabes qué decir, pide el guion a Claude con el prompt de abajo y luego grábalo en audio."
+   ],
+   "prompts": [
+    {
+     "t": "Guion corto para tu clon",
+     "c": "Escríbeme un guion de 30 a 45 segundos para un reel sobre [TEMA], para [A QUIÉN LE HABLAS]. Frases cortas, fáciles de decir en voz alta, con un gancho en la primera frase y una llamada a la acción al final: [QUÉ QUIERES QUE HAGAN]."
+    }
+   ],
+   "aviso": "El clon no es perfecto. Donde más se nota es cuando mueve la cara; una buena edición encima (cortes, subtítulos, b-rolls) lo disimula casi del todo."
+  },
+  {
+   "h": "Si algo falla",
+   "lista": [
+    "El clon parpadea raro o mira hacia abajo: los vídeos de entrenamiento tenían eso. Sube vídeos más limpios.",
+    "No te deja crear vídeo con movimiento: todavía no te han verificado. Espera y revisa tu correo.",
+    "La voz suena rara: graba un audio más limpio, sin ruido de fondo.",
+    "Tiene marca de agua: es el plan gratis. Para quitarla hace falta un plan de pago."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "¿Puedo hacerlo para un cliente?",
+   "a": "Sí, y se paga bien: hay empresas que pagan por que les hagas su clon y sus vídeos. Pide al cliente varios vídeos grabados de frente y que haga él la verificación de identidad."
+  },
+  {
+   "q": "¿Se puede conectar HeyGen a Claude?",
+   "a": "Sí, HeyGen tiene API y un MCP en su apartado de desarrolladores. Si estás empezando, no te compliques: hazlo a mano como en este manual."
+  },
+  {
+   "q": "¿Se nota que es un clon?",
+   "a": "Algo, sobre todo si se mueve mucho la cara. Con vídeos de entrenamiento buenos y edición encima, apenas se nota."
+  }
+ ],
+ "ficha": [
+  ["Qué es", "Un manual para crear tu clon digital en HeyGen y hacer vídeos sin grabarte cada vez."],
+  ["Para quién", "Quien quiere subir contenido a diario sin grabar, o vender clones como servicio."],
+  ["Necesitas", "Una cuenta de HeyGen (de pago para usarlo de verdad), una foto tuya y varios vídeos hablando a cámara."],
+  ["Tiempo", "Una tarde para montarlo; la verificación puede tardar unos días."],
+  ["Ojo", "Graba siempre de frente y sin mover la cabeza: la IA copia todo lo que ve."],
+  ["Incluye", "Cómo grabar, 3 pasos en HeyGen y 2 prompts: recortar vídeos y escribir el guion."]
+ ],
+ "usos": [
+  {"e": "Ahorro", "c": "azul", "t": "Sin estudio ni cámaras", "d": "Te ahorras 500–1.000 dólares por sesión."},
+  {"e": "Volumen", "c": "morado", "t": "Vídeos sin grabarte", "d": "Subes un audio y tienes el vídeo."},
+  {"e": "Marca", "c": "verde", "t": "Tu cara todos los días", "d": "Publica a diario aunque no tengas tiempo."},
+  {"e": "Clientes", "c": "naranja", "t": "Un servicio que vender", "d": "Clona a empresarios y hazles su contenido."}
+ ]
+}
