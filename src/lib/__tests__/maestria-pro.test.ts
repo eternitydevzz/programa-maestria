@@ -28,4 +28,10 @@ describe("filasMaestriaPro", () => {
     expect(filas.length).toBeGreaterThanOrEqual(2);
     for (const f of filas) expect((f.datos.secciones as unknown[]).length).toBeGreaterThan(0);
   });
+
+  it("el número del menú de la Biblioteca cuadra con los manuales del repo", () => {
+    const dir = path.join(process.cwd(), "data", "maestria-pro");
+    const shell = readFileSync(path.join(process.cwd(), "src", "components", "Shell.tsx"), "utf8");
+    expect(Number(shell.match(/\["pro", "Maestria Pro", (\d+)\]/)?.[1])).toBe(readdirSync(dir).filter((f) => f.endsWith(".json")).length);
+  });
 });
