@@ -1,0 +1,90 @@
+{
+ "slug": "conecta-github-vercel-supabase-a-claude",
+ "t": "Conecta GitHub, Vercel y Supabase a Claude Code",
+ "d": "Las 4 piezas de cualquier app: tu ordenador con Claude Code, GitHub, Vercel y Supabase. Qué hace cada una y cómo conectarlas a Claude para que suba, publique y revise tu app sin que tengas que entrar en sus webs. 4 prompts para copiar y pegar.",
+ "tema": "Apps",
+ "min": 10,
+ "secciones": [
+  {
+   "h": "Qué vas a montar",
+   "p": [
+    "Casi todas las apps usan las mismas 4 piezas. Claude escribe el código, GitHub lo guarda, Vercel lo publica en internet y Supabase guarda los datos. Al conectarlas a Claude, le dices «súbelo», «publícalo» o «revisa la base de datos» y lo hace él."
+   ],
+   "lista": [
+    "Claude Code: en tu ordenador, escribe la app.",
+    "GitHub: guarda el código con todas sus versiones. Es como Google Drive, pero para código.",
+    "Vercel: publica tu app en internet y le pones tu dominio.",
+    "Supabase: la base de datos y el inicio de sesión. Es como un Excel gigante y seguro."
+   ]
+  },
+  {
+   "h": "Antes de empezar",
+   "pasos": [
+    "Ten <b>Claude Code</b> instalado y abierto.",
+    "Crea tu cuenta en <a href=\"https://github.com\" target=\"_blank\" rel=\"noopener\">github.com ↗</a>.",
+    "Crea tu cuenta en <a href=\"https://vercel.com\" target=\"_blank\" rel=\"noopener\">vercel.com ↗</a> entrando con GitHub.",
+    "Crea tu cuenta en <a href=\"https://supabase.com\" target=\"_blank\" rel=\"noopener\">supabase.com ↗</a>."
+   ],
+   "aviso": "Para conectar Claude a cada herramienta se usa su CLI: un «puerto de conexión» oficial. Es más rápido que hacer que Claude navegue por sus webs."
+  },
+  {
+   "h": "Paso 1 · Conecta las tres",
+   "p": [
+    "Pega este prompt en Claude Code. Te irá pidiendo que inicies sesión en cada herramienta: se abre el navegador, entras y vuelves."
+   ],
+   "prompts": [
+    {
+     "t": "Conectar GitHub, Vercel y Supabase",
+     "c": "Quiero que puedas trabajar con GitHub, Vercel y Supabase sin que yo entre en sus webs. No sé programar: hazlo paso a paso y explícame cada cosa en palabras sencillas.\n\n1. Comprueba si tengo instalados los CLI oficiales de GitHub (gh), Vercel y Supabase. Instala los que falten con el método oficial de cada uno.\n2. Ayúdame a iniciar sesión en cada uno. Cuando haga falta que abra el navegador, avísame y espera.\n3. Comprueba que los tres funcionan y enséñame en una tabla: herramienta, usuario conectado y si está bien.\n\nNunca me pidas contraseñas ni claves en el chat. Si algo no lo tienes claro, búscalo en la documentación oficial antes de inventarlo."
+    }
+   ]
+  },
+  {
+   "h": "Paso 2 · Úsalas desde Claude",
+   "p": [
+    "Una vez conectadas, el día a día es pedírselo a Claude. Estos son los tres prompts que más vas a usar."
+   ],
+   "prompts": [
+    {
+     "t": "Subir a GitHub",
+     "c": "Sube este proyecto a GitHub. Si no tiene repositorio, créalo privado con el nombre [NOMBRE DEL PROYECTO]. Dime el enlace cuando esté."
+    },
+    {
+     "t": "Publicar en Vercel",
+     "c": "Publica este proyecto en Vercel conectado a su repositorio de GitHub, para que cada vez que suba cambios se actualice solo. Dame el enlace de la web y comprueba que abre."
+    },
+    {
+     "t": "Revisar la base de datos",
+     "c": "Revisa la base de datos de Supabase de este proyecto: qué tablas hay, cuántas filas tiene cada una y si ves algún problema de seguridad (por ejemplo, tablas sin protección). Dámelo en una tabla y NO cambies nada sin mi «sí»."
+    }
+   ]
+  },
+  {
+   "h": "Si algo falla",
+   "lista": [
+    "Te dice que no estás conectado: pide a Claude «vuelve a iniciar sesión en [HERRAMIENTA]».",
+    "Vercel no se actualiza: comprueba que el proyecto está conectado al repositorio de GitHub y que los cambios se han subido.",
+    "La app no guarda datos: pide a Claude que revise que las claves de Supabase están en Vercel (en las variables de entorno, no en el código)."
+   ]
+  }
+ ],
+ "faq": [
+  {"q": "¿Tengo que pagar?", "a": "Las tres tienen plan gratis para empezar. Revisa sus precios actuales cuando tu app crezca."},
+  {"q": "¿Hay más herramientas?", "a": "Sí, por ejemplo Resend para enviar emails desde tu app. Pero estas 4 son la base de casi todo."},
+  {"q": "¿Tengo que entrar en sus webs?", "a": "Casi nunca. GitHub sí es útil para ver proyectos tuyos o de otros; Vercel y Supabase los manejas desde Claude."}
+ ],
+ "ficha": [
+  ["Qué es", "Un manual para conectar GitHub, Vercel y Supabase a Claude Code."],
+  ["Para quién", "Quien va a crear su primera app y no sabe qué hace cada herramienta."],
+  ["Necesitas", "Claude Code y cuentas gratis en GitHub, Vercel y Supabase."],
+  ["Tiempo", "Unos 20 minutos la primera vez."],
+  ["Ojo", "Nunca pegues contraseñas ni claves en el chat: el inicio de sesión se hace en el navegador."],
+  ["Incluye", "4 prompts: conectar las tres, subir a GitHub, publicar en Vercel y revisar la base de datos."]
+ ],
+ "usos": [
+  {"e": "Código", "c": "azul", "t": "Nunca pierdes nada", "d": "GitHub guarda cada versión."},
+  {"e": "Internet", "c": "morado", "t": "Tu app con su enlace", "d": "Vercel la publica en un clic."},
+  {"e": "Datos", "c": "verde", "t": "Usuarios y pagos guardados", "d": "Supabase hace de base de datos."},
+  {"e": "Rapidez", "c": "naranja", "t": "Todo desde Claude", "d": "Sin entrar en ninguna web."}
+ ]
+}

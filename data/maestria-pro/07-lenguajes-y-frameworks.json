@@ -1,0 +1,88 @@
+{
+ "slug": "lenguajes-y-frameworks-cual-usar",
+ "t": "Lenguajes y frameworks: qué son y cuál usar en tu app",
+ "d": "Lo mínimo que tienes que entender para crear apps con IA: qué es un lenguaje, qué es un framework y cuál usar según lo que quieras hacer. No hay que memorizar nada: con esto ya hablas el idioma de Claude.",
+ "tema": "Apps",
+ "min": 8,
+ "secciones": [
+  {
+   "h": "Lenguaje y framework",
+   "lista": [
+    "Lenguaje: el idioma en el que se escribe una app. Por ejemplo, JavaScript.",
+    "Framework: un kit ya montado en ese idioma para no empezar de cero. Por ejemplo, Next.js. No es un lenguaje: es un kit."
+   ],
+   "p": [
+    "No tienes que saberlo todo de memoria. Claude ya elige el lenguaje y el framework cuando le explicas qué quieres crear. Pero entenderlo te ayuda cuando te diga «hay un error en el SQL» o cuando tengas que explicarle tu app a un programador."
+   ]
+  },
+  {
+   "h": "Los 6 lenguajes que vas a oír",
+   "lista": [
+    "JavaScript: hace funcionar todo lo que ves en el navegador. Es el más usado (66 % de los programadores, encuesta Stack Overflow 2025).",
+    "TypeScript: JavaScript con ayuda extra que avisa de los errores antes de que la app arranque. Lo más recomendado para proyectos nuevos.",
+    "HTML y CSS: HTML pone las piezas de la página y CSS decide cómo se ven. Están en todas las webs.",
+    "SQL: el lenguaje de las bases de datos. Guarda y pide usuarios, pedidos y pagos.",
+    "Python: el lenguaje de la IA, los datos y las automatizaciones. Fácil de leer.",
+    "Bash: las órdenes de la terminal para instalar, copiar y ejecutar."
+   ],
+   "aviso": "Casi todas las apps mezclan varios: HTML y CSS para que se vea, TypeScript para que funcione y SQL para guardar los datos."
+  },
+  {
+   "h": "Qué framework usar según tu app",
+   "lista": [
+    "Web, SaaS, panel o landing: Next.js (con Tailwind para los estilos). Se publica en Vercel en un clic.",
+    "App de móvil (iPhone y Android): Expo. Escribes una vez y sale para los dos.",
+    "App de escritorio (Mac y Windows): Electron. Tauri si quieres que pese menos.",
+    "Base de datos: PostgreSQL, o Supabase si lo quieres ya montado en la nube con login.",
+    "IA o herramientas internas: Python con Streamlit para probar ideas, o FastAPI si tu app de Next.js necesita una parte en Python."
+   ]
+  },
+  {
+   "h": "Pregúntale a Claude",
+   "p": [
+    "Si dudas de qué usar, no lo decidas tú solo: explícale tu idea y que te lo diga con el porqué."
+   ],
+   "prompts": [
+    {
+     "t": "Qué lenguaje y framework me conviene",
+     "c": "Quiero crear [DESCRIBE TU APP: qué hace, para quién y si es web, móvil o escritorio]. Dime qué lenguaje, qué framework y qué base de datos me recomiendas y por qué, en palabras sencillas. Dame también una plantilla de GitHub con muchas estrellas para empezar. No escribas código todavía."
+    },
+    {
+     "t": "Explícame un error sin tecnicismos",
+     "c": "Me ha salido este error: [PEGA EL ERROR]. Explícame en palabras sencillas en qué parte de la app está (diseño, servidor o base de datos) y qué vas a hacer para arreglarlo antes de tocar nada."
+    }
+   ]
+  },
+  {
+   "h": "Lenguajes que verás nombrar (no te hacen falta para empezar)",
+   "lista": [
+    "Java: apps de grandes empresas y bancos, y Android clásico.",
+    "C#: programas de Windows y videojuegos (Unity). Lo creó Microsoft.",
+    "C++: videojuegos y programas que necesitan la máxima velocidad.",
+    "PHP: webs clásicas. WordPress está hecho con PHP.",
+    "Go: servidores que aguantan muchísimo tráfico. Lo creó Google.",
+    "Kotlin: apps nativas de Android.",
+    "Swift: apps de iPhone, iPad y Mac. Lo creó Apple."
+   ]
+  }
+ ],
+ "faq": [
+  {"q": "¿Tengo que aprender a programar?", "a": "No. Tienes que entender qué es cada cosa para hablar con Claude y entender sus mensajes. El código lo escribe él."},
+  {"q": "¿Next.js es un lenguaje?", "a": "No, es un framework: un kit hecho con JavaScript o TypeScript. Es el que más usa Claude para webs."},
+  {"q": "¿De dónde salen los porcentajes?", "a": "De la encuesta de Stack Overflow 2025. Miden cuánto se usa cada lenguaje, no si es mejor."}
+ ],
+ "ficha": [
+  ["Qué es", "Una chuleta de lenguajes y frameworks para crear apps con IA."],
+  ["Para quién", "Quien empieza y no sabe qué es Next.js, SQL o Python."],
+  ["Necesitas", "Nada. Solo leerla una vez."],
+  ["Tiempo", "8 minutos."],
+  ["Ojo", "No memorices: Claude elige por ti cuando le explicas tu idea."],
+  ["Incluye", "6 lenguajes, qué framework usar según tu app y 2 prompts."]
+ ],
+ "usos": [
+  {"e": "Entender", "c": "azul", "t": "Hablas el idioma de Claude", "d": "Sabes qué te está diciendo."},
+  {"e": "Elegir", "c": "morado", "t": "El kit correcto", "d": "Web, móvil, escritorio o IA."},
+  {"e": "Errores", "c": "verde", "t": "Sabes dónde mirar", "d": "Diseño, servidor o base de datos."},
+  {"e": "Equipo", "c": "naranja", "t": "Hablas con programadores", "d": "Cuando tu app crezca."}
+ ]
+}

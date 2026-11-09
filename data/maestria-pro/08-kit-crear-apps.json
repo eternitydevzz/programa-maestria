@@ -1,0 +1,83 @@
+{
+ "slug": "kit-crear-apps-skills-y-plantillas",
+ "t": "Tu kit para crear apps: skills y plantillas según tu app",
+ "d": "Las 3 instalaciones que te convierten en programador con IA (Superpowers, Ponytail y Spec Kit) y el kit principiante: qué plantilla y qué skills usar según si haces una web, una app de móvil, de escritorio o de IA.",
+ "tema": "Apps",
+ "min": 10,
+ "secciones": [
+  {
+   "h": "Qué vas a montar",
+   "p": [
+    "Antes de crear tu primera app, instalas 3 paquetes de skills y eliges tu fila del kit. Así Claude te hace las preguntas correctas, escribe menos código y parte de una plantilla que ya usan los programadores."
+   ],
+   "lista": [
+    "Superpowers (obra/superpowers): brainstorming te pregunta qué quieres antes de escribir código, y writing-plans y executing-plans lo hacen paso a paso.",
+    "Ponytail: antes de escribir código se pregunta si hace falta. Menos código, menos fallos.",
+    "Spec Kit (github/spec-kit): el método de GitHub de reglas, ficha, plan y tareas."
+   ]
+  },
+  {
+   "h": "Paso 1 · Instala las 3",
+   "p": [
+    "Pega este prompt en Claude Code. Al terminar, cierra y vuelve a abrir Claude para que las cargue."
+   ],
+   "prompts": [
+    {
+     "t": "Instalar Superpowers, Ponytail y Spec Kit",
+     "c": "Quiero instalar estas skills en Claude Code: Superpowers (repo obra/superpowers), Ponytail (repo DietrichGebert/ponytail) y Spec Kit (repo github/spec-kit). Instálalas con el método oficial que explica cada repositorio. Al terminar, enséñame en una tabla qué skills quedaron instaladas y cómo se usa cada una. Si alguna no se puede instalar, dime por qué y no inventes otra."
+    }
+   ]
+  },
+  {
+   "h": "Paso 2 · Elige tu fila del kit principiante",
+   "p": [
+    "Descarga solo la plantilla de lo que vayas a hacer. El kit principiante es para empezar; el avanzado, para cuando ya factures más de 10.000 al mes o quieras un SaaS serio."
+   ],
+   "lista": [
+    "Web, SaaS, panel o landing: TypeScript + Next.js · plantilla nextjs/saas-starter · skills brainstorming, frontend-design y deploy-to-vercel.",
+    "App de móvil: TypeScript + Expo · plantilla infinitered/ignite · skills expo-overview, expo-router y react-native-skills.",
+    "App solo para iPhone o Mac: Swift + SwiftUI · plantilla de Xcode y ejemplos de twostraws/HackingWithSwift.",
+    "IA, datos y automatizaciones: Python + Streamlit · ejemplos en Shubhamsaboo/awesome-llm-apps · skills claude-api y mcp-builder.",
+    "App de escritorio: TypeScript + Electron · plantilla electron-vite/electron-vite-react · skills frontend-design y ponytail.",
+    "Para cualquier proyecto: brainstorming, writing-plans + executing-plans y skill-creator."
+   ],
+   "aviso": "Si solo quieres una landing o una web sencilla, no hace falta todo esto: es mucho más fácil y lo verás en el módulo de webs."
+  },
+  {
+   "h": "Paso 3 · Empieza tu app",
+   "p": [
+    "Con todo instalado, no le pidas código directamente. Empieza siempre con brainstorming para que Claude entienda qué quieres."
+   ],
+   "prompts": [
+    {
+     "t": "Empezar una app con brainstorming",
+     "c": "Usa la skill brainstorming. Quiero crear [TU IDEA EN 2 FRASES]. Hazme las preguntas que necesites, de una en una, hasta tener claro qué es, para quién, dónde se va a usar (web, móvil o escritorio) y qué tiene que hacer sí o sí. Después recomiéndame la plantilla y el framework del kit principiante y escribe el plan. No escribas código hasta que yo apruebe el plan."
+    },
+    {
+     "t": "Auditar la app cuando algo se rompe",
+     "c": "Audita esta app: busca por qué falla [QUÉ FALLA] y revisa si las carpetas del frontend y del backend están bien separadas y conectadas. Dime qué has encontrado y qué vas a cambiar antes de tocar nada."
+    }
+   ],
+   "aviso": "Un error básico se arregla en menos de 15 minutos. Si tarda horas, la app no está bien organizada: pide una auditoría antes de seguir parcheando."
+  }
+ ],
+ "faq": [
+  {"q": "¿Tengo que instalar todas las skills de la lista?", "a": "No. Superpowers, Ponytail y Spec Kit sí. Del resto, solo las de tu fila del kit."},
+  {"q": "¿Qué kit uso, el principiante o el avanzado?", "a": "El principiante, hasta que factures más de 10.000 al mes o quieras un SaaS con varios usuarios y roles."},
+  {"q": "¿Y si la plantilla no encaja con mi idea?", "a": "Díselo a Claude en el brainstorming: te propondrá otra o adaptará la que tienes."}
+ ],
+ "ficha": [
+  ["Qué es", "Las skills y plantillas que usamos para crear apps con IA, ordenadas por tipo de app."],
+  ["Para quién", "Quien va a crear su primera app de verdad (no una landing)."],
+  ["Necesitas", "Claude Code y GitHub conectado."],
+  ["Tiempo", "15 minutos para instalar; luego, elegir tu fila."],
+  ["Ojo", "Empieza siempre por brainstorming y no dejes que escriba código antes de aprobar el plan."],
+  ["Incluye", "3 instalaciones, el kit principiante por tipo de app y 3 prompts."]
+ ],
+ "usos": [
+  {"e": "Plan", "c": "azul", "t": "Preguntas antes del código", "d": "Claude entiende qué quieres."},
+  {"e": "Plantillas", "c": "morado", "t": "No empiezas de cero", "d": "Las que usan los programadores."},
+  {"e": "Menos fallos", "c": "verde", "t": "Código mínimo y ordenado", "d": "Errores que se arreglan rápido."},
+  {"e": "Clientes", "c": "naranja", "t": "Apps que puedes vender", "d": "Hechas como un profesional."}
+ ]
+}
