@@ -47,7 +47,7 @@
 .z-clase .bloque h2 { font-size: 22px; letter-spacing: -.02em; margin-bottom: 12px; }
 .z-clase .bloque p, .z-clase .bloque li { color: var(--lectura); font-size: 16.5px; line-height: 1.7; }
 .z-clase .resumen { font-size: 18px !important; }
-.z-clase .ver-recurso { display: inline-flex; width: auto; margin: 14px 0 22px; }
+.z-clase .bloque .ver-recurso { display: inline-flex; width: auto; justify-self: start; margin: 14px 0 22px; }
 .ir { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .ir a { padding: 8px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--glass); font-size: 13px; font-weight: 600; }
 .z-clase .etqs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
