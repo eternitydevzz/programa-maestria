@@ -28,6 +28,11 @@ select pg_temp.ok((select bool_and(drip_membresia_semana = semana and drip_compl
                   'el drip sigue al orden: los 6 primeros en la semana 1 y luego uno por semana, en los dos planes');
 select pg_temp.ok((select drip_membresia_semana from public.modulos where slug = 'm01') = (select count(*) from public.modulos where not es_bonus) - 5, 'M01, ahora el último, se abre en la última semana');
 select pg_temp.ok((select bool_and(drip_membresia_semana = 1) from public.modulos where es_bonus), 'el bonus no cuenta en el drip (sigue en la semana 1 del seed)');
+-- Migración 202611090001: el código sigue a la posición (M01, M02…), sin contar el bonus
+select pg_temp.ok((select bool_and(codigo = 'M' || lpad(n::text, 2, '0')) from (select codigo, row_number() over (order by orden) n from public.modulos where not es_bonus) x),
+                  'al ordenar, cada módulo toma el código de su posición (M01, M02…)');
+select pg_temp.ok((select codigo from public.modulos where slug = 'm01') = 'M' || lpad((select count(*) from public.modulos where not es_bonus)::text, 2, '0'), 'M01 al final pasa a tener el último código');
+select pg_temp.ok((select bool_and(codigo = 'B01') from public.modulos where es_bonus), 'el bonus se queda B01');
 select pg_temp.falla($$select public.ordenar_modulos(array(select id from public.modulos limit 3))$$, 'ordenar con la lista incompleta da error');
 select pg_temp.falla($$select public.guardar_estructura(jsonb_build_array(jsonb_build_object('modulo', (select id from public.modulos where slug = 'm01'), 'grupos', jsonb_build_array(jsonb_build_object('grupo', (select id from public.grupos where modulo_id = (select id from public.modulos where slug = 'm02') limit 1), 'clases', '[]'::jsonb)))))$$, 'un grupo de otro módulo da error');
 
@@ -45,6 +50,15 @@ select pg_temp.ok((select num from public.clases where id = (select clase from m
 -- función sin permiso tumba Postgres con un segfault, también con contar_intento de la Fase 1; por la API da 404).
 select pg_temp.yo_mismo();
 select pg_temp.ok(not has_function_privilege('anon', 'public.guardar_estructura(jsonb)', 'execute') and not has_function_privilege('anon', 'public.ordenar_modulos(uuid[])', 'execute'), 'sin sesión NO se puede ordenar ni guardar la estructura (sin permiso de ejecución)');
+
+select pg_temp.ok(not has_function_privilege('authenticated', 'public.renumerar_codigos_modulos()', 'execute') and not has_function_privilege('anon', 'public.renumerar_codigos_modulos_como_equipo()', 'execute'),
+                  'nadie llama directamente a renumerar los códigos (solo ordenar_modulos y el trigger de borrar)');
+select pg_temp.como('00000000-0000-0000-0000-00000000000a');
+select pg_temp.falla($$select public.renumerar_codigos_modulos_como_equipo()$$, 'un alumno NO puede renumerar los códigos');
+select pg_temp.yo_mismo();
+delete from public.modulos where slug = 'm02';
+select pg_temp.ok((select bool_and(codigo = 'M' || lpad(n::text, 2, '0')) from (select codigo, row_number() over (order by orden) n from public.modulos where not es_bonus) x),
+                  'al borrar un módulo, los de detrás suben un número sin huecos');
 
 select 'RLS panel (fase 3): ' || count(*) || ' comprobaciones OK' from resultados;
 rollback;
