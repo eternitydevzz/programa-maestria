@@ -5,7 +5,8 @@ import { emailAStripe } from "@/lib/stripe/cliente";
 import { clienteServidor } from "@/lib/supabase/servidor";
 
 // Adónde va cada enlace: crear la contraseña (1 y 2) o el perfil con el email ya cambiado (cambiar email, 1 nov)
-const DESTINO: Record<string, string> = { invite: "/crear-clave", recovery: "/crear-clave", email_change: "/perfil?email=cambiado#email" };
+// magiclink: el enlace de acceso que el admin copia en la ficha del alumno (Cristian, 11 nov) → entra directo
+const DESTINO: Record<string, string> = { invite: "/crear-clave", recovery: "/crear-clave", email_change: "/perfil?email=cambiado#email", magiclink: "/inicio" };
 
 export async function GET(request: NextRequest) {
   const url = request.nextUrl;
@@ -13,7 +14,7 @@ export async function GET(request: NextRequest) {
   const tipo = url.searchParams.get("type");
   if (tokenHash && tipo && Object.hasOwn(DESTINO, tipo)) {
     const supabase = await clienteServidor();
-    const { data, error } = await supabase.auth.verifyOtp({ type: tipo as "invite" | "recovery" | "email_change", token_hash: tokenHash });
+    const { data, error } = await supabase.auth.verifyOtp({ type: tipo as "invite" | "recovery" | "email_change" | "magiclink", token_hash: tokenHash });
     if (!error) {
       // Email nuevo: también al cliente de Stripe, después de redirigir (Cristian, 3 nov)
       const usuario = data.user;

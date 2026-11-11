@@ -79,6 +79,22 @@ export async function reenviarAcceso(id: string): Promise<Resultado> {
   return { ok: true, datos: undefined };
 }
 
+// Enlace de acceso para mandar por WhatsApp (Cristian, 11 nov): entra sin contraseña, un solo uso, caduca como el email
+// de crear contraseña (otp_expiry). Lleva a /auth/entrar (botón «Entrar») para que la vista previa de WhatsApp no lo gaste
+export async function enlaceAcceso(id: string): Promise<Resultado<{ url: string }>> {
+  const yo = await perfilParaAccion("admin");
+  if (!yo) return fallo("sin_permiso", "Solo el admin puede crear el enlace de acceso.");
+  if (!z.uuid().safeParse(id).success) return fallo("datos", "Alumno no válido.");
+  const supabase = await clienteServidor();
+  const { data: p } = await supabase.from("perfiles").select("email").eq("id", id).maybeSingle();
+  if (!p) return fallo("no_existe", "Ese alumno no existe.");
+  const admin = clienteAdmin();
+  const { data, error } = await admin.auth.admin.generateLink({ type: "magiclink", email: p.email });
+  if (error || !data.properties?.hashed_token) return fallo("error", "No se ha podido crear el enlace.");
+  await admin.from("auditoria").insert({ quien: yo.id, accion: "enlace_acceso", objeto: `perfil:${id}` });
+  return { ok: true, datos: { url: `${entorno().SITE_URL}/auth/entrar?t=${encodeURIComponent(data.properties.hashed_token)}` } };
+}
+
 // Petición de borrar los datos (§16; Cristian, 31 oct): el admin la aprueba (se borra la cuenta y, en cascada, todo lo
 // suyo; los pagos se quedan en Stripe) o la rechaza. Si tiene una suscripción que sigue cobrando, no se borra: antes,
 // cancelarla en Stripe

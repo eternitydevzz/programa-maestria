@@ -4,7 +4,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
-import { cambiarAlumno, reenviarAcceso, revisarBorrado, type AccionFicha } from "@/lib/acciones/alumnos-panel";
+import { cambiarAlumno, enlaceAcceso, reenviarAcceso, revisarBorrado, type AccionFicha } from "@/lib/acciones/alumnos-panel";
 import type { Ficha } from "@/lib/datos/panel";
 import { fechaCorta, haceCuanto, Mini } from "./Alumnos";
 
@@ -21,6 +21,7 @@ export function FichaAlumno({ f, esAdmin, certificados }: { f: Ficha; esAdmin: b
   const [aviso, setAviso] = useState("");
   const [abierta, setAbierta] = useState<"" | "plan" | "fin" | "alta">("");
   const [valor, setValor] = useState("");
+  const [enlace, setEnlace] = useState("");
   const [haciendo, empezar] = useTransition();
   const tiene = a.tiene_acceso;
 
@@ -110,6 +111,13 @@ export function FichaAlumno({ f, esAdmin, certificados }: { f: Ficha; esAdmin: b
               ? <button type="button" className="btn-sec" disabled={haciendo} onClick={() => hacer("pausar", {}, `¿Pausar el acceso de ${a.nombre}?`)}>Pausar</button>
               : <button type="button" className="btn-sec" disabled={haciendo} onClick={() => hacer("reactivar")}>Reactivar</button>}
             <button type="button" className="btn-sec" disabled={haciendo} onClick={() => empezar(async () => { const r = await reenviarAcceso(a.id); setAviso(r.ok ? "Le llega el email para crear su contraseña." : r.error.mensaje); })}>Reenviar acceso</button>
+            <button type="button" className="btn-sec" disabled={haciendo} onClick={() => empezar(async () => {
+              const r = await enlaceAcceso(a.id);
+              if (!r.ok) return setAviso(r.error.mensaje);
+              setEnlace(r.datos.url);
+              const copiado = await navigator.clipboard?.writeText(r.datos.url).then(() => true, () => false);
+              setAviso(copiado ? "Enlace copiado. Pégaselo por WhatsApp: entra sin contraseña (un solo uso)." : "Copia el enlace de abajo y pégaselo por WhatsApp.");
+            })}>Copiar enlace de acceso</button>
             <button type="button" className="btn-sec" onClick={() => { setAbierta("plan"); setValor(a.plan === "completo" ? "membresia" : "completo"); }}>Cambiar plan</button>
             <button type="button" className="btn-sec" onClick={() => { setAbierta("fin"); setValor(a.acceso_hasta?.slice(0, 10) ?? ""); }}>Cambiar fecha de fin</button>
             <button type="button" className="btn-sec" onClick={() => { setAbierta("alta"); setValor(a.fecha_alta.slice(0, 10)); }}>Cambiar fecha de alta</button>
@@ -129,6 +137,11 @@ export function FichaAlumno({ f, esAdmin, certificados }: { f: Ficha; esAdmin: b
               <button type="submit" className="btn" disabled={haciendo}>Guardar</button>
               <button type="button" className="btn-sec" onClick={() => setAbierta("")}>Cancelar</button>
             </form>
+          )}
+          {enlace && (
+            <label className="campo">Enlace de acceso
+              <input type="text" readOnly value={enlace} onFocus={(e) => e.currentTarget.select()} />
+            </label>
           )}
           {certificados}
           <p className="nota">Cambiar el plan aquí no toca Stripe: si tiene suscripción activa, te avisa «Cancélala en Stripe».</p>
