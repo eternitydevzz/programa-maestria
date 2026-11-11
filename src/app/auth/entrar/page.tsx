@@ -23,7 +23,7 @@ async function Boton({ searchParams }: Props) {
 
 export default function PaginaEntrar({ searchParams }: Props) {
   return (
-    <CajaAcceso titulo="Entra a la academia" texto="Pulsa el botón y entras directo, sin contraseña.">
+    <CajaAcceso titulo="Entra a la academia" texto="Pulsa el botón y entras sin contraseña. Si quieres, después creas una.">
       <Suspense fallback={null}>
         <Boton searchParams={searchParams} />
       </Suspense>

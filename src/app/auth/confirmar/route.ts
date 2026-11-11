@@ -5,8 +5,8 @@ import { emailAStripe } from "@/lib/stripe/cliente";
 import { clienteServidor } from "@/lib/supabase/servidor";
 
 // Adónde va cada enlace: crear la contraseña (1 y 2) o el perfil con el email ya cambiado (cambiar email, 1 nov)
-// magiclink: el enlace de acceso que el admin copia en la ficha del alumno (Cristian, 11 nov) → entra directo
-const DESTINO: Record<string, string> = { invite: "/crear-clave", recovery: "/crear-clave", email_change: "/perfil?email=cambiado#email", magiclink: "/inicio" };
+// magiclink: el enlace de acceso que el admin copia en la ficha del alumno (Cristian, 11 nov) → crear contraseña con «Ahora no»
+const DESTINO: Record<string, string> = { invite: "/crear-clave", recovery: "/crear-clave", email_change: "/perfil?email=cambiado#email", magiclink: "/crear-clave?enlace=1" };
 
 export async function GET(request: NextRequest) {
   const url = request.nextUrl;
