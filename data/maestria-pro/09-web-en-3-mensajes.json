@@ -1,0 +1,106 @@
+{
+ "slug": "web-profesional-en-3-mensajes",
+ "t": "Una web profesional en 3 mensajes: copia un estilo y publícala",
+ "d": "Busca una web que te guste, pide a Claude que copie su estilo y la rellene con los datos del negocio de tu cliente, y publícala en Vercel para mandarle el enlace. Con 2 skills de diseño y 4 prompts para copiar y pegar.",
+ "tema": "Webs",
+ "min": 10,
+ "secciones": [
+  {
+   "h": "Qué vas a montar",
+   "p": [
+    "Una web profesional para un negocio local (por ejemplo, una panadería) en unos 30 minutos y con 3 mensajes a Claude. No buscas la web perfecta: buscas hacer muchas. La web es el producto de enganche para venderle después otros servicios al negocio."
+   ],
+   "lista": [
+    "Precio orientativo: entre 100 y 300 (dólares o euros) hecha así; de 500 a 1.000 si la haces mucho más elaborada.",
+    "Buenos clientes: negocios locales sin web y con poca presencia en redes, como panaderías.",
+    "Filosofía: mejor 100 webs en una semana que una semana para una web."
+   ]
+  },
+  {
+   "h": "Antes de empezar",
+   "pasos": [
+    "Ten <b>Claude Code</b> abierto (app de escritorio, pestaña Code).",
+    "Crea tu cuenta gratis en <a href=\"https://vercel.com\" target=\"_blank\" rel=\"noopener\">vercel.com ↗</a> (o conéctala a Claude con el manual «Conecta GitHub, Vercel y Supabase a Claude Code»).",
+    "Ten a mano el Instagram del negocio de tu cliente."
+   ]
+  },
+  {
+   "h": "Paso 1 · Instala las 2 skills de diseño",
+   "p": [
+    "Se instalan una sola vez. Después, cierra y vuelve a abrir Claude Code para que las cargue."
+   ],
+   "prompts": [
+    {
+     "t": "Instalar UI UX Pro Max y frontend-design",
+     "c": "Instala en Claude Code estas dos skills para diseñar webs: «ui-ux-pro-max» y «frontend-design» (la oficial de Anthropic, del repositorio anthropics/skills). Usa el método oficial que explica cada repositorio. Al terminar, dime en una tabla qué quedó instalado. Si alguna no la encuentras, dímelo y no inventes otra."
+    }
+   ]
+  },
+  {
+   "h": "Paso 2 · Busca la referencia y crea la carpeta",
+   "pasos": [
+    "Busca en Google el tipo de negocio y la ciudad (por ejemplo, «panadería Madrid») y baja hasta encontrar una web que te guste: animaciones, vídeos de fondo, estilo.",
+    "Copia su enlace.",
+    "En Claude Code, abre una carpeta nueva con el nombre del proyecto (por ejemplo, «web-el-horno-de-diego»)."
+   ],
+   "aviso": "Copiar el estilo de una web que funciona es lo más rápido: no empiezas un diseño desde cero."
+  },
+  {
+   "h": "Paso 3 · Crea la web (2 mensajes)",
+   "p": [
+    "Primero le pides que analice la referencia y lea el Instagram del cliente. Claude te propondrá mejoras y te pedirá datos (horario, productos, fotos). Si no los tienes, que los busque él."
+   ],
+   "prompts": [
+    {
+     "t": "Mensaje 1 · Analizar la referencia",
+     "c": "Quiero que analices el estilo de esta web para replicarlo y mejorarlo para uno de mis clientes: [ENLACE DE LA WEB DE REFERENCIA]. Te doy también el Instagram del cliente para el que es la web: [ENLACE DEL INSTAGRAM]. Saca de ahí su información para crear nuestra web. Usa las skills ui-ux-pro-max y frontend-design."
+    },
+    {
+     "t": "Mensaje 2 · Crear la web",
+     "c": "Busca en Google toda la información que encuentres de este negocio y descarga sus fotos de Google y de Instagram. Es toda la información que tengo. Con eso, crea la web lo más profesional posible, con animaciones del mismo estilo que la referencia, que se vea premium. Cuando esté, enséñamela para publicarla en Vercel."
+    }
+   ],
+   "aviso": "La web que ves al principio está en tu ordenador (local): nadie más puede abrir ese enlace. Para enseñársela al cliente hay que publicarla."
+  },
+  {
+   "h": "Paso 4 · Publícala y manda el enlace (mensaje 3)",
+   "p": [
+    "Si la terminal te hace preguntas que no entiendes, no te compliques: pídele a Claude que lo haga él."
+   ],
+   "prompts": [
+    {
+     "t": "Mensaje 3 · Publicar en Vercel",
+     "c": "Publica esta web en Vercel con el nombre [NOMBRE DEL NEGOCIO] y dame el enlace para enseñársela a mi cliente. Si no tengo Vercel instalado o conectado, hazlo tú y avísame solo cuando tenga que poner yo mi contraseña. No me hagas responder preguntas de la terminal: hazlo tú."
+    }
+   ],
+   "aviso": "Claude puede crearte la cuenta de Vercel, pero la contraseña la pones tú."
+  },
+  {
+   "h": "Si algo falla",
+   "lista": [
+    "La web sale con fotos malas: pásale tú las fotos buenas o pídele que busque otras.",
+    "No se abre el enlace que le mandas al cliente: es el enlace local. Pídele el de Vercel.",
+    "La terminal te pregunta cosas en inglés: dile a Claude «hazlo tú y dame el enlace»."
+   ]
+  }
+ ],
+ "faq": [
+  {"q": "¿Cuánto cobro por una web así?", "a": "Entre 100 y 300 hecha de esta forma. Si la haces mucho más elaborada, de 500 a 1.000."},
+  {"q": "¿Cuánto cuesta Vercel?", "a": "Tiene plan gratis. Cuando tengas muchas webs puede que necesites un plan de pago: revisa su precio actual."},
+  {"q": "¿Y en WordPress o GoHighLevel?", "a": "Se puede, pero lo verás en otra clase. Esta es la forma más rápida."}
+ ],
+ "ficha": [
+  ["Qué es", "Un manual para hacer una web profesional para un negocio en 3 mensajes y publicarla en Vercel."],
+  ["Para quién", "Quien quiere vender webs a negocios locales como producto de enganche."],
+  ["Necesitas", "Claude Code, cuenta en Vercel y el Instagram del negocio."],
+  ["Tiempo", "Unos 30 minutos por web."],
+  ["Ojo", "El enlace local solo funciona en tu ordenador: al cliente, mándale el de Vercel."],
+  ["Incluye", "Las 2 skills de diseño y 4 prompts: instalar, analizar, crear y publicar."]
+ ],
+ "usos": [
+  {"e": "Rapidez", "c": "azul", "t": "Una web en 30 minutos", "d": "Con 3 mensajes a Claude."},
+  {"e": "Diseño", "c": "morado", "t": "Se ve premium", "d": "Copias el estilo de una web que funciona."},
+  {"e": "Volumen", "c": "verde", "t": "Muchas webs, más ventas", "d": "Mejor 100 que una perfecta."},
+  {"e": "Clientes", "c": "naranja", "t": "Producto de enganche", "d": "La web abre la puerta a otros servicios."}
+ ]
+}

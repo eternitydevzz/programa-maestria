@@ -1,0 +1,83 @@
+{
+ "slug": "cambiar-auditar-y-dominio-de-tu-web",
+ "t": "Cambia tu web, audita el código y ponle tu dominio",
+ "d": "Lo que haces después de crear la web: cambiar cualquier detalle señalándolo, pedir una auditoría para que quede limpia y rápida como si la hubiera hecho un programador, y conectar un dominio propio (empresa.com) a Vercel. 3 prompts para copiar y pegar.",
+ "tema": "Webs",
+ "min": 8,
+ "secciones": [
+  {
+   "h": "Los 3 pasos después de crear la web",
+   "lista": [
+    "Cambiar: textos, fotos, fondos o el logo, señalando lo que quieres cambiar.",
+    "Auditar: que Claude revise el código como un programador senior, quite errores y lo deje rápido.",
+    "Dominio: cambiar el «nombre.vercel.app» por el dominio del negocio (por ejemplo, elhornodediego.es)."
+   ]
+  },
+  {
+   "h": "Paso 1 · Cambia lo que quieras",
+   "pasos": [
+    "Abre la web en la vista previa de Claude (el enlace de la web que te dio al crearla).",
+    "Usa la opción de seleccionar y pulsa sobre lo que quieres cambiar: un texto, una foto, el fondo.",
+    "Escribe qué quieres en su lugar (por ejemplo, «cambia esto por Panadería tradicional malagueña» o «pon un fondo azul»).",
+    "Recarga la página para ver el cambio."
+   ]
+  },
+  {
+   "h": "Paso 2 · Audita y limpia el código",
+   "p": [
+    "Hazlo siempre al terminar los cambios de diseño, y cada vez que hagas muchos cambios. Mejor en un chat nuevo."
+   ],
+   "prompts": [
+    {
+     "t": "Auditar la web como un programador senior",
+     "c": "Quiero que actúes como un programador senior y me ayudes a auditar esta web: [ENLACE DE LA WEB]. Corrige los errores y los bugs, haz que cargue más rápido, borra los comentarios innecesarios y el código muerto. Déjala como si la hubiera hecho un programador profesional. Antes de cambiar nada, dime qué has encontrado."
+    }
+   ]
+  },
+  {
+   "h": "Paso 3 · Pon el dominio del negocio",
+   "pasos": [
+    "Compra el dominio en una web de dominios como <a href=\"https://www.godaddy.com\" target=\"_blank\" rel=\"noopener\">GoDaddy ↗</a> u Hostinger: busca el nombre (por ejemplo, elhornodediego.es), comprueba que está libre y cómpralo tú con tus datos.",
+    "Pídele a Claude que lo conecte con Vercel con el prompt de abajo."
+   ],
+   "prompts": [
+    {
+     "t": "Elegir dónde comprar el dominio",
+     "c": "Quiero cambiar el dominio de mi web porque «.vercel.app» no me gusta. Quiero comprar [NOMBRE DEL DOMINIO, ej. elhornodediego.es]. Dime en qué web de dominios me sale más barato y si está libre. Lo compro yo; tú solo me guías."
+    },
+    {
+     "t": "Conectar el dominio con Vercel",
+     "c": "Acabo de comprar el dominio [TU DOMINIO] en [GODADDY, HOSTINGER…]. Conéctalo con mi web de Vercel [NOMBRE DEL PROYECTO]. Si tengo que cambiar algo en la web donde lo compré, dime exactamente qué y dónde, paso a paso. Avísame cuando la web se abra con el dominio nuevo."
+    }
+   ],
+   "aviso": "La compra del dominio y tus datos de pago los pones tú, nunca en el chat."
+  },
+  {
+   "h": "Si algo falla",
+   "lista": [
+    "El cambio no se ve: recarga la página.",
+    "El dominio todavía no abre la web: los cambios de dominio pueden tardar un rato en verse. Pídele a Claude que compruebe si está bien configurado.",
+    "La web va lenta: repite la auditoría del paso 2."
+   ]
+  }
+ ],
+ "faq": [
+  {"q": "¿Tengo que saber programar para cambiar la web?", "a": "No. Señalas lo que quieres cambiar y lo escribes con tus palabras."},
+  {"q": "¿Cuándo hago la auditoría?", "a": "Siempre al terminar el diseño, y cada vez que hagas muchos cambios."},
+  {"q": "¿.com o .es?", "a": "El que esté libre y encaje con el negocio: .com si vende fuera, el del país si es un negocio local."}
+ ],
+ "ficha": [
+  ["Qué es", "Un manual para cambiar, limpiar y poner dominio propio a una web hecha con Claude."],
+  ["Para quién", "Quien ya tiene su web publicada en Vercel."],
+  ["Necesitas", "La web publicada y una cuenta en una web de dominios."],
+  ["Tiempo", "Unos 20 minutos más lo que tarde el dominio en activarse."],
+  ["Ojo", "El dominio lo compras tú; Claude solo lo conecta."],
+  ["Incluye", "3 prompts: auditar, elegir dónde comprar el dominio y conectarlo a Vercel."]
+ ],
+ "usos": [
+  {"e": "Cambios", "c": "azul", "t": "Sin tocar código", "d": "Señalas y escribes lo que quieres."},
+  {"e": "Calidad", "c": "morado", "t": "Como un programador", "d": "Sin errores y rápida."},
+  {"e": "Marca", "c": "verde", "t": "Su propio dominio", "d": "empresa.com en vez de .vercel.app."},
+  {"e": "Clientes", "c": "naranja", "t": "Lista para entregar", "d": "Una web profesional de verdad."}
+ ]
+}
