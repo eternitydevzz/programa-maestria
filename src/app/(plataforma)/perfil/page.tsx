@@ -19,6 +19,7 @@ import { resumenNivel } from "@/lib/niveles/resumen";
 import { cifra } from "@/lib/ranking";
 import type { ClaveNivel } from "@/lib/niveles/insignias";
 import { urlFoto } from "@/lib/foto-perfil";
+import { leerOnboarding } from "@/lib/datos/onboarding";
 import { clienteServidor } from "@/lib/supabase/servidor";
 
 export const metadata: Metadata = { title: "Perfil" };
@@ -44,6 +45,7 @@ async function MiPlan({ yo }: { yo: Perfil }) {
     .eq("alumno_id", yo.id).order("creado_en", { ascending: false }).limit(1).maybeSingle();
   const club = yo.plan === "membresia";
   const estado = ESTADO[yo.estado];
+  const { firmado } = await leerOnboarding(yo);
   return (
     <section className="t glass" id="plan">
       <span className="mono">Mi plan</span>
@@ -60,6 +62,12 @@ async function MiPlan({ yo }: { yo: Perfil }) {
         {club && <Link href="/planes#pagar" className="btn">Pasar al programa completo →</Link>}
       </div>
       <p className="tenue">«Gestionar pago» abre el portal de Stripe: tarjeta, facturas o cancelar.</p>
+      {firmado && (
+        <div className="datos-plan" id="contrato">
+          <div><span>Tu contrato</span><b>Firmado el {fecha(firmado.firmado_en)} ({firmado.programa === "vip" ? "VIP" : "Grupal"})</b></div>
+          <a className="btn-sec" href={`/api/contratos/${firmado.id}/pdf`}>Descargar mi contrato</a>
+        </div>
+      )}
     </section>
   );
 }

@@ -67,13 +67,17 @@ export type Ficha = {
   suscripcion: { opcion: string; periodo: string; estado: string; cuotas_total: number | null; cuotas_pagadas: number; fin_periodo: string | null } | null;
   stripeCustomer: string | null;
   borrado: { id: string; motivo: string | null; pedido_en: string } | null;
+  // «Antes de empezar» (27 nov): lo que rellenó y el contrato vigente
+  onboarding: { nombre_completo: string; whatsapp: string | null; pais: string | null; ciudad: string | null; direccion: string | null;
+    compra_como: string; empresa_nombre: string | null; programa: "grupal" | "vip" | null; forma_pago: string | null; datos_en: string | null } | null;
+  contrato: { id: string; programa: "grupal" | "vip"; version: string; firmado_en: string } | null;
 };
 
 export async function leerFicha(alumno: FilaAlumno): Promise<Ficha> {
   const supabase = await clienteServidor();
   const hace30 = new Date(Date.now() - 30 * 86_400_000).toISOString();
   const hace2d = new Date(Date.now() - 2 * 86_400_000).toISOString();
-  const [perfil, progreso, clases, entregables, maestro, sus, borrado, simTotal, simRecientes] = await Promise.all([
+  const [perfil, progreso, clases, entregables, maestro, sus, borrado, simTotal, simRecientes, ob, contrato] = await Promise.all([
     supabase.from("perfiles").select("whatsapp, stripe_customer_id, zona_horaria").eq("id", alumno.id).maybeSingle(),
     supabase.from("progreso").select("clase_id").eq("alumno_id", alumno.id),
     supabase.from("clases").select("id, solo_completo, modulos!inner(codigo, titulo, orden, es_bonus)").eq("estado", "publicada"),
@@ -84,6 +88,8 @@ export async function leerFicha(alumno: FilaAlumno): Promise<Ficha> {
     // Simulador (§8.3): cada llamada empezada gasta un uso del día y crea su fila (api/simulador); RLS «mis llamadas» deja al equipo
     supabase.from("simulador_llamadas").select("id", { count: "exact", head: true }).eq("alumno_id", alumno.id),
     supabase.from("simulador_llamadas").select("fecha").eq("alumno_id", alumno.id).gte("fecha", hace2d),
+    supabase.from("onboarding").select("nombre_completo, whatsapp, pais, ciudad, direccion, compra_como, empresa_nombre, programa, forma_pago, datos_en").eq("alumno_id", alumno.id).maybeSingle(),
+    supabase.from("contratos").select("id, programa, version, firmado_en").eq("alumno_id", alumno.id).eq("vigente", true).maybeSingle(),
   ]);
   const hechas = new Set((progreso.data ?? []).map((p) => p.clase_id as string));
   type C = { id: string; solo_completo: boolean; modulos: { codigo: string; titulo: string; orden: number; es_bonus: boolean } };
@@ -112,6 +118,8 @@ export async function leerFicha(alumno: FilaAlumno): Promise<Ficha> {
     suscripcion: (sus.data as Ficha["suscripcion"]) ?? null,
     stripeCustomer: (perfil.data?.stripe_customer_id as string | null) ?? null,
     borrado: (borrado.data as Ficha["borrado"]) ?? null,
+    onboarding: (ob.data as Ficha["onboarding"]) ?? null,
+    contrato: (contrato.data as Ficha["contrato"]) ?? null,
   };
 }
 

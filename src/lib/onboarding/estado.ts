@@ -1,7 +1,13 @@
 // Qué paso de «Antes de empezar» le falta a alguien (pieza 2, 27 nov). Sin dependencias: se prueba con Vitest.
 // Completo (Grupal o VIP): datos → contrato → agencia. Club: datos → agencia (no firma). El equipo no pasa por aquí.
 // Si cambió el programa (lo corrige el equipo) o la versión del contrato, se vuelve a firmar.
+import { z } from "zod";
 import type { Programa } from "@/lib/contratos/textos";
+
+// Panel: el equipo corrige Grupal ↔ VIP (Jose, 27 nov). Si el contrato vigente es del otro programa, deja de valer
+export const esquemaCorregirPrograma = z.object({ alumno: z.uuid(), programa: z.enum(["grupal", "vip"]) });
+export const trasCorregirPrograma = (nuevo: Programa, vigente: { programa: Programa } | null): { desactivarContrato: boolean } =>
+  ({ desactivarContrato: Boolean(vigente && vigente.programa !== nuevo) });
 
 export type Paso = "datos" | "contrato" | "agencia";
 export type FilaOnboarding = { programa: Programa | null; datos_en: string | null; agencia_vista_en: string | null };
