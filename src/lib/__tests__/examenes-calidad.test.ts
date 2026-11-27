@@ -10,7 +10,7 @@ type Examen = { modulo: string; titulo: string; preguntas: Pregunta[] };
 
 const DIR = join(process.cwd(), "data/examenes");
 const archivos = (() => { try { return readdirSync(DIR).filter((f) => /^m\d{2}\.json$/.test(f)); } catch { return []; } })();
-const PROHIBIDAS = [/todas las anteriores/i, /ninguna de las anteriores/i, /cu[aá]ntos m[oó]dulos/i, /cu[aá]ntas clases/i, /\busted\b/i, /\bpeg[aá]\b/i, /\bcont[aá]\b/i, /\bdescrib[ií]\b/i];
+const PROHIBIDAS = [/todas las anteriores/i, /ninguna de las anteriores/i, /cu[aá]ntos m[oó]dulos/i, /cu[aá]ntas clases/i, /\busted\b/i, /\bpegá\b/i, /\bcontá\b/i, /\bdescribí\b/i];   // voseo (con tilde): «pega» en tuteo sí vale
 
 function problemas(x: Examen): string[] {
   const p: string[] = [];
