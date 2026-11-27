@@ -10,6 +10,7 @@ import { useSubirPlan } from "@/components/planes/PopupSubirPlan";
 import { guardarNota, marcarClase, marcarPaso } from "@/lib/acciones/progreso";
 import { BloquePrompt, BotonCopiar, copiarTexto } from "@/components/ui/BloquePrompt";
 import { ReproductorBunny } from "@/components/clase/ReproductorBunny";
+import { SinVideo } from "@/components/clase/SinVideo";
 import { abrirEditorEn } from "@/components/clase/eventos";
 import type { Pestana as PestanaEditor } from "@/components/panel/contenido/EditorClase";
 import { Pasos } from "@/components/ui/Pasos";
@@ -267,17 +268,12 @@ export function VistaClase(p: Props) {
             pie={<div className="pie"><span>Clase grabada{p.duracion ? ` · ${p.duracion} min` : ""}</span><span>Cargando el vídeo…</span></div>}
           />
         ) : (
-          <div className="video">
-            {p.modulo.portada && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={p.modulo.portada} alt="" />
-            )}
-            <span className="play"><Icon nombre={p.actual.tipo === "recurso" ? "descarga" : "play"} /></span>
-            <div className="pie">
-              <span>{p.actual.tipo === "recurso" ? "Recurso" : "Clase grabada"}{p.duracion ? ` · ${p.duracion} min` : ""}</span>
-              <span>{p.actual.tipo === "recurso" ? "Archivo pendiente de subir" : "Vídeo pendiente de subir"}</span>
-            </div>
-          </div>
+          <SinVideo
+            tipo={p.actual.tipo}
+            duracion={p.duracion}
+            // eslint-disable-next-line @next/next/no-img-element
+            portada={p.modulo.portada ? <img src={p.modulo.portada} alt="" /> : null}
+          />
         )}
 
         {p.actual.borrador && <Etiqueta className="borrador">Borrador · solo lo ve el equipo</Etiqueta>}

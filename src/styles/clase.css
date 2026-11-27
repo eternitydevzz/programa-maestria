@@ -34,6 +34,19 @@
 .z-clase .video button.play:hover { transform: scale(1.06); }
 .z-clase .video button.play:disabled { cursor: wait; opacity: .7; }
 .z-clase .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+/* Clase sin vídeo todavía (SinVideo.tsx, 27 nov): aviso claro en lugar de un ▶ que no hacía nada */
+.z-clase .sin-video img { opacity: .18; filter: blur(2px); }
+.z-clase .sin-video-aviso { position: absolute; inset: 0; background: radial-gradient(60% 60% at 50% 50%, rgba(4, 12, 42, .55), transparent); display: grid; place-content: center; justify-items: center; gap: 8px; padding: 24px; text-align: center; color: #dce7f7; }
+.z-clase .sin-video-aviso strong { font-size: clamp(17px, 2.2vw, 22px); font-weight: 700; letter-spacing: -.01em; color: #fff; }
+.z-clase .sin-video-aviso > span:last-child { font-size: 14px; color: #c9d6ea; max-width: 420px; }
+.z-clase .sin-video-icono { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .22); }
+.z-clase .sin-video-icono svg { width: 26px; height: 26px; color: #8cc6ff; }
+@media (max-width: 560px) {
+  .z-clase .sin-video-aviso { gap: 4px; padding: 10px 16px 36px; }
+  .z-clase .sin-video-aviso > span:last-child { font-size: 12.5px; }
+  .z-clase .sin-video-icono { width: 40px; height: 40px; }
+  .z-clase .sin-video-icono svg { width: 20px; height: 20px; }
+}
 @media (prefers-reduced-motion: reduce) { .z-clase .video button.play { transition: none; } .z-clase .video button.play:hover { transform: none; } }
 .z-clase .video .pie { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 18px; display: flex; justify-content: space-between; color: #c9d6ea; font-size: 13px; background: linear-gradient(transparent, rgba(3, 10, 34, .85)); }
 
