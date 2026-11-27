@@ -13,6 +13,8 @@ import { Bienvenida } from "@/components/niveles/Bienvenida";
 import { Celebracion } from "@/components/niveles/Celebracion";
 import { FijarZona } from "@/components/perfil/FijarZona";
 import { PonTuFoto } from "@/components/perfil/PonTuFoto";
+import { AntesDeEmpezar } from "@/components/onboarding/AntesDeEmpezar";
+import { leerOnboarding } from "@/lib/datos/onboarding";
 import { tieneFoto } from "@/lib/foto-obligatoria";
 import { FijarPopupSubirPlan } from "@/components/planes/PopupSubirPlan";
 import { leerPopupSubirPlan } from "@/lib/datos/ajustes-panel";
@@ -76,6 +78,16 @@ async function Puerta({ children }: { children: React.ReactNode }) {
       <>
         <SentryUsuario id={yo.id} />
         <PonTuFoto nombre={yo.nombre} iniciales={iniciales} />
+      </>
+    );
+  }
+  // Después, «Antes de empezar» (Jose, 27 nov): datos, contrato (solo el completo) y agencia. Sin contrato no entra
+  const onboarding = await leerOnboarding(yo);
+  if (onboarding.paso) {
+    return (
+      <>
+        <SentryUsuario id={yo.id} />
+        <AntesDeEmpezar estado={onboarding} nombre={yo.nombre} />
       </>
     );
   }

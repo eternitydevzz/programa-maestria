@@ -27,6 +27,7 @@ import "@/styles/panel-b.css";
 import "@/styles/biblioteca.css";
 import "@/styles/buscador.css";
 import "@/styles/niveles.css";
+import "@/styles/onboarding.css";
 import "@/styles/calendario-b.css";
 import "@/styles/simulador.css";
 import "@/styles/notas.css";

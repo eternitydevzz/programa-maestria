@@ -1,0 +1,50 @@
+/* «Antes de empezar» (pieza 2, 27 nov): datos, contrato y agencia antes de entrar. Misma tarjeta que «Pon tu foto». */
+.antes { max-width: 760px; margin: clamp(20px, 6vh, 64px) auto; padding: clamp(22px, 4vw, 36px); display: grid; gap: 14px; }
+.antes h1 { font-size: clamp(24px, 3vw, 30px); letter-spacing: -.03em; line-height: 1.15; }
+.antes-pasos { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 2px 0 6px; }
+.antes-pasos li { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 6px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); font-size: 13px; font-weight: 600; }
+.antes-pasos li b { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; background: var(--glass-2); }
+.antes-pasos li.actual { color: var(--ink); border-color: rgba(0, 112, 248, .5); }
+.antes-pasos li.actual b { background: var(--blue); color: #fff; }
+.antes-pasos li.hecho b { background: #1aa486; color: #fff; }
+
+.antes-form { display: grid; gap: 12px; }
+.antes-intro, .antes-nota { color: var(--muted); font-size: 15px; line-height: 1.55; }
+.antes-nota { font-size: 13px; }
+.antes-form label > span { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+.antes-form label > span i { font-style: normal; color: var(--muted); font-weight: 500; }
+.antes-form input[type="text"], .antes-form input:not([type]), .antes-form input[type="tel"] {
+  width: 100%; font-size: 16px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--glass-2); color: var(--ink);
+}
+.antes-form input:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.antes-fila { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.antes-opciones { border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.antes-opciones legend { font-size: 13px; font-weight: 600; padding: 0 6px; }
+.antes-opciones label, .antes-casilla { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; cursor: pointer; }
+.antes-opciones input, .antes-casilla input { width: 18px; height: 18px; accent-color: var(--blue); }
+.antes-form .btn { justify-self: start; }
+.antes-descarga { justify-self: start; display: inline-flex; align-items: center; gap: 8px; }
+
+.antes-contrato { max-height: 52vh; overflow-y: auto; padding: 18px 20px; border-radius: 16px; border: 1px solid var(--line); background: var(--glass-2); font-size: 14px; line-height: 1.6; }
+.antes-contrato:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.antes-contrato h2 { font-size: 18px; letter-spacing: -.01em; margin-bottom: 8px; }
+.antes-contrato h3 { font-size: 15px; color: var(--sky); margin: 16px 0 6px; }
+.antes-contrato p { margin: 0 0 8px; }
+.antes-version { color: var(--muted); font-size: 12px; }
+.antes-anexo { display: grid; gap: 6px; margin: 0; }
+.antes-anexo div { display: grid; grid-template-columns: 150px 1fr; gap: 10px; }
+.antes-anexo dt { font-weight: 600; }
+.antes-anexo dd { margin: 0; }
+
+.antes-agencia { display: flex; gap: 14px; align-items: flex-start; padding: 16px 18px; border-radius: 16px; border: 1px solid var(--line); background: var(--glass-2); }
+.antes-agencia p { font-size: 15px; line-height: 1.55; margin: 0; }
+.antes-agencia-icono { flex: none; width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; background: linear-gradient(135deg, var(--blue), var(--glow)); }
+.antes-agencia-icono svg { width: 22px; height: 22px; color: #fff; }
+
+body:has(.antes) .flota-maestro { display: none; }
+
+@media (max-width: 560px) {
+  .antes-fila { grid-template-columns: 1fr; }
+  .antes-anexo div { grid-template-columns: 1fr; gap: 2px; }
+  .antes-contrato { max-height: 60vh; padding: 14px; }
+}
