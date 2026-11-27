@@ -15,6 +15,8 @@ const anexo = anexoDe({
   suscripcion: null,
 });
 const firma = { nombreFirma: "Ana García López", firmadoEn: "2026-11-27T10:10:00Z", ip: "203.0.113.7", sha256: "a".repeat(64) };
+// Cada PDF (con las fuentes Inter) tarda ~4 s; con la suite entera en paralelo pasaba a veces de los 5 s de Vitest.
+const LIMITE_PDF_MS = 20_000;
 
 describe("crearPdfContrato", () => {
   it("firmado: un PDF de varias páginas con su título y quién firmó", async () => {
@@ -24,10 +26,10 @@ describe("crearPdfContrato", () => {
     expect(doc.getPageCount()).toBeGreaterThanOrEqual(5);
     expect(doc.getTitle()).toBe("Contrato Código Maestria VIP v2-2026-11-27");
     expect(doc.getSubject()).toBe("Firmado por Ana García López el 2026-11-27");
-  });
+  }, LIMITE_PDF_MS);
   it("borrador: sin firma", async () => {
     const doc = await PDFDocument.load(await crearPdfContrato({ texto: textoContrato("grupal"), anexo: { ...anexo, programa: "grupal" }, firma: null }));
     expect(doc.getTitle()).toBe("Contrato Código Maestria Grupal v2-2026-11-27");
     expect(doc.getSubject()).toBe("Borrador sin firmar");
-  });
+  }, LIMITE_PDF_MS);
 });
