@@ -5,7 +5,7 @@
 // Con los sonidos de la Biblioteca al elegir, al aprobar y al suspender, y su botón de silenciar (Cristian, 3 nov).
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useState, useTransition, type ReactNode } from "react";
+import { useState, useTransition, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Icon } from "@/components/Icon";
 import { useVeSeccion } from "@/components/Shell";
@@ -14,8 +14,8 @@ import { Modal } from "@/components/ui/Modal";
 import { Insignia } from "@/components/niveles/Insignia";
 import type { ClaveInsignia } from "@/lib/niveles/insignias";
 import type { ReglasPuntos } from "@/lib/ranking";
-import { empezarTest, enviarTest, misTests, type Correccion, type TestLista, type TestParaHacer } from "@/lib/acciones/tests";
-import { alternarSilencio, estaSilenciado, prepararSonidos, sonido } from "@/lib/sonidos";
+import { misTests, type TestLista } from "@/lib/acciones/tests";
+import { HacerTest } from "@/components/tests/HacerTest";
 
 // nombre: siempre con nombre (por debajo de 300 puntos, «Curioso» / «Curiosa»: el nivel de entrada; Cristian, 2 nov)
 export type NivelResumen = { clave: ClaveInsignia; nombre: string; puntos: number; siguiente: string | null; siguientePuntos: number | null; faltan: number } | null;
@@ -29,42 +29,21 @@ export function SubirNivel({ nivel, formas, className = "btn blanco subir-nivel"
   const router = useRouter();
   const [abierto, setAbierto] = useState(false);
   const [tests, setTests] = useState<TestLista[] | null>(null);
-  const [test, setTest] = useState<TestParaHacer | null>(null);
-  const [resp, setResp] = useState<(number | null)[]>([]);
-  const [paso, setPaso] = useState(0);   // la pregunta que se ve (una cada vez; Cristian, 2 nov)
-  const [nota, setNota] = useState<Correccion | null>(null);
+  const [test, setTest] = useState<string | null>(null);   // el test que se está haciendo (HacerTest, 27 nov)
   const [aviso, setAviso] = useState("");
   const [ocupado, empezar] = useTransition();
-  const [mudo, setMudo] = useState(false);
   // Sin enlaces a secciones ocultas (engranaje del menú): llevarían a «no existe»
   const veComunidad = useVeSeccion("comunidad");
   const veCalendario = useVeSeccion("calendario");
-  useEffect(() => { prepararSonidos(); }, []);
 
   const cargar = () => empezar(async () => {
     const r = await misTests();
     if (!r.ok) return setAviso(r.error.mensaje);
     setTests(r.datos);
   });
-  const abrir = () => { setAbierto(true); setTest(null); setNota(null); setAviso(""); cargar(); };
-  const hacer = (id: string) => empezar(async () => {
-    setAviso("");
-    const r = await empezarTest(id);
-    if (!r.ok) return setAviso(r.error.mensaje);
-    setTest(r.datos);
-    setResp(r.datos.preguntas.map(() => null));
-    setPaso(0);
-    setNota(null);
-    setMudo(estaSilenciado());
-  });
-  const corregir = () => test && empezar(async () => {
-    const r = await enviarTest(test.id, resp as number[]);
-    if (!r.ok) return setAviso(r.error.mensaje);
-    if (r.datos.aprobado) sonido.aprobar(); else sonido.suspender();
-    setNota(r.datos);
-    if (r.datos.puntos > 0) router.refresh();   // el nivel y los puntos nuevos
-  });
-  const volver = () => { setTest(null); setNota(null); setAviso(""); cargar(); };
+  const abrir = () => { setAbierto(true); setTest(null); setAviso(""); cargar(); };
+  const hacer = (id: string) => { setAviso(""); setTest(id); };
+  const volver = () => { setTest(null); setAviso(""); cargar(); };
   const pct = nivel?.siguientePuntos ? Math.min(100, Math.round((nivel.puntos / nivel.siguientePuntos) * 100)) : 100;
 
   return (
@@ -123,59 +102,7 @@ export function SubirNivel({ nivel, formas, className = "btn blanco subir-nivel"
             </>
           )}
 
-          {test && !nota && (() => {
-            const total = test.preguntas.length;
-            const q = test.preguntas[paso];
-            const ultima = paso === total - 1;
-            const elegir = (j: number) => {
-              sonido.elegir();
-              setResp((r) => r.map((x, k) => (k === paso ? j : x)));
-              if (!ultima) setTimeout(() => setPaso((n) => Math.min(n + 1, total - 1)), 350);   // pasa sola a la siguiente
-            };
-            return (
-              <div className="test">
-                <div className="test-cab">
-                  <span className="mono">{test.titulo}</span>
-                  <span className="contador">Pregunta {paso + 1} de {total}</span>
-                  <button type="button" className="sonido-test" aria-pressed={mudo} aria-label={mudo ? "Activar sonido" : "Silenciar sonido"} title={mudo ? "Activar sonido" : "Silenciar sonido"} onClick={() => setMudo(alternarSilencio())}>
-                    <Icon nombre={mudo ? "silencio" : "volumen"} />
-                  </button>
-                </div>
-                <BarraProgreso valor={((paso + (resp[paso] !== null ? 1 : 0)) / total) * 100} etiqueta="Progreso del test" />
-                <h2 id="subir-nivel" key={paso} className="pregunta">{q.p}</h2>
-                <div className="opciones" role="radiogroup" aria-labelledby="subir-nivel">
-                  {q.o.map((o, j) => (
-                    <button key={`${paso}-${j}`} type="button" role="radio" aria-checked={resp[paso] === j} className={resp[paso] === j ? "si" : ""} onClick={() => elegir(j)}>
-                      <span className="letra">{"ABCD"[j]}</span><span>{o}</span>
-                    </button>
-                  ))}
-                </div>
-                <div className="pie-editor">
-                  {paso === 0
-                    ? <button type="button" className="btn-sec" onClick={volver}><Icon nombre="izquierda" /> Salir</button>
-                    : <button type="button" className="btn-sec" onClick={() => setPaso(paso - 1)}><Icon nombre="izquierda" /> Anterior</button>}
-                  {ultima
-                    ? <button type="button" className="btn" disabled={ocupado || resp.some((x) => x === null)} onClick={corregir}>{ocupado ? "Corrigiendo…" : "Corregir"}</button>
-                    : <button type="button" className="btn-sec" disabled={resp[paso] === null} onClick={() => setPaso(paso + 1)}>Siguiente <Icon nombre="derecha" /></button>}
-                </div>
-              </div>
-            );
-          })()}
-
-          {test && nota && (
-            <div className="resultado">
-              <span className="mono">{test.titulo}</span>
-              <h2 id="subir-nivel">{nota.aprobado ? "¡Aprobado!" : "Casi: necesitas 8 de 10"}</h2>
-              <p className="nota"><b>{nota.aciertos}</b> de {nota.total}</p>
-              {nota.puntos > 0 && <p className="ganados">+{nota.puntos} puntos</p>}
-              {nota.aprobado && nota.ya_aprobado && <p className="ayuda">Ya lo tenías aprobado: esta vez no suma puntos.</p>}
-              {nota.falladas.length > 0 && <p className="ayuda">Fallaste {nota.falladas.length === 1 ? "la pregunta" : "las preguntas"} {nota.falladas.join(", ")}. Repasa esas clases y vuelve a intentarlo.</p>}
-              <div className="pie-editor">
-                <button type="button" className="btn-sec" onClick={volver}>Ver mis tests</button>
-                {!nota.aprobado && <button type="button" className="btn" onClick={() => hacer(test.id)}>Repetir el test</button>}
-              </div>
-            </div>
-          )}
+          {test && <HacerTest testId={test} idTitulo="subir-nivel" onSalir={volver} onTerminar={(c) => { if (c.puntos > 0) router.refresh(); }} />}
           {aviso && <p className="login-error" role="alert">{aviso}</p>}
         </div>
       </Modal>, document.body)}
