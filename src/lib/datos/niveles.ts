@@ -34,7 +34,8 @@ export const leerBienvenida = cache(async (yo: Perfil): Promise<{ vista: boolean
 
 // Al cargar la plataforma: revisa su nivel (requisito de días del Club sin esperar al cron; D3) y devuelve el nivel
 // más alto que aún no ha celebrado, con su código para descargar el certificado.
-export async function leerCelebracion(yo: Perfil): Promise<{ nivel: ClaveNivel; codigo: string } | null> {
+// Una vez por petición: la leen la celebración de nivel y el popup de módulo nuevo (que espera a que no haya ninguna)
+export const leerCelebracion = cache(async (yo: Perfil): Promise<{ nivel: ClaveNivel; codigo: string } | null> => {
   if (yo.rol !== "alumno") return null;
   const supabase = await clienteServidor();
   const r = await supabase.rpc("revisar_mi_nivel");
@@ -44,4 +45,4 @@ export async function leerCelebracion(yo: Perfil): Promise<{ nivel: ClaveNivel; 
   const alto = masAlto(lista);
   const c = lista.find((x) => x.nivel === alto);
   return c ? { nivel: c.nivel, codigo: c.codigo } : null;
-}
+});

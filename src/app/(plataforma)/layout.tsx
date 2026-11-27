@@ -11,6 +11,7 @@ import { MenuCuenta } from "@/components/MenuCuenta";
 import { SentryUsuario } from "@/components/SentryUsuario";
 import { Bienvenida } from "@/components/niveles/Bienvenida";
 import { Celebracion } from "@/components/niveles/Celebracion";
+import { ModuloDesbloqueado } from "@/components/modulos/ModuloDesbloqueado";
 import { FijarZona } from "@/components/perfil/FijarZona";
 import { PonTuFoto } from "@/components/perfil/PonTuFoto";
 import { AntesDeEmpezar } from "@/components/onboarding/AntesDeEmpezar";
@@ -107,10 +108,12 @@ async function Puerta({ children }: { children: React.ReactNode }) {
         </Link>
       )}
       {children}
-      {/* Fase 8: bienvenida (solo la primera vez) y celebración al subir de nivel (espera a la bienvenida) */}
+      {/* Fase 8: bienvenida (solo la primera vez) y celebración al subir de nivel (espera a la bienvenida).
+          Mejoras, Fase 5: popup de módulo nuevo (espera a las dos; nunca las tapa) */}
       <Suspense fallback={null}>
         <Bienvenida />
         <Celebracion />
+        <ModuloDesbloqueado />
       </Suspense>
     </>
   );
