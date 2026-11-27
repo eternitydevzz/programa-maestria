@@ -18,4 +18,11 @@ describe("esquemaTest", () => {
     expect(esquemaTest.safeParse({ ...base, preguntas: [{ ...P, c: 4 }] }).success).toBe(false);
     expect(esquemaTest.safeParse({ ...base, preguntas: [preguntaVacia()] }).success).toBe(false);
   });
+  it("cada pregunta puede llevar su explicación (se enseña si la falla; 27 nov), de 600 caracteres como mucho", () => {
+    const base = { id: null, titulo: "Test", destino: { modulo: U }, publicado: false };
+    const r = esquemaTest.safeParse({ ...base, preguntas: [{ ...P, e: "Porque la C es la buena." }] });
+    expect(r.success && r.data.preguntas[0].e).toBe("Porque la C es la buena.");
+    expect(esquemaTest.safeParse({ ...base, preguntas: [{ ...P, e: "x".repeat(601) }] }).success).toBe(false);
+    expect(preguntaVacia().e).toBe("");
+  });
 });
