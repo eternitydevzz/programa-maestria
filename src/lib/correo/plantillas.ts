@@ -278,9 +278,23 @@ export function email22(sitio: string, d: { nombre: string; nivel: string; codig
   };
 }
 
+// 25 · Tu contrato firmado (pieza 2, 27 nov): copia del contrato que firmó dentro de la app (cláusula 8.3: la recibe
+// por correo y la tiene en su perfil). El PDF no va adjunto: se descarga desde el perfil (se genera al descargarlo).
+export function email25(sitio: string, d: { nombre: string; programa: string }): Email {
+  const url = `${sitio}/perfil#contrato`;
+  return {
+    asunto: "Tu contrato de Código Maestria",
+    html: base(sitio, `Hola, ${esc(d.nombre)}: tu contrato está firmado`,
+      [`Has firmado el contrato de Código Maestria ${esc(d.programa)}. Aquí tienes tu copia: descárgala en PDF desde tu perfil cuando quieras, guárdala o imprímela.`,
+        "Si prefieres una copia en papel, o retirar tu consentimiento a recibir documentos electrónicos, escríbenos a info@codigomaestria.com."],
+      { texto: "Descargar mi contrato", url }),
+    texto: `Hola, ${d.nombre}. Has firmado el contrato de Código Maestria ${d.programa}. Descarga tu copia en PDF desde tu perfil: ${url}. Copia en papel o dudas: info@codigomaestria.com`,
+  };
+}
+
 export const PLANTILLAS = {
   3: email3, 4: email4, 5: email5, 6: email6, 7: email7, 8: email8, 9: email9, 10: email10, 11: email11, 12: email12, 13: email13, 14: email14,
-  15: email15, 17: email17, 18: email18, 19: email19, 20: email20, 21: email21, 22: email22, 23: email23, 24: email24,
+  15: email15, 17: email17, 18: email18, 19: email19, 20: email20, 21: email21, 22: email22, 23: email23, 24: email24, 25: email25,
 } as const;
 export type TipoEmail = keyof typeof PLANTILLAS;
 

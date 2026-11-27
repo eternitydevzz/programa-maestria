@@ -32,6 +32,7 @@ export const EMAILS: FichaEmail[] = [
   { tipo: 22, nombre: "¡Subiste de nivel!", obligatorio: false, editable: true, ejemplo: { nombre: "Ana", nivel: "Maga", codigo: "A1B2C3D4E5" }, variables: ["nombre", "nivel", "codigo"] },
   { tipo: 23, nombre: "Tu acceso gratis terminó", obligatorio: true, editable: true, ejemplo: { nombre: "Ana" }, variables: ["nombre"] },
   { tipo: 24, nombre: "Ya tienes cuenta (pidió acceso otra vez)", obligatorio: true, editable: true, ejemplo: { nombre: "Ana" }, variables: ["nombre"] },
+  { tipo: 25, nombre: "Tu contrato firmado", obligatorio: true, editable: true, ejemplo: { nombre: "Ana", programa: "Grupal" }, variables: ["nombre", "programa"] },
 ];
 // 16 llega en la Fase C (con GitHub): hasta entonces no tiene plantilla que editar
 
