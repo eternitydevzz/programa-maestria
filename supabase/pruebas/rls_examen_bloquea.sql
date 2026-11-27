@@ -20,6 +20,9 @@ select m01, 'Examen M01 de prueba', '[{"p":"¿Uno?","o":["a","b","c","d"],"c":0}
 -- B: completo, alta hoy (semana 1)
 select pg_temp.ok(public.examen_previo_ok('00000000-0000-0000-0000-00000000000b', (select m01 from m)), 'M01 (el primero) no depende de nada');
 select pg_temp.ok(not public.modulo_abierto('00000000-0000-0000-0000-00000000000b', (select m18 from m)), 'semana 1 sin aprobar M01: M18 cerrado');
+-- Uno detrás de otro: si M18 está cerrado, M19 también, aunque M18 no tenga examen (fallo visto en la prueba del 27 nov)
+select pg_temp.ok(not public.modulo_abierto('00000000-0000-0000-0000-00000000000b', (select id from public.modulos where codigo = 'M19')),
+  'M18 cerrado: M19 también (la cadena no se salta un eslabón)');
 select pg_temp.ok(public.modulo_abierto('00000000-0000-0000-0000-00000000000b', (select m01 from m)), 'M01 abierto');
 
 insert into public.intentos_test (test_id, alumno_id, aciertos, total, aprobado)

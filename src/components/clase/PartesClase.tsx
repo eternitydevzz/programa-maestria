@@ -27,15 +27,21 @@ export function CabeceraClase({ m, num, total, titulo, grupo, duracion, activo }
   );
 }
 
-export function ClaseCerrada({ motivo, abre }: { motivo: "plan" | "tiempo"; abre?: string }) {
+export function ClaseCerrada({ motivo, abre, anterior }: { motivo: "plan" | "tiempo" | "examen"; abre?: string; anterior?: string }) {
   const fecha = abre ? new Date(`${abre}T00:00:00`).toLocaleDateString("es-ES", { day: "numeric", month: "long" }) : "";
+  // examen (27 nov): le toca por semana, pero falta aprobar el examen del módulo anterior
+  const titulo = motivo === "plan" ? "Esta clase está en el programa completo"
+    : motivo === "examen" ? `Aprueba el examen de «${anterior}» para abrirla` : `Esta clase se abre el ${fecha}`;
+  const texto = motivo === "plan" ? "Tu progreso se mantiene si pasas al programa completo."
+    : motivo === "examen" ? "Los módulos se abren uno detrás de otro: el examen está al final de la lista de clases del módulo anterior."
+      : "Cada semana se abre un módulo nuevo. Mientras tanto, sigue con lo que ya tienes abierto.";
   return (
     <section className="clase-cerrada glass aparece">
       <span className="cand-gr">
         <Icon nombre="candado" />
       </span>
-      <h2>{motivo === "plan" ? "Esta clase está en el programa completo" : `Esta clase se abre el ${fecha}`}</h2>
-      <p>{motivo === "plan" ? "Tu progreso se mantiene si pasas al programa completo." : "Cada semana se abre un módulo nuevo. Mientras tanto, sigue con lo que ya tienes abierto."}</p>
+      <h2>{titulo}</h2>
+      <p>{texto}</p>
       {motivo === "plan" ? (
         <CandadoPlan que="Esta clase" className="btn">Ver el programa completo</CandadoPlan>
       ) : (

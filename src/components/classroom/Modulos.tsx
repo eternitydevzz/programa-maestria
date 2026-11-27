@@ -123,7 +123,9 @@ function Fila({ m, hoy, primera, edicion }: { m: ModuloTarjeta; hoy: string; pri
         {m.borrador && <Etiqueta className="borrador">Borrador</Etiqueta>}
       </div>
       <div className="cuando">
-        {m.abre ? <><b>{fechaCorta(m.abre)}</b>{enDias(dias ?? 0)}</> : <b>Próximamente</b>}
+        {m.bloqueadoPor
+          ? <span title={`Aprueba el examen de «${m.bloqueadoPor}» para abrirlo`}><b>Aprueba el examen</b>del módulo anterior</span>
+          : m.abre ? <><b>{fechaCorta(m.abre)}</b>{enDias(dias ?? 0)}</> : <b>Próximamente</b>}
       </div>
     </div>
   );

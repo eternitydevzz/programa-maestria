@@ -38,6 +38,7 @@ type Props = {
   entregable?: ReactNode;  // formulario del entregable (Fase 4, de servidor: llega de la página; null en el Club y el equipo)
   equipo?: boolean;        // editor y admin: todas las pestañas, aunque estén vacías, para rellenarlas (Cristian, 2 nov)
   preguntasMaestro?: string[];   // 2-3 preguntas de esta clase con respuesta guardada: abren Maestro (Cristian, 3 nov)
+  examen?: ReactNode;      // «Examen del módulo» al final de la lista de clases (27 nov; ExamenDelModulo, llega de la página)
 };
 
 const tamano = (b: number) => (b < 1024 * 1024 ? `${Math.max(1, Math.round(b / 1024))} KB` : `${(b / 1024 / 1024).toFixed(1).replace(".", ",")} MB`);
@@ -251,6 +252,7 @@ export function VistaClase(p: Props) {
             })}
           </div>
         ))}
+        {p.examen}
       </div>
     </details>
   );
