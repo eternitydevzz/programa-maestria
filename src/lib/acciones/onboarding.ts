@@ -2,6 +2,7 @@
 // Acciones de «Antes de empezar» (pieza 2, 27 nov): guardar los datos (paso 1), firmar el contrato (paso 2, solo el
 // completo) y pasar «Tu agencia» (paso 3). Validan en el servidor y escriben con la clave del servidor (RLS no deja
 // escribir al alumno). La regla de la firma está en onboarding/firma.ts (probada con Vitest).
+import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { encolarEmail } from "@/lib/correo/enviar";
@@ -71,5 +72,7 @@ export async function terminarOnboarding(): Promise<void> {
     const { error } = await clienteAdmin().from("onboarding").update({ agencia_vista_en: new Date().toISOString() }).eq("alumno_id", yo.id);
     if (error) console.error(JSON.stringify({ accion: "terminarOnboarding", alumno: yo.id, error: error.message }));
   }
+  // El layout de la plataforma (la Puerta) no se vuelve a pedir al navegar: sin esto seguiría enseñando la pantalla
+  revalidatePath("/", "layout");
   redirect("/inicio");
 }

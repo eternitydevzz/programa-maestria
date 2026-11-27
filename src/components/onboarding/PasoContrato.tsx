@@ -8,6 +8,7 @@ import { firmarContrato } from "@/lib/acciones/onboarding";
 import type { Anexo } from "@/lib/contratos/anexo";
 import type { TextoContrato } from "@/lib/contratos/textos";
 import type { Resultado } from "@/lib/validacion";
+import { useListo } from "./PasoDatos";
 
 const usd = (c: number) => `USD ${(c / 100).toLocaleString("en-US", { minimumFractionDigits: c % 100 ? 2 : 0 })}`;
 
@@ -29,6 +30,7 @@ export function PasoContrato({ texto, anexo, nombreCompleto }: { texto: TextoCon
   const [r, setR] = useState<Resultado | null>(null);
   const [enviando, empezar] = useTransition();
   const router = useRouter();
+  const listo = useListo();
   const programa = texto.programa === "vip" ? "VIP" : "Grupal";
   const cargos = anexo.formaPago === "plazos" && anexo.cuotas.length > 0;
 
@@ -43,7 +45,7 @@ export function PasoContrato({ texto, anexo, nombreCompleto }: { texto: TextoCon
   }
 
   return (
-    <form className="antes-form" onSubmit={enviar}>
+    <form className="antes-form" method="post" onSubmit={enviar}>
       <p className="antes-intro">Lee tu contrato de Código Maestria {programa}. Si prefieres leerlo con calma, descárgalo en PDF.</p>
       <a className="btn-sec antes-descarga" href="/api/contratos/borrador" target="_blank" rel="noopener"><Icon nombre="descarga" /> Descargar contrato</a>
       <article className="antes-contrato" tabIndex={0} aria-label={texto.titulo}>
@@ -70,7 +72,7 @@ export function PasoContrato({ texto, anexo, nombreCompleto }: { texto: TextoCon
       <label><span>Escribe tu nombre completo para firmar ({nombreCompleto})</span><input name="nombre_firma" required minLength={3} maxLength={120} autoComplete="off" /></label>
       <p className="antes-nota">Por AdaptWaves LLC firma Cristian Ortiz, representante autorizado, con la misma fecha. Recibirás una copia por email y la tendrás en tu perfil.</p>
       <p className="login-error" role="alert" aria-live="polite">{r && !r.ok ? r.error.mensaje : ""}</p>
-      <button type="submit" className="btn" disabled={enviando}>{enviando ? "Firmando…" : "Firmar contrato"} {!enviando && <Icon nombre="derecha" />}</button>
+      <button type="submit" className="btn" disabled={enviando || !listo}>{enviando ? "Firmando…" : "Firmar contrato"} {!enviando && <Icon nombre="derecha" />}</button>
     </form>
   );
 }

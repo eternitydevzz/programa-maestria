@@ -21,7 +21,9 @@
 .antes-opciones { border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; display: flex; flex-wrap: wrap; gap: 8px 18px; }
 .antes-opciones legend { font-size: 13px; font-weight: 600; padding: 0 6px; }
 .antes-opciones label, .antes-casilla { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; cursor: pointer; }
-.antes-opciones input, .antes-casilla input { width: 18px; height: 18px; accent-color: var(--blue); }
+.antes-opciones input, .antes-casilla input { flex: none; width: 18px; height: 18px; margin: 0; accent-color: var(--blue); }
+.antes-casilla { align-items: flex-start; }
+.antes-casilla input { margin-top: 2px; }
 .antes-form .btn { justify-self: start; }
 .antes-descarga { justify-self: start; display: inline-flex; align-items: center; gap: 8px; }
 
