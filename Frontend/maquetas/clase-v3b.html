@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clase B · Código Maestria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="marca.css">
+<link rel="stylesheet" href="marca-v2.css">
+<link rel="stylesheet" href="marca-v3.css">
+<link rel="stylesheet" href="clase-v3.css">
+<style>
+/* PROPUESTA B · «Estudio» (28 nov, Fase 6). Vídeo y lista del módulo lado a lado y a la MISMA altura: la lista tiene su
+   propio scroll y se abre centrada en la clase actual. Las acciones van pegadas al vídeo y el contenido en una tarjeta
+   con pestañas justo debajo. En móvil, la lista se despliega debajo del vídeo («Clase 4 de 10 · Ver las clases»). */
+main { max-width: 1280px; }
+.b-cab { margin: 14px 0 16px; }
+.b-zona { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 20px; align-items: start; }
+.b-izq { display: grid; gap: 16px; min-width: 0; }
+.b-reproductor { border-radius: 26px; padding: 10px; display: grid; gap: 10px; }
+.b-reproductor .v3-video { border-radius: 18px; }
+.b-reproductor .v3-acciones { padding: 0 4px 2px; }
+.b-reproductor .v3-ant { padding: 11px 13px; }   /* solo la flecha: la columna del vídeo es estrecha (~620 px a 1280) */
+.b-reproductor .v3-ant span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.b-lista { position: sticky; top: 88px; border-radius: 24px; display: grid; grid-template-rows: auto minmax(0, 1fr); overflow: hidden; }
+.b-lista .v3-cablista { padding: 14px 14px 12px; border-bottom: 1px solid var(--line); }
+.b-lista .v3-items { overflow-y: auto; padding: 0 8px 10px; overscroll-behavior: contain; scrollbar-width: thin; }
+.b-contenido { border-radius: 24px; padding: 4px 22px 24px; }
+.b-contenido .v3-tabs { margin: 0 -8px; }
+.b-movil-lista { display: none; }
+@media (max-width: 1023px) {
+  .b-zona { grid-template-columns: minmax(0, 1fr); }
+  .b-zona > .b-lista { display: none; }
+  .b-movil-lista { display: block; border-radius: 20px; overflow: hidden; }
+  .b-movil-lista summary { list-style: none; cursor: pointer; padding: 12px 14px; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; }
+  .b-movil-lista summary::-webkit-details-marker { display: none; }
+  .b-movil-lista summary .v3-cablista { grid-template-columns: 56px minmax(0, 1fr) auto; }
+  .b-movil-lista summary .ver { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 600; color: var(--sky); white-space: nowrap; }
+  .b-movil-lista summary .ver svg { width: 16px; height: 16px; transition: transform .2s; }
+  .b-movil-lista[open] summary .ver svg { transform: rotate(180deg); }
+  .b-movil-lista .v3-items { padding: 0 8px 10px; border-top: 1px solid var(--line); }
+}
+@media (max-width: 720px) {
+  .b-cab { margin: 6px 0 12px; }
+  .b-reproductor { margin: 0 -8px; padding: 6px; border-radius: 22px; }
+  .b-reproductor .v3-nav { display: none; }   /* anterior y siguiente van en la barra fija de abajo */
+  .b-contenido { padding: 2px 14px 18px; border-radius: 20px; }
+  .b-movil-lista summary .v3-cablista small { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="fondo"></div>
+<div class="bandera"><img src="assets/bandera.png" alt=""></div>
+<aside class="menu" id="menu" aria-label="Menú principal"></aside>
+<div class="velo-menu"></div>
+<div class="pagina">
+  <header class="cab glass" id="cab"></header>
+  <main>
+    <div class="b-cab" id="b-cab"></div>
+    <div class="b-zona">
+      <div class="b-izq">
+        <section class="b-reproductor glass" id="b-reproductor" aria-label="Vídeo de la clase"></section>
+        <details class="b-movil-lista glass" id="b-movil-lista"></details>
+        <div class="b-contenido glass" id="b-contenido"></div>
+        <div id="b-siguiente"></div>
+      </div>
+      <aside class="b-lista glass" id="b-lista" aria-label="Clases del módulo"></aside>
+    </div>
+    <p class="nota-boceto"><b>Propuesta B · «Estudio».</b> Vídeo y lista del módulo lado a lado y a la misma altura (la lista tiene su scroll y se abre en tu clase), así siempre ves dónde estás y qué viene sin bajar. Acciones pegadas al vídeo y el contenido en una tarjeta con pestañas justo debajo. En tablet y móvil, la lista se despliega debajo del vídeo. <b>Datos reales</b> de producción (M02 · Claude Code, clase 04); de ejemplo solo el avance (clases 01 a 03 hechas).</p>
+  </main>
+</div>
+<script src="marca.js"></script>
+<script src="insignias.js"></script>
+<script src="marca-v3.js"></script>
+<script src="clase-v3-datos.js"></script>
+<script src="clase-v3.js"></script>
+<script>
+iniciar('classroom');
+const v = window.V3;
+document.getElementById('b-cab').innerHTML = v.ruta() + v.titulo() + v.activo();
+const rep = document.getElementById('b-reproductor');
+rep.innerHTML = v.video() + v.acciones();
+document.getElementById('b-movil-lista').innerHTML = `<summary>${v.cabLista()}<span class="ver">Ver las clases ${v.ic('abajo')}</span></summary>${v.items()}`;
+document.getElementById('b-contenido').innerHTML = v.pestanas('b');
+document.getElementById('b-siguiente').innerHTML = v.siguienteCard();
+const lista = document.getElementById('b-lista');
+lista.innerHTML = v.lista();
+document.body.insertAdjacentHTML('beforeend', v.barraMovil());
+// La lista mide lo mismo que el vídeo con sus acciones, y se abre con la clase actual a la vista
+const igualar = () => { lista.style.height = innerWidth > 1023 ? `${rep.offsetHeight}px` : ''; };
+igualar();
+addEventListener('resize', igualar);
+const cajaItems = lista.querySelector('.v3-items');
+const act = lista.querySelector('.v3-ep.actual');
+cajaItems.scrollTop = act.offsetTop - cajaItems.offsetTop - cajaItems.clientHeight / 2 + act.offsetHeight / 2;
+v.activarPestanas(document.getElementById('b-contenido'));
+v.activarComun();
+</script>
+</body>
+</html>
