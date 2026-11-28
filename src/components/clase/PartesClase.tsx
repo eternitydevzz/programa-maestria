@@ -4,25 +4,23 @@ import { Icon } from "@/components/Icon";
 import { CandadoPlan } from "@/components/planes/PopupSubirPlan";
 import type { ModuloTarjeta } from "@/lib/datos/programa";
 
-// Arriba, el título de la CLASE; debajo, en una sola línea, la ruta, la sección, la duración y el activo
-// (maquetas/clase-v2.html, Cristian 2 nov). Antes iba el título del módulo en una franja oscura.
+// Clase v3 (maquetas/clase-v3b.html, Jose 28 nov): arriba la ruta con la clase y sus minutos, el título de la CLASE
+// debajo y «Te llevas: <activo>» en su propia píldora. La sección ya se ve en la lista de clases (grupo se ignora aquí).
 type Cabecera = { m: ModuloTarjeta; num: string; total: number; titulo: string; grupo?: string; duracion?: number | null; activo?: string | null };
 
-export function CabeceraClase({ m, num, total, titulo, grupo, duracion, activo }: Cabecera) {
+export function CabeceraClase({ m, num, total, titulo, duracion, activo }: Cabecera) {
   return (
     <section className="titulo-clase aparece">
-      <h1>{titulo}</h1>
       <nav className="ruta" aria-label="Estás en">
         <Link href="/classroom">Classroom</Link>
         <i aria-hidden="true">›</i>
         <span>{m.titulo}</span>
         <i aria-hidden="true">›</i>
         <b>Clase {num} de {String(total).padStart(2, "0")}</b>
-        {(grupo || duracion || activo) && <span className="sep" aria-hidden="true" />}
-        {grupo && <span className="tipo">{grupo}</span>}
-        {!!duracion && <span className="tipo"><Icon nombre="play" /> {duracion} min</span>}
-        {activo && <span className="tipo">Activo: {activo}</span>}
+        {!!duracion && <span className="ruta-min">· {duracion} min</span>}
       </nav>
+      <h1>{titulo}</h1>
+      {activo && <p className="te-llevas"><Icon nombre="estrella" /><span><b>Te llevas:</b> {activo}</span></p>}
     </section>
   );
 }

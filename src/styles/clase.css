@@ -214,8 +214,13 @@
 /* ---------- Clase v2 (maquetas/clase-v2.html, Cristian 2 nov) ---------- */
 /* Título de la clase y, debajo, una sola línea con la ruta, la sección, la duración y el activo */
 .z-clase .titulo-clase { max-width: 1320px; margin: 18px auto 0; }
-.z-clase .titulo-clase h1 { font-size: clamp(26px, 3.2vw, 40px); letter-spacing: -.03em; line-height: 1.1; max-width: 1000px; }
-.z-clase .ruta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; font-size: 13.5px; color: var(--muted); }
+.z-clase .titulo-clase h1 { font-size: clamp(24px, 3vw, 36px); letter-spacing: -.03em; line-height: 1.1; max-width: 1000px; margin-top: 8px; text-wrap: balance; }
+.z-clase .ruta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
+/* Clase v3 (maquetas/clase-v3b.html, Jose 28 nov): minutos al final de la ruta y «Te llevas» en su propia píldora */
+.z-clase .ruta-min { opacity: .8; }
+.z-clase .te-llevas { display: inline-flex; align-items: center; gap: 8px; max-width: 100%; margin-top: 12px; padding: 7px 12px 7px 9px; border-radius: 999px; font-size: 13px; color: var(--ink); background: var(--glass-2); border: 1px solid var(--line); }
+.z-clase .te-llevas svg { width: 15px; height: 15px; flex: none; color: #d89a00; fill: rgba(255, 200, 60, .35); }
+.z-clase .te-llevas span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .z-clase .ruta a { color: var(--muted); }
 .z-clase .ruta a:hover { color: var(--sky); }
 .z-clase .ruta i { font-style: normal; opacity: .6; }
