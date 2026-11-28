@@ -15,7 +15,7 @@ async function Formulario({ searchParams }: Props) {
 
 export default function PaginaLogin({ searchParams }: Props) {
   return (
-    <CajaAcceso titulo="Entra en Código Maestria" texto="Tus clases, tu nivel y tus Sistemas, donde los dejaste.">
+    <CajaAcceso titulo="Entra en Código Maestria" texto="Tus clases, tu nivel y tus Sistemas, donde los dejaste." pestanas="entrar">
       <Suspense fallback={<FormEntrar />}>
         <Formulario searchParams={searchParams} />
       </Suspense>

@@ -46,17 +46,26 @@
 .login-marca small { display: block; font: 600 9.5px var(--mono); letter-spacing: .14em; color: var(--muted); margin-top: 2px; }
 .login-legal { margin-top: 14px; text-align: center; font-size: 13px; }
 
-/* Acceso en estilo D (Cristian, 3 nov): tarjeta pd-lienzo (azul noche con aurora) con texto claro y campos de cristal
-   oscuro; igual en claro y en oscuro, como la tarjeta del programa completo de Planes */
-.login-caja.pd-lienzo { color: #fff; }
-.login-caja.pd-lienzo > p, .login-caja.pd-lienzo .login-nota, .login-caja.pd-lienzo .login-ok p, .login-caja.pd-lienzo .login-enlaces span,
-.login-caja.pd-lienzo .login-form label > span small { color: #b9cbe6; }
-.login-caja.pd-lienzo .login-form label { color: #e6f0ff; }
-.login-caja.pd-lienzo .login-form input { color: #fff; background: rgba(255, 255, 255, .07); border-color: rgba(140, 198, 255, .3); }
-.login-caja.pd-lienzo .login-form input::placeholder { color: #8ea6c8; }
-.login-caja.pd-lienzo .login-form input:focus { border-color: #4da3ff; box-shadow: 0 0 0 4px rgba(77, 163, 255, .2); }
-.login-caja.pd-lienzo .login-clave button { color: #b9cbe6; border-color: rgba(140, 198, 255, .3); }
-.login-caja.pd-lienzo .login-enlaces a, .login-caja.pd-lienzo .login-enlaces .enlace, .login-caja.pd-lienzo .login-ok a, .login-caja.pd-lienzo a { color: #8cc6ff; }
-.login-caja.pd-lienzo .login-error { color: #ff9aa8; }
-.login-caja.pd-lienzo .login-ok-icono { color: #4be38a; }
-.login-caja.pd-lienzo .btn-sec { color: #fff; background: rgba(255, 255, 255, .08); border-color: rgba(140, 198, 255, .3); }
+/* Login v2 (maquetas/acceso-v2b.html, Jose 28 nov): tarjeta de cristal CLARO en lugar de la azul noche con aurora
+   (estilo D, 3 nov). Solo cambia lo visual. En oscuro, cristal oscuro con borde azul. */
+.login-caja { position: relative; background: linear-gradient(160deg, rgba(255, 255, 255, .86), rgba(255, 255, 255, .66)); border: 1px solid rgba(255, 255, 255, .9);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 30px 70px -30px rgba(10, 40, 90, .45); backdrop-filter: blur(22px) saturate(150%); -webkit-backdrop-filter: blur(22px) saturate(150%); }
+/* oscuro: más opaca que en la maqueta (visto en la app: las estrellas de la bandera se leían a través del título) */
+[data-tema="oscuro"] .login-caja { background: linear-gradient(160deg, rgba(10, 26, 72, .86), rgba(3, 10, 34, .8)); border-color: rgba(140, 198, 255, .22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 30px 70px -30px rgba(0, 0, 0, .7); }
+.login-caja h1 { font-size: 28px; letter-spacing: -.03em; line-height: 1.1; }
+/* Pestañas «Entrar | Solicitar acceso» (solo en esas dos páginas) */
+.login-pestanas { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; margin-bottom: 4px; border-radius: 999px; background: rgba(0, 70, 160, .07); border: 1px solid var(--line); }
+.login-pestanas a { padding: 9px 12px; border-radius: 999px; text-align: center; font-weight: 700; font-size: 14px; color: var(--muted); white-space: nowrap; transition: background .2s, color .2s; }
+.login-pestanas a:hover { color: var(--ink); }
+.login-pestanas a[aria-current="page"] { background: var(--navy-2); color: var(--ink); box-shadow: 0 4px 14px -6px rgba(10, 40, 90, .35); }
+[data-tema="oscuro"] .login-pestanas a[aria-current="page"] { background: rgba(255, 255, 255, .12); }
+.login-pestanas a:focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; }
+/* Campos blancos de 48 px (oscuro: los de la marca) y el error en una caja roja solo cuando hay error */
+.login-form input { height: 48px; padding-block: 0; background: var(--navy-2); }
+.login-form input.login-codigo { height: 56px; }
+.login-form .login-error:not(:empty) { padding: 10px 12px; border-radius: 12px; font-weight: 600; background: rgba(198, 40, 40, .08); border: 1px solid rgba(198, 40, 40, .3); }
+[data-tema="oscuro"] .login-form .login-error:not(:empty) { background: rgba(255, 143, 143, .1); border-color: rgba(255, 143, 143, .35); }
+.login-form .btn { height: 50px; }
+@media (max-width: 560px) { .login-caja h1 { font-size: 25px; } }
+@media (prefers-reduced-motion: reduce) { .login-pestanas a, .login-form input { transition: none; } }
