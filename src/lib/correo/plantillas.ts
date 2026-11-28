@@ -286,9 +286,9 @@ export function email25(sitio: string, d: { nombre: string; programa: string }):
     asunto: "Tu contrato de Código Maestria",
     html: base(sitio, `Hola, ${esc(d.nombre)}: tu contrato está firmado`,
       [`Has firmado el contrato de Código Maestria ${esc(d.programa)}. Aquí tienes tu copia: descárgala en PDF desde tu perfil cuando quieras, guárdala o imprímela.`,
-        "Si prefieres una copia en papel, o retirar tu consentimiento a recibir documentos electrónicos, escríbenos a info@codigomaestria.com."],
+        "Si prefieres una copia en papel, o retirar tu consentimiento a recibir documentos electrónicos, escríbenos a info@eternity.llc."],
       { texto: "Descargar mi contrato", url }),
-    texto: `Hola, ${d.nombre}. Has firmado el contrato de Código Maestria ${d.programa}. Descarga tu copia en PDF desde tu perfil: ${url}. Copia en papel o dudas: info@codigomaestria.com`,
+    texto: `Hola, ${d.nombre}. Has firmado el contrato de Código Maestria ${d.programa}. Descarga tu copia en PDF desde tu perfil: ${url}. Copia en papel o dudas: info@eternity.llc`,
   };
 }
 

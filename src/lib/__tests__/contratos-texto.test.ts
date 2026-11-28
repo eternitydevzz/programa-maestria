@@ -49,4 +49,14 @@ describe("texto del contrato v2", () => {
       expect(t).not.toContain("MaestrIA");
     }
   });
+
+  // Revisión final (28 nov; Jose: «info@eternity.llc»): el PDF original decía info@codigomaestria.com, que la app llama
+  // «el email viejo» (legal.test.ts). Para bajas, garantía y avisos va el contacto vigente de los textos legales.
+  it("el email de contacto es info@eternity.llc, nunca el viejo", () => {
+    for (const p of PROGRAMAS) {
+      const t = textoPlano(textoContrato(p));
+      expect(t).toContain("info@eternity.llc");
+      expect(t).not.toContain("info@codigomaestria.com");
+    }
+  });
 });

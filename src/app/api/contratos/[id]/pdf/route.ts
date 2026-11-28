@@ -25,7 +25,7 @@ export async function GET(_: Request, ctx: RouteContext<"/api/contratos/[id]/pdf
   let ruta = c.ruta_pdf;
   if (!ruta) {
     // Solo se puede volver a componer el texto de la versión actual (las viejas ya tendrán su PDF guardado)
-    if (c.version !== VERSION_CONTRATO) return new Response("Este contrato no está disponible. Escríbenos a info@codigomaestria.com.", { status: 404 });
+    if (c.version !== VERSION_CONTRATO) return new Response("Este contrato no está disponible. Escríbenos a info@eternity.llc.", { status: 404 });
     try {
       const pdf = await crearPdfContrato({ texto: textoContrato(c.programa), anexo: c.anexo,
         firma: { nombreFirma: c.nombre_firma, firmadoEn: c.firmado_en, ip: c.ip, sha256: c.texto_sha256 } });
