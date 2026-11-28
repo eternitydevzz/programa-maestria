@@ -53,12 +53,16 @@
 @media (prefers-reduced-motion: reduce) { .z-clase .video button.play { transition: none; } .z-clase .video button.play:hover { transform: none; } }
 .z-clase .video .pie { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 18px; display: flex; justify-content: space-between; color: #c9d6ea; font-size: 13px; background: linear-gradient(transparent, rgba(3, 10, 34, .85)); }
 
-.z-clase .zona .acciones { position: sticky; top: 76px; z-index: 20; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 10px; border-radius: 999px; }
-.z-clase .zona .acciones .sp { flex: 1; }
+/* Acciones dentro de la tarjeta del reproductor (clase v3); los botones nunca parten su texto */
+.z-clase .zona .acciones { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 0 4px 2px; }
+.z-clase .zona .acciones > * { white-space: nowrap; }
+/* Medido a 1.280 px (28 nov): la columna deja 594 px y con el relleno de .btn-sec los 4 botones sumaban 603 → «Siguiente»
+   bajaba de fila. Con 12 px a los lados y 6 px entre ellos suman ~591 */
+.z-clase .zona .acciones > .btn-sec { padding: 10px 12px; font-size: 14px; }
 .z-clase .marcar { display: inline-flex; align-items: center; gap: 8px; }
 .z-clase .marcar i { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--line); }
 
-.z-clase .bloque { border-radius: 22px; padding: 24px; }
+.z-clase .bloque { padding: 18px 0 0; }   /* clase v3: el panel va dentro de la tarjeta .contenido-clase */
 .z-clase .bloque > .mono { display: block; margin-bottom: 6px; }
 .z-clase .bloque h2 { font-size: 22px; letter-spacing: -.02em; margin-bottom: 12px; }
 .z-clase .bloque p, .z-clase .bloque li { color: var(--lectura); font-size: 16.5px; line-height: 1.7; }
@@ -119,17 +123,14 @@
 .z-clase .siguiente b { margin-left: auto; font-size: 22px; }
 
 @media (max-width: 720px) {
-  .z-clase .zona .acciones { top: 58px; border-radius: 18px; }
-  .z-clase .zona .acciones .btn { flex: 1; padding: 10px 12px; font-size: 13px; }
-  .z-clase .zona .acciones .sp { display: none; }
-  .z-clase .bloque { padding: 18px; border-radius: 18px; }
+  /* «Marcar» y «Copiar» a medias en una fila (anterior y siguiente van en la barra fija de abajo) */
+  .z-clase .zona .acciones { flex-wrap: nowrap; }
+  .z-clase .zona .acciones > .btn-sec { flex: 1 1 0; min-width: 0; justify-content: center; gap: 6px; padding: 10px 8px; font-size: 13px; }
+  .z-clase .bloque { padding: 16px 0 0; }
   .ir { display: grid; counter-reset: ir; }
   .ir a { border-radius: 12px; }
   .ir a::before { counter-increment: ir; content: counter(ir) ". "; color: var(--muted); }
   .z-clase .relacionados { grid-template-columns: 1fr; }
-  /* En móvil la lista va después de la clase (como el club) */
-  .z-clase .lista { order: 99; }
-  .z-clase .zona { display: flex; flex-direction: column; }
 }
 
 /* Fase 2 (React): piezas que la maqueta no tenía */
@@ -228,14 +229,20 @@
 .z-clase .ruta .sep { width: 1px; height: 16px; background: var(--line); margin: 0 4px; }
 .z-clase .ruta .tipo svg { width: 10px; height: 10px; }
 
-/* Vídeo y lista del módulo lado a lado desde 1.100 px (antes desde 1.440) */
-.z-clase .zona { grid-template-columns: minmax(0, 1fr); max-width: 1320px; margin-inline: auto; }
-@media (min-width: 1100px) {
-  .z-clase .zona { grid-template-columns: minmax(0, 1fr) 360px; }
-  .z-clase .lista { position: sticky; top: 88px; align-self: start; }
-  .z-clase .lista summary { cursor: default; }
+/* Clase v3 (maquetas/clase-v3b.html, Jose 28 nov): una columna (reproductor → lista plegada → contenido) y, desde
+   1.200 px, vídeo | lista lado a lado y a la MISMA altura; el contenido debajo del vídeo. Desde 1.200 y no 1.024:
+   con el menú abierto, a 1.024 px el vídeo quedaba en 346 × 195 (medido); a 1.200, en ~520 px */
+.z-clase .zona { grid-template-columns: minmax(0, 1fr); max-width: 1320px; margin-inline: auto; gap: 16px; }
+.z-clase .zona > * { min-width: 0; }
+@media (min-width: 1200px) {
+  .z-clase .zona { grid-template-columns: minmax(0, 1fr) 340px; grid-template-areas: "rep lista" "lect ."; gap: 20px; align-items: start; }
+  .z-clase .reproductor-clase { grid-area: rep; }
+  .z-clase .zona > .lectura { grid-area: lect; }
+  /* la lista no da altura a la fila (height 0) y se estira a la del reproductor; la lista de clases hace scroll dentro */
+  .z-clase .lista { grid-area: lista; align-self: stretch; height: 0; min-height: 100%; position: relative; overflow: hidden; }
+  .z-clase .lista summary { cursor: default; height: 74px; }
   .z-clase .lista summary .flecha { display: none; }
-  .z-clase .lista .grupos { max-height: calc(100vh - 210px); }
+  .z-clase .lista .grupos { position: absolute; top: 74px; bottom: 0; left: 0; right: 0; max-height: none; overscroll-behavior: contain; scrollbar-width: thin; }
 }
 .z-clase [hidden] { display: none !important; }
 
@@ -244,26 +251,31 @@
 .z-clase .lista[open] summary { border-bottom-color: var(--line); }
 .z-clase .lista summary img { width: 64px; height: auto; aspect-ratio: 16/9; object-fit: cover; border-radius: 8px; }
 .z-clase .lista-tit b { display: block; font-size: 14.5px; letter-spacing: -.01em; }
-.z-clase .lista-tit small { color: var(--muted); font-size: 12.5px; font-weight: 500; }
+.z-clase .lista-tit small { display: block; color: var(--muted); font-size: 12.5px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.z-clase .lista-tit { min-width: 0; }
 .z-clase .anillo { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font: 700 11px var(--sans); color: var(--ink);
   background: radial-gradient(closest-side, var(--navy-2) 76%, transparent 78% 100%), conic-gradient(var(--blue) var(--p), rgba(0, 112, 248, .15) 0); }
 .z-clase .ep .ep-t { flex: 1; min-width: 0; }
 .z-clase .ep small.min { flex: none; color: var(--muted); font-size: 11.5px; font-weight: 500; }
 .z-clase .lista .g { color: var(--glow); }
 
-/* Barra de acciones (ya no se queda fija: lo fijo ahora son las pestañas) con anterior y siguiente */
-.z-clase .zona .acciones { position: static; border-radius: 18px; }
-.z-clase .nav-clase { display: flex; gap: 8px; }
+/* Anterior + Siguiente juntos a la derecha; si no caben, bajan enteros a la fila de abajo (clase v3) */
+.z-clase .nav-clase { display: flex; gap: 6px; margin-left: auto; }
+.z-clase .nav-clase .ant { padding-inline: 13px; }   /* solo la flecha: el texto queda para lectores de pantalla */
+.z-clase .solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .z-clase .nav-clase .btn-sec, .z-clase .barra-movil .btn-sec { display: inline-flex; align-items: center; gap: 6px; }
 .z-clase .nav-clase svg, .z-clase .barra-movil svg { width: 15px; height: 15px; }
 
-/* Pestañas del contenido */
-.z-clase .lectura > .pestanas { position: sticky; top: 76px; z-index: 15; display: flex; gap: 4px; padding: 6px; border-radius: 16px; overflow-x: auto; scrollbar-width: none; }
-.z-clase .lectura > .pestanas::-webkit-scrollbar { display: none; }
-.z-clase .lectura > .pestanas button { flex: none; border: 0; background: none; padding: 9px 14px; border-radius: 11px; font: 600 13.5px var(--sans); color: var(--muted); cursor: pointer; display: inline-flex; gap: 6px; align-items: center; transition: background .2s, color .2s; }
-.z-clase .lectura > .pestanas button:hover { color: var(--ink); background: var(--glass-2); }
-.z-clase .lectura > .pestanas button[aria-selected="true"] { background: var(--blue); color: #fff; box-shadow: 0 0 18px rgba(0, 112, 248, .4); }
-.z-clase .lectura > .pestanas button span { font: 600 10.5px var(--mono); opacity: .75; }
+/* Pestañas del contenido (clase v3): en la misma tarjeta que su panel, con subrayado azul y el número en píldora.
+   Siguen fijas al bajar (como en v2), con fondo para que no se mezclen con el texto */
+.z-clase .contenido-clase { border-radius: 24px; padding: 0 22px 24px; }
+.z-clase .contenido-clase > .pestanas { position: sticky; top: 76px; z-index: 15; display: flex; gap: 4px; margin: 0 -22px; padding: 4px 14px 0; border-bottom: 1px solid var(--line); border-radius: 24px 24px 0 0; background: var(--navy-2); overflow-x: auto; scrollbar-width: none; }
+.z-clase .contenido-clase > .pestanas::-webkit-scrollbar { display: none; }
+.z-clase .contenido-clase > .pestanas button { flex: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; background: none; padding: 12px 12px 11px; font: 600 14px var(--sans); color: var(--muted); cursor: pointer; display: inline-flex; gap: 7px; align-items: center; transition: color .2s, border-color .2s; }
+.z-clase .contenido-clase > .pestanas button:hover { color: var(--ink); }
+.z-clase .contenido-clase > .pestanas button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--blue); }
+.z-clase .contenido-clase > .pestanas button:focus-visible { outline: 2px solid var(--sky); outline-offset: -4px; border-radius: 10px; }
+.z-clase .contenido-clase > .pestanas button span { padding: 1px 7px; border-radius: 999px; font: 600 10.5px var(--mono); color: var(--glow); background: rgba(0, 112, 248, .1); }
 .z-clase .bloque { display: grid; gap: 14px; }
 .z-clase .bloque h2 { margin: 6px 0 0; }
 
@@ -272,14 +284,30 @@
 @media (max-width: 720px) {
   .z-clase .titulo-clase h1 { font-size: 24px; }
   .z-clase .nav-clase { display: none; }
-  .z-clase .lectura > .pestanas { top: 56px; }
+  .z-clase .contenido-clase { padding: 0 14px 18px; border-radius: 20px; }
+  .z-clase .contenido-clase > .pestanas { top: 56px; margin: 0 -14px; padding: 2px 6px 0; border-radius: 20px 20px 0 0; }
   .z-clase .barra-movil { display: grid; grid-template-columns: 1fr 1.4fr; gap: 10px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
     padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: var(--menu-fondo); border-top: 1px solid var(--line); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
   .z-clase .barra-movil .btn, .z-clase .barra-movil .btn-sec { justify-content: center; }
   .z-clase .zona { padding-bottom: 76px; }
   body:has(.z-clase .barra-movil) .flota-maestro { bottom: 84px; }
 }
-@media (prefers-reduced-motion: reduce) { .z-clase .lectura > .pestanas button { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .z-clase .contenido-clase > .pestanas button { transition: none; } }
+
+/* Clase v3: tarjeta del reproductor (vídeo + acciones) y filas de la lista como la maqueta */
+/* «reproductor-clase» y no «reproductor»: classroom.css ya usa .z-classroom .reproductor (caja 16:9 oscura) y la clase va
+   dentro de la zona del Classroom (choque visto el 28 nov: los botones salían dentro de un bloque oscuro) */
+.z-clase .reproductor-clase { border-radius: 26px; padding: 10px; display: grid; gap: 10px; }
+.z-clase .reproductor-clase .video { border-radius: 18px; }
+.z-clase .reproductor-clase > .tipo { justify-self: start; }
+.z-clase .lista .grupos { gap: 2px; }
+.z-clase .ep { min-height: 44px; border: 1px solid transparent; border-radius: 14px; }
+.z-clase .ep .n { width: 28px; height: 28px; }
+.z-clase .ep.hecho .ep-t { color: var(--muted); }
+.z-clase .ep.actual { background: rgba(0, 112, 248, .1); border-color: rgba(77, 163, 255, .45); font-weight: 600; }
+.z-clase .ep.actual .n { background: var(--blue); border-color: transparent; color: #fff; }
+.z-clase .examen-mod { margin-top: 8px; border: 1px dashed rgba(77, 163, 255, .5) !important; }
+@media (max-width: 720px) { .z-clase .reproductor-clase { padding: 6px; border-radius: 22px; } }
 
 /* Barra del equipo en la clase (Cristian, 2 nov): editar, nueva clase y entregables. Las ventanas van en <body>. */
 .z-clase .admin-clase { max-width: 1320px; margin: 14px auto 0; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 12px; border-radius: 16px; border: 1px dashed rgba(0, 112, 248, .4); background: rgba(0, 112, 248, .06); }

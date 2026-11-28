@@ -143,11 +143,18 @@ export function VistaClase(p: Props) {
   const [, empezar] = useTransition();
   const [aviso, setAviso] = useState("");
   const [copiado, setCopiado] = useState(false);
-  // La lista va abierta al lado desde 1.100 px; por debajo, plegada al entrar
+  // La lista va abierta al lado desde 1.200 px (clase v3; a 1.024 el vídeo quedaba en 346 px); por debajo, plegada al
+  // entrar. Al abrir, su scroll (solo el de la lista, sin mover la página) deja la clase actual en el centro
   const refLista = useRef<HTMLDetailsElement>(null);
   useEffect(() => {
-    const ajustar = () => { if (refLista.current && innerWidth >= 1100) refLista.current.open = true; };
+    const centrar = () => {
+      const caja = refLista.current?.querySelector<HTMLElement>(".grupos");
+      const actual = caja?.querySelector<HTMLElement>(".ep.actual");
+      if (caja && actual) caja.scrollTop += actual.getBoundingClientRect().top - caja.getBoundingClientRect().top - caja.clientHeight / 2 + actual.offsetHeight / 2;
+    };
+    const ajustar = () => { if (refLista.current && innerWidth >= 1200 && !refLista.current.open) { refLista.current.open = true; centrar(); } };
     ajustar();
+    centrar();
     addEventListener("resize", ajustar);
     return () => removeEventListener("resize", ajustar);
   }, []);
@@ -222,7 +229,7 @@ export function VistaClase(p: Props) {
         )}
         <span className="lista-tit">
           <b>{p.modulo.titulo}</b>
-          <small>{hechas} de {delPlan.length} clases{minutos ? ` · ${minutos >= 60 ? `${Math.floor(minutos / 60)} h ${minutos % 60}` : `${minutos} min`} en total` : ""}</small>
+          <small>{hechas} de {delPlan.length} clases{minutos ? ` · ${minutos >= 60 ? `${Math.floor(minutos / 60)} h ${minutos % 60} min` : `${minutos} min`}` : ""}</small>
         </span>
         <span className="anillo" style={{ "--p": `${pct}%` } as React.CSSProperties} role="img" aria-label={`${pct}% del módulo`}>{pct}%</span>
         <span className="flecha"><Icon nombre="abajo" /></span>
@@ -259,7 +266,9 @@ export function VistaClase(p: Props) {
 
   return (
     <div className="zona">
-      <div className="lectura">
+      {/* Clase v3 (maquetas/clase-v3b.html, Jose 28 nov): vídeo y acciones en una tarjeta; la lista justo después (al
+          lado desde 1.024 px, a la misma altura; debajo del vídeo en móvil); el contenido en una tarjeta con pestañas */}
+      <section className="reproductor-clase glass" aria-label="Vídeo de la clase">
         {c?.bunny_video_id ? (
           <ReproductorBunny
             key={p.actual.id}
@@ -280,17 +289,22 @@ export function VistaClase(p: Props) {
 
         {p.actual.borrador && <Etiqueta className="borrador">Borrador · solo lo ve el equipo</Etiqueta>}
 
-        <div className="acciones glass">
+        <div className="acciones">
           <button type="button" className={`btn-sec marcar${hechaVista ? " hecha" : ""}`} onClick={alternarHecha} aria-pressed={hechaVista}>
             <i aria-hidden="true">{hechaVista && <Icon nombre="check" />}</i> {hechaVista ? "Completada" : "Marcar completada"}
           </button>
           <button type="button" className="btn-sec" onClick={copiarClaude}><Icon nombre={copiado ? "check" : "copiar"} /> {copiado ? "Copiado" : "Copiar para Claude"}</button>
-          <span className="sp" />
+          {/* Anterior + Siguiente juntos a la derecha; si no caben, bajan enteros a la fila de abajo */}
           <div className="nav-clase">
-            {anterior && <Link href={enlace(anterior)} className="btn-sec"><Icon nombre="izquierda" /> Anterior</Link>}
+            {anterior && <Link href={enlace(anterior)} className="btn-sec ant" title="Clase anterior"><Icon nombre="izquierda" /><span className="solo-lector">Anterior</span></Link>}
             {siguiente && <Link href={enlace(siguiente)} className="btn">Siguiente clase <Icon nombre="derecha" /></Link>}
           </div>
         </div>
+      </section>
+
+      {lista}
+
+      <div className="lectura">
         {aviso && <p className="login-error" role="alert">{aviso}</p>}
         {!!p.preguntasMaestro?.length && (
           <div className="preguntas-maestro glass">
@@ -299,7 +313,8 @@ export function VistaClase(p: Props) {
           </div>
         )}
 
-        <div className="pestanas glass" role="tablist" aria-label="Contenido de la clase">
+        <div className="contenido-clase glass">
+        <div className="pestanas" role="tablist" aria-label="Contenido de la clase">
           {pestanas.map((t) => (
             <button key={t.id} type="button" role="tab" id={`pest-${t.id}`} aria-controls={`panel-${t.id}`} aria-selected={pestana === t.id} onClick={() => setPestana(t.id)}>
               {t.etq}{t.n && <span>{t.n}</span>}
@@ -307,7 +322,7 @@ export function VistaClase(p: Props) {
           ))}
         </div>
 
-        <section className="bloque glass" role="tabpanel" id="panel-resumen" aria-labelledby="pest-resumen" hidden={ver("resumen")}>
+        <section className="bloque" role="tabpanel" id="panel-resumen" aria-labelledby="pest-resumen" hidden={ver("resumen")}>
           {c?.resumen && (<><span className="mono">En corto</span><p className="resumen">{c.resumen}</p></>)}
           {/* El primer recurso de «Sigue leyendo» es el de la clase (Cristian, 9 nov) */}
           {RECURSOS_LISTOS && p.relacionados[0] && <Link href={`/recursos/${p.relacionados[0].slug}`} className="btn ver-recurso">Ver recurso <Icon nombre="derecha" /></Link>}
@@ -316,7 +331,7 @@ export function VistaClase(p: Props) {
           {editar("resumen", !c?.resumen && !c?.checklist.length && !c?.diagrama, "resumen")}
         </section>
 
-        <section className="bloque glass" role="tabpanel" id="panel-prompts" aria-labelledby="pest-prompts" hidden={ver("prompts")}>
+        <section className="bloque" role="tabpanel" id="panel-prompts" aria-labelledby="pest-prompts" hidden={ver("prompts")}>
           {!!c?.prompts.length && (<><span className="mono">Prompts</span><h2>{c.prompts.length === 1 ? "Prompt de la clase" : "Prompts de la clase"}</h2>{c.prompts.map((pr, i) => <BloquePrompt key={i} titulo={pr.titulo} texto={pr.texto} />)}</>)}
           {!!p.skills.length && (
             <>
@@ -345,7 +360,7 @@ export function VistaClase(p: Props) {
           {editar("prompts", !c?.prompts.length && !p.skills.length, "prompts")}
         </section>
 
-        <section className="bloque glass" role="tabpanel" id="panel-archivos" aria-labelledby="pest-archivos" hidden={ver("archivos")}>
+        <section className="bloque" role="tabpanel" id="panel-archivos" aria-labelledby="pest-archivos" hidden={ver("archivos")}>
           <span className="mono">Archivos</span>
           {editar("archivos", !p.archivos.length, "archivos")}
           <div className="archivos">
@@ -359,7 +374,7 @@ export function VistaClase(p: Props) {
           </div>
         </section>
 
-        <section className="bloque glass" role="tabpanel" id="panel-tarea" aria-labelledby="pest-tarea" hidden={ver("tarea")}>
+        <section className="bloque" role="tabpanel" id="panel-tarea" aria-labelledby="pest-tarea" hidden={ver("tarea")}>
           <span className="mono">Activo que te llevas</span>
           {editar("rubrica", !p.activo && !c?.tu_tarea, "la tarea")}
           {p.activo && (
@@ -376,7 +391,7 @@ export function VistaClase(p: Props) {
           {p.entregable}
         </section>
 
-        <section className="bloque glass" role="tabpanel" id="panel-leer" aria-labelledby="pest-leer" hidden={ver("leer")}>
+        <section className="bloque" role="tabpanel" id="panel-leer" aria-labelledby="pest-leer" hidden={ver("leer")}>
           <span className="mono">Recursos relacionados</span>
           <h2>Sigue leyendo</h2>
           {editar("relacionados", !p.relacionados.length, "recursos")}
@@ -387,16 +402,17 @@ export function VistaClase(p: Props) {
           </div>
         </section>
 
-        <section className="bloque glass" role="tabpanel" id="panel-transcripcion" aria-labelledby="pest-transcripcion" hidden={ver("transcripcion")}>
+        <section className="bloque" role="tabpanel" id="panel-transcripcion" aria-labelledby="pest-transcripcion" hidden={ver("transcripcion")}>
           <span className="mono">Transcripción</span>
           {c?.transcripcion && <Transcripcion texto={c.transcripcion} />}
           {editar("transcripcion", !c?.transcripcion, "la transcripción")}
         </section>
 
-        <section className="bloque glass" role="tabpanel" id="panel-notas" aria-labelledby="pest-notas" hidden={ver("notas")}>
+        <section className="bloque" role="tabpanel" id="panel-notas" aria-labelledby="pest-notas" hidden={ver("notas")}>
           <span className="mono">Mis notas</span>
           <Notas claseId={p.actual.id} inicial={p.nota} vistaPrevia={p.vistaPrevia} />
         </section>
+        </div>
 
         {siguiente && (
           <Link href={enlace(siguiente)} className="siguiente">
@@ -405,8 +421,6 @@ export function VistaClase(p: Props) {
           </Link>
         )}
       </div>
-
-      {lista}
 
       {/* Móvil: anterior y siguiente siempre a mano, abajo */}
       {(anterior || siguiente) && (
