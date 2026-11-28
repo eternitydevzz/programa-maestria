@@ -9,6 +9,7 @@ import { encolarEmail } from "@/lib/correo/enviar";
 import { perfilParaAccion } from "@/lib/dal";
 import { leerOnboarding } from "@/lib/datos/onboarding";
 import { esquemaDatosPara } from "@/lib/onboarding/esquema";
+import { datosEditables } from "@/lib/onboarding/estado";
 import { prepararFirma } from "@/lib/onboarding/firma";
 import { clienteAdmin } from "@/lib/supabase/admin";
 import { fallo, type Resultado } from "@/lib/validacion";
@@ -21,6 +22,8 @@ const ERROR = "No hemos podido guardarlo. Inténtalo de nuevo.";
 export async function guardarDatos(_: unknown, form: FormData): Promise<Resultado> {
   const yo = await perfilParaAccion("alumno");
   if (!yo) return fallo("sin_sesion", "Inicia sesión para continuar.");
+  // Solo en el paso «datos»: después, el programa lo corrige el equipo (si no, quien ya firmó podía cambiarse de programa)
+  if (!datosEditables((await leerOnboarding(yo)).paso)) return fallo("no_toca", "Tus datos ya están guardados. Si hay que cambiar algo, escríbenos.");
   const crudo = Object.fromEntries(CAMPOS.map((k) => [k, String(form.get(k) ?? "")]));
   const datos = esquemaDatosPara(yo.plan).safeParse({ ...crudo, mayor_edad: marcada(form, "mayor_edad"), forma_pago: crudo.forma_pago || null });
   if (!datos.success) return fallo("datos", datos.error.issues[0]?.message ?? "Revisa los datos.");

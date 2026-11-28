@@ -20,6 +20,9 @@ export type FilaContrato = { programa: Programa; version: string; vigente: boole
 type Quien = { rol: "alumno" | "editor" | "revisor" | "admin"; plan: "membresia" | "completo" | null };
 
 export const firmaContrato = (q: Quien): boolean => q.rol === "alumno" && q.plan === "completo";
+// Los datos del paso 1 (con el programa) solo se guardan mientras ese es el paso pendiente: después, el programa lo
+// corrige el equipo (corregirPrograma). Revisión final del 28 nov: sin esto, quien ya firmó podía cambiarse de VIP a Grupal.
+export const datosEditables = (paso: Paso | null): boolean => paso === "datos";
 
 export function pasoPendiente(q: Quien, o: FilaOnboarding | null, c: FilaContrato | null, version: string): Paso | null {
   if (q.rol !== "alumno") return null;

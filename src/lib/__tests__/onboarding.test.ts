@@ -1,7 +1,18 @@
 // Pantalla «Antes de empezar» (pieza 2, 27 nov): qué paso le falta a cada uno y qué datos se aceptan.
 import { describe, expect, it } from "vitest";
 import { esquemaDatosPara } from "@/lib/onboarding/esquema";
-import { pasoPendiente, type FilaContrato, type FilaOnboarding } from "@/lib/onboarding/estado";
+import { datosEditables, pasoPendiente, type FilaContrato, type FilaOnboarding } from "@/lib/onboarding/estado";
+
+// Revisión final (28 nov): la acción guardarDatos se puede llamar a mano; un alumno que ya firmó podía cambiarse de VIP a
+// Grupal él solo. Los datos solo se guardan cuando el paso pendiente es «datos» (el programa lo corrige el equipo).
+describe("datosEditables", () => {
+  it("solo en el paso «datos»", () => {
+    expect(datosEditables("datos")).toBe(true);
+    expect(datosEditables("contrato")).toBe(false);
+    expect(datosEditables("agencia")).toBe(false);
+    expect(datosEditables(null)).toBe(false);
+  });
+});
 
 const V = "v2-2026-11-27";
 const completo = { rol: "alumno" as const, plan: "completo" as const };
