@@ -16,8 +16,8 @@ export function CabeceraClase({ m, num, total, titulo, duracion, activo }: Cabec
         <i aria-hidden="true">›</i>
         <span>{m.titulo}</span>
         <i aria-hidden="true">›</i>
-        <b>Clase {num} de {String(total).padStart(2, "0")}</b>
-        {!!duracion && <span className="ruta-min">· {duracion} min</span>}
+        {/* los minutos dentro de <b> y sin partir: en móvil «· 14 min» saltaba solo a otra línea */}
+        <b>Clase {num} de {String(total).padStart(2, "0")}{!!duracion && <span className="ruta-min"> · {duracion} min</span>}</b>
       </nav>
       <h1>{titulo}</h1>
       {activo && <p className="te-llevas"><Icon nombre="estrella" /><span><b>Te llevas:</b> {activo}</span></p>}

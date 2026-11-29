@@ -13,12 +13,12 @@
 
 | # | Pantalla | Maqueta | Estado |
 |---|---|---|---|
-| 1 | Login, solicitar acceso (con código), crear contraseña, recuperar | `maquetas/acceso.html` (las 6 tarjetas juntas) | Aprobada (30 oct) |
+| 1 | Login, solicitar acceso (con código), crear contraseña, recuperar: tarjeta de cristal claro y pestañas «Entrar \| Solicitar acceso»; mismos textos | `maquetas/acceso-v2b.html` (`?pantalla=login`, `solicitar`, `codigo`, `recibida`, `crear`, `recuperar`, `error`; antes `acceso.html`, 30 oct) | Aprobada por Jose (28 nov) |
 | 2 | Planes y pagar (con la casilla de desistimiento) | `maquetas/planes.html` | Aprobada (30 oct) |
 | 3 | Bienvenida (con "¿Mago o Maga?") | `maquetas/bienvenida.html` (`?paso=1…5`) | Aprobada (30 oct) |
 | 4 | Inicio (como la Biblioteca: bienvenida + clase destacada, "01 · Tu nivel" con las 5 insignias —sustituye a las 4 tarjetas pequeñas—, "Empieza por aquí", tu ruta, esta semana y aviso "Nueva clase") | `maquetas/inicio.html` | Aprobada (30 oct) |
 | 5 | Classroom: «Continúa donde lo dejaste» y «Tu avance», tarjetas con estado y «x de y», próximas semanas en lista con su fecha; sin fases ni buscador propio | `maquetas/classroom-v2.html` (antes `classroom.html`, 30 oct) | Aprobada (2 nov) |
-| 6 | Clase: título de la clase y, debajo, una línea con ruta, sección, duración y activo; vídeo y lista lado a lado desde 1.100 px (duración y anillo); anterior/siguiente; contenido en pestañas; barra fija en móvil | `maquetas/clase-v2.html` (antes `clase.html`, 30 oct) | Aprobada (2 nov) |
+| 6 | Clase «Estudio»: ruta arriba, título y «Te llevas»; vídeo y acciones en una tarjeta; lista del módulo al lado y a la misma altura desde 1.200 px (debajo del vídeo y plegada por debajo); contenido en una tarjeta con pestañas; barra fija en móvil | `maquetas/clase-v3b.html` (datos reales de M02 · clase 04; antes `clase-v2.html`, 2 nov) | Aprobada por Jose (28 nov) |
 | 7 | Sistemas y guía de un sistema (con usuario de GitHub) | `maquetas/sistemas.html` y `sistema.html` | Aprobada (30 oct) |
 | 8 | Calendario, popup "¿Qué te gustaría ver en esta clase?" y grabaciones | `maquetas/calendario.html` (`?directo=1`) | Aprobada (30 oct) |
 | 9 | Maestro | `maquetas/maestro.html` | Aprobada (30 oct) |
