@@ -1,0 +1,128 @@
+/* Piezas de la clase v3 (28 nov, Fase 6), encima de marca.css + marca-v2.css + marca-v3.css. Jose eligió la propuesta
+   B «Estudio» (clase-v3b.html), que añade su disposición; las propuestas A «Cine» y C «Curso» se borraron. Valores del manual §3: radios 22/16/14, mono 11 px,
+   lectura 16.5 px/1.7, movimiento 0,2 s, nada de cursiva. Claro y oscuro con las variables de la marca. */
+/* Las cajas de rejilla no crecen con su contenido (pestañas sin salto, vídeo con proporción): sin esto la columna se
+   salía por la derecha (medido: 680-722 px de ancho a 390 px) */
+:is(.b-zona, .b-izq, .v3-panel) > * { min-width: 0; }
+.v3-ruta { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 13px; color: var(--muted); }
+.v3-ruta a { color: var(--muted); text-decoration: none; }
+.v3-ruta a:hover { color: var(--sky); }
+.v3-ruta svg { width: 13px; height: 13px; opacity: .55; }
+.v3-ruta b { color: var(--ink); font-weight: 600; }
+.v3-ruta-min { opacity: .8; }
+.v3-h1 { font-size: clamp(24px, 3vw, 36px); font-weight: 700; letter-spacing: -.03em; line-height: 1.1; margin: 8px 0 0; text-wrap: balance; }
+.v3-activo { display: inline-flex; align-items: center; gap: 8px; margin: 12px 0 0; padding: 7px 12px 7px 9px; border-radius: 999px; font-size: 13px; color: var(--ink); background: var(--glass-2); border: 1px solid var(--line); max-width: 100%; }
+.v3-activo svg { width: 15px; height: 15px; flex: none; color: #d89a00; fill: rgba(255, 200, 60, .35); }
+.v3-activo span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Vídeo: siempre oscuro (manual §3.1: sobre imagen, texto blanco también en claro) */
+.v3-video { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 22px; overflow: hidden; background: #040c2a; isolation: isolate; }
+.v3-video img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.v3-video::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(2, 8, 28, .65)); pointer-events: none; }
+.v3-play { position: absolute; inset: 0; margin: auto; z-index: 1; width: 78px; height: 78px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .96); color: #040c2a; display: grid; place-items: center; cursor: pointer; box-shadow: 0 0 0 10px rgba(255, 255, 255, .16), 0 18px 40px -10px rgba(0, 0, 0, .6); transition: transform .2s; }
+.v3-play:hover { transform: scale(1.06); }
+.v3-play svg { width: 30px; height: 30px; margin-left: 4px; }
+.v3-video-min { position: absolute; right: 14px; bottom: 12px; z-index: 1; padding: 3px 8px; border-radius: 8px; font: 600 12px "JetBrains Mono", monospace; color: #fff; background: rgba(0, 0, 0, .55); }
+
+/* Acciones de la clase */
+.v3-acciones { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+/* Anterior + Siguiente van juntos a la derecha; si no caben, bajan enteros a la fila de abajo (nunca se parte el texto) */
+.v3-nav { display: flex; gap: 8px; margin-left: auto; }
+.v3-acciones > * { white-space: nowrap; }
+.v3-marcar, .v3-copiar { display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--glass-2); color: var(--ink); font-weight: 600; font-size: 14px; cursor: pointer; transition: border-color .2s, background .2s; }
+.v3-marcar:hover, .v3-copiar:hover { border-color: rgba(77, 163, 255, .5); }
+.v3-marcar svg, .v3-copiar svg, .btn svg { width: 16px; height: 16px; }
+.v3-marcar i { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--line); display: grid; place-items: center; color: transparent; transition: .2s; }
+.v3-marcar i svg { width: 12px; height: 12px; }
+.v3-marcar[aria-pressed="true"] { border-color: rgba(32, 201, 151, .5); background: rgba(32, 201, 151, .12); }
+.v3-marcar[aria-pressed="true"] i { background: linear-gradient(135deg, #1aa486, #2fd9a5); border-color: transparent; color: #fff; }
+.v3-copiar.ok, .v3-copia.ok { color: #0f7a3f; border-color: rgba(32, 201, 151, .5); }
+[data-tema="oscuro"] .v3-copiar.ok, [data-tema="oscuro"] .v3-copia.ok { color: #4be38a; }
+.btn.peque { padding: 7px 12px; font-size: 12.5px; }
+
+/* Lista del módulo */
+.v3-cablista { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; align-items: center; gap: 12px; }
+.v3-cablista img { width: 64px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 9px; }
+.v3-cablista b { display: block; font-size: 15px; letter-spacing: -.01em; }
+.v3-cablista small { color: var(--muted); font-size: 12.5px; }
+.v3-anillo { --p: 0%; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font: 700 11px Inter, sans-serif; color: var(--ink); background: radial-gradient(closest-side, var(--navy-2, #fff) 74%, transparent 76%), conic-gradient(var(--blue) var(--p), var(--line) 0); }
+[data-tema="oscuro"] .v3-anillo { background: radial-gradient(closest-side, #071338 74%, transparent 76%), conic-gradient(var(--sky) var(--p), var(--line) 0); }
+.v3-items { display: grid; align-content: start; gap: 2px; }
+.solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.v3-grupo { padding: 14px 10px 6px; }
+.v3-ep { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 14px; color: var(--ink); text-decoration: none; font-size: 14px; line-height: 1.35; border: 1px solid transparent; transition: background .2s, border-color .2s; }
+.v3-ep:hover { background: var(--glass-2); }
+.v3-ep .v3-n { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font: 600 11px "JetBrains Mono", monospace; color: var(--muted); border: 1px solid var(--line); }
+.v3-ep .v3-n svg { width: 14px; height: 14px; }
+.v3-ep small { color: var(--muted); font-size: 12px; white-space: nowrap; }
+.v3-ep.hecha .v3-n { background: linear-gradient(135deg, #1aa486, #2fd9a5); border-color: transparent; color: #fff; }
+.v3-ep.hecha .v3-t { color: var(--muted); }
+.v3-ep.actual { background: rgba(0, 112, 248, .1); border-color: rgba(77, 163, 255, .45); font-weight: 600; }
+.v3-ep.actual .v3-n { background: var(--blue); border-color: transparent; color: #fff; }
+.v3-ep.examen { margin-top: 8px; border: 1px dashed rgba(77, 163, 255, .5); grid-template-columns: 28px minmax(0, 1fr); }
+.v3-ep.examen .v3-n { color: var(--sky); border-color: rgba(77, 163, 255, .5); }
+.v3-ep.examen .v3-t small { display: block; margin-top: 1px; }
+
+/* Pestañas: subrayado azul y número en píldora; se desplazan en horizontal en móvil */
+.v3-tabs { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--line); }
+.v3-tabs::-webkit-scrollbar { display: none; }
+.v3-tabs [role=tab] { flex: none; display: inline-flex; align-items: center; gap: 7px; padding: 12px 14px 11px; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; background: none; color: var(--muted); font-weight: 600; font-size: 14px; cursor: pointer; transition: color .2s, border-color .2s; }
+.v3-tabs [role=tab]:hover { color: var(--ink); }
+.v3-tabs [role=tab][aria-selected="true"] { color: var(--ink); border-bottom-color: var(--blue); }
+.v3-tabs [role=tab] span { padding: 1px 7px; border-radius: 999px; font: 600 10.5px "JetBrains Mono", monospace; color: var(--glow); background: rgba(0, 112, 248, .1); }
+.v3-tabs [role=tab]:focus-visible { outline: 2px solid var(--sky); outline-offset: -4px; border-radius: 10px; }
+
+/* Contenido */
+.v3-panel { display: grid; gap: 14px; padding-top: 18px; }
+.v3-panel[hidden] { display: none; }
+.v3-lectura { margin: 0; font-size: 16.5px; line-height: 1.7; color: #2a3a53; max-width: 760px; }
+[data-tema="oscuro"] .v3-lectura { color: #c9d6ea; }
+.v3-trans { max-height: 340px; overflow: auto; padding-right: 6px; font-size: 15.5px; }
+.v3-h3 { margin: 10px 0 0; font-size: 18px; letter-spacing: -.01em; }
+.v3-pasos { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; max-width: 760px; }
+.v3-pasos button { width: 100%; display: flex; align-items: flex-start; gap: 12px; padding: 11px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--glass-2); color: var(--ink); text-align: left; font-size: 14.5px; cursor: pointer; transition: border-color .2s; }
+.v3-pasos button:hover { border-color: rgba(77, 163, 255, .5); }
+.v3-pasos i { flex: none; width: 20px; height: 20px; margin-top: 1px; border-radius: 6px; border: 2px solid var(--line); display: grid; place-items: center; color: transparent; }
+.v3-pasos i svg { width: 12px; height: 12px; }
+.v3-pasos [aria-pressed="true"] i { background: linear-gradient(135deg, #1aa486, #2fd9a5); border-color: transparent; color: #fff; }
+.v3-pasos [aria-pressed="true"] span { color: var(--muted); text-decoration: line-through; text-decoration-color: rgba(85, 102, 127, .5); }
+.v3-diagrama { list-style: none; margin: 0; padding: 0; max-width: 760px; display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 8px; }
+.v3-diagrama .nodo { padding: 12px; border-radius: 14px; border: 1px solid var(--line); background: var(--glass-2); display: grid; align-content: start; gap: 4px; }
+.v3-diagrama .nodo b { font-size: 13.5px; }
+.v3-diagrama .nodo small { color: var(--muted); font-size: 12.5px; line-height: 1.4; }
+.v3-diagrama .nodo.inicio, .v3-diagrama .nodo.fin { border-color: rgba(77, 163, 255, .55); background: rgba(0, 112, 248, .08); }
+.v3-prompt { border-radius: 18px; border: 1px solid var(--line); background: var(--glass-2); overflow: hidden; }
+.v3-prompt-cab { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 10px 10px 16px; border-bottom: 1px solid var(--line); }
+.v3-prompt-cab b { font-size: 14px; }
+.v3-prompt pre { margin: 0; padding: 14px 16px; white-space: pre-wrap; overflow-wrap: anywhere; font: 13px/1.6 "JetBrains Mono", monospace; color: var(--ink); }
+.v3-activo-card { display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 16px; background: rgba(255, 200, 60, .12); border: 1px solid rgba(255, 200, 60, .45); max-width: 760px; }
+.v3-activo-card i { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; background: rgba(255, 200, 60, .3); color: #8a5a00; flex: none; }
+[data-tema="oscuro"] .v3-activo-card i { color: #ffd36b; }
+.v3-activo-card svg { width: 18px; height: 18px; }
+.v3-activo-card b { display: block; font-size: 15px; }
+.v3-campo { width: 100%; max-width: 760px; padding: 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--glass-2); color: var(--ink); font: 15px/1.5 Inter, sans-serif; resize: vertical; }
+.v3-campo:focus { outline: 2px solid rgba(77, 163, 255, .6); outline-offset: 1px; }
+.v3-enviar { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.v3-enviar small { color: var(--muted); font-size: 12.5px; max-width: 420px; }
+
+/* Siguiente clase: tarjeta oscura con texto blanco (también en claro) */
+.v3-siguiente { position: relative; display: grid; gap: 4px; padding: 16px 52px 16px 18px; border-radius: 20px; color: #fff; text-decoration: none; overflow: hidden;
+  background: radial-gradient(80% 120% at 100% 0%, rgba(77, 163, 255, .55), transparent 60%), linear-gradient(135deg, #040c2a, #0a2366); border: 1px solid rgba(140, 198, 255, .35); transition: transform .2s; }
+.v3-siguiente:hover { transform: translateY(-2px); }
+.v3-siguiente .mono { color: #8cc6ff; }
+.v3-siguiente b { font-size: 15.5px; line-height: 1.3; letter-spacing: -.01em; }
+.v3-siguiente i { position: absolute; right: 16px; top: 50%; translate: 0 -50%; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, .14); }
+.v3-siguiente svg { width: 16px; height: 16px; }
+
+/* Barra fija abajo en móvil (como hoy) */
+.v3-barra-movil { display: none; }
+@media (max-width: 720px) {
+  .v3-barra-movil { position: fixed; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); z-index: 40; display: flex; justify-content: space-between; gap: 10px; padding: 8px; border-radius: 999px; background: var(--glass-2); border: 1px solid var(--line); backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%); box-shadow: 0 14px 36px -18px rgba(10, 40, 90, .45); }
+  .v3-barra-movil .btn { flex: 1; }
+  main { padding-bottom: 110px; }
+  .v3-lectura { font-size: 16px; }
+  /* Marcar y Copiar en una sola fila, a medias (antes iban en dos filas: juntos medían ~363 px) */
+  .v3-acciones { flex-wrap: nowrap; }
+  .v3-acciones .v3-marcar, .v3-acciones .v3-copiar { flex: 1 1 0; min-width: 0; justify-content: center; gap: 6px; padding: 10px 8px; font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) { .v3-play, .v3-siguiente, .v3-tabs [role=tab] { transition: none; } }

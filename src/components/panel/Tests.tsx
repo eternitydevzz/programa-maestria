@@ -14,7 +14,7 @@ const NOMBRE_NIVEL: Record<string, string> = { aprendiz: "Aprendiz", explorador:
 const nuevo = (): TestEditor => ({ id: null, titulo: "", destino: { nivel: "aprendiz" }, preguntas: Array.from({ length: 10 }, preguntaVacia), publicado: false });
 const deFila = (t: TestPanel): TestEditor => ({
   id: t.id, titulo: t.titulo, destino: t.modulo_id ? { modulo: t.modulo_id } : { nivel: t.nivel as (typeof NIVELES_TEST)[number] },
-  preguntas: t.preguntas.map((p) => ({ p: p.p, o: [...p.o], c: p.c })), publicado: t.estado === "publicada",
+  preguntas: t.preguntas.map((p) => ({ p: p.p, o: [...p.o], c: p.c, e: p.e ?? "" })), publicado: t.estado === "publicada",
 });
 
 export function Tests({ lista, modulos }: Props) {
@@ -95,6 +95,8 @@ function Editor({ inicial, modulos, alCerrar }: { inicial: TestEditor; modulos: 
                 <input value={o} maxLength={200} placeholder={`Respuesta ${"ABCD"[j]}`} onChange={(e) => ponerPregunta(i, { o: p.o.map((x, k) => (k === j ? e.target.value : x)) })} />
               </label>
             ))}
+            <textarea rows={2} value={p.e ?? ""} maxLength={600} placeholder="Explicación (se enseña si la falla): por qué la buena es la buena"
+              aria-label={`Explicación de la pregunta ${i + 1}`} onChange={(e) => ponerPregunta(i, { e: e.target.value })} />
           </li>
         ))}
       </ol>

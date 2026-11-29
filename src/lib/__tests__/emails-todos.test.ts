@@ -28,3 +28,14 @@ describe("todas las plantillas de email", () => {
     });
   }
 });
+
+// Revisión final (28 nov; Jose: «info@eternity.llc»): el email 25 (contrato firmado) daba el email viejo para la copia
+// en papel y las dudas, igual que el contrato. Va el contacto vigente de los textos legales.
+describe("email 25 · contacto del contrato", () => {
+  it("dice info@eternity.llc y nunca el email viejo", () => {
+    const m = PLANTILLAS[25](SITIO, { nombre: "Ana", programa: "Grupal" });
+    const todo = `${m.html}\n${m.texto}`;
+    expect(todo).toContain("info@eternity.llc");
+    expect(todo).not.toContain("info@codigomaestria.com");
+  });
+});

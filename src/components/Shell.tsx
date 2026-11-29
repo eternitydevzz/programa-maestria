@@ -10,6 +10,7 @@ import { ProveedorSubirPlan, useSubirPlan } from "@/components/planes/PopupSubir
 import { ProveedorReproductor } from "@/components/video/ReproductorGlobal";
 import { EngranajeSeccion, etiquetaSeccion } from "@/components/EngranajeSeccion";
 import type { Plan } from "@/lib/dal";
+import { marcarMenuPlegado } from "@/lib/menu-plegado";
 import { accesoA, porDefecto, type Acceso, type AjustesSecciones, type Seccion } from "@/lib/secciones/secciones";
 
 // seccion: la decide el engranaje del admin (ajustes.secciones): oculta, o para el Club, el completo o los dos. Si el
@@ -215,11 +216,13 @@ const leerPlegado = () => {
   }
 };
 function alternarPlegado() {
+  const plegar = !leerPlegado();
   try {
-    localStorage.setItem("cm-menu", leerPlegado() ? "abierto" : "plegado");
+    localStorage.setItem("cm-menu", plegar ? "plegado" : "abierto");
   } catch {
     // Sin almacenamiento: no se recuerda
   }
+  marcarMenuPlegado(plegar);   // la clase del <html> (SCRIPT_MENU) sigue a la preferencia
   dispatchEvent(new Event("cm-menu"));
 }
 

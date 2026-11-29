@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import { AvisoCookies } from "@/components/AvisoCookies";
+import { SCRIPT_MENU } from "@/lib/menu-plegado";
 import "@/styles/base.css";
 import "@/styles/shell.css";
 import "@/styles/classroom.css";
@@ -27,6 +28,7 @@ import "@/styles/panel-b.css";
 import "@/styles/biblioteca.css";
 import "@/styles/buscador.css";
 import "@/styles/niveles.css";
+import "@/styles/onboarding.css";
 import "@/styles/calendario-b.css";
 import "@/styles/simulador.css";
 import "@/styles/notas.css";
@@ -50,6 +52,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="es" data-tema="claro" className={`${inter.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: SCRIPT_TEMA }} />
+        {/* Menú plegado antes de pintar: si no, se encogía al cargar y estrujaba «Tu avance» (28 nov) */}
+        <script dangerouslySetInnerHTML={{ __html: SCRIPT_MENU }} />
       </head>
       <body>
         {children}

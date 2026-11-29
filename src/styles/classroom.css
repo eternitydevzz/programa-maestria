@@ -257,6 +257,12 @@
 .nivel-pop .resultado { display: grid; gap: 10px; text-align: center; }
 .nivel-pop .resultado .nota { font-size: 18px; color: var(--muted); }
 .nivel-pop .resultado .nota b { font-size: 48px; letter-spacing: -.04em; color: var(--ink); }
+/* Lo que falló: la correcta y por qué (HacerTest, 27 nov) */
+.nivel-pop .revision-test { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 10px; text-align: left; max-height: 40vh; overflow-y: auto; }
+.nivel-pop .revision-test li { display: grid; gap: 4px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--glass-2); font-size: 14px; line-height: 1.5; }
+.nivel-pop .revision-test .correcta-test { display: inline-flex; gap: 6px; align-items: flex-start; color: #1aa486; font-weight: 600; }
+.nivel-pop .revision-test .correcta-test svg { flex: none; width: 16px; height: 16px; margin-top: 3px; }
+.nivel-pop .revision-test .porque-test { color: var(--muted); }
 .nivel-pop .resultado .ganados { justify-self: center; padding: 8px 16px; border-radius: 999px; font-weight: 800; color: #fff; background: var(--blue); box-shadow: 0 0 24px rgba(0, 112, 248, .45); }
 @media (max-width: 560px) { .nivel-pop .lista-tests li { grid-template-columns: minmax(0, 1fr) auto; } .nivel-pop .lista-tests li .btn, .nivel-pop .lista-tests li .btn-sec { grid-column: 1 / -1; } }
 @media (prefers-reduced-motion: reduce) { .z-classroom .avance-cr .subir-nivel { transition: none; } }

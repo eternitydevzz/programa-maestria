@@ -138,6 +138,26 @@ body:has(.pon-foto) .flota-maestro { display: none; }
   .niv-cel-insignia::after { display: none; }
 }
 
+/* Popup de módulo nuevo (Mejoras, Fase 5): la misma celebración que la de nivel, con la portada del módulo ----------- */
+.mod-cel-sonido { position: absolute; top: 0; left: 0; z-index: 1; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 10px; border: 1px solid var(--line); background: var(--glass-2); color: var(--muted); cursor: pointer; }
+.mod-cel-sonido svg { width: 16px; height: 16px; }
+.mod-cel-sonido:hover, .mod-cel-sonido:focus-visible { color: var(--sky); }
+.mod-cel-portada { position: relative; width: min(100%, 360px); aspect-ratio: 16 / 9; object-fit: cover; border-radius: 18px; border: 1px solid var(--line); box-shadow: 0 18px 40px -18px rgba(0, 60, 160, .55); animation: niv-sube .7s cubic-bezier(.2, .9, .3, 1.3) both; }
+.niv-cel > .mod-cel-nombre { color: var(--ink); font: 700 19px/1.3 var(--sans); letter-spacing: -.01em; }
+.mod-cel-lista { position: relative; list-style: none; margin: 4px 0 0; padding: 0; width: 100%; display: grid; gap: 8px; max-height: 50vh; overflow: auto; animation: niv-aparece .5s ease-out .25s both; }
+.mod-cel-lista a { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 8px 14px 8px 8px; border-radius: 14px; border: 1px solid var(--line); background: var(--glass-2); color: var(--ink); text-decoration: none; text-align: left; font-weight: 600; transition: border-color .2s, box-shadow .2s; }
+.mod-cel-lista a:hover, .mod-cel-lista a:focus-visible { border-color: var(--sky); box-shadow: 0 0 0 3px rgba(77, 163, 255, .25); }
+.mod-cel-lista img, .mod-cel-sin-portada { width: 72px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 9px; }
+.mod-cel-sin-portada { display: block; background: linear-gradient(135deg, var(--blue), var(--glow)); }
+.mod-cel-lista b { color: var(--sky); font-size: 13px; white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) {
+  .mod-cel-portada, .mod-cel-lista { animation: none; }
+}
+/* En móvil la portada ocupa todo el ancho: se baja para que el silencio y la X no la tapen (visto a 390 px) */
+@media (max-width: 720px) {
+  .mod-cel { padding-top: 46px; }
+}
+
 /* Panel: emitir a mano (ficha del alumno) y Ajustes → Niveles (.z-panel) ----------------------------------------- */
 .niv-emitir { display: grid; gap: 8px; }
 .niv-ajustes { display: grid; gap: 14px; }

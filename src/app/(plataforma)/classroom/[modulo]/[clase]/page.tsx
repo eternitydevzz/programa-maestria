@@ -6,6 +6,8 @@ import { clienteAdmin } from "@/lib/supabase/admin";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { CabeceraClase, ClaseCerrada } from "@/components/clase/PartesClase";
+import { ExamenDelModulo } from "@/components/clase/ExamenDelModulo";
+import { examenDelModulo } from "@/lib/datos/examenes";
 import { AdminClase, type EntregableClase } from "@/components/clase/AdminClase";
 import { VistaClase } from "@/components/clase/VistaClase";
 import { Entregable } from "@/components/entregables/Entregable";
@@ -70,19 +72,21 @@ async function Contenido({ params }: { params: Params }) {
     return (
       <>
         {cabecera()}
-        <ClaseCerrada motivo={actual.candado.motivo} abre={actual.candado.motivo === "tiempo" ? actual.candado.abre : undefined} />
+        <ClaseCerrada motivo={actual.candado.motivo} abre={actual.candado.motivo === "tiempo" ? actual.candado.abre : undefined}
+          anterior={actual.candado.motivo === "examen" ? actual.candado.anterior : undefined} />
       </>
     );
   }
   const equipo = yo.rol === "editor" || yo.rol === "admin";
-  const [todo, eq, preguntas] = await Promise.all([contenido, equipo ? datosEquipo(m.id, actual.id, yo.rol === "admin") : null, preguntasMaestro(yo, actual.id)]);
+  const [todo, eq, preguntas, examen] = await Promise.all([contenido, equipo ? datosEquipo(m.id, actual.id, yo.rol === "admin") : null, preguntasMaestro(yo, actual.id), examenDelModulo(m.id)]);
   if (!todo) notFound();
   return (
     <>
       {cabecera({ duracion: todo.duracion, activo: todo.activo })}
       {eq && <AdminClase arbol={eq.arbol} claseId={actual.id} moduloSlug={m.slug} moduloId={m.id} entregables={eq.entregables} />}
       <VistaClase modulo={m} clases={datos.clases} actual={actual} club={v.plan === "membresia"} {...todo} equipo={equipo && !v.sim} preguntasMaestro={preguntas}
-        entregable={<Suspense fallback={null}><Entregable claseId={actual.id} /></Suspense>} />
+        entregable={<Suspense fallback={null}><Entregable claseId={actual.id} /></Suspense>}
+        examen={examen ? <ExamenDelModulo examen={examen} /> : null} />
     </>
   );
 }

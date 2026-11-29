@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acceso B · Código Maestria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="marca.css">
+<link rel="stylesheet" href="marca-v2.css">
+<link rel="stylesheet" href="marca-v3.css">
+<link rel="stylesheet" href="acceso-v2.css">
+<style>
+/* PROPUESTA B · «Cristal claro» (28 nov, Fase 7). Centrada como hoy, pero la tarjeta es de cristal CLARO (no azul
+   noche) y, en entrar y solicitar, arriba lleva las pestañas «Entrar | Solicitar acceso» (los textos de los botones
+   de hoy). La bandera queda de fondo, suave. Mismos textos que hoy (Jose). */
+.b2 { position: relative; z-index: 1; min-height: 100dvh; max-width: none; margin: 0; padding: 40px 16px; display: grid; place-items: center; }
+.b2-col { width: min(440px, 100%); display: grid; justify-items: center; gap: 18px; }
+.b2-caja { width: 100%; border-radius: 28px; padding: 30px 30px 28px; background: linear-gradient(160deg, rgba(255, 255, 255, .86), rgba(255, 255, 255, .66));
+  border: 1px solid rgba(255, 255, 255, .9); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 30px 70px -30px rgba(10, 40, 90, .45); backdrop-filter: blur(22px) saturate(150%); -webkit-backdrop-filter: blur(22px) saturate(150%); }
+[data-tema="oscuro"] .b2-caja { background: linear-gradient(160deg, rgba(255, 255, 255, .09), rgba(255, 255, 255, .04)); border-color: rgba(140, 198, 255, .22); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 30px 70px -30px rgba(0, 0, 0, .7); }
+.b2-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; margin-bottom: 22px; border-radius: 999px; background: rgba(0, 70, 160, .07); border: 1px solid var(--line); }
+.b2-tabs a { padding: 9px 12px; border-radius: 999px; text-align: center; font-weight: 700; font-size: 14px; color: var(--muted); text-decoration: none; transition: background .2s, color .2s; }
+.b2-tabs a[aria-current] { background: var(--navy-2); color: var(--ink); box-shadow: 0 4px 14px -6px rgba(10, 40, 90, .35); }
+[data-tema="oscuro"] .b2-tabs a[aria-current] { background: rgba(255, 255, 255, .12); }
+.b2-caja .av2-h1 { font-size: 28px; }
+@media (max-width: 560px) {
+  .b2 { padding: 28px 12px; place-items: start center; }
+  .b2-caja { padding: 22px 18px 20px; border-radius: 24px; }
+  .b2-caja .av2-h1 { font-size: 25px; }
+}
+</style>
+</head>
+<body class="av2">
+<div class="fondo"></div>
+<div class="bandera"><img src="assets/bandera.png" alt=""></div>
+<div class="b2">
+  <div class="b2-col">
+    <div id="b2-logo"></div>
+    <section class="b2-caja" aria-label="Acceso">
+      <div id="b2-tabs"></div>
+      <div id="b2-tarjeta"></div>
+    </section>
+    <div id="b2-legal"></div>
+  </div>
+</div>
+<script src="marca.js"></script>
+<script src="insignias.js"></script>
+<script src="marca-v3.js"></script>
+<script src="acceso-v2.js"></script>
+<script>
+iniciar('', { sinMenu: true });
+const a = window.AV2;
+document.getElementById('b2-logo').innerHTML = a.logo(false);
+// Pestañas solo en entrar y solicitar (y su paso del código): en crear y recuperar no tienen sentido
+const enSolicitar = ['solicitar', 'codigo', 'recibida'].includes(a.actual);
+if (a.actual === 'login' || a.actual === 'error' || enSolicitar) {
+  document.getElementById('b2-tabs').innerHTML = `<nav class="b2-tabs" aria-label="Entrar o solicitar acceso">
+    <a href="?pantalla=login" ${enSolicitar ? '' : 'aria-current="page"'}>Entrar</a><a href="?pantalla=solicitar" ${enSolicitar ? 'aria-current="page"' : ''}>Solicitar acceso</a></nav>`;
+}
+document.getElementById('b2-tarjeta').innerHTML = a.tarjeta();
+document.getElementById('b2-legal').innerHTML = a.legal();
+a.selector();
+a.activar();
+</script>
+</body>
+</html>

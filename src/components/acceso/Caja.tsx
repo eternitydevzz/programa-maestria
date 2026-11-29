@@ -1,7 +1,22 @@
-// Logo arriba y tarjeta de cristal centrada (maquetas/acceso.html) de las páginas públicas de acceso (login, solicitar acceso, crear y recuperar contraseña).
+// Logo arriba y tarjeta centrada de las páginas públicas de acceso (login, solicitar acceso, crear y recuperar
+// contraseña, entrar con enlace, 404 y pago recibido). Login v2 (maquetas/acceso-v2b.html, Jose 28 nov): tarjeta de
+// cristal CLARO (antes azul noche con aurora) y, en entrar y solicitar, las pestañas «Entrar | Solicitar acceso».
+// Solo cambia lo visual: los textos y el funcionamiento son los de siempre.
+import Link from "next/link";
 import type { ReactNode } from "react";
 
-export function CajaAcceso({ titulo, texto, children }: { titulo: string; texto?: ReactNode; children: ReactNode }) {
+type Pestana = "entrar" | "solicitar";
+
+function Pestanas({ actual }: { actual: Pestana }) {
+  return (
+    <nav className="login-pestanas" aria-label="Entrar o solicitar acceso">
+      <Link href="/login" aria-current={actual === "entrar" ? "page" : undefined}>Entrar</Link>
+      <Link href="/solicitar-acceso" aria-current={actual === "solicitar" ? "page" : undefined}>Solicitar acceso</Link>
+    </nav>
+  );
+}
+
+export function CajaAcceso({ titulo, texto, pestanas, children }: { titulo: string; texto?: ReactNode; pestanas?: Pestana; children: ReactNode }) {
   return (
     <main className="login">
       <div className="fondo" />
@@ -19,9 +34,8 @@ export function CajaAcceso({ titulo, texto, children }: { titulo: string; texto?
             Código Maestr<b>IA</b>
           </span>
         </div>
-        {/* Estilo D (Cristian, 3 nov): la tarjeta azul noche con aurora de la marca (premium.css) */}
-        <section className="login-caja pd-lienzo aparece">
-          <div className="pd-aurora" aria-hidden="true"><i /><i /><i /></div><div className="pd-rejilla" aria-hidden="true" />
+        <section className="login-caja aparece">
+          {pestanas && <Pestanas actual={pestanas} />}
           <h1>{titulo}</h1>
           {texto && <p>{texto}</p>}
           {children}

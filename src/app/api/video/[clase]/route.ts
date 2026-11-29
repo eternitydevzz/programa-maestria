@@ -4,6 +4,7 @@
 import { z } from "zod";
 import { embedFirmado } from "@/lib/bunny/cliente";
 import { tieneAcceso, usuarioActual } from "@/lib/dal";
+import { bloqueadoPorOnboarding } from "@/lib/datos/onboarding";
 import { clienteServidor } from "@/lib/supabase/servidor";
 
 const SIN_CACHE = { "Cache-Control": "private, no-store" };
@@ -15,6 +16,8 @@ export async function GET(_: Request, ctx: RouteContext<"/api/video/[clase]">): 
   const yo = await usuarioActual();
   if (!yo) return fallo(401, "Inicia sesión para ver el vídeo.");
   if (!tieneAcceso(yo)) return fallo(403, "Tu acceso está pausado.");
+  // Sin datos o sin contrato firmado, tampoco por URL directa (Jose, 27 nov)
+  if (await bloqueadoPorOnboarding(yo)) return fallo(403, "Firma tu contrato para ver las clases.");
 
   const supabase = await clienteServidor();
   const { data } = await supabase.from("clases_contenido").select("bunny_video_id").eq("clase_id", clase).maybeSingle();

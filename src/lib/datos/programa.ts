@@ -28,7 +28,7 @@ async function catalogoVista(yo: Perfil, v: Vista) {
   return v.sim ? catalogoSimulado(cat, v.sim) : cat;
 }
 
-export type Candado = null | { motivo: "plan" } | { motivo: "tiempo"; abre: string };
+export type Candado = null | { motivo: "plan" } | { motivo: "tiempo"; abre: string } | { motivo: "examen"; anterior: string };
 
 export type ModuloTarjeta = {
   id: string;
@@ -50,6 +50,7 @@ export type ModuloTarjeta = {
   siguienteClase: { num: string; titulo: string } | null; // la primera de su plan sin ver («Continúa donde lo dejaste»)
   borrador: boolean;            // solo lo ve el equipo («Ver borradores»)
   desbloqueo: Desbloqueo | null; // engranaje del equipo; null para el alumno
+  bloqueadoPor: string | null;  // le toca por semana pero falta aprobar el examen de este módulo (título; 27 nov)
 };
 export type Desbloqueo = { club: number; completo: number; fecha: string | null; oculto: boolean };
 
@@ -84,6 +85,14 @@ async function aperturas(v: Vista, drip: Map<string, Drip>): Promise<Map<string,
   return new Map(((data ?? []) as Apertura[]).map((a) => [a.modulo_id, a]));
 }
 
+// Módulos que le tocan por semana pero siguen cerrados por el examen del anterior (27 nov). Solo con su vista real:
+// el equipo (todo abierto) y la simulación no los tienen
+async function bloqueosPorExamen(v: Vista): Promise<Map<string, string>> {
+  if (todoAbierto(v) || v.sim) return new Map();
+  const { data } = await (await clienteServidor()).rpc("mis_modulos_bloqueados");
+  return new Map(((data ?? []) as { modulo_id: string; anterior_titulo: string }[]).map((b) => [b.modulo_id, b.anterior_titulo]));
+}
+
 const desbloqueoDe = (d: Drip | undefined): Desbloqueo | null =>
   d ? { club: d.drip_membresia_semana, completo: d.drip_completo_semana, fecha: d.desbloqueo_fecha, oculto: d.oculto } : null;
 
@@ -96,7 +105,7 @@ async function hechasDe(yo: Perfil): Promise<Set<string>> {
 export async function leerClassroom(yo: Perfil): Promise<ModuloTarjeta[]> {
   const v = await vistaDe(yo);
   const drip = await dripEquipo(v);
-  const [{ modulos, clases }, aps, hechas] = await Promise.all([catalogoVista(yo, v), aperturas(v, drip), hechasDe(yo)]);
+  const [{ modulos, clases }, aps, hechas, bloqueos] = await Promise.all([catalogoVista(yo, v), aperturas(v, drip), hechasDe(yo), bloqueosPorExamen(v)]);
   const club = v.plan === "membresia";
   return modulos.map((m) => {
     const suyas = clases.filter((c) => c.modulo_id === m.id);
@@ -114,6 +123,7 @@ export async function leerClassroom(yo: Perfil): Promise<ModuloTarjeta[]> {
       siguienteClase: ((c) => (c ? { num: c.num, titulo: c.titulo } : null))(delPlan.find((c) => !hechas.has(c.id))),
       borrador: m.estado === "borrador",
       desbloqueo: desbloqueoDe(drip.get(m.id)),
+      bloqueadoPor: bloqueos.get(m.id) ?? null,
     };
   });
 }
@@ -129,18 +139,20 @@ export async function idDeClase(yo: Perfil, slug: string, num: string): Promise<
 export async function leerModulo(yo: Perfil, slug: string): Promise<{ modulo: ModuloTarjeta; clases: ClaseLista[] } | null> {
   const v = await vistaDe(yo);
   const drip = await dripEquipo(v);
-  const [cat, aps, hechas] = await Promise.all([catalogoVista(yo, v), aperturas(v, drip), hechasDe(yo)]);
+  const [cat, aps, hechas, bloqueos] = await Promise.all([catalogoVista(yo, v), aperturas(v, drip), hechasDe(yo), bloqueosPorExamen(v)]);
   const m = cat.modulos.find((x) => x.slug === slug);
   // «Próximamente»: el alumno no entra ni por la URL (RLS tampoco le da sus clases); el equipo sí, para prepararlo
   if (!m || (m.proximamente && !todoAbierto(v))) return null;
   const club = v.plan === "membresia";
   const ap = aps.get(m.id);
   const abierto = todoAbierto(v) || Boolean(ap?.abierto);
+  const anterior = bloqueos.get(m.id) ?? null;
   const lista: ClaseLista[] = cat.clases.filter((c) => c.modulo_id === m.id).map((c) => ({
     id: c.id, num: c.num, titulo: c.titulo, tipo: c.tipo, soloCompleto: c.solo_completo, grupo: c.grupo,
     hecha: hechas.has(c.id),
-    // Misma regla que motivo_candado() en la base de datos: plan primero, después el tiempo
-    candado: club && c.solo_completo ? { motivo: "plan" } : !abierto && ap?.abre ? { motivo: "tiempo", abre: ap.abre } : null,
+    // Misma regla que motivo_candado() en la base de datos: plan primero, después el examen del anterior (27 nov) y el tiempo
+    candado: club && c.solo_completo ? { motivo: "plan" } : !abierto && anterior ? { motivo: "examen", anterior }
+      : !abierto && ap?.abre ? { motivo: "tiempo", abre: ap.abre } : null,
     borrador: c.estado === "borrador",
     duracion: c.duracion_min ?? null,
   }));
@@ -152,7 +164,7 @@ export async function leerModulo(yo: Perfil, slug: string): Promise<{ modulo: Mo
       clasesPlan: delPlan.length, clasesTotal: lista.length, hechas: delPlan.filter((c) => c.hecha).length,
       primeraClase: (lista.find((c) => !c.candado) ?? lista[0])?.num ?? null,
       siguienteClase: ((c) => (c ? { num: c.num, titulo: c.titulo } : null))(delPlan.find((c) => !c.hecha)),
-      borrador: m.estado === "borrador", desbloqueo: desbloqueoDe(drip.get(m.id)),
+      borrador: m.estado === "borrador", desbloqueo: desbloqueoDe(drip.get(m.id)), bloqueadoPor: anterior,
     },
     clases: lista,
   };

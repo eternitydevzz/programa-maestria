@@ -1,6 +1,7 @@
 // Descargar el PDF de una guía de la Biblioteca (Fase 6 · A3b): con sesión y acceso (los dos planes, §7.20). RLS de
 // «recursos» solo da la fila con acceso; con ella, el servidor crea una URL firmada de 60 s y redirige.
 import { tieneAcceso, usuarioActual } from "@/lib/dal";
+import { bloqueadoPorOnboarding } from "@/lib/datos/onboarding";
 import { clienteAdmin } from "@/lib/supabase/admin";
 import { clienteServidor } from "@/lib/supabase/servidor";
 
@@ -10,6 +11,8 @@ export async function GET(_: Request, ctx: RouteContext<"/api/recursos/[slug]">)
   const yo = await usuarioActual();
   if (!yo) return new Response("Inicia sesión", { status: 401 });
   if (!tieneAcceso(yo)) return new Response("Tu acceso está pausado", { status: 403 });
+  // Sin datos o sin contrato firmado, tampoco por URL directa (Jose, 27 nov)
+  if (await bloqueadoPorOnboarding(yo)) return new Response("Firma tu contrato para descargar los recursos.", { status: 403 });
   const supabase = await clienteServidor();
   const { data: r } = await supabase.from("recursos").select("titulo, datos->>pdf").eq("slug", slug).maybeSingle();
   const pdf = (r as { pdf?: string | null } | null)?.pdf;

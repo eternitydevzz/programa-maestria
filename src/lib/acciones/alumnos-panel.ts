@@ -11,7 +11,29 @@ import { finDelDiaNY, inicioDelDiaNY } from "@/lib/horario";
 import { clienteAdmin } from "@/lib/supabase/admin";
 import { clienteServidor } from "@/lib/supabase/servidor";
 import { entorno } from "@/lib/entorno";
+import { esquemaCorregirPrograma, trasCorregirPrograma } from "@/lib/onboarding/estado";
 import { fallo, type Resultado } from "@/lib/validacion";
+
+// Corregir Grupal ↔ VIP (Jose, 27 nov: lo elige el alumno en «Antes de empezar»; si no cuadra, el equipo lo corrige).
+// Si el contrato vigente es del otro programa, deja de valer: el firmado se conserva y se le pide firmar el correcto.
+export async function corregirPrograma(alumno: string, programa: string): Promise<Resultado<{ aviso?: string }>> {
+  const yo = await perfilParaAccion("admin");
+  if (!yo) return fallo("permiso", "Solo el admin puede corregir el programa.");
+  const d = esquemaCorregirPrograma.safeParse({ alumno, programa });
+  if (!d.success) return fallo("datos", "Programa no válido.");
+  const admin = clienteAdmin();
+  const { data: ob } = await admin.from("onboarding").select("programa").eq("alumno_id", d.data.alumno).maybeSingle();
+  if (!ob) return fallo("sin_datos", "Este alumno todavía no ha rellenado sus datos.");
+  const { data: vigente } = await admin.from("contratos").select("programa").eq("alumno_id", d.data.alumno).eq("vigente", true).maybeSingle();
+  const { error } = await admin.from("onboarding").update({ programa: d.data.programa }).eq("alumno_id", d.data.alumno);
+  if (error) return fallo("error", "No se pudo guardar. Inténtalo de nuevo.");
+  const { desactivarContrato } = trasCorregirPrograma(d.data.programa, vigente as { programa: "grupal" | "vip" } | null);
+  if (desactivarContrato) await admin.from("contratos").update({ vigente: false }).eq("alumno_id", d.data.alumno).eq("vigente", true);
+  await admin.from("auditoria").insert({ quien: yo.id, accion: "alumno_corregir_programa", objeto: `perfil:${d.data.alumno}`,
+    antes: { programa: ob.programa }, despues: { programa: d.data.programa, contrato_anulado: desactivarContrato } });
+  revalidatePath("/admin/alumnos");
+  return { ok: true, datos: { aviso: desactivarContrato ? "Corregido. Tendrá que firmar el contrato correcto la próxima vez que entre." : "Corregido." } };
+}
 
 const fecha = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Fecha no válida");
 

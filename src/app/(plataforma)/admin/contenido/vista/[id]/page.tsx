@@ -35,7 +35,7 @@ async function Contenido({ params, searchParams }: { params: Params; searchParam
   const modulo: ModuloTarjeta = {
     id: mod.id, slug: mod.slug, codigo: mod.codigo, titulo: mod.titulo, fase: mod.fase, portada: mod.portada, orden: mod.orden,
     esBonus: mod.es_bonus, enlace: mod.enlace, proximamente: false, abierto: true, abre: null, clasesPlan: delPlan.length, clasesTotal: lista.length, hechas: 0, primeraClase: null, siguienteClase: null,
-    borrador: false, desbloqueo: null,
+    borrador: false, desbloqueo: null, bloqueadoPor: null,
   };
   const avisos = [
     clase.estado !== "publicada" && "Esta clase está en borrador: los alumnos todavía no la ven.",

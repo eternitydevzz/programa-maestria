@@ -8,7 +8,9 @@ import { fallo, type Resultado } from "@/lib/validacion";
 
 export type TestLista = { id: string; titulo: string; tipo: "modulo" | "nivel"; modulo: string | null; nivel: string | null; preguntas: number; borrador: boolean; aprobado: boolean; puntos: number };
 export type TestParaHacer = { id: string; titulo: string; preguntas: { p: string; o: string[] }[] };
-export type Correccion = { aciertos: number; total: number; aprobado: boolean; puntos: number; ya_aprobado: boolean; falladas: number[] };
+// revision: solo de las falladas, la correcta (0-3) y por qué (27 nov)
+export type Correccion = { aciertos: number; total: number; aprobado: boolean; puntos: number; ya_aprobado: boolean; falladas: number[];
+  revision: { i: number; correcta: number; explicacion: string | null }[] };
 
 const NO = "No hemos podido cargar el test. Inténtalo de nuevo.";
 

@@ -86,14 +86,14 @@
 /* Menú plegado a 72 px solo con iconos (se recuerda en el navegador) */
 .plegar { position: absolute; top: 24px; right: -13px; width: 26px; height: 26px; border-radius: 999px; border: 1px solid var(--line); background: var(--navy-2); color: var(--muted); display: grid; place-items: center; cursor: pointer; z-index: 2; }
 .plegar svg { width: 14px; height: 14px; transition: transform .2s; }
-.plegado .menu { width: 72px; padding-inline: 10px; }
-.plegado .marca span, .plegado .m-item span, .plegado .m-item em, .plegado .m-item .vivo, .plegado .m-etq, .plegado .avance { display: none; }
-.plegado .m-item { justify-content: center; padding-inline: 0; }
-.plegado .plegar svg { transform: rotate(180deg); }
-.plegado .contenido { padding-left: 72px; }
+:is(.plegado, .menu-plegado) .menu { width: 72px; padding-inline: 10px; }
+:is(.plegado, .menu-plegado) .marca span, :is(.plegado, .menu-plegado) .m-item span, :is(.plegado, .menu-plegado) .m-item em, :is(.plegado, .menu-plegado) .m-item .vivo, :is(.plegado, .menu-plegado) .m-etq, :is(.plegado, .menu-plegado) .avance { display: none; }
+:is(.plegado, .menu-plegado) .m-item { justify-content: center; padding-inline: 0; }
+:is(.plegado, .menu-plegado) .plegar svg { transform: rotate(180deg); }
+:is(.plegado, .menu-plegado) .contenido { padding-left: 72px; }
 .m-item .cand { margin-left: auto; display: grid; opacity: .7; }
 .m-item .cand svg { width: 13px; height: 13px; }
-@media (max-width: 1023px) { .plegar { display: none; } .plegado .contenido { padding-left: 0; } }
+@media (max-width: 1023px) { .plegar { display: none; } :is(.plegado, .menu-plegado) .contenido { padding-left: 0; } }
 button.m-item { border: 0; background: none; width: 100%; font: inherit; font-size: 13.5px; cursor: pointer; text-align: left; }
 
 /* Biblioteca en el menú: grupo plegable (maqueta marca.css) */
@@ -107,7 +107,7 @@ button.m-item { border: 0; background: none; width: 100%; font: inherit; font-si
 .m-sub a:hover { background: var(--glass-2); color: var(--ink); }
 .m-sub a.destacado svg { width: 13px; height: 13px; flex: none; margin-right: 6px; fill: #f5b301; stroke: #f5b301; }   /* estrellita de Maestria Pro (Cristian, 6 nov) */
 .m-sub em { margin-left: auto; font: 500 10.5px var(--mono); font-style: normal; color: var(--muted); opacity: .7; }
-.plegado .m-sub, .plegado .m-desp .flecha { display: none; }
+:is(.plegado, .menu-plegado) .m-sub, :is(.plegado, .menu-plegado) .m-desp .flecha { display: none; }
 
 /* Cabecera: el título cede sitio a los iconos (buscador, campana, tema…) y se corta con «…» en vez de montarse */
 .cab h1 { flex: 1 1 auto; overflow: hidden; }
@@ -123,11 +123,11 @@ button.m-item { border: 0; background: none; width: 100%; font: inherit; font-si
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), 0 20px 50px -24px rgba(10, 40, 90, .35); }
   [data-tema="oscuro"] .menu { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 20px 50px -24px rgba(0, 0, 0, .6); }
   .contenido { padding-left: 248px; }
-  .plegado .contenido { padding-left: 96px; }
+  :is(.plegado, .menu-plegado) .contenido { padding-left: 96px; }
   .menu .marca { padding-right: 34px; }
   .plegar { top: 18px; right: 10px; }
-  .plegado .plegar { position: static; margin: -6px auto 0; }
-  .plegado .menu .marca { padding-right: 6px; justify-content: center; }
+  :is(.plegado, .menu-plegado) .plegar { position: static; margin: -6px auto 0; }
+  :is(.plegado, .menu-plegado) .menu .marca { padding-right: 6px; justify-content: center; }
 }
 
 /* Cabecera de arriba más de cristal en claro (Cristian, 2 nov): más transparente, más desenfoque y borde de luz */
@@ -147,7 +147,7 @@ button.m-item { border: 0; background: none; width: 100%; font: inherit; font-si
 .m-engranaje { flex: none; width: 28px; height: 28px; margin-top: 5px; display: grid; place-items: center; border-radius: 9px; border: 1px solid transparent; background: none; color: var(--muted); cursor: pointer; }
 .m-engranaje svg { width: 15px; height: 15px; }
 .m-engranaje:hover { color: var(--sky); border-color: var(--line); background: var(--glass-2); }
-.plegado .m-estado, .plegado .m-engranaje { display: none; }
+:is(.plegado, .menu-plegado) .m-estado, :is(.plegado, .menu-plegado) .m-engranaje { display: none; }
 
 /* Cabecera (Cristian, 3 nov): buscador a la izquierda del todo; a la derecha campanita, tema y el avatar con su menú
    («Mi perfil», «Ver como alumno» y «Cerrar sesión»). En claro, cristal blanco limpio en vez del degradado */

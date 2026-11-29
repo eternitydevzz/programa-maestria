@@ -4,7 +4,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
-import { cambiarAlumno, enlaceAcceso, reenviarAcceso, revisarBorrado, type AccionFicha } from "@/lib/acciones/alumnos-panel";
+import { cambiarAlumno, corregirPrograma, enlaceAcceso, reenviarAcceso, revisarBorrado, type AccionFicha } from "@/lib/acciones/alumnos-panel";
 import type { Ficha } from "@/lib/datos/panel";
 import { fechaCorta, haceCuanto, Mini } from "./Alumnos";
 
@@ -101,6 +101,33 @@ export function FichaAlumno({ f, esAdmin, certificados }: { f: Ficha; esAdmin: b
             </div>
           )}
         </div>
+      )}
+
+      {a.rol === "alumno" && (
+        <>
+          <span className="mono" id="contrato">Onboarding y contrato</span>
+          {f.onboarding?.datos_en ? (
+            <dl>
+              <dt>Nombre completo</dt><dd>{f.onboarding.nombre_completo}</dd>
+              <dt>Dónde</dt><dd>{[f.onboarding.direccion, f.onboarding.ciudad, f.onboarding.pais].filter(Boolean).join(", ") || "—"}</dd>
+              <dt>Compra como</dt><dd>{f.onboarding.compra_como === "empresa" ? `Empresa · ${f.onboarding.empresa_nombre ?? ""}` : "Persona"}</dd>
+              {a.plan === "completo" && <><dt>Programa (lo eligió él)</dt><dd>{f.onboarding.programa === "vip" ? "VIP" : f.onboarding.programa === "grupal" ? "Grupal" : "—"}{f.onboarding.forma_pago ? ` · ${f.onboarding.forma_pago === "plazos" ? "a plazos" : "pago único"}` : ""}</dd></>}
+              {a.plan === "completo" && <><dt>Contrato</dt><dd>{f.contrato
+                ? <>Firmado el {new Date(f.contrato.firmado_en).toLocaleDateString("es-ES")} ({f.contrato.programa === "vip" ? "VIP" : "Grupal"}, {f.contrato.version}) · <a href={`/api/contratos/${f.contrato.id}/pdf`}>Descargar PDF</a></>
+                : "Sin firmar"}</dd></>}
+            </dl>
+          ) : <p className="ayuda">Todavía no ha rellenado sus datos de «Antes de empezar».</p>}
+          {esAdmin && a.plan === "completo" && f.onboarding?.datos_en && (
+            <div className="acciones">
+              {(["grupal", "vip"] as const).filter((p) => p !== f.onboarding?.programa).map((p) => (
+                <button key={p} type="button" className="btn-sec" disabled={haciendo} onClick={() => {
+                  if (!window.confirm(`¿Corregir el programa de ${a.nombre} a ${p === "vip" ? "VIP" : "Grupal"}?${f.contrato ? " Tendrá que firmar el contrato correcto la próxima vez que entre." : ""}`)) return;
+                  empezar(async () => { const r = await corregirPrograma(a.id, p); setAviso(r.ok ? (r.datos.aviso ?? "Corregido.") : r.error.mensaje); if (r.ok) router.refresh(); });
+                }}>Corregir a {p === "vip" ? "VIP" : "Grupal"}</button>
+              ))}
+            </div>
+          )}
+        </>
       )}
 
       {esAdmin && a.rol === "alumno" && (
