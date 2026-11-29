@@ -57,6 +57,9 @@ describe("CabeceraClase (v3)", () => {
     expect(html).toContain("Saber en qué nivel estás y qué instrucciones darle a la IA en cada uno");
     expect(html).not.toContain('class="tipo"');
   });
+  it("los minutos van pegados a «Clase 04 de 10» (en móvil «· 14 min» saltaba solo de línea)", () => {
+    expect(html).toMatch(/<b>Clase 04 de 10<span class="ruta-min"> · 14 min<\/span><\/b>/);
+  });
   it("la ruta va antes del título", () => {
     expect(html.indexOf("Clase 04 de 10")).toBeLessThan(html.indexOf("<h1"));
   });
