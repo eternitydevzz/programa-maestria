@@ -57,7 +57,7 @@ const esquemaSolicitud = z.object({ nombre: v.nombre, email: v.email, whatsapp: 
 export type RespuestaSolicitud = { solicitudId: string; email: string };
 
 export async function solicitarAcceso(_: unknown, form: FormData): Promise<Resultado<RespuestaSolicitud>> {
-  if (v.pareceBot(form.get("web"), form.get("t"))) return fallo("bot", "No hemos podido enviar tu solicitud. Espera unos segundos y vuelve a intentarlo.");
+  if (v.pareceBot(form.get("web"), form.get("t"))) return fallo("bot", "No hemos podido enviar tu solicitud. Recarga la página y vuelve a intentarlo.");
   const datos = esquemaSolicitud.safeParse({ nombre: form.get("nombre"), email: form.get("email"), whatsapp: form.get("whatsapp") ?? "" });
   if (!datos.success) return fallo("datos", datos.error.issues[0]?.message ?? "Revisa los datos.");
   const admin = clienteAdmin();
