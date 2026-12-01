@@ -66,7 +66,8 @@ body:has(.antes) .flota-maestro { display: none; }
 .antes-texto { width: 100%; font: inherit; font-size: 16px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--glass-2); color: var(--ink); resize: vertical; }
 .antes-saltar { justify-self: start; }
 .antes-botones { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-.antes-aviso { max-width: 460px; border: 1px solid var(--line); border-radius: 20px; padding: 22px; background: var(--bg, #fff); color: var(--ink); box-shadow: 0 24px 60px rgba(4, 20, 60, .25); }
+/* margin: auto: el reset global (base.css) quita el centrado que el navegador da al <dialog> modal */
+.antes-aviso { margin: auto; height: fit-content; width: min(460px, calc(100% - 32px)); max-width: 460px; border: 1px solid var(--line); border-radius: 20px; padding: 22px; background: var(--bg, #fff); color: var(--ink); box-shadow: 0 24px 60px rgba(4, 20, 60, .25); }
 .antes-aviso::backdrop { background: rgba(4, 12, 30, .45); }
 .antes-aviso p { font-size: 16px; line-height: 1.55; margin: 0 0 16px; font-weight: 600; }
 .antes-aviso-botones { display: flex; gap: 10px; justify-content: flex-end; }
