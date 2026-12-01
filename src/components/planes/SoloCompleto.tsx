@@ -34,4 +34,11 @@ export const CANDADOS: Record<Seccion, { que: string; titulo: string; texto: str
   biblioteca: { que: "Biblioteca", titulo: "La Biblioteca está en el programa completo", texto: "Guías, prompts, skills y herramientas para trabajar con IA." },
   maestro: { que: "Maestro", titulo: "Maestro está en el programa completo", texto: "Tu tutor con IA, que conoce todas las clases del programa." },
   simulador: { que: "El Simulador de ventas", titulo: "El Simulador está en el programa completo", texto: "5 llamadas al día con dueños de negocio de EE. UU. simulados, y una evaluación en español después de cada una." },
+  // Contrato C1 (1 dic): textos provisionales; Bolsa y Mentor salen con candado al Club por defecto (oleada 4)
+  carreras: { que: "Carreras", titulo: "Carreras está en el programa completo", texto: "Tests contrarreloj para ganar puntos cada temporada." },
+  tareas: { que: "Mis tareas", titulo: "Mis tareas está en el programa completo", texto: "Todo lo que te queda por hacer, en una sola lista." },
+  bolsa: { que: "Bolsa de trabajo", titulo: "La Bolsa de trabajo está en el programa completo", texto: "Ofertas de proyectos reales: te postulas, haces cada fase y ganas puntos y estrellas." },
+  canjear: { que: "Canjear puntos", titulo: "Canjear puntos está en el programa completo", texto: "Cambia tus puntos por sesiones VIP con un mentor y meses gratis de Claude o del Club." },
+  buzon: { que: "Buzón de mejoras", titulo: "El Buzón de mejoras está en el programa completo", texto: "Propón mejoras para la academia y vota las de los demás." },
+  mentor: { que: "Contacta con tu mentor", titulo: "Hablar con tu mentor está en el programa completo", texto: "Un chat privado con Cristian o José para resolver tus dudas." },
 };

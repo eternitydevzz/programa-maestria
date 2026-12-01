@@ -1,13 +1,17 @@
 // Secciones del menú con engranaje (Cristian, 2 nov): el admin oculta cada una o elige si la ven el Club, el completo o
 // los dos. Se guarda en ajustes.secciones; lo que falta toma el valor de siempre. La misma regla está en la base de datos
 // (seccion_abierta, migración 202611020004), que es la que protege directos, sistemas y simulador.
-export const SECCIONES = ["classroom", "comunidad", "ranking", "calendario", "sistemas", "notas", "biblioteca", "maestro", "simulador"] as const;
+// Las 6 últimas (contrato C1, 1 dic) se guardan ocultas en ajustes.secciones (migración 202612011400) hasta que su
+// oleada esté en main y Cristian diga que se enseñen
+export const SECCIONES = ["classroom", "comunidad", "ranking", "calendario", "sistemas", "notas", "biblioteca", "maestro", "simulador",
+  "carreras", "tareas", "bolsa", "canjear", "buzon", "mentor"] as const;
 export type Seccion = (typeof SECCIONES)[number];
 export type AjusteSeccion = { oculta: boolean; club: boolean; completo: boolean };
 export type AjustesSecciones = Record<Seccion, AjusteSeccion>;
 
-// De siempre: todo para los dos planes, salvo Calendario (directos), Sistemas y Simulador, que el Club no tiene
-const SOLO_COMPLETO: readonly Seccion[] = ["calendario", "sistemas", "simulador"];
+// De siempre: todo para los dos planes, salvo Calendario (directos), Sistemas, Simulador, Bolsa y Mentor, que el Club no
+// tiene (Bolsa y Mentor: candado, Cristian 30 nov)
+const SOLO_COMPLETO: readonly Seccion[] = ["calendario", "sistemas", "simulador", "bolsa", "mentor"];
 export const porDefecto = (s: Seccion): AjusteSeccion => ({ oculta: false, club: !SOLO_COMPLETO.includes(s), completo: true });
 
 export function leerAjustes(valor: unknown): AjustesSecciones {
