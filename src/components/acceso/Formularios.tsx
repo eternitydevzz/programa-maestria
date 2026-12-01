@@ -59,8 +59,7 @@ export function FormSolicitar() {
   useEffect(() => {
     if (abiertoEn.current) abiertoEn.current.value = String(Date.now());
   }, []);
-  // Con onSubmit y no con action={…}: React vacía el formulario tras cada action, también el tiempo «t», y el reintento
-  // salía como robot (mejora 6, 1 dic). Así se conserva lo escrito y la hora de apertura
+  // Con onSubmit y no con action={…}: React vacía el formulario tras cada action y el alumno perdía lo escrito (mejora 6, 1 dic)
   const enviar = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const datos = new FormData(e.currentTarget);
@@ -70,7 +69,8 @@ export function FormSolicitar() {
   if (r?.ok) return <FormCodigo solicitudId={r.datos.solicitudId} email={r.datos.email} />;
   return (
     <form className="login-form" onSubmit={enviar}>
-      <input type="hidden" name="t" ref={abiertoEn} defaultValue="" />
+      {/* Sin defaultValue: con defaultValue="" React volvía a poner "" en cada render y el reintento salía como robot (1 dic) */}
+      <input type="hidden" name="t" ref={abiertoEn} />
       {/* Campo trampa: las personas no lo ven; los bots lo rellenan */}
       <input name="web" tabIndex={-1} autoComplete="off" aria-hidden="true" className="trampa" />
       <label>
