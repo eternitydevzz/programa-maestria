@@ -10,7 +10,10 @@ export const trasCorregirPrograma = (nuevo: Programa, vigente: { programa: Progr
   ({ desactivarContrato: Boolean(vigente && vigente.programa !== nuevo) });
 
 export type Paso = "datos" | "contrato" | "agencia";
-export type FilaOnboarding = { programa: Programa | null; datos_en: string | null; agencia_vista_en: string | null };
+export type FilaOnboarding = {
+  programa: Programa | null; datos_en: string | null; agencia_vista_en: string | null;
+  contrato_aplazado?: boolean;   // Cristian (1 dic): el equipo le deja entrar sin firmar, por ahora
+};
 export type FilaOnboardingCompleta = FilaOnboarding & {
   nombre_completo: string; whatsapp: string | null; pais: string | null; direccion: string | null; ciudad: string | null;
   region: string | null; codigo_postal: string | null; compra_como: "persona" | "empresa"; empresa_nombre: string | null;
@@ -30,7 +33,7 @@ export function pasoPendiente(q: Quien, o: FilaOnboarding | null, c: FilaContrat
   if (firmaContrato(q)) {
     if (!o.programa) return "datos";
     const alDia = c?.vigente && c.programa === o.programa && c.version === version;
-    if (!alDia) return "contrato";
+    if (!alDia && !o.contrato_aplazado) return "contrato";
   }
   return o.agencia_vista_en ? null : "agencia";
 }
