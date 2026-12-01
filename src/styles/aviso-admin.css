@@ -1,0 +1,30 @@
+/* Popup de solicitudes para el admin (mejora 7, 1 dic; Frontend/maquetas/popup-solicitudes-b.html). Va dentro de .pop (Modal) */
+.ps-caja { display: grid; gap: 14px; width: min(420px, 100%); margin: 0 auto; }
+.ps-cab small { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11px; letter-spacing: .12em; color: var(--blue); text-transform: uppercase; }
+.ps-barra { height: 6px; border-radius: 999px; background: rgba(0, 70, 160, .08); overflow: hidden; }
+.ps-barra i { display: block; height: 100%; background: linear-gradient(90deg, var(--blue), #43a5ff); transition: width .3s; }
+.ps-persona { display: grid; justify-items: center; text-align: center; gap: 6px; padding-top: 4px; }
+.ps-av { width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 24px; color: #fff;
+  background: linear-gradient(135deg, var(--blue), #43a5ff); box-shadow: 0 12px 30px -12px rgba(0, 112, 248, .7); }
+.ps-persona h2 { margin: 6px 0 0; font-size: 24px; letter-spacing: -.02em; }
+.ps-persona p { margin: 0; color: var(--muted); font-size: 14px; overflow-wrap: anywhere; }
+.ps-chips { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 4px; }
+.ps-chips span { font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: rgba(26, 164, 134, .1); color: #12806a; }
+.ps-chips span.ps-gris { background: rgba(0, 0, 0, .05); color: var(--muted); }
+.ps-aprobar { display: grid; gap: 12px; padding: 14px; border-radius: 16px; background: rgba(0, 112, 248, .05); border: 1px solid rgba(0, 112, 248, .18); }
+.ps-aprobar label { display: grid; gap: 6px; font-size: 13px; font-weight: 600; }
+.ps-aprobar label small { color: var(--muted); font-weight: 500; }
+.ps-aprobar select, .ps-aprobar input, .ps-motivo { font: inherit; font-size: 16px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--glass-2, #fff); color: var(--ink); }
+.ps-motivo { resize: vertical; }
+.ps-botones { display: grid; grid-template-columns: 1fr 1.4fr; gap: 10px; }
+.ps-btn, .ps-btn-rojo { font: inherit; font-weight: 700; font-size: 15px; padding: 13px 16px; border-radius: 999px; cursor: pointer; border: 1px solid transparent; }
+.ps-btn { background: var(--blue); color: #fff; box-shadow: 0 10px 24px -10px rgba(0, 112, 248, .7); }
+.ps-btn:disabled, .ps-btn-rojo:disabled { opacity: .45; cursor: not-allowed; }
+.ps-btn.ps-btn-peligro { background: #d23b3b; box-shadow: none; }
+.ps-btn-rojo { background: transparent; border-color: rgba(210, 59, 59, .4); color: #d23b3b; }
+.ps-btn:focus-visible, .ps-btn-rojo:focus-visible, .ps-pie a:focus-visible, .ps-pie button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.ps-pie { display: flex; justify-content: space-between; align-items: center; font-size: 14px; }
+.ps-pie a { color: var(--blue); font-weight: 600; text-decoration: none; }
+.ps-pie button { border: 0; background: none; color: var(--muted); font: inherit; font-weight: 600; cursor: pointer; }
+.ps-caja .login-error:empty { display: none; }
+@media (prefers-reduced-motion: reduce) { .ps-barra i { transition: none; } }
