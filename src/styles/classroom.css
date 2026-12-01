@@ -308,3 +308,14 @@
 .nivel-pop .opciones button.si .letra { background: var(--blue); color: #fff; }
 @keyframes pregunta-entra { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .nivel-pop .pregunta, .nivel-pop .opciones button { animation: none; transition: none; } }
+
+/* Confeti al aprobar un examen (mejora 4, 1 dic): cae una vez y desaparece. Con «reducir movimiento», nada */
+.confeti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 60; }
+.confeti i { position: absolute; top: -12px; left: var(--x); width: 9px; height: 14px; border-radius: 2px; opacity: 0;
+  animation: confeti-cae 2.4s cubic-bezier(.25, .6, .45, 1) var(--d) 1 forwards; }
+@keyframes confeti-cae {
+  0% { opacity: 1; transform: translateY(0) rotate(0); }
+  85% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(105vh) rotate(var(--g)); }
+}
+@media (prefers-reduced-motion: reduce) { .confeti { display: none; } }

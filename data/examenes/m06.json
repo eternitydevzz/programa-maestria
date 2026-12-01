@@ -3,11 +3,11 @@
   "titulo": "Examen de Creación de Apps con IA",
   "preguntas": [
     {
-      "p": "Al terminar este módulo, ¿con qué te quedas?",
-      "o": ["Tu primera app publicada, con base de datos y dominio", "Un título oficial de programador profesional", "Una lista de lenguajes aprendidos de memoria", "Una app en tu ordenador que nadie más puede ver"],
-      "c": 0,
-      "e": "Empiezas desde cero, sin ser programador, y terminas con tu primera app publicada, con su base de datos, su diseño y su dominio, y sabiendo cómo venderla.",
-      "fuente": "Clase 01 · Introducción: crea tu primera app con IA"
+      "p": "Ya tienes instalados Superpowers, Ponytail y Spec Kit. ¿Qué haces antes de programar tu app?",
+      "o": ["Programarla primero y hacer el plan cuando ya funcione", "El brainstorming con Claude hasta tener el plan aprobado", "Comprar el dominio y publicarla cuanto antes en Vercel", "Instalar también el kit avanzado para ir más rápido"],
+      "c": 1,
+      "e": "Con el kit instalado, Claude te pregunta antes de programar: haces el brainstorming de tu app hasta tener el plan aprobado y solo después se construye.",
+      "fuente": "Clase 04 · Qué usar según tu app: skills, plantillas y kits"
     },
     {
       "p": "En una app hecha con IA, ¿qué pieza escribe el código?",
@@ -52,10 +52,10 @@
       "fuente": "Clase 03 · Lenguajes y frameworks: lo mínimo para crear apps"
     },
     {
-      "p": "¿Necesitas memorizar lenguajes y frameworks para crear apps con IA?",
-      "o": ["Sí, todos, antes de empezar la primera", "Sí, al menos tres lenguajes de programación", "Solo si quieres usar Claude Code en la app", "No: con lo básico, Claude elige y tú lo entiendes"],
+      "p": "En una app, ¿qué es el lenguaje de programación?",
+      "o": ["Un kit ya montado para no empezar de cero", "La base de datos donde se guardan los usuarios", "El servidor que publica la app en internet", "El idioma en el que está escrita la app"],
       "c": 3,
-      "e": "No hay que memorizar nada: con entender lo básico, Claude elige por ti y tú entiendes lo que te dice.",
+      "e": "Un lenguaje es el idioma de la app. Un framework, como Next.js, es un kit ya montado para no empezar de cero.",
       "fuente": "Clase 03 · Lenguajes y frameworks: lo mínimo para crear apps"
     },
     {

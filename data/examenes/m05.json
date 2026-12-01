@@ -3,10 +3,10 @@
   "titulo": "Examen de Creación de contenido con IA",
   "preguntas": [
     {
-      "p": "¿Qué puedes hacer tú solo con lo que aprendes en este módulo?",
-      "o": ["Un vídeo completo, del guion a la publicación, sin grabarte cada vez", "Solo subtítulos para los vídeos que ya tengas grabados", "Solo contratar a un editor más barato para tus vídeos", "Solo programar publicaciones que haga otra persona"],
-      "c": 0,
-      "e": "Hoy puedes crear un vídeo completo (guion, imagen, voz y publicación) tú solo, en menos de 30 minutos y sin grabarte cada vez: editar vídeos, sacar guiones, hacer carruseles, crear tu clon y publicar en automático.",
+      "p": "Hoy, con IA y tú solo, ¿cuánto tardas en crear un vídeo completo: guion, imagen, voz y publicación?",
+      "o": ["Una semana, con un equipo entero", "Unas 3 horas por vídeo", "Menos de 30 minutos", "Un día entero grabando"],
+      "c": 2,
+      "e": "Hace unos años hacía falta un equipo entero; hoy lo haces tú solo en menos de 30 minutos y sin grabarte cada vez.",
       "fuente": "Clase 01 · Introducción: crea tu contenido con IA de principio a fin"
     },
     {
@@ -66,10 +66,10 @@
       "fuente": "Clase 06 · Automatizar contenido con IA: programa y responde con Zernio"
     },
     {
-      "p": "Ya has conectado la API de Zernio. ¿Cómo programas a partir de ahí tu contenido?",
-      "o": ["Entrando cada día en Zernio y subiéndolo a mano", "Pidiéndoselo a Claude, que lo hace por ti", "Copiando cada publicación en otra herramienta", "Volviendo a conectar la API antes de cada vídeo"],
+      "p": "Con Zernio conectado a Claude, ¿qué herramientas de pago te ahorras?",
+      "o": ["HeyGen y ElevenLabs", "Metricool y ManyChat", "Canva y CapCut", "Vercel y Supabase"],
       "c": 1,
-      "e": "La API se conecta una vez y desde ahí todo se lo pides a Claude: programar, ver el calendario y responder mensajes.",
+      "e": "Zernio con Claude programa tus publicaciones y responde por DM a quien comenta tu palabra clave, sin pagar Metricool ni ManyChat.",
       "fuente": "Clase 06 · Automatizar contenido con IA: programa y responde con Zernio"
     }
   ]
