@@ -28,10 +28,11 @@ export const TERMINOS: TextoLegal = {
       "Programa completo: 1.997 US$ en un pago o a plazos (2 × 1.020 US$ al mes, 3 × 700 US$ al mes, 4 × 510 US$ a la semana u 8 × 260 US$ a la semana). Da 6 meses de acceso desde el alta (a plazos, desde el primer pago).",
       "Los pagos los procesa Stripe en dólares estadounidenses (US$). No guardamos los datos de tu tarjeta.",
       "Si un pago falla te avisamos y, al día siguiente, el acceso queda pausado. Stripe reintenta el cobro unos días: si se paga, el acceso vuelve; si no, la suscripción se cancela. Tu progreso se guarda.",
-      "Si eliges plazos, te comprometes a pagarlos todos aunque dejes de usar la plataforma.",
+      "Si tienes el programa completo, firmas un contrato al entrar: en lo que diga distinto de estos términos (prueba, cancelación, plazos y devoluciones), tu contrato firmado manda.",
     ] },
-    { id: "reembolsos", h: "Sin reembolsos", p: [
-      "No hacemos reembolsos de ningún plan, ni totales ni parciales. En el Club puedes cancelar cuando quieras y no se te volverá a cobrar.",
+    { id: "reembolsos", h: "Reembolsos", p: [
+      "Club: no hacemos reembolsos de los periodos ya pagados. Puedes cancelar cuando quieras y no se te volverá a cobrar.",
+      "Programa completo: se aplica tu contrato. Tienes 14 días de prueba desde la activación para cancelar y recuperar todo lo pagado; después, si terminas antes de tiempo, se liquida la parte proporcional como dice el contrato.",
     ] },
     { id: "desistimiento", h: "Renuncia al derecho de desistimiento", p: [
       "La plataforma es contenido digital que se entrega al momento. Si vives en la Unión Europea u otro lugar con derecho de desistimiento, al pagar marcas una casilla en la que pides que el acceso empiece ya y aceptas que, por eso, pierdes ese derecho.",
