@@ -126,7 +126,7 @@ select pg_temp.ok(exists (select 1 from public.ranking('7d') where nombre = 'Clu
   'el ranking de 7 días suma los puntos de la semana (nombre corto)');
 select pg_temp.ok(not exists (select 1 from public.ranking('siempre') where nombre in ('Pausado', 'Real R.')), 'el ranking de prueba NO enseña al pausado ni a las cuentas reales');
 select pg_temp.ok((select array_to_string(proargnames[2:], ',') from pg_proc where proname = 'ranking' and pronamespace = 'public'::regnamespace)
-  = 'puesto,nombre,foto_url,nivel,nivel_nombre,puntos,soy_yo', 'ranking() NO devuelve ids ni emails');
+  = 'puesto,nombre,foto_url,nivel,nivel_nombre,puntos,soy_yo,estrellas', 'ranking() NO devuelve ids ni emails (estrellas: Puntos v2, 1 dic)');
 select pg_temp.falla($$select * from public.ranking('1 año')$$, 'un periodo no válido da error');
 select pg_temp.ok((public.mi_nivel() ->> 'puntos')::int = 50 and public.mi_nivel() ->> 'nivel' is null and (public.mi_nivel() ->> 'faltan_puntos')::int = 250,
   'mi_nivel(): 50 puntos, sin nivel, faltan 250 para Aprendiz');
