@@ -74,23 +74,23 @@ async function Puerta({ children }: { children: React.ReactNode }) {
   const yo = await exigirSesion();
   // Pausado o vencido: página aparte, sin menú, como maquetas/pausado.html (L5, Cristian 31 oct)
   if (!tieneAcceso(yo)) redirect("/pausado");
-  // Sin foto, primero la foto (Cristian, 4 nov): todos, también el equipo y quien ya había entrado antes
-  if (!tieneFoto(yo)) {
-    const iniciales = yo.nombre.split(" ").slice(0, 2).map((p) => p[0]?.toUpperCase()).join("");
-    return (
-      <>
-        <SentryUsuario id={yo.id} />
-        <PonTuFoto nombre={yo.nombre} iniciales={iniciales} />
-      </>
-    );
-  }
-  // Después, «Antes de empezar» (Jose, 27 nov): datos, contrato (solo el completo) y agencia. Sin contrato no entra
+  // Primero «Antes de empezar» (Cristian, 30 nov: preguntas → contrato → vídeo → grupo → agencia). Sin contrato no entra
   const onboarding = await leerOnboarding(yo);
   if (onboarding.paso) {
     return (
       <>
         <SentryUsuario id={yo.id} />
         <AntesDeEmpezar estado={onboarding} nombre={yo.nombre} />
+      </>
+    );
+  }
+  // Después, la foto obligatoria (Cristian, 4 nov y 30 nov): todos, también el equipo y quien ya había entrado antes
+  if (!tieneFoto(yo)) {
+    const iniciales = yo.nombre.split(" ").slice(0, 2).map((p) => p[0]?.toUpperCase()).join("");
+    return (
+      <>
+        <SentryUsuario id={yo.id} />
+        <PonTuFoto nombre={yo.nombre} iniciales={iniciales} />
       </>
     );
   }
