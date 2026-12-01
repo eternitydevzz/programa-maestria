@@ -31,12 +31,22 @@ describe("textos legales", () => {
     for (const d of [TERMINOS, PRIVACIDAD]) expect(todo(d)).not.toContain("info@codigomaestria.com");
   });
   it("la casilla del pago guarda la versión nueva del texto", () => {
-    expect(VERSION_TEXTO_DESISTIMIENTO).toBe("provisional-2026-11-01");
+    expect(VERSION_TEXTO_DESISTIMIENTO).toBe("provisional-2026-12-01");
   });
   it("Privacidad: dice que se guardan el DNI o pasaporte (solo lo ve el equipo) y las respuestas del onboarding", () => {
     const datos = PRIVACIDAD.secciones.find((s) => s.id === "datos")!.p.join(" ");
     expect(datos).toContain("DNI o pasaporte");
     expect(datos).toContain("solo lo ve el equipo");
     expect(datos).toContain("respuestas del onboarding");
+  });
+  // 1 dic: los Términos decían «ningún reembolso» y el contrato del completo da 14 días de prueba con devolución (cláusula
+  // 4.1) y una liquidación proporcional si termina antes (4.4). Manda el contrato firmado
+  it("reembolsos: el Club no tiene; el programa completo, los de su contrato (14 días de prueba)", () => {
+    const r = TERMINOS.secciones.find((s) => s.id === "reembolsos")!.p.join(" ");
+    expect(r).not.toContain("de ningún plan");
+    expect(r).toContain("14 días");
+    expect(r).toContain("contrato");
+    expect(todo(TERMINOS)).not.toContain("te comprometes a pagarlos todos aunque dejes de usar la plataforma");
+    expect(todo(TERMINOS)).toContain("tu contrato firmado manda");
   });
 });
