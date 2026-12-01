@@ -39,6 +39,13 @@ describe("pasoPendiente", () => {
     expect(pasoPendiente(completo, conDatos("grupal", true), contrato({ version: "v1" }), V)).toBe("contrato");
     expect(pasoPendiente(completo, conDatos("grupal", true), contrato({ vigente: false }), V)).toBe("contrato");
   });
+  it("contrato aplazado por el equipo: salta el contrato, pero no los datos ni la agencia", () => {
+    const aplazado = (o: FilaOnboarding): FilaOnboarding => ({ ...o, contrato_aplazado: true });
+    expect(pasoPendiente(completo, aplazado(conDatos("vip")), null, V)).toBe("agencia");
+    expect(pasoPendiente(completo, aplazado(conDatos("vip", true)), null, V)).toBeNull();
+    expect(pasoPendiente(completo, aplazado({ ...conDatos("vip"), datos_en: null }), null, V)).toBe("datos");
+    expect(pasoPendiente(completo, { ...conDatos("vip"), contrato_aplazado: false }, null, V)).toBe("contrato");
+  });
   it("el Club nunca firma: datos → agencia", () => {
     expect(pasoPendiente(club, null, null, V)).toBe("datos");
     expect(pasoPendiente(club, conDatos(null), null, V)).toBe("agencia");
