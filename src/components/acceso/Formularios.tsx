@@ -1,7 +1,7 @@
 "use client";
 // Formularios de acceso con Server Actions (useActionState). Campos de 16 px para que el iPhone no haga zoom.
 import Link from "next/link";
-import { useActionState, useEffect, useRef, useState, useTransition } from "react";
+import { startTransition, useActionState, useEffect, useRef, useState, useTransition } from "react";
 import { Icon } from "@/components/Icon";
 import { crearClave, entrar, recuperarClave, reenviarCodigo, solicitarAcceso, verificarCodigo } from "@/lib/acciones/acceso";
 import type { Resultado } from "@/lib/validacion";
@@ -59,11 +59,18 @@ export function FormSolicitar() {
   useEffect(() => {
     if (abiertoEn.current) abiertoEn.current.value = String(Date.now());
   }, []);
+  // Con onSubmit y no con action={…}: React vacía el formulario tras cada action y el alumno perdía lo escrito (mejora 6, 1 dic)
+  const enviar = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const datos = new FormData(e.currentTarget);
+    startTransition(() => accion(datos));
+  };
   // Siempre la pantalla del código, también si el email ya tiene cuenta (le llega el email 24; Cristian, 1 nov)
   if (r?.ok) return <FormCodigo solicitudId={r.datos.solicitudId} email={r.datos.email} />;
   return (
-    <form className="login-form" action={accion}>
-      <input type="hidden" name="t" ref={abiertoEn} defaultValue="" />
+    <form className="login-form" onSubmit={enviar}>
+      {/* Sin defaultValue: con defaultValue="" React volvía a poner "" en cada render y el reintento salía como robot (1 dic) */}
+      <input type="hidden" name="t" ref={abiertoEn} />
       {/* Campo trampa: las personas no lo ven; los bots lo rellenan */}
       <input name="web" tabIndex={-1} autoComplete="off" aria-hidden="true" className="trampa" />
       <label>
