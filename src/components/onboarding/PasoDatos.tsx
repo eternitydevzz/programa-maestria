@@ -1,5 +1,6 @@
 "use client";
-// Paso 1 de «Antes de empezar»: lo justo para el contrato (Jose: «poner lo justo»). El completo elige Grupal o VIP.
+// Final del paso «Tus respuestas»: lo justo para el contrato (Jose: «poner lo justo») y el DNI o pasaporte (5b). Lo abre
+// PasoPreguntas y guarda las 10 respuestas a la vez. El completo elige Grupal o VIP.
 // onSubmit y no <form action>: así un error no borra lo escrito (React 19 vacía el formulario al terminar la acción).
 import { useRouter } from "next/navigation";
 import { useState, useSyncExternalStore, useTransition, type FormEvent } from "react";
@@ -8,14 +9,14 @@ import { guardarDatos } from "@/lib/acciones/onboarding";
 import type { FilaOnboardingCompleta } from "@/lib/onboarding/estado";
 import type { Resultado } from "@/lib/validacion";
 
-type Props = { datos: FilaOnboardingCompleta | null; nombre: string; whatsapp: string | null; eligePrograma: boolean };
+type Props = { datos: FilaOnboardingCompleta | null; nombre: string; whatsapp: string | null; eligePrograma: boolean; respuestas: string; volver: () => void };
 
 // Hasta que React no se engancha (hidratación) el botón no funciona: si no, el navegador enviaría el formulario por su
 // cuenta y los datos personales irían en la URL (pasó en la prueba del 27 nov). method="post" lo evita de todas formas.
 const nada = () => () => {};
 export const useListo = () => useSyncExternalStore(nada, () => true, () => false);
 
-export function PasoDatos({ datos, nombre, whatsapp, eligePrograma }: Props) {
+export function PasoDatos({ datos, nombre, whatsapp, eligePrograma, respuestas, volver }: Props) {
   const [r, setR] = useState<Resultado | null>(null);
   const [empresa, setEmpresa] = useState(datos?.compra_como === "empresa");
   const [enviando, empezar] = useTransition();
@@ -34,13 +35,15 @@ export function PasoDatos({ datos, nombre, whatsapp, eligePrograma }: Props) {
 
   return (
     <form className="antes-form" method="post" onSubmit={enviar}>
-      <p className="antes-intro">Antes de entrar necesitamos tus datos{eligePrograma ? " para preparar tu contrato" : ""}. Solo te lo pedimos una vez.</p>
+      <input type="hidden" name="respuestas" value={respuestas} />
+      <p className="antes-intro">¡Gracias! Ahora tus datos para preparar tu contrato. Solo te lo pedimos una vez.</p>
       <label><span>Nombre completo</span><input name="nombre_completo" required minLength={3} maxLength={120} defaultValue={datos?.nombre_completo ?? nombre} autoComplete="name" /></label>
       <label><span>WhatsApp</span><input name="whatsapp" required maxLength={30} defaultValue={datos?.whatsapp ?? whatsapp ?? ""} autoComplete="tel" inputMode="tel" placeholder="+1 555 000 0000" /></label>
       <div className="antes-fila">
         <label><span>País</span><input name="pais" required maxLength={60} defaultValue={datos?.pais ?? ""} autoComplete="country-name" /></label>
         <label><span>Ciudad</span><input name="ciudad" required maxLength={80} defaultValue={datos?.ciudad ?? ""} autoComplete="address-level2" /></label>
       </div>
+      <label><span>DNI o pasaporte</span><input name="dni" required minLength={3} maxLength={40} defaultValue={datos?.dni ?? ""} autoComplete="off" /></label>
       <label><span>Dirección</span><input name="direccion" required maxLength={160} defaultValue={datos?.direccion ?? ""} autoComplete="street-address" /></label>
       <div className="antes-fila">
         <label><span>Estado o provincia <i>(opcional)</i></span><input name="region" maxLength={80} defaultValue={datos?.region ?? ""} autoComplete="address-level1" /></label>
@@ -76,7 +79,10 @@ export function PasoDatos({ datos, nombre, whatsapp, eligePrograma }: Props) {
 
       <label className="antes-casilla"><input type="checkbox" name="mayor_edad" required defaultChecked={datos?.mayor_edad} /> Soy mayor de 18 años</label>
       <p className="login-error" role="alert" aria-live="polite">{r && !r.ok ? r.error.mensaje : ""}</p>
-      <button type="submit" className="btn" disabled={enviando || !listo}>{enviando ? "Guardando…" : "Siguiente"} {!enviando && <Icon nombre="derecha" />}</button>
+      <div className="antes-botones">
+        <button type="button" className="btn-sec" onClick={volver}>Atrás</button>
+        <button type="submit" className="btn" disabled={enviando || !listo}>{enviando ? "Guardando…" : "Siguiente"} {!enviando && <Icon nombre="derecha" />}</button>
+      </div>
     </form>
   );
 }

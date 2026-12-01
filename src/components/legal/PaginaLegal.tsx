@@ -31,7 +31,7 @@ export function PaginaLegal({ texto }: { texto: TextoLegal }) {
         ))}
       </article>
       <footer className="publica-pie">
-        <span>Código Maestria · Eternity Group</span>
+        <span>Código Maestria · AdaptWaves LLC</span>
         <Link href="/terminos">Términos</Link>
         <Link href="/privacidad">Privacidad</Link>
       </footer>

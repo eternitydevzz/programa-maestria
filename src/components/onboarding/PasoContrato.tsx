@@ -1,27 +1,30 @@
 "use client";
-// Paso 2 de «Antes de empezar» (solo el completo): el contrato entero con sus datos, las casillas y el nombre escrito
-// como firma. Antes de firmar puede descargarlo en PDF (cláusula 8.3). La empresa firma sola con la misma fecha.
+// Paso «Tu contrato» de «Antes de empezar» (todos los alumnos, también el Club: 5b): el contrato entero con sus datos, las
+// casillas y el nombre escrito como firma. Antes de firmar puede descargarlo en PDF (cláusula 8.3). Al pulsar «Firmar»
+// sale el aviso de datos falsos con «Revisar» o «Firmar» (5b, texto exacto de Cristian). La empresa firma con la misma fecha.
 import { useRouter } from "next/navigation";
-import { useState, useTransition, type FormEvent } from "react";
+import { useRef, useState, useTransition, type FormEvent } from "react";
 import { Icon } from "@/components/Icon";
 import { firmarContrato } from "@/lib/acciones/onboarding";
-import type { Anexo } from "@/lib/contratos/anexo";
-import type { TextoContrato } from "@/lib/contratos/textos";
+import { pagoDe, plazoDe, type Anexo } from "@/lib/contratos/anexo";
+import { nombrePrograma, type TextoContrato } from "@/lib/contratos/textos";
 import type { Resultado } from "@/lib/validacion";
 import { useListo } from "./PasoDatos";
 
 const usd = (c: number) => `USD ${(c / 100).toLocaleString("en-US", { minimumFractionDigits: c % 100 ? 2 : 0 })}`;
 
+// Texto exacto de Cristian (5b, 30 nov)
+export const AVISO_DATOS_FALSOS = "Cualquier dato falso será motivo de reembolso y expulsión inmediata, bloqueado para siempre de Código Maestria. ¿Quieres revisar mejor la información?";
+
 function AnexoA({ a, programa }: { a: Anexo; programa: string }) {
-  const cuotas = a.cuotas.length ? a.cuotas.map((c) => `${c.fecha}: ${usd(c.centimos)}`).join(" · ") : "A plazos acordados con el equipo";
   return (
     <dl className="antes-anexo">
       <div><dt>Participante</dt><dd>{a.participante.nombre} · {a.participante.email} · {a.participante.telefono}</dd></div>
       <div><dt>Contratante</dt><dd>{a.contratante.tipo === "empresa" ? `${a.contratante.empresa}${a.contratante.cargo ? ` (${a.contratante.cargo})` : ""}` : "Tú mismo"}</dd></div>
       <div><dt>Domicilio</dt><dd>{a.domicilio}</dd></div>
-      <div><dt>Programa y precio</dt><dd>Código Maestria {programa} · {usd(a.precioTotal)}</dd></div>
-      <div><dt>Plazo</dt><dd>Del {a.activacion} al {a.fin}</dd></div>
-      <div><dt>Pago</dt><dd>{a.formaPago === "unico" ? "Único" : "Cuotas"} · {cuotas}</dd></div>
+      <div><dt>Programa y precio</dt><dd>Código Maestria {programa}{a.programa === "club" ? "" : ` · ${usd(a.precioTotal)}`}</dd></div>
+      <div><dt>Plazo</dt><dd>{plazoDe(a)}</dd></div>
+      <div><dt>Pago</dt><dd>{pagoDe(a)}</dd></div>
     </dl>
   );
 }
@@ -31,12 +34,20 @@ export function PasoContrato({ texto, anexo, nombreCompleto }: { texto: TextoCon
   const [enviando, empezar] = useTransition();
   const router = useRouter();
   const listo = useListo();
-  const programa = texto.programa === "vip" ? "VIP" : "Grupal";
+  const programa = nombrePrograma(texto.programa);
   const cargos = anexo.formaPago === "plazos" && anexo.cuotas.length > 0;
+  const aviso = useRef<HTMLDialogElement>(null);
+  const formulario = useRef<HTMLFormElement>(null);
 
+  // «Firmar contrato» abre el aviso; solo su «Firmar» envía de verdad
   function enviar(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const form = new FormData(e.currentTarget);
+    aviso.current?.showModal();
+  }
+  function firmar() {
+    aviso.current?.close();
+    if (!formulario.current) return;
+    const form = new FormData(formulario.current);
     empezar(async () => {
       const res = await firmarContrato(null, form);
       setR(res);
@@ -45,7 +56,7 @@ export function PasoContrato({ texto, anexo, nombreCompleto }: { texto: TextoCon
   }
 
   return (
-    <form className="antes-form" method="post" onSubmit={enviar}>
+    <form className="antes-form" method="post" onSubmit={enviar} ref={formulario}>
       <p className="antes-intro">Lee tu contrato de Código Maestria {programa}. Si prefieres leerlo con calma, descárgalo en PDF.</p>
       <a className="btn-sec antes-descarga" href="/api/contratos/borrador" target="_blank" rel="noopener"><Icon nombre="descarga" /> Descargar contrato</a>
       <article className="antes-contrato" tabIndex={0} aria-label={texto.titulo}>
@@ -66,13 +77,22 @@ export function PasoContrato({ texto, anexo, nombreCompleto }: { texto: TextoCon
       </article>
 
       <label className="antes-casilla"><input type="checkbox" name="leido" required /> He leído el contrato completo y lo acepto</label>
-      <label className="antes-casilla"><input type="checkbox" name="prueba" required /> Entiendo la prueba de 14 días y los requisitos de la garantía</label>
+      <label className="antes-casilla"><input type="checkbox" name="prueba" required /> {texto.programa === "club"
+        ? "Entiendo que no hay reembolsos y que puedo cancelar la suscripción cuando quiera"
+        : "Entiendo la prueba de 14 días y los requisitos de la garantía"}</label>
       <label className="antes-casilla"><input type="checkbox" name="electronico" required /> Acepto firmar y recibir este contrato y sus avisos en formato electrónico</label>
       {cargos && <label className="antes-casilla"><input type="checkbox" name="cargos" required /> Autorizo los cargos de las cuotas del Anexo A</label>}
       <label><span>Escribe tu nombre completo para firmar ({nombreCompleto})</span><input name="nombre_firma" required minLength={3} maxLength={120} autoComplete="off" /></label>
       <p className="antes-nota">Por AdaptWaves LLC firma Cristian Ortiz, representante autorizado, con la misma fecha. Recibirás una copia por email y la tendrás en tu perfil.</p>
       <p className="login-error" role="alert" aria-live="polite">{r && !r.ok ? r.error.mensaje : ""}</p>
       <button type="submit" className="btn" disabled={enviando || !listo}>{enviando ? "Firmando…" : "Firmar contrato"} {!enviando && <Icon nombre="derecha" />}</button>
+      <dialog ref={aviso} className="antes-aviso" aria-labelledby="antes-aviso-texto">
+        <p id="antes-aviso-texto">{AVISO_DATOS_FALSOS}</p>
+        <div className="antes-aviso-botones">
+          <button type="button" className="btn-sec" onClick={() => aviso.current?.close()} autoFocus>Revisar</button>
+          <button type="button" className="btn" onClick={firmar}>Firmar</button>
+        </div>
+      </dialog>
     </form>
   );
 }

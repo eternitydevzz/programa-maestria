@@ -50,3 +50,32 @@ body:has(.antes) .flota-maestro { display: none; }
   .antes-anexo div { grid-template-columns: 1fr; gap: 2px; }
   .antes-contrato { max-height: 60vh; padding: 14px; }
 }
+
+/* Mejoras 5 y 5b (1 dic): preguntas de una en una (como el formulario de GHL), aviso antes de firmar, vídeo y grupo */
+.antes-progreso { height: 6px; border-radius: 999px; background: var(--glass-2); overflow: hidden; }
+.antes-progreso i { display: block; height: 100%; background: linear-gradient(90deg, var(--blue), var(--glow)); transition: width .3s; }
+.antes-contador { color: var(--muted); font-size: 13px; font-weight: 600; }
+.antes-pregunta { font-size: clamp(19px, 2.4vw, 23px); letter-spacing: -.02em; line-height: 1.25; margin: 0; }
+.antes-opts { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.antes-opts button { display: flex; align-items: center; gap: 10px; text-align: left; font: inherit; font-size: 15px; padding: 14px 16px; border-radius: 16px;
+  border: 1px solid var(--line); background: var(--glass-2); color: var(--ink); cursor: pointer; }
+.antes-opts button span { font-size: 20px; }
+.antes-opts button:hover { border-color: rgba(0, 112, 248, .5); }
+.antes-opts button.elegida { border-color: var(--blue); background: rgba(0, 112, 248, .08); box-shadow: inset 0 0 0 1px var(--blue); }
+.antes-opts button:focus-visible, .antes-texto:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.antes-texto { width: 100%; font: inherit; font-size: 16px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--glass-2); color: var(--ink); resize: vertical; }
+.antes-saltar { justify-self: start; }
+.antes-botones { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+/* margin: auto: el reset global (base.css) quita el centrado que el navegador da al <dialog> modal */
+.antes-aviso { margin: auto; height: fit-content; width: min(460px, calc(100% - 32px)); max-width: 460px; border: 1px solid var(--line); border-radius: 20px; padding: 22px; background: var(--bg, #fff); color: var(--ink); box-shadow: 0 24px 60px rgba(4, 20, 60, .25); }
+.antes-aviso::backdrop { background: rgba(4, 12, 30, .45); }
+.antes-aviso p { font-size: 16px; line-height: 1.55; margin: 0 0 16px; font-weight: 600; }
+.antes-aviso-botones { display: flex; gap: 10px; justify-content: flex-end; }
+.antes-video { position: relative; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: #000; }
+.antes-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.antes-video p { color: #fff; padding: 16px; }
+.antes-subtitulo { font-size: 15px; margin: 4px 0 0; }
+.antes-lista { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.antes-lista li { display: flex; gap: 10px; font-size: 15px; }
+.antes-lista b { color: var(--blue); font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) { .antes-progreso i { transition: none; } }

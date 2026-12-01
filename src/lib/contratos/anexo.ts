@@ -14,10 +14,11 @@ export type Anexo = {
   formaPago: "unico" | "plazos";
   cuotas: Cuota[];              // vacío si paga a plazos fuera de Stripe (no se inventa un calendario)
   activacion: string;           // AAAA-MM-DD
-  fin: string;                  // activación + 6 meses (cláusula 2.1)
+  fin: string;                  // activación + 6 meses (cláusula 2.1); "" en el Club (dura mientras pague)
+  renovacion: "mes" | "año" | null;   // Club con suscripción: cada cuánto se cobra; null en el completo
 };
 
-const PRECIO: Record<Programa, number> = { grupal: 199_700, vip: 499_700 };
+const PRECIO: Record<Programa, number> = { grupal: 199_700, vip: 499_700, club: 0 };
 const MESES_PROGRAMA = 6;
 
 const dia = (iso: string) => iso.slice(0, 10);
@@ -55,6 +56,7 @@ export function anexoDe(e: {
   const o = e.onboarding;
   const programa: Programa = o.programa ?? "grupal";
   const activacion = dia(e.perfil.fecha_alta);
+  if (programa === "club") return anexoClub(e, activacion);
   // Solo cuenta la suscripción del programa completo (el VIP se cobra fuera de la web)
   const sus = programa === "grupal" && e.suscripcion && esOpcion(e.suscripcion.opcion) && OPCIONES[e.suscripcion.opcion].plan === "completo"
     ? { opcion: e.suscripcion.opcion, inicio: dia(e.suscripcion.inicio) } : null;
@@ -79,5 +81,33 @@ export function anexoDe(e: {
     domicilio: [o.direccion, o.ciudad, o.region, o.codigo_postal, o.pais].filter(Boolean).join(", "),
     programa, precioTotal, formaPago, cuotas, activacion,
     fin: sumarMeses(activacion, MESES_PROGRAMA),
+    renovacion: null,
   };
+}
+
+// Club (5b, 1 dic): la cuota de su suscripción (47 $/mes o 470 $/año); sin suscripción, acceso dado por el equipo
+function anexoClub(e: Parameters<typeof anexoDe>[0], activacion: string): Anexo {
+  const o = e.onboarding;
+  const op = e.suscripcion && esOpcion(e.suscripcion.opcion) && OPCIONES[e.suscripcion.opcion].plan === "membresia" ? OPCIONES[e.suscripcion.opcion] : null;
+  return {
+    participante: { nombre: o.nombre_completo, email: e.perfil.email, telefono: o.whatsapp ?? "", mayorEdad: o.mayor_edad },
+    contratante: o.compra_como === "empresa"
+      ? { tipo: "empresa", empresa: o.empresa_nombre, cargo: o.empresa_cargo }
+      : { tipo: "persona", empresa: null, cargo: null },
+    domicilio: [o.direccion, o.ciudad, o.region, o.codigo_postal, o.pais].filter(Boolean).join(", "),
+    programa: "club", precioTotal: op?.centimos ?? PRECIO.club, formaPago: "unico", cuotas: [], activacion, fin: "",
+    renovacion: op ? (op.periodo === "anual" ? "año" : "mes") : null,
+  };
+}
+
+const usd = (c: number) => `USD ${(c / 100).toLocaleString("en-US", { minimumFractionDigits: c % 100 ? 2 : 0 })}`;
+
+// Las líneas «Plazo» y «Pago» del Anexo A, iguales en la pantalla y en el PDF
+export function plazoDe(a: Anexo): string {
+  return a.programa === "club" ? `Desde ${a.activacion}, mientras mantengas la suscripción (cancelas cuando quieras)` : `Del ${a.activacion} al ${a.fin}`;
+}
+export function pagoDe(a: Anexo): string {
+  if (a.programa === "club") return a.renovacion ? `${usd(a.precioTotal)} al ${a.renovacion}, cobro automático en cada renovación` : "Sin cuota: acceso concedido por el equipo";
+  const cuotas = a.cuotas.length ? a.cuotas.map((c) => `${c.fecha}: ${usd(c.centimos)}`).join(" · ") : "a plazos acordados con el equipo, fuera de la plataforma";
+  return `${a.formaPago === "unico" ? "Único" : "Cuotas"} · ${cuotas}`;
 }

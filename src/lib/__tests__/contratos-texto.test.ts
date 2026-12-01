@@ -3,7 +3,7 @@
 import { describe, expect, it } from "vitest";
 import { textoContrato, textoPlano, VERSION_CONTRATO, type Programa } from "@/lib/contratos/textos";
 
-const PROGRAMAS: Programa[] = ["grupal", "vip"];
+const PROGRAMAS: Programa[] = ["grupal", "vip", "club"];
 
 describe("texto del contrato v2", () => {
   it.each(PROGRAMAS)("%s: AdaptWaves LLC y New Jersey, sin rastro de TRUDSALES ni de Florida", (p) => {
@@ -24,7 +24,7 @@ describe("texto del contrato v2", () => {
     expect(t).toContain("retirar su consentimiento");
   });
 
-  it.each(PROGRAMAS)("%s: los plazos dicen la verdad (ya no «no se añaden cargos por financiación») y sin «en lo legalmente permitido»", (p) => {
+  it.each(["grupal", "vip"] as const)("%s: los plazos dicen la verdad (ya no «no se añaden cargos por financiación») y sin «en lo legalmente permitido»", (p) => {
     const t = textoPlano(textoContrato(p));
     expect(t).not.toContain("No se añaden cargos por financiación");
     expect(t).toContain("Cada forma de pago tiene su precio total");
@@ -58,5 +58,33 @@ describe("texto del contrato v2", () => {
       expect(t).toContain("info@eternity.llc");
       expect(t).not.toContain("info@codigomaestria.com");
     }
+  });
+
+  // 5b (Cristian, 30 nov): el Club también firma; texto provisional de Claude, lo revisará el abogado
+  it("contrato del Club: sus condiciones y nada del completo", () => {
+    const c = textoContrato("club"), t = textoPlano(c);
+    expect(c.titulo).toContain("Club");
+    expect(c.secciones.map((s) => s.num)).toEqual(["1", "2", "3", "4", "5", "6", "7", "8"]);
+    expect(t).toContain("USD 47 al mes");
+    expect(t).toContain("USD 470 al año");
+    expect(t).toContain("No hay reembolsos");
+    expect(t).toContain("cancelar la suscripción en cualquier momento");
+    expect(t).toContain("Código Maestria · Club · ");
+    for (const no of ["veinticuatro (24) llamadas", "USD 1,997", "USD 4,997", "Extensión", "seis (6) meses desde su activación"]) expect(t).not.toContain(no);
+  });
+
+  it("cláusula 6.5 de los 3 contratos: ya no dice que no se pide documento; se pide DNI o pasaporte y solo lo ve el equipo", () => {
+    for (const p of PROGRAMAS) {
+      const c = textoContrato(p);
+      const datos = c.clausulas.find((x) => x.num === "6.5");
+      expect(datos?.titulo).toBe("Datos");
+      expect(datos?.texto).not.toContain("No solicita SSN");
+      expect(datos?.texto).toContain("DNI o pasaporte");
+      expect(datos?.texto).toContain("solo lo ve el equipo");
+    }
+  });
+
+  it("versión nueva: todos vuelven a firmar", () => {
+    expect(VERSION_CONTRATO).toBe("v3-2026-12");
   });
 });

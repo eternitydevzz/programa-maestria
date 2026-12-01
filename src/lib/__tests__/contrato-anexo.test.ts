@@ -1,6 +1,6 @@
 // Anexo A simplificado del contrato (pieza 2, 27 nov): lo que ya sabemos + los datos del alumno, sin pedir nada más.
 import { describe, expect, it } from "vitest";
-import { anexoDe, sumarMeses } from "@/lib/contratos/anexo";
+import { anexoDe, pagoDe, plazoDe, sumarMeses } from "@/lib/contratos/anexo";
 import type { FilaOnboardingCompleta } from "@/lib/onboarding/estado";
 
 const ob = (o: Partial<FilaOnboardingCompleta> = {}): FilaOnboardingCompleta => ({
@@ -54,5 +54,32 @@ describe("sumarMeses (cláusula 2.1: «si no existe esa fecha, el último día d
     expect(sumarMeses("2027-01-31", 6)).toBe("2027-07-31");
     expect(sumarMeses("2026-08-31", 6)).toBe("2027-02-28");
     expect(sumarMeses("2028-02-29", 12)).toBe("2029-02-28");
+  });
+
+  // 5b (1 dic): el Club firma su contrato; su Anexo A dice la cuota y que dura mientras pague
+  it("Club mensual: USD 47 al mes, sin fecha de fin ni cuotas a autorizar", () => {
+    const a = anexoDe({ perfil, onboarding: ob({ programa: "club", forma_pago: null }), suscripcion: { opcion: "club_mensual", inicio: "2026-11-05T09:00:00Z" } });
+    expect(a.programa).toBe("club");
+    expect(a.precioTotal).toBe(4_700);
+    expect(a.renovacion).toBe("mes");
+    expect(a.cuotas).toEqual([]);
+    expect(a.fin).toBe("");
+    expect(plazoDe(a)).toBe("Desde 2026-11-02, mientras mantengas la suscripción (cancelas cuando quieras)");
+    expect(pagoDe(a)).toBe("USD 47 al mes, cobro automático en cada renovación");
+  });
+  it("Club anual: USD 470 al año", () => {
+    const a = anexoDe({ perfil, onboarding: ob({ programa: "club" }), suscripcion: { opcion: "club_anual", inicio: "2026-11-05T09:00:00Z" } });
+    expect([a.precioTotal, a.renovacion]).toEqual([47_000, "año"]);
+    expect(pagoDe(a)).toBe("USD 470 al año, cobro automático en cada renovación");
+  });
+  it("Club sin suscripción (acceso dado por el equipo): sin cuota", () => {
+    const a = anexoDe({ perfil, onboarding: ob({ programa: "club" }), suscripcion: null });
+    expect([a.precioTotal, a.renovacion]).toEqual([0, null]);
+    expect(pagoDe(a)).toBe("Sin cuota: acceso concedido por el equipo");
+  });
+  it("el completo no cambia: plazo con fecha de fin", () => {
+    const a = anexoDe({ perfil, onboarding: ob(), suscripcion: null });
+    expect(a.renovacion).toBeNull();
+    expect(plazoDe(a)).toBe("Del 2026-11-02 al 2027-05-02");
   });
 });

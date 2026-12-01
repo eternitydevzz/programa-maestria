@@ -16,7 +16,7 @@ export const mismoNombre = (completo: string, escrito: string): boolean => norma
 export function prepararFirma(e: { casillas: Casillas; nombreCompleto: string; anexo: Anexo; ip: string; navegador: string }): Resultado<FilaContratoNueva> {
   const c = e.casillas;
   if (!c.leido) return fallo("leido", "Marca que has leído el contrato.");
-  if (!c.prueba) return fallo("prueba", "Marca que entiendes la prueba de 14 días y la garantía.");
+  if (!c.prueba) return fallo("prueba", e.anexo.programa === "club" ? "Marca que entiendes que no hay reembolsos y que puedes cancelar cuando quieras." : "Marca que entiendes la prueba de 14 días y la garantía.");
   if (!c.electronico) return fallo("electronico", "Acepta firmar y recibir el contrato en formato electrónico.");
   if (e.anexo.formaPago === "plazos" && e.anexo.cuotas.length > 0 && !c.cargos) return fallo("cargos", "Autoriza los cargos de las cuotas para firmar.");
   if (!mismoNombre(e.nombreCompleto, c.nombre_firma)) return fallo("nombre", "Escribe tu nombre completo tal como aparece arriba.");

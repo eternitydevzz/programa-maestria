@@ -67,10 +67,11 @@ export type Ficha = {
   suscripcion: { opcion: string; periodo: string; estado: string; cuotas_total: number | null; cuotas_pagadas: number; fin_periodo: string | null } | null;
   stripeCustomer: string | null;
   borrado: { id: string; motivo: string | null; pedido_en: string } | null;
-  // «Antes de empezar» (27 nov): lo que rellenó y el contrato vigente
+  // «Antes de empezar» (27 nov; 1 dic: DNI y las 10 respuestas, que solo ve el equipo): lo que rellenó y el contrato vigente
   onboarding: { nombre_completo: string; whatsapp: string | null; pais: string | null; ciudad: string | null; direccion: string | null;
-    compra_como: string; empresa_nombre: string | null; programa: "grupal" | "vip" | null; forma_pago: string | null; datos_en: string | null } | null;
-  contrato: { id: string; programa: "grupal" | "vip"; version: string; firmado_en: string } | null;
+    compra_como: string; empresa_nombre: string | null; programa: "grupal" | "vip" | "club" | null; forma_pago: string | null; datos_en: string | null;
+    dni: string | null; respuestas: Record<string, unknown> | null; respuestas_en: string | null } | null;
+  contrato: { id: string; programa: "grupal" | "vip" | "club"; version: string; firmado_en: string } | null;
 };
 
 export async function leerFicha(alumno: FilaAlumno): Promise<Ficha> {
@@ -88,7 +89,7 @@ export async function leerFicha(alumno: FilaAlumno): Promise<Ficha> {
     // Simulador (§8.3): cada llamada empezada gasta un uso del día y crea su fila (api/simulador); RLS «mis llamadas» deja al equipo
     supabase.from("simulador_llamadas").select("id", { count: "exact", head: true }).eq("alumno_id", alumno.id),
     supabase.from("simulador_llamadas").select("fecha").eq("alumno_id", alumno.id).gte("fecha", hace2d),
-    supabase.from("onboarding").select("nombre_completo, whatsapp, pais, ciudad, direccion, compra_como, empresa_nombre, programa, forma_pago, datos_en").eq("alumno_id", alumno.id).maybeSingle(),
+    supabase.from("onboarding").select("nombre_completo, whatsapp, pais, ciudad, direccion, compra_como, empresa_nombre, programa, forma_pago, datos_en, dni, respuestas, respuestas_en").eq("alumno_id", alumno.id).maybeSingle(),
     supabase.from("contratos").select("id, programa, version, firmado_en").eq("alumno_id", alumno.id).eq("vigente", true).maybeSingle(),
   ]);
   const hechas = new Set((progreso.data ?? []).map((p) => p.clase_id as string));

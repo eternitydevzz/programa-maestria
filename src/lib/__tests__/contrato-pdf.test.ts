@@ -5,7 +5,7 @@ import { describe, expect, it, vi } from "vitest";
 vi.mock("server-only", () => ({}));
 import { anexoDe } from "@/lib/contratos/anexo";
 import { crearPdfContrato } from "@/lib/contratos/pdf";
-import { textoContrato } from "@/lib/contratos/textos";
+import { textoContrato, VERSION_CONTRATO } from "@/lib/contratos/textos";
 
 const anexo = anexoDe({
   perfil: { email: "ana@ejemplo.com", fecha_alta: "2026-11-02T09:00:00Z" },
@@ -24,12 +24,17 @@ describe("crearPdfContrato", () => {
     expect(new TextDecoder().decode(bytes.slice(0, 4))).toBe("%PDF");
     const doc = await PDFDocument.load(bytes);
     expect(doc.getPageCount()).toBeGreaterThanOrEqual(5);
-    expect(doc.getTitle()).toBe("Contrato Código Maestria VIP v2-2026-11-27");
+    expect(doc.getTitle()).toBe(`Contrato Código Maestria VIP ${VERSION_CONTRATO}`);
     expect(doc.getSubject()).toBe("Firmado por Ana García López el 2026-11-27");
   }, LIMITE_PDF_MS);
   it("borrador: sin firma", async () => {
     const doc = await PDFDocument.load(await crearPdfContrato({ texto: textoContrato("grupal"), anexo: { ...anexo, programa: "grupal" }, firma: null }));
-    expect(doc.getTitle()).toBe("Contrato Código Maestria Grupal v2-2026-11-27");
+    expect(doc.getTitle()).toBe(`Contrato Código Maestria Grupal ${VERSION_CONTRATO}`);
     expect(doc.getSubject()).toBe("Borrador sin firmar");
+  }, LIMITE_PDF_MS);
+  it("Club (5b): su contrato con la cuota de la suscripción", async () => {
+    const club = { ...anexo, programa: "club" as const, precioTotal: 4_700, renovacion: "mes" as const, fin: "", cuotas: [] };
+    const doc = await PDFDocument.load(await crearPdfContrato({ texto: textoContrato("club"), anexo: club, firma }));
+    expect(doc.getTitle()).toBe(`Contrato Código Maestria Club ${VERSION_CONTRATO}`);
   }, LIMITE_PDF_MS);
 });

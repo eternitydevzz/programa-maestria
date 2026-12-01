@@ -84,7 +84,7 @@ export async function POST(req: Request): Promise<Response> {
     cancel_url: `${SITE_URL}/planes`,
     locale: "es",
     // Recordatorio en la página de Stripe de lo que aceptó en /planes (textos legales, Cristian 1 nov)
-    custom_text: { submit: { message: `Al pagar aceptas los Términos y la Privacidad de Código Maestria (Eternity Group) y renuncias al derecho de desistimiento: el acceso empieza ya y no hay reembolsos. ${SITE_URL}/terminos` } },
+    custom_text: { submit: { message: `Al pagar aceptas los Términos y la Privacidad de Código Maestria (AdaptWaves LLC) y renuncias al derecho de desistimiento: el acceso empieza ya y no hay reembolsos. ${SITE_URL}/terminos` } },
   });
 
   const h = await headers();
