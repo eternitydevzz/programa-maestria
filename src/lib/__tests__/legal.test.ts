@@ -1,4 +1,4 @@
-// Fase C · Textos legales provisionales (Cristian, 1 nov): a nombre de Eternity Group, contacto info@eternity.llc, sin
+// Fase C · Textos legales provisionales (Cristian, 1 nov), desde el 1 dic a nombre de AdaptWaves LLC, contacto info@eternity.llc, sin
 // dirección (la pone el abogado). Términos con la renuncia al desistimiento; Privacidad con las cookies.
 import { describe, expect, it } from "vitest";
 import { PRIVACIDAD, TERMINOS } from "../legal/textos";
@@ -7,9 +7,11 @@ import { VERSION_TEXTO_DESISTIMIENTO } from "../pagos/precios";
 const todo = (d: typeof TERMINOS) => d.secciones.flatMap((s) => [s.h, ...s.p]).join(" ");
 
 describe("textos legales", () => {
-  it("los dos nombran a Eternity Group y su contacto, y dicen que son provisionales", () => {
+  // Decisión «Empresa en los legales» (Cristian, 30 nov): AdaptWaves LLC, ley de New Jersey (mejora 5d, 1 dic)
+  it("los dos nombran a AdaptWaves LLC (nunca Eternity Group) y su contacto, y dicen que son provisionales", () => {
     for (const d of [TERMINOS, PRIVACIDAD]) {
-      expect(todo(d)).toContain("Eternity Group");
+      expect(todo(d)).toContain("AdaptWaves LLC");
+      expect(todo(d)).not.toContain("Eternity Group");
       expect(todo(d)).toContain("info@eternity.llc");
       expect(d.aviso).toMatch(/provisional/i);
     }
@@ -30,5 +32,11 @@ describe("textos legales", () => {
   });
   it("la casilla del pago guarda la versión nueva del texto", () => {
     expect(VERSION_TEXTO_DESISTIMIENTO).toBe("provisional-2026-11-01");
+  });
+  it("Privacidad: dice que se guardan el DNI o pasaporte (solo lo ve el equipo) y las respuestas del onboarding", () => {
+    const datos = PRIVACIDAD.secciones.find((s) => s.id === "datos")!.p.join(" ");
+    expect(datos).toContain("DNI o pasaporte");
+    expect(datos).toContain("solo lo ve el equipo");
+    expect(datos).toContain("respuestas del onboarding");
   });
 });

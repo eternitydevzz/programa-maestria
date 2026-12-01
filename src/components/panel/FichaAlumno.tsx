@@ -3,9 +3,11 @@
 // (solo lectura). Cambiar el plan aquí no toca Stripe: si tiene suscripción activa, avisa «Cancélala en Stripe».
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState, useTransition } from "react";
+import { Fragment, useState, useTransition } from "react";
 import { cambiarAlumno, corregirPrograma, enlaceAcceso, reenviarAcceso, revisarBorrado, type AccionFicha } from "@/lib/acciones/alumnos-panel";
+import { nombrePrograma } from "@/lib/contratos/textos";
 import type { Ficha } from "@/lib/datos/panel";
+import { respuestasLegibles } from "@/lib/onboarding/preguntas";
 import { fechaCorta, haceCuanto, Mini } from "./Alumnos";
 
 const PLAN: Record<string, string> = { membresia: "Club", completo: "Programa completo" };
@@ -111,10 +113,12 @@ export function FichaAlumno({ f, esAdmin, certificados }: { f: Ficha; esAdmin: b
               <dt>Nombre completo</dt><dd>{f.onboarding.nombre_completo}</dd>
               <dt>Dónde</dt><dd>{[f.onboarding.direccion, f.onboarding.ciudad, f.onboarding.pais].filter(Boolean).join(", ") || "—"}</dd>
               <dt>Compra como</dt><dd>{f.onboarding.compra_como === "empresa" ? `Empresa · ${f.onboarding.empresa_nombre ?? ""}` : "Persona"}</dd>
+              <dt>DNI o pasaporte</dt><dd>{f.onboarding.dni ?? "—"}</dd>
               {a.plan === "completo" && <><dt>Programa (lo eligió él)</dt><dd>{f.onboarding.programa === "vip" ? "VIP" : f.onboarding.programa === "grupal" ? "Grupal" : "—"}{f.onboarding.forma_pago ? ` · ${f.onboarding.forma_pago === "plazos" ? "a plazos" : "pago único"}` : ""}</dd></>}
-              {a.plan === "completo" && <><dt>Contrato</dt><dd>{f.contrato
-                ? <>Firmado el {new Date(f.contrato.firmado_en).toLocaleDateString("es-ES")} ({f.contrato.programa === "vip" ? "VIP" : "Grupal"}, {f.contrato.version}) · <a href={`/api/contratos/${f.contrato.id}/pdf`}>Descargar PDF</a></>
-                : "Sin firmar"}</dd></>}
+              <dt>Contrato</dt><dd>{f.contrato
+                ? <>Firmado el {new Date(f.contrato.firmado_en).toLocaleDateString("es-ES")} ({nombrePrograma(f.contrato.programa)}, {f.contrato.version}) · <a href={`/api/contratos/${f.contrato.id}/pdf`}>Descargar PDF</a></>
+                : "Sin firmar"}</dd>
+              {respuestasLegibles(f.onboarding.respuestas).map((r) => <Fragment key={r.pregunta}><dt>{r.pregunta}</dt><dd>{r.respuesta}</dd></Fragment>)}
             </dl>
           ) : <p className="ayuda">Todavía no ha rellenado sus datos de «Antes de empezar».</p>}
           {esAdmin && a.plan === "completo" && f.onboarding?.datos_en && (

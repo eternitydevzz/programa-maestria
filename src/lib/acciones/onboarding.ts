@@ -1,21 +1,23 @@
 "use server";
-// Acciones de «Antes de empezar» (pieza 2, 27 nov): guardar los datos (paso 1), firmar el contrato (paso 2, solo el
-// completo) y pasar «Tu agencia» (paso 3). Validan en el servidor y escriben con la clave del servidor (RLS no deja
-// escribir al alumno). La regla de la firma está en onboarding/firma.ts (probada con Vitest).
+// Acciones de «Antes de empezar» (pieza 2, 27 nov; mejoras 5 y 5b, 1 dic): guardar las 10 preguntas con los datos y el
+// DNI, firmar el contrato (todos los alumnos), marcar el vídeo y el grupo vistos y pasar «Tu agencia». Validan en el
+// servidor y escriben con la clave del servidor (RLS no deja escribir al alumno). Cada una solo actúa en su paso.
 import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { encolarEmail } from "@/lib/correo/enviar";
 import { perfilParaAccion } from "@/lib/dal";
 import { leerOnboarding } from "@/lib/datos/onboarding";
+import { nombrePrograma } from "@/lib/contratos/textos";
 import { esquemaDatosPara } from "@/lib/onboarding/esquema";
-import { datosEditables } from "@/lib/onboarding/estado";
+import { datosEditables, type Paso } from "@/lib/onboarding/estado";
+import { esquemaRespuestas } from "@/lib/onboarding/preguntas";
 import { prepararFirma } from "@/lib/onboarding/firma";
 import { clienteAdmin } from "@/lib/supabase/admin";
 import { fallo, type Resultado } from "@/lib/validacion";
 
 const CAMPOS = ["nombre_completo", "whatsapp", "pais", "direccion", "ciudad", "region", "codigo_postal", "compra_como",
-  "empresa_nombre", "empresa_cargo", "programa", "forma_pago"] as const;
+  "empresa_nombre", "empresa_cargo", "programa", "forma_pago", "dni"] as const;
 const marcada = (f: FormData, k: string) => f.get(k) === "on" || f.get(k) === "true";
 const ERROR = "No hemos podido guardarlo. Inténtalo de nuevo.";
 
@@ -27,7 +29,14 @@ export async function guardarDatos(_: unknown, form: FormData): Promise<Resultad
   const crudo = Object.fromEntries(CAMPOS.map((k) => [k, String(form.get(k) ?? "")]));
   const datos = esquemaDatosPara(yo.plan).safeParse({ ...crudo, mayor_edad: marcada(form, "mayor_edad"), forma_pago: crudo.forma_pago || null });
   if (!datos.success) return fallo("datos", datos.error.issues[0]?.message ?? "Revisa los datos.");
-  const { error } = await clienteAdmin().from("onboarding").upsert({ alumno_id: yo.id, ...datos.data, datos_en: new Date().toISOString() });
+  let crudas: unknown = null;
+  try { crudas = JSON.parse(String(form.get("respuestas") ?? "")); } catch { /* sin respuestas: lo dice el esquema */ }
+  const respuestas = esquemaRespuestas.safeParse(crudas);
+  if (!respuestas.success) return fallo("respuestas", "Te falta responder alguna de las 10 preguntas.");
+  const ahora = new Date().toISOString();
+  const { error } = await clienteAdmin().from("onboarding").upsert({
+    alumno_id: yo.id, ...datos.data, datos_en: ahora, respuestas: respuestas.data, respuestas_en: ahora,
+  });
   if (error) {
     console.error(JSON.stringify({ accion: "guardarDatos", alumno: yo.id, error: error.message }));
     return fallo("error", ERROR);
@@ -62,10 +71,24 @@ export async function firmarContrato(_: unknown, form: FormData): Promise<Result
     console.error(JSON.stringify({ accion: "firmarContrato", alumno: yo.id, error: error?.message }));
     return fallo("error", "No hemos podido guardar tu firma. Inténtalo de nuevo.");
   }
-  await encolarEmail(25, yo.email, `25:${data.id}`, { nombre: yo.nombre.split(" ")[0], programa: r.datos.programa === "vip" ? "VIP" : "Grupal" })
+  await encolarEmail(25, yo.email, `25:${data.id}`, { nombre: yo.nombre.split(" ")[0], programa: nombrePrograma(r.datos.programa) })
     .catch((e: Error) => console.error(JSON.stringify({ accion: "firmarContrato", paso: "email_25", error: e.message })));
   return { ok: true, datos: undefined };
 }
+
+// Vídeo de bienvenida visto y grupo de WhatsApp visto (mejora 5): cada uno solo en su paso
+async function marcar(paso: Paso, columna: "video_visto_en" | "grupo_visto_en"): Promise<void> {
+  const yo = await perfilParaAccion("alumno");
+  if (!yo) redirect("/login");
+  if ((await leerOnboarding(yo)).paso === paso) {
+    const { error } = await clienteAdmin().from("onboarding").update({ [columna]: new Date().toISOString() }).eq("alumno_id", yo.id);
+    if (error) console.error(JSON.stringify({ accion: `marcar_${paso}`, alumno: yo.id, error: error.message }));
+  }
+  revalidatePath("/", "layout");
+  redirect("/inicio");
+}
+export async function marcarVideoVisto(): Promise<void> { await marcar("video", "video_visto_en"); }
+export async function marcarGrupoVisto(): Promise<void> { await marcar("grupo", "grupo_visto_en"); }
 
 export async function terminarOnboarding(): Promise<void> {
   const yo = await perfilParaAccion("alumno");

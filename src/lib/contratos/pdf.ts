@@ -6,8 +6,8 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import fontkit from "@pdf-lib/fontkit";
 import { PDFDocument, rgb, type PDFFont, type PDFPage } from "pdf-lib";
-import type { Anexo } from "./anexo";
-import type { TextoContrato } from "./textos";
+import { pagoDe, plazoDe, type Anexo } from "./anexo";
+import { nombrePrograma, type TextoContrato } from "./textos";
 
 export type FirmaPdf = { nombreFirma: string; firmadoEn: string; ip: string; sha256: string };
 export type DatosPdfContrato = { texto: TextoContrato; anexo: Anexo; firma: FirmaPdf | null };
@@ -78,14 +78,15 @@ class Escritor {
 }
 
 function lineasAnexo(a: Anexo, programa: string): string[] {
-  const cuotas = a.cuotas.length ? a.cuotas.map((c) => `${c.fecha}: ${dolaresPdf(c.centimos)}`).join(" · ") : "A plazos acordados fuera de la plataforma (no se autorizan cargos automáticos desde aquí).";
   return [
     `Participante: ${a.participante.nombre} · ${a.participante.email} · ${a.participante.telefono} · Mayor de 18 años: ${a.participante.mayorEdad ? "sí" : "no"}`,
     `Contratante: ${a.contratante.tipo === "empresa" ? `${a.contratante.empresa} (${a.contratante.cargo ?? "representante"})` : "el participante"}`,
     `Domicilio: ${a.domicilio}`,
-    `Nivel y precio: Código Maestria ${programa} — precio final con impuestos aplicables: ${dolaresPdf(a.precioTotal)}`,
-    `Plazo: activación efectiva ${a.activacion} · finalización ${a.fin}`,
-    `Pago: ${a.formaPago === "unico" ? "único" : "cuotas"} · ${cuotas}`,
+    a.programa === "club"
+      ? `Nivel y precio: Club Código Maestria — ${pagoDe(a)}`
+      : `Nivel y precio: Código Maestria ${programa} — precio final con impuestos aplicables: ${dolaresPdf(a.precioTotal)}`,
+    `Plazo: ${plazoDe(a)}`,
+    `Pago: ${pagoDe(a)}`,
   ];
 }
 
@@ -93,7 +94,7 @@ export async function crearPdfContrato(d: DatosPdfContrato): Promise<Uint8Array>
   const { regular, negrita } = await leerFuentes();
   const pdf = await PDFDocument.create();
   pdf.registerFontkit(fontkit);
-  const programa = d.texto.programa === "vip" ? "VIP" : "Grupal";
+  const programa = nombrePrograma(d.texto.programa);
   pdf.setTitle(`Contrato Código Maestria ${programa} ${d.texto.version}`);
   pdf.setSubject(d.firma ? `Firmado por ${d.firma.nombreFirma} el ${d.firma.firmadoEn.slice(0, 10)}` : "Borrador sin firmar");
   pdf.setAuthor(EMPRESA);

@@ -11,7 +11,7 @@ export const TERMINOS: TextoLegal = {
   aviso: AVISO,
   secciones: [
     { id: "quienes", h: "Quiénes somos", p: [
-      "Código Maestria es una plataforma de formación online de Eternity Group (en adelante, «nosotros»). Puedes escribirnos a info@eternity.llc.",
+      "Código Maestria es una plataforma de formación online de AdaptWaves LLC, sociedad de New Jersey (Estados Unidos) (en adelante, «nosotros»). Puedes escribirnos a info@eternity.llc.",
       "Al crear tu cuenta, entrar o pagar aceptas estos términos. Si no estás de acuerdo, no uses la plataforma.",
     ] },
     { id: "servicio", h: "Qué incluye", p: [
@@ -68,10 +68,11 @@ export const PRIVACIDAD: TextoLegal = {
   aviso: AVISO,
   secciones: [
     { id: "responsable", h: "Quién trata tus datos", p: [
-      "Eternity Group, responsable de Código Maestria. Contacto: info@eternity.llc.",
+      "AdaptWaves LLC, sociedad de New Jersey (Estados Unidos), responsable de Código Maestria. Contacto: info@eternity.llc.",
     ] },
     { id: "datos", h: "Qué datos guardamos", p: [
       "Los que nos das: nombre, email, WhatsApp (si lo pones), foto de perfil, usuario de GitHub (si usas los Sistemas) y lo que escribes en la plataforma (notas, entregables, preguntas a Maestro y llamadas del Simulador).",
+      "Los de tu inscripción: nombre completo, dirección, el DNI o pasaporte que pedimos para el contrato (solo lo ve el equipo, nunca otros alumnos), las respuestas del onboarding (las 10 preguntas del principio) y el contrato firmado (con la fecha, la IP y el navegador desde el que firmaste).",
       "Los que se generan al usarla: progreso, puntos, niveles, último acceso y zona horaria.",
       "Los del pago: plan, estado de la suscripción y la aceptación de la casilla del pago (con la IP). Los datos de la tarjeta los guarda Stripe, no nosotros.",
     ] },
