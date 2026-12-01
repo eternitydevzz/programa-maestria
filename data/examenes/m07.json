@@ -7,42 +7,42 @@
       "o": ["Unas dos semanas y un diseñador", "Unos 3 mensajes y unos 30 minutos", "Un mes aprendiendo a programar", "Un día entero y una plantilla de pago"],
       "c": 1,
       "e": "Buscas una web que te guste, le pides a Claude que copie su estilo y la rellene con los datos del negocio, y la publicas: 3 mensajes y unos 30 minutos.",
-      "fuente": "Clase 01 · Tu primera web con IA en 3 mensajes"
+      "fuente": "Clase 01 · Tu primera web con IA en 3 mensajes: copia un estilo y publícala"
     },
     {
       "p": "Vas a hacer la web de un cliente y quieres que se vea bien desde el primer mensaje. ¿De dónde sale el diseño?",
       "o": ["De una web que te gusta, copiando su estilo", "De lo primero que se le ocurra a Claude", "De una plantilla genérica igual para todos", "De un dibujo que el cliente hace a mano"],
       "c": 0,
       "e": "El primer paso es buscar una web que te guste y pedirle a Claude que copie su estilo. Así no dependes de lo que se le ocurra a la IA.",
-      "fuente": "Clase 01 · Tu primera web con IA en 3 mensajes"
+      "fuente": "Clase 01 · Tu primera web con IA en 3 mensajes: copia un estilo y publícala"
     },
     {
       "p": "¿Con qué rellenas la web del negocio para no inventarte los textos ni las fotos?",
       "o": ["Con textos de ejemplo que cambias después", "Con fotos de bancos de imágenes gratuitos", "Con su Instagram y sus datos de Google", "Con lo que el cliente te dicte por teléfono"],
       "c": 2,
       "e": "Claude rellena la web con el Instagram y los datos de Google del negocio: información real del cliente, sin inventar nada.",
-      "fuente": "Clase 01 · Tu primera web con IA en 3 mensajes"
+      "fuente": "Clase 01 · Tu primera web con IA en 3 mensajes: copia un estilo y publícala"
     },
     {
       "p": "La web ya está hecha. ¿Dónde la publicas para que se vea en internet?",
       "o": ["En GitHub, que guarda el código", "En Supabase, que guarda los datos", "En el chat de Claude, compartiendo el enlace", "En Vercel, que la publica en internet"],
       "c": 3,
       "e": "La web se publica en Vercel. GitHub guarda el código y Supabase guarda datos, pero ninguno de los dos la publica.",
-      "fuente": "Clase 01 · Tu primera web con IA en 3 mensajes"
+      "fuente": "Clase 01 · Tu primera web con IA en 3 mensajes: copia un estilo y publícala"
     },
     {
       "p": "Llevas días puliendo una sola web para que sea perfecta. ¿Qué dice el módulo de esto?",
       "o": ["Que la web es el producto de enganche: no busques la perfecta", "Que está bien: una web perfecta vende sola", "Que hay que contratar a un diseñador para acabarla", "Que conviene rehacerla entera con otro estilo"],
       "c": 0,
       "e": "No busques la web perfecta: es el producto de enganche. Lo que importa es hacer muchas, porque cuantas más hagas, más vendes.",
-      "fuente": "Clase 01 · Tu primera web con IA en 3 mensajes"
+      "fuente": "Clase 01 · Tu primera web con IA en 3 mensajes: copia un estilo y publícala"
     },
     {
-      "p": "Si quieres vender más webs, ¿qué te conviene según el módulo?",
-      "o": ["Hacer una sola al mes, pero muy cuidada", "Hacer muchas: cuantas más hagas, más vendes", "Esperar a que los clientes te escriban solos", "Subir mucho el precio de cada web que hagas"],
+      "p": "Una panadería sin web te pide la suya. Según la clase, ¿cuánto es realista cobrarle?",
+      "o": ["Más de 1.000 dólares, porque es un trabajo profesional", "Entre 100 y 500 dólares, y usarla de enganche para otros servicios", "Nada: las webs se hacen siempre gratis", "5.000 dólares con el mantenimiento incluido"],
       "c": 1,
-      "e": "Como cada web se hace en 3 mensajes y unos 30 minutos, la clave es el volumen: cuantas más hagas, más vendes.",
-      "fuente": "Clase 01 · Tu primera web con IA en 3 mensajes"
+      "e": "A un negocio pequeño no le cobras mil dólares por una web, pero sí cien, doscientos y hasta quinientos, y te sirve de enganche para venderle otros servicios.",
+      "fuente": "Clase 01 · Tu primera web con IA en 3 mensajes: copia un estilo y publícala"
     },
     {
       "p": "El cliente quiere cambiar el texto de un botón. ¿Cómo lo cambias con Claude?",

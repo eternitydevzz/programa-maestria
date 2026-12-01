@@ -5,6 +5,7 @@
 // respuesta correcta (su texto: las letras cambian de un intento a otro) y por qué (Jose: «la correcta y por qué»).
 import { useCallback, useEffect, useState, useTransition } from "react";
 import { Icon } from "@/components/Icon";
+import { ConfetiSiAprueba } from "./Confeti";
 import { BarraProgreso } from "@/components/ui/BarraProgreso";
 import { empezarTest, enviarTest, type Correccion, type TestParaHacer } from "@/lib/acciones/tests";
 import { barajarTest, respuestasOriginales, type TestBarajado } from "@/lib/tests/barajar";
@@ -49,6 +50,7 @@ export function HacerTest({ testId, idTitulo, onSalir, onTerminar, textoSalir = 
   if (nota) {
     return (
       <div className="resultado">
+        <ConfetiSiAprueba aprobado={nota.aprobado} />
         <span className="mono">{test.titulo}</span>
         <h2 id={idTitulo}>{nota.aprobado ? "¡Aprobado!" : `Casi: necesitas ${Math.ceil(nota.total * 0.8)} de ${nota.total}`}</h2>
         <p className="nota"><b>{nota.aciertos}</b> de {nota.total}</p>
