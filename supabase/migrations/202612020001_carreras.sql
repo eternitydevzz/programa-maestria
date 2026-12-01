@@ -116,10 +116,11 @@ begin
         from public.carreras_partidas where alumno_id = v_uid and temporada = t.numero and modo = m and nivel = n;
       select count(*) into v_hay from public.carreras_preguntas
         where temporada = t.numero and modo = m and nivel = n and rotacion = least(v_sup + 1, 3);
-      v_niveles := v_niveles || jsonb_build_object('modo', m, 'nivel', n, 'superadas', coalesce(v_sup, 0),
+      -- Entre paréntesis: «array || objeto || objeto» añadiría las reglas como otro elemento
+      v_niveles := v_niveles || (jsonb_build_object('modo', m, 'nivel', n, 'superadas', coalesce(v_sup, 0),
         'bloqueado_hasta', case when v_sup >= 3 then t.termina + 1 end,
         'espera_hasta', case when v_espera > now() then v_espera end,
-        'listo', v_hay >= (public.carrera_regla(m, n) ->> 'total')::int) || public.carrera_regla(m, n);
+        'listo', v_hay >= (public.carrera_regla(m, n) ->> 'total')::int) || public.carrera_regla(m, n));
     end loop;
   end loop;
   return jsonb_build_object('ahora', now(),
