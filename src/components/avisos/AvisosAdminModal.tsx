@@ -25,7 +25,10 @@ export function AvisosAdminModal({ solicitudes }: { solicitudes: SolicitudPopup[
   return createPortal(<PopupSolicitudes solicitudes={solicitudes} onCerrar={() => setAbierto(false)} />, document.body);
 }
 
-export function PopupSolicitudes({ solicitudes, onCerrar }: { solicitudes: SolicitudPopup[]; onCerrar: () => void }) {
+export function PopupSolicitudes({ solicitudes: deEntrada, onCerrar }: { solicitudes: SolicitudPopup[]; onCerrar: () => void }) {
+  // La lista se congela al abrir: cada Aceptar o Rechazar vuelve a pintar el layout con una pendiente menos (1 dic: sin
+  // esto, tras rechazar la 1 de 2 el popup se cerraba en vez de pasar a la 2)
+  const [solicitudes] = useState(deEntrada);
   const [i, setI] = useState(0);
   const [rechazando, setRechazando] = useState(false);
   const [plan, setPlan] = useState("");
@@ -36,6 +39,7 @@ export function PopupSolicitudes({ solicitudes, onCerrar }: { solicitudes: Solic
   const router = useRouter();
   const s = solicitudes[i];
   const total = solicitudes.length;
+  if (!s) return null;
 
   const masTarde = () => { sessionStorage.setItem(CLAVE_MAS_TARDE, "1"); onCerrar(); };
   const siguiente = () => {
