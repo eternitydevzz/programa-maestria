@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Popup de solicitudes B · Código Maestria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="marca.css">
+<link rel="stylesheet" href="marca-v2.css">
+<link rel="stylesheet" href="marca-v3.css">
+<style>
+/* PROPUESTA B · «Una a una» (mejora 7, 1 dic). Al entrar un admin con solicitudes sin aprobar: un popup que enseña una
+   solicitud cada vez («1 de 3»), grande y clara, con «Rechazar» y «Aceptar». Plan y fecha de fin (D3) están ya en la
+   tarjeta, así nunca se acepta sin elegirlos. Al decidir, pasa sola a la siguiente. Datos de ejemplo (inventados). */
+body { min-height: 100dvh; margin: 0; }
+.ps-fondo { position: fixed; inset: 0; background: rgba(4, 12, 30, .42); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.ps-pop { position: fixed; inset: 0; display: grid; place-items: center; padding: 16px; }
+.ps-caja { width: min(460px, 100%); max-height: calc(100dvh - 32px); overflow: auto; border-radius: 26px; padding: 24px; background: #fff; color: var(--ink);
+  box-shadow: 0 30px 80px -20px rgba(4, 20, 60, .45); display: grid; gap: 16px; }
+.ps-cab { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.ps-cab small { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: .12em; color: var(--blue); text-transform: uppercase; }
+.ps-x { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: #fff; font-size: 18px; cursor: pointer; }
+.ps-barra { height: 6px; border-radius: 999px; background: rgba(0, 70, 160, .08); overflow: hidden; }
+.ps-barra i { display: block; width: 33%; height: 100%; background: linear-gradient(90deg, var(--blue), #43a5ff); }
+.ps-persona { display: grid; justify-items: center; text-align: center; gap: 6px; padding: 8px 0 2px; }
+.ps-av { width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 24px; color: #fff; background: linear-gradient(135deg, var(--blue), #43a5ff); box-shadow: 0 12px 30px -12px rgba(0, 112, 248, .7); }
+.ps-persona h2 { margin: 6px 0 0; font-size: 24px; letter-spacing: -.02em; }
+.ps-persona p { margin: 0; color: var(--muted); font-size: 14px; overflow-wrap: anywhere; }
+.ps-chips { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 4px; }
+.ps-chips span { font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: rgba(26, 164, 134, .1); color: #12806a; }
+.ps-chips span.ps-gris { background: rgba(0, 0, 0, .05); color: var(--muted); }
+.ps-aprobar { display: grid; gap: 12px; padding: 14px; border-radius: 16px; background: rgba(0, 112, 248, .05); border: 1px solid rgba(0, 112, 248, .18); }
+.ps-aprobar label { display: grid; gap: 6px; font-size: 13px; font-weight: 600; }
+.ps-aprobar label small { color: var(--muted); font-weight: 500; }
+.ps-aprobar select, .ps-aprobar input, textarea { font: inherit; font-size: 16px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: #fff; }
+.ps-motivo { display: none; gap: 8px; }
+.ps-caja.ps-rechazando .ps-motivo { display: grid; }
+.ps-caja.ps-rechazando .ps-aprobar { display: none; }
+.ps-botones { display: grid; grid-template-columns: 1fr 1.4fr; gap: 10px; }
+.ps-btn, .ps-btn-sec, .ps-btn-rojo { font: inherit; font-weight: 700; font-size: 15px; padding: 13px 16px; border-radius: 999px; cursor: pointer; border: 1px solid transparent; }
+.ps-btn { background: var(--blue); color: #fff; box-shadow: 0 10px 24px -10px rgba(0, 112, 248, .7); }
+.ps-btn-sec { background: #fff; border-color: var(--line); color: var(--ink); }
+.ps-btn-rojo { background: #fff; border-color: rgba(210, 59, 59, .4); color: #d23b3b; }
+.ps-caja.ps-rechazando .ps-btn { background: #d23b3b; box-shadow: none; }
+.ps-pie { display: flex; justify-content: space-between; align-items: center; font-size: 14px; }
+.ps-pie a { color: var(--blue); font-weight: 600; text-decoration: none; }
+.ps-pie button { border: 0; background: none; color: var(--muted); font: inherit; font-weight: 600; cursor: pointer; }
+</style>
+</head>
+<body data-tema="claro">
+<div class="ps-fondo" aria-hidden="true"></div>
+<div class="ps-pop">
+  <section class="ps-caja" role="dialog" aria-modal="true" aria-labelledby="nombre">
+    <div class="ps-cab"><small>Solicitud 1 de 3</small><button class="ps-x" type="button" aria-label="Cerrar">✕</button></div>
+    <div class="ps-barra" aria-hidden="true"><i></i></div>
+    <div class="ps-persona">
+      <span class="ps-av">LM</span>
+      <h2 id="nombre">Laura Martín</h2>
+      <p>laura.martin@ejemplo.com</p>
+      <p>WhatsApp +34 600 111 222</p>
+      <div class="ps-chips"><span>Email verificado</span><span class="ps-gris">Hace 2 h</span></div>
+    </div>
+    <div class="ps-aprobar">
+      <label>Plan<select><option>Club Código Maestria</option><option>Programa completo</option></select></label>
+      <label><span>Fecha de fin <small>(vacío = Club mientras pague; completo, 6 meses)</small></span><input type="date"></label>
+    </div>
+    <div class="ps-motivo"><textarea rows="3" placeholder="Motivo (opcional, le llega por email)"></textarea></div>
+    <div class="ps-botones">
+      <button class="ps-btn-rojo" type="button" id="rechazar">Rechazar</button>
+      <button class="ps-btn" type="button" id="aceptar">Aceptar y enviar el acceso</button>
+    </div>
+    <div class="ps-pie"><a href="#">Ver todas en el panel</a><button type="button">Más tarde</button></div>
+  </section>
+</div>
+<script>
+// Solo para la maqueta: «Rechazar» cambia la tarjeta al motivo; «Volver» la devuelve
+const caja = document.querySelector(".ps-caja"), r = document.getElementById("rechazar"), a = document.getElementById("aceptar");
+r.onclick = () => { const on = caja.classList.toggle("ps-rechazando"); r.textContent = on ? "Volver" : "Rechazar"; a.textContent = on ? "Rechazar solicitud" : "Aceptar y enviar el acceso"; };
+</script>
+</body>
+</html>

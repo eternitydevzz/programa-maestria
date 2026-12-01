@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Popup de solicitudes A · Código Maestria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="marca.css">
+<link rel="stylesheet" href="marca-v2.css">
+<link rel="stylesheet" href="marca-v3.css">
+<style>
+/* PROPUESTA A · «Lista con casillas» (mejora 7, 1 dic). Al entrar un admin con solicitudes sin aprobar: un popup con
+   todas a la vez, como Panel → Solicitudes en pequeño. Marcas las que quieras, eliges plan y fecha de fin (D3) y
+   «Aceptar». «Rechazar» en cada fila, con motivo opcional. Datos de ejemplo (personas inventadas). */
+body { min-height: 100dvh; margin: 0; }
+.ps-fondo { position: fixed; inset: 0; background: rgba(4, 12, 30, .42); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.ps-pop { position: fixed; inset: 0; display: grid; place-items: center; padding: 16px; }
+.ps-caja { width: min(640px, 100%); max-height: calc(100dvh - 32px); overflow: auto; border-radius: 26px; padding: 26px 26px 22px; background: #fff; color: var(--ink);
+  box-shadow: 0 30px 80px -20px rgba(4, 20, 60, .45); display: grid; gap: 16px; }
+.ps-cab { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.ps-cab small { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: .12em; color: var(--blue); text-transform: uppercase; }
+.ps-cab h2 { margin: 6px 0 0; font-size: 22px; letter-spacing: -.02em; }
+.ps-x { flex: none; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: #fff; font-size: 18px; cursor: pointer; }
+.ps-filas { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.ps-fila { display: grid; grid-template-columns: auto auto 1fr auto; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 16px; border: 1px solid var(--line); }
+.ps-fila input { width: 18px; height: 18px; accent-color: var(--blue); }
+.ps-av { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 14px; color: #fff; background: linear-gradient(135deg, var(--blue), #43a5ff); }
+.ps-dat b { display: block; font-size: 15px; }
+.ps-dat span { display: block; font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+.ps-verif { font-size: 12px; font-weight: 600; color: #1aa486; }
+.ps-rech { border: 0; background: none; color: #d23b3b; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.ps-motivo { grid-column: 1 / -1; display: none; gap: 8px; }
+.ps-fila.ps-rechazando .ps-motivo { display: grid; }
+.ps-motivo textarea { font: inherit; font-size: 16px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); resize: vertical; }
+.ps-motivo div { display: flex; gap: 8px; justify-content: flex-end; }
+.ps-aprobar { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 14px; border-radius: 16px; background: rgba(0, 112, 248, .05); border: 1px solid rgba(0, 112, 248, .18); }
+.ps-aprobar label { display: grid; gap: 6px; font-size: 13px; font-weight: 600; }
+.ps-aprobar label small { color: var(--muted); font-weight: 500; }
+.ps-aprobar select, .ps-aprobar input { font: inherit; font-size: 16px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: #fff; }
+.ps-pie { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; }
+.ps-pie a { font-size: 14px; color: var(--blue); font-weight: 600; text-decoration: none; }
+.ps-pie div { display: flex; gap: 10px; flex-wrap: wrap; }
+.ps-btn, .ps-btn-sec { font: inherit; font-weight: 700; font-size: 15px; padding: 12px 18px; border-radius: 999px; cursor: pointer; border: 1px solid transparent; }
+.ps-btn { background: var(--blue); color: #fff; box-shadow: 0 10px 24px -10px rgba(0, 112, 248, .7); }
+.ps-btn:disabled { opacity: .45; cursor: not-allowed; }
+.ps-btn-sec { background: #fff; border-color: var(--line); color: var(--ink); }
+@media (max-width: 560px) {
+  .ps-caja { padding: 20px 16px 16px; border-radius: 22px; }
+  .ps-fila { grid-template-columns: auto auto 1fr; }
+  .ps-rech { grid-column: 1 / -1; justify-self: start; padding: 0; }
+  .ps-aprobar { grid-template-columns: 1fr; }
+  .ps-pie { flex-direction: column-reverse; align-items: stretch; }
+  .ps-pie div { flex-direction: column-reverse; }
+  .ps-pie a { text-align: center; }
+}
+</style>
+</head>
+<body data-tema="claro">
+<div class="ps-fondo" aria-hidden="true"></div>
+<div class="ps-pop">
+  <section class="ps-caja" role="dialog" aria-modal="true" aria-labelledby="titulo">
+    <div class="ps-cab">
+      <div><small>Solicitudes de acceso</small><h2 id="titulo">Tienes 3 solicitudes sin aprobar</h2></div>
+      <button class="ps-x" type="button" aria-label="Cerrar">✕</button>
+    </div>
+    <ul class="ps-filas">
+      <li class="ps-fila"><input type="checkbox" checked aria-label="Seleccionar a Laura Martín"><span class="ps-av">LM</span>
+        <span class="ps-dat"><b>Laura Martín</b><span>laura.martin@ejemplo.com · +34 600 111 222</span><span class="ps-verif">Email verificado · hace 2 h</span></span>
+        <button class="ps-rech" type="button">Rechazar</button>
+        <div class="ps-motivo"><textarea rows="2" placeholder="Motivo (opcional, le llega por email)"></textarea><div><button class="ps-btn-sec" type="button">Cancelar</button><button class="ps-btn" type="button">Rechazar solicitud</button></div></div></li>
+      <li class="ps-fila"><input type="checkbox" checked aria-label="Seleccionar a Diego Ramírez"><span class="ps-av">DR</span>
+        <span class="ps-dat"><b>Diego Ramírez</b><span>diego.rmz@ejemplo.com · +52 55 1234 5678</span><span class="ps-verif">Email verificado · hace 5 h</span></span>
+        <button class="ps-rech" type="button">Rechazar</button>
+        <div class="ps-motivo"><textarea rows="2" placeholder="Motivo (opcional, le llega por email)"></textarea><div><button class="ps-btn-sec" type="button">Cancelar</button><button class="ps-btn" type="button">Rechazar solicitud</button></div></div></li>
+      <li class="ps-fila ps-rechazando"><input type="checkbox" aria-label="Seleccionar a Sofía Herrera"><span class="ps-av">SH</span>
+        <span class="ps-dat"><b>Sofía Herrera</b><span>sofia.h@ejemplo.com · sin WhatsApp</span><span class="ps-verif">Email verificado · ayer</span></span>
+        <button class="ps-rech" type="button">Rechazar</button>
+        <div class="ps-motivo"><textarea rows="2" placeholder="Motivo (opcional, le llega por email)"></textarea><div><button class="ps-btn-sec" type="button">Cancelar</button><button class="ps-btn" type="button">Rechazar solicitud</button></div></div></li>
+    </ul>
+    <div class="ps-aprobar">
+      <label>Plan<select><option>Club Código Maestria</option><option>Programa completo</option></select></label>
+      <label><span>Fecha de fin <small>(vacío = Club mientras pague; completo, 6 meses)</small></span><input type="date"></label>
+    </div>
+    <div class="ps-pie">
+      <a href="#">Ver en Panel → Solicitudes</a>
+      <div><button class="ps-btn-sec" type="button">Más tarde</button><button class="ps-btn" type="button">Aceptar 2 y enviar el acceso →</button></div>
+    </div>
+  </section>
+</div>
+<script>
+// Solo para la maqueta: «Rechazar» abre el motivo de su fila y el botón cuenta las marcadas
+document.querySelectorAll(".ps-rech").forEach((b) => b.onclick = () => b.closest(".ps-fila").classList.toggle("ps-rechazando"));
+document.querySelectorAll(".ps-motivo .ps-btn-sec").forEach((b) => b.onclick = () => b.closest(".ps-fila").classList.remove("ps-rechazando"));
+const contar = () => { const n = document.querySelectorAll(".ps-fila input:checked").length; const b = document.querySelector(".ps-pie .ps-btn"); b.textContent = `Aceptar ${n} y enviar el acceso →`; b.disabled = !n; };
+document.querySelectorAll(".ps-fila input").forEach((c) => c.onchange = contar);
+</script>
+</body>
+</html>
