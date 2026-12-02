@@ -37,3 +37,11 @@ describe("formato", () => {
     expect(mensajeError("otra cosa")).toBe("No se ha podido. Inténtalo de nuevo.");
   });
 });
+
+describe("límite diario (2 dic)", () => {
+  it("sin partidas hoy, ningún nivel se puede jugar", () => {
+    expect(botonNivel(n(), AHORA, 0)).toEqual({ puede: false, texto: "Mañana", detalle: "Ya jugaste tus 3 partidas de hoy" });
+    expect(botonNivel(n(), AHORA, 1).puede).toBe(true);
+    expect(mensajeError("limite_diario")).toBe("Ya jugaste tus 3 partidas de hoy. Vuelve mañana.");
+  });
+});

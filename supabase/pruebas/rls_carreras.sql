@@ -4,6 +4,19 @@
 -- Ojo: nunca se llama por SQL a una función sin permiso de ejecución (en la imagen local tumba Postgres; 31 oct).
 \ir _comun.sql
 
+-- Como falla(), pero comprueba que el error es el esperado (para distinguir «espera» de «sin_preguntas», etc.)
+create or replace function pg_temp.falla_con(sentencia text, codigo text, nombre text) returns void language plpgsql as $$
+begin
+  begin
+    execute sentencia;
+  exception when others then
+    if sqlerrm <> codigo then raise exception 'FALLA (error % en vez de %): %', sqlerrm, codigo, nombre; end if;
+    insert into resultados (prueba) values (nombre);
+    return;
+  end;
+  raise exception 'FALLA (debía dar error): %', nombre;
+end $$;
+
 -- Temporada de prueba 99 (la 1 real llega por migración con sus 360 preguntas), de hoy en Nueva York, y preguntas de Superviviente nivel 1: rotación 1 completa (5) y rotación 2 a medias (4)
 insert into public.carreras_temporadas (numero, empieza, termina)
 values (99, (now() at time zone 'America/New_York')::date - 1, (now() at time zone 'America/New_York')::date + 58);
@@ -75,6 +88,9 @@ select pg_temp.ok((select res ->> 'resultado' = 'game_over' and res ->> 'motivo'
 select pg_temp.ok((select (x ->> 'superadas')::int = 1 and x ->> 'espera_hasta' is not null from jsonb_array_elements(public.carrera_estado() -> 'niveles') x
   where x ->> 'modo' = 'superviviente' and x ->> 'nivel' = '1'), 'perder no gasta (sigue 1 superada) y hay espera');
 select pg_temp.falla($$select public.carrera_empezar('superviviente', 1)$$, 'durante los 3 min de espera NO se empieza');
+-- Cierre del agujero (2 dic): la espera vale para TODOS los niveles, no solo para el que perdió
+select pg_temp.falla_con($$select public.carrera_empezar('superviviente', 2)$$, 'espera', 'tras perder en un nivel, esperar también en OTRO nivel');
+select pg_temp.ok((select bool_and(x ->> 'espera_hasta' is not null) from jsonb_array_elements(public.carrera_estado() -> 'niveles') x), 'el estado marca la espera en todos los niveles');
 
 -- 5) Fuera de tiempo: GAME OVER aunque la respuesta sea buena
 select pg_temp.yo_mismo();
@@ -87,6 +103,13 @@ insert into jugada (partida, idx) values (pg_temp.ultima(), pg_temp.buena(pg_tem
 select pg_temp.como('00000000-0000-0000-0000-00000000000b');
 insert into jugada (partida, res) select pg_temp.ultima(), public.carrera_responder(pg_temp.ultima(), (select idx from jugada order by paso desc limit 1));
 select pg_temp.ok((select res ->> 'resultado' = 'game_over' and res ->> 'motivo' = 'tiempo' from jugada order by paso desc limit 1), '12 s para una de 10 s → GAME OVER (tiempo), aunque sea la buena');
+
+-- 5b) Como mucho 3 partidas al día entre todos los niveles (ya lleva 3 hoy)
+select pg_temp.yo_mismo();
+update public.carreras_partidas set terminada_en = now() - interval '4 minutes' where alumno_id = '00000000-0000-0000-0000-00000000000b' and estado = 'perdida';
+select pg_temp.como('00000000-0000-0000-0000-00000000000b');
+select pg_temp.ok((public.carrera_estado() ->> 'hoy_quedan')::int = 0, 'el estado dice que hoy no quedan partidas');
+select pg_temp.falla_con($$select public.carrera_empezar('superviviente', 1)$$, 'limite_diario', 'la 4.ª partida del día NO se empieza');
 
 -- 6) Otro alumno no ve las partidas del primero; el equipo sí
 select pg_temp.como('00000000-0000-0000-0000-00000000000a');
