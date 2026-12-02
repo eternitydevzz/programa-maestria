@@ -54,6 +54,8 @@ export function Ranking({ periodo, filas, niveles, yo, reglas, completo, femenin
             ))}
           </nav>
           {nivel && <SubirNivel nivel={nivel} formas={{ reglas, continuar: "/classroom", club: !completo }} className="subir-rk" />}
+          {/* Mejora 16: canjear también desde el ranking (Cristian, 30 nov) */}
+          <Link href="/canjear" className="btn-sec canjear-rk">Canjear mis puntos</Link>
         </div>
         <div className="podio" aria-label="Podio">
           {podio.map((f, i) => {
@@ -104,6 +106,7 @@ export function Ranking({ periodo, filas, niveles, yo, reglas, completo, femenin
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         {f.foto_url ? <img className="mini" src={f.foto_url} alt="" width={28} height={28} /> : <span className="mini" aria-hidden="true">{inicial(f.nombre)}</span>}
                         <span>{f.soy_yo ? "Tú" : f.nombre}</span>
+                        {!!f.estrellas && <span className="estrellas-rk" title={`${f.estrellas} ${f.estrellas === 1 ? "estrella" : "estrellas"}`}>⭐ {f.estrellas}</span>}
                       </span>
                     </td>
                     {/* Sin nivel = «Curioso», el nivel de entrada (2 nov); de los demás no sabemos si es Curioso o Curiosa */}
