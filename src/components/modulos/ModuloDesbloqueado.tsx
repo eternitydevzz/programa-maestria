@@ -5,12 +5,14 @@ import { tieneAcceso, usuarioActual } from "@/lib/dal";
 import { leerBienvenida, leerCelebracion } from "@/lib/datos/niveles";
 import { modulosNuevosDe, tocaCelebrarModulos } from "@/lib/modulos/celebracion";
 import { leerModulosNuevos } from "@/lib/datos/avisos";
+import { leerSancionPendiente } from "@/lib/datos/sancion";
 import { ModuloDesbloqueadoModal } from "./ModuloDesbloqueadoModal";
 
 export async function ModuloDesbloqueado() {
   const yo = await usuarioActual();
   if (!yo || yo.rol !== "alumno" || !tieneAcceso(yo)) return null;
-  const [bienvenida, nivel] = await Promise.all([leerBienvenida(yo), leerCelebracion(yo)]);
+  const [bienvenida, nivel, sancion] = await Promise.all([leerBienvenida(yo), leerCelebracion(yo), leerSancionPendiente(yo.id)]);
+  if (sancion) return null;   // primero la sanción (nunca 2 popups a la vez)
   const toca = tocaCelebrarModulos({ esAlumno: true, conAcceso: true, bienvenidaVista: bienvenida.vista, nivelPendiente: nivel !== null });
   if (!toca) return null;
   const { data, error } = await leerModulosNuevos();

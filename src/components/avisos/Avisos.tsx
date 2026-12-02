@@ -10,6 +10,7 @@ import { leerBienvenida, leerCelebracion } from "@/lib/datos/niveles";
 import { leerClassroom } from "@/lib/datos/programa";
 import { accesoSeccion } from "@/lib/datos/secciones";
 import { leerMisTareas } from "@/lib/datos/tareas";
+import { leerSancionPendiente } from "@/lib/datos/sancion";
 import { ventana, zonaValida } from "@/lib/directos/horario";
 import { modulosNuevosDe } from "@/lib/modulos/celebracion";
 import { clienteServidor } from "@/lib/supabase/servidor";
@@ -26,8 +27,8 @@ export async function Avisos(): Promise<React.ReactNode> {
 // Fuera del componente: lee los datos y decide (un fallo aquí nunca rompe la página: no sale popup)
 async function prepararAviso(yo: Perfil): Promise<Aviso | null> {
   try {
-    const [bienvenida, nivel, nuevos] = await Promise.all([leerBienvenida(yo), leerCelebracion(yo), leerModulosNuevos()]);
-    if (!bienvenida.vista || nivel || modulosNuevosDe(nuevos.data).length) return null;
+    const [bienvenida, nivel, nuevos, sancion] = await Promise.all([leerBienvenida(yo), leerCelebracion(yo), leerModulosNuevos(), leerSancionPendiente(yo.id)]);
+    if (sancion || !bienvenida.vista || nivel || modulosNuevosDe(nuevos.data).length) return null;
     const zona = zonaValida(yo.zona_horaria) ? yo.zona_horaria : "America/New_York";
     const hoy = hoyEn(zona);
     const [vistos, modulos, tests, directoSi, verTareas] = await Promise.all([
