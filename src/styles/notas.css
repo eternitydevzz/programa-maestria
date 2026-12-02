@@ -1,22 +1,67 @@
-/* Mis notas (§7.11, cierre del alumno): sin maqueta, con el estilo de la Biblioteca y el Classroom (chips, buscador de
-   sección y tarjetas de cristal). Todo con .z-notas delante. La importa el director en app/layout.tsx. */
-.z-notas .notas-filtros { display: grid; gap: 4px; margin-bottom: 8px; }
-.z-notas .notas-filtros .buscar-seccion { margin: 0 0 8px; }
-.z-notas .notas-mod { margin-top: 34px; }
-.z-notas .notas-mod-tit { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
-.z-notas .notas-mod-tit .mono { color: var(--sky); }
-.z-notas .notas-mod-tit h3 { font-size: 20px; letter-spacing: -.015em; }
-.z-notas .notas-mod-tit small { color: var(--muted); font-size: 13px; }
-.z-notas .notas-lista { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-.z-notas .nota { padding: 18px; display: flex; flex-direction: column; gap: 8px; min-width: 0; color: inherit; }
-.z-notas .nota .mono { font-size: 10.5px; color: var(--sky); }
-.z-notas .nota h4 { font-size: 15px; line-height: 1.35; }
-.z-notas .nota p { font-size: 13.5px; line-height: 1.55; color: var(--muted); overflow-wrap: anywhere; }
-.z-notas .nota small { margin-top: auto; padding-top: 6px; font-size: 12px; color: var(--muted); }
-.z-notas .notas-vacio { border-radius: 22px; padding: 36px 24px; display: grid; justify-items: center; gap: 12px; text-align: center; }
-.z-notas .notas-vacio > svg { width: 34px; height: 34px; color: var(--sky); }
-.z-notas .notas-vacio h3 { font-size: 20px; }
-.z-notas .notas-vacio p { color: var(--muted); max-width: 520px; font-size: 14px; line-height: 1.55; }
+/* Mis notas v2 (maquetas/notas-v2a.html «Cuaderno», Cristian 2 dic). Todo con .z-notas delante; todo el texto sobre
+   fondo sólido (var(--navy-2): blanco en claro, #071338 en oscuro), nunca sobre la bandera. La importa app/layout.tsx. */
+.z-notas .solido { background: var(--navy-2); border: 1px solid var(--line); box-shadow: var(--sombra); }
+.z-notas .nv { max-width: 1280px; margin: 0 auto; }
+.z-notas .nv-cab { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 20px 22px; border-radius: 24px; }
+.z-notas .nv-cab h1 { margin: 4px 0 0; font-size: clamp(24px, 3vw, 34px); letter-spacing: -.03em; }
+.z-notas .nv-cab p { margin: 4px 0 0; color: var(--muted); font-size: 14.5px; }
+.z-notas .nv-nueva { white-space: nowrap; }
+.z-notas .login-error { margin-top: 12px; }
+.z-notas .nv-zona { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 18px; margin-top: 16px; align-items: start; }
+.z-notas .nv-zona > *, .z-notas .nv-lista > * { min-width: 0; }
+.z-notas .nv-lista { border-radius: 24px; padding: 14px; display: grid; gap: 12px; position: sticky; top: 88px; max-height: calc(100vh - 110px); grid-template-rows: auto auto minmax(0, 1fr); }
+.z-notas .nv-buscar { display: flex; align-items: center; gap: 10px; padding: 0 14px; height: 46px; border-radius: 14px; border: 1px solid var(--line); background: var(--navy-2); }
+.z-notas .nv-buscar svg { width: 18px; height: 18px; color: var(--muted); flex: none; }
+.z-notas .nv-buscar input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; color: var(--ink); font: 16px var(--sans); }
+.z-notas .nv-chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 2px; }
+.z-notas .nv-chips::-webkit-scrollbar { display: none; }
+.z-notas .nv-chip { flex: none; display: inline-flex; align-items: center; gap: 7px; min-height: 38px; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--navy-2); color: var(--ink); font: 600 13.5px var(--sans); cursor: pointer; }
+.z-notas .nv-chip span { font: 600 11px var(--mono); color: var(--muted); }
+.z-notas .nv-chip[aria-pressed="true"] { background: #0058c4; border-color: transparent; color: #fff; }   /* 4,49:1 con --blue: no llega */
+.z-notas .nv-chip[aria-pressed="true"] span { color: #fff; }
+.z-notas .nv-items { overflow-y: auto; display: grid; align-content: start; gap: 4px; margin: 0 -6px; padding: 0 6px; scrollbar-width: thin; }
+.z-notas .nv-grupo { padding: 12px 8px 4px; }
+.z-notas .nv-item { display: grid; gap: 3px; width: 100%; text-align: left; padding: 11px 12px; border-radius: 14px; border: 1px solid transparent; background: none; color: var(--ink); font: inherit; cursor: pointer; }
+.z-notas .nv-item:hover { background: var(--glass-2); }
+.z-notas .nv-item[aria-current="true"] { background: rgba(0, 112, 248, .1); border-color: rgba(77, 163, 255, .45); }
+.z-notas .nv-item b { font-size: 14.5px; line-height: 1.3; }
+.z-notas .nv-item p { margin: 0; color: var(--muted); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.z-notas .nv-item .nv-fecha { font-size: 11.5px; }
+.z-notas .nv-sin { padding: 12px 8px; line-height: 1.5; }
+.z-notas .nv-etq { display: inline-block; font: 600 11px var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--glow); }
+.z-notas .nv-etq.libre { color: #8a5a00; }
+[data-tema="oscuro"] .z-notas .nv-etq.libre { color: #ffd36b; }
+.z-notas .nv-fecha { color: var(--muted); font-size: 12.5px; }
 
-@media (max-width: 1100px) { .z-notas .notas-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 640px) { .z-notas .notas-lista { grid-template-columns: 1fr; } }
+.z-notas .nv-editor { border-radius: 24px; padding: 22px 26px; display: grid; gap: 14px; min-height: 520px; align-content: start; }
+.z-notas .nv-volver { display: none; }
+.z-notas .nv-ed-cab { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.z-notas .nv-ed-cab .nv-fecha { margin-left: auto; }
+.z-notas .nv-ed-titulo { width: 100%; margin: 0; border: 0; outline: 0; background: none; color: var(--ink); font: 700 24px/1.2 var(--sans); letter-spacing: -.02em; padding: 0; }
+.z-notas .nv-ed-texto { width: 100%; min-height: 300px; border: 0; outline: 0; resize: vertical; background: none; color: var(--lectura); font: 16.5px/1.7 var(--sans); padding: 0; }
+.z-notas :is(.nv-ed-titulo, .nv-ed-texto):focus-visible { outline: 2px solid rgba(77, 163, 255, .5); outline-offset: 4px; border-radius: 6px; }
+.z-notas .nv-ed-pie { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding-top: 12px; border-top: 1px solid var(--line); }
+.z-notas .nv-guardado { color: #0f7a3f; font-size: 13px; font-weight: 600; }
+.z-notas .nv-guardado.mal { color: #b42318; }
+[data-tema="oscuro"] .z-notas .nv-guardado { color: #4be38a; }
+[data-tema="oscuro"] .z-notas .nv-guardado.mal, [data-tema="oscuro"] .z-notas .nv-borrar { color: #ff8a80; }
+.z-notas .nv-borrar { margin-left: auto; min-height: 40px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: none; color: #b42318; font: 600 13.5px var(--sans); cursor: pointer; }
+.z-notas .nv-ir { margin-left: auto; }
+.z-notas .nv-vacio { display: grid; justify-items: center; gap: 10px; text-align: center; padding: 60px 20px; }
+.z-notas .nv-vacio > svg { width: 34px; height: 34px; color: var(--sky); }
+.z-notas .nv-vacio h2 { font-size: 20px; margin: 0; }
+.z-notas .nv-vacio p { color: var(--muted); max-width: 420px; font-size: 14.5px; line-height: 1.55; margin: 0; }
+
+/* Móvil y tablet: primero la lista; al tocar una nota, la nota a pantalla completa con «← Notas» */
+@media (max-width: 900px) {
+  .z-notas .nv-zona { grid-template-columns: minmax(0, 1fr); }
+  .z-notas .nv-lista { position: static; max-height: none; }
+  .z-notas .nv-editor { display: none; }
+  .z-notas .nv-abierta .nv-lista, .z-notas .nv-abierta .nv-cab { display: none; }
+  .z-notas .nv-abierta .nv-zona { margin-top: 0; }
+  .z-notas .nv-abierta .nv-editor { display: grid; min-height: 0; padding: 16px; }
+  .z-notas .nv-volver { display: inline-flex; align-items: center; gap: 4px; justify-self: start; min-height: 44px; padding: 0 10px 0 4px; border: 0; border-radius: 999px; background: none; color: var(--sky); font: 600 14.5px var(--sans); cursor: pointer; }
+  .z-notas .nv-volver svg { width: 18px; height: 18px; }
+  .z-notas .nv-cab { padding: 16px; }
+  .z-notas .nv-ed-titulo { font-size: 21px; }
+}

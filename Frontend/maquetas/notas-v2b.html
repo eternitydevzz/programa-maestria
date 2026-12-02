@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mis notas v2 · B «Tablero» · Código Maestria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="marca.css">
+<link rel="stylesheet" href="marca-v2.css">
+<link rel="stylesheet" href="marca-v3.css">
+<link rel="stylesheet" href="clase-v4.css">
+<link rel="stylesheet" href="notas-v2.css">
+<style>
+/* PROPUESTA B · «Tablero» (2 dic). Tarjetas como pósits: arriba «Mis notas» (libres, con un hueco «+ Nueva nota»
+   como primera tarjeta) y debajo las de cada clase, por módulo. Al tocar una tarjeta, la nota se abre en una ventana
+   para escribir (en móvil, a pantalla completa). */
+.b-filtros { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 12px; align-items: center; margin-top: 16px; }
+.b-sec { margin-top: 26px; }
+.b-sec-tit { display: flex; align-items: baseline; gap: 10px; margin: 0 0 12px; padding: 10px 14px; border-radius: 14px; width: fit-content; }
+.b-sec-tit h2 { margin: 0; font-size: 18px; letter-spacing: -.01em; }
+.b-rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+.b-tarjeta { display: grid; align-content: start; gap: 8px; min-height: 170px; padding: 16px; border-radius: 20px; text-align: left; color: var(--ink); font: inherit; cursor: pointer; transition: transform .2s, border-color .2s; }
+.b-tarjeta:hover { transform: translateY(-2px); border-color: rgba(77, 163, 255, .55); }
+.b-tarjeta.libre { border-top: 4px solid #f2b705; }
+.b-tarjeta b { font-size: 15.5px; line-height: 1.3; }
+.b-tarjeta p { margin: 0; color: var(--lectura); font-size: 14px; line-height: 1.55; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; white-space: pre-line; }
+.b-tarjeta .nv-fecha { margin-top: auto; }
+.b-hueco { display: grid; place-content: center; justify-items: center; gap: 8px; min-height: 170px; border-radius: 20px; border: 2px dashed rgba(0, 112, 248, .4); background: var(--navy-2); color: var(--sky); font: 600 15px Inter, sans-serif; cursor: pointer; }
+[data-tema="oscuro"] .b-hueco { background: #071338; }
+.b-hueco svg { width: 28px; height: 28px; }
+.b-ventana { margin: auto; width: min(720px, calc(100% - 32px)); padding: 22px 24px; border: 0; border-radius: 24px; color: var(--ink); background: var(--navy-2); box-shadow: 0 30px 80px -20px rgba(3, 10, 34, .6); }
+[data-tema="oscuro"] .b-ventana { background: #071338; }
+.b-ventana::backdrop { background: rgba(3, 10, 34, .55); }
+.b-ventana[open] { display: grid; gap: 14px; }
+.b-ven-cab { display: flex; align-items: center; gap: 10px; }
+.b-cerrar { margin-left: auto; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--glass-2); color: var(--ink); display: grid; place-items: center; cursor: pointer; }
+.b-cerrar svg { width: 18px; height: 18px; }
+@media (max-width: 720px) {
+  .b-filtros { grid-template-columns: minmax(0, 1fr); }
+  .b-rejilla { grid-template-columns: minmax(0, 1fr); }
+  .b-tarjeta, .b-hueco { min-height: 0; }
+  .b-hueco { padding: 16px; grid-auto-flow: column; }
+  .b-hueco svg { width: 20px; height: 20px; }
+  .nv-cab { padding: 16px; }
+  .b-ventana { width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; border-radius: 0; padding: 16px; align-content: start; }
+  .nv-ed-titulo { font-size: 21px; }
+}
+@media (prefers-reduced-motion: reduce) { .b-tarjeta { transition: none; } }
+</style>
+</head>
+<body>
+<div class="fondo"></div>
+<div class="bandera"><img src="assets/bandera.png" alt=""></div>
+<aside class="menu" id="menu" aria-label="Menú principal"></aside>
+<div class="velo-menu"></div>
+<div class="pagina">
+  <header class="cab glass" id="cab"></header>
+  <main>
+    <div class="nv-cab solido">
+      <div><span class="mono">Mis notas</span><h1>Tu tablero de notas</h1><p>Tus notas libres arriba y lo que apuntas en cada clase debajo.</p></div>
+      <button type="button" class="btn prin nv-nueva" data-nueva></button>
+    </div>
+    <div class="b-filtros">
+      <label class="nv-buscar"><span id="b-lupa"></span><input type="search" id="b-busca" placeholder="Buscar en tus notas" aria-label="Buscar en tus notas"></label>
+      <div id="b-chips"></div>
+    </div>
+    <div id="b-secciones"></div>
+    <p class="nota-boceto"><b>Propuesta B · «Tablero».</b> Tarjetas como pósits: arriba tus notas libres (la primera tarjeta es «+ Nueva nota») y debajo las de cada clase, ordenadas por módulo. Al tocar una, se abre en una ventana para escribir, que se guarda sola; en móvil, a pantalla completa. <b>Títulos de módulos y clases reales</b>; los textos de las notas son de ejemplo.</p>
+  </main>
+</div>
+<dialog class="b-ventana" id="b-ventana" aria-label="Nota"></dialog>
+<script src="marca.js"></script>
+<script src="insignias.js"></script>
+<script src="marca-v3.js"></script>
+<script src="notas-v2.js"></script>
+<script>
+iniciar('notas');
+const n = window.NV;
+let filtro = 'todas';
+document.querySelector('[data-nueva]').innerHTML = `${n.ic('mas')} Nueva nota`;
+document.getElementById('b-lupa').innerHTML = n.ic('buscar');
+const tarjeta = (x) => `<button type="button" class="b-tarjeta solido${x.libre ? ' libre' : ''}" data-id="${x.id}">${x.libre ? '' : n.etiqueta(x)}<b>${n.titulo(x)}</b><p>${n.esc(x.texto)}</p><span class="nv-fecha">Editada el ${x.fecha}</span></button>`;
+function pintar() {
+  const q = document.getElementById('b-busca').value;
+  document.getElementById('b-chips').innerHTML = n.chips(filtro);
+  const vista = n.filtrar(filtro, q);
+  const libres = vista.filter((x) => x.libre);
+  const sec = (tit, num, html) => `<section class="b-sec"><div class="b-sec-tit solido"><h2>${tit}</h2><span class="nv-fecha">${num} ${num === 1 ? 'nota' : 'notas'}</span></div><div class="b-rejilla">${html}</div></section>`;
+  document.getElementById('b-secciones').innerHTML =
+    ((filtro === 'todas' || filtro === 'libres') ? sec('Mis notas', libres.length, `<button type="button" class="b-hueco" data-nueva>${n.ic('mas')} Nueva nota</button>${libres.map(tarjeta).join('')}`) : '')
+    + n.MODULOS.map((m) => { const g = vista.filter((x) => x.modulo === m); return g.length ? sec(n.esc(m), g.length, g.map(tarjeta).join('')) : ''; }).join('');
+}
+function abrir(x) {
+  const v = document.getElementById('b-ventana');
+  v.innerHTML = `<div class="b-ven-cab">${n.etiqueta(x)}<span class="nv-fecha">Editada el ${x.fecha}</span><button type="button" class="b-cerrar" aria-label="Cerrar" onclick="this.closest('dialog').close()">${n.ic('cerrar')}</button></div>
+    ${x.libre ? `<input class="nv-ed-titulo" value="${n.esc(x.titulo)}" maxlength="120" aria-label="Título" placeholder="Título">` : `<h2 class="nv-ed-titulo">${n.titulo(x)}</h2>`}
+    <textarea class="nv-ed-texto" aria-label="Texto de la nota" maxlength="20000" placeholder="Escribe aquí. Se guarda solo.">${n.esc(x.texto)}</textarea>
+    <div class="nv-ed-pie"><span class="nv-guardado">${x.texto ? 'Guardado ✓' : ''}</span>
+      ${x.libre ? `<button type="button" class="nv-borrar">${n.ic('basura')} Borrar</button>` : `<a class="btn sec peque nv-ir" href="#" style="margin-left:auto">${n.ic('clase')} Ir a la clase ${x.num}</a>`}</div>`;
+  v.showModal();
+}
+document.addEventListener('click', (e) => {
+  const chip = e.target.closest('.nv-chip'); if (chip) { filtro = chip.dataset.filtro; pintar(); }
+  const t = e.target.closest('.b-tarjeta'); if (t) abrir(n.NOTAS.find((x) => x.id === t.dataset.id));
+  if (e.target.closest('[data-nueva]')) abrir({ libre: true, titulo: '', texto: '', fecha: 'hoy' });
+  if (e.target.closest('a[href="#"]')) e.preventDefault();
+});
+document.getElementById('b-ventana').addEventListener('click', (e) => { if (e.target.id === 'b-ventana') e.target.close(); });
+document.getElementById('b-busca').addEventListener('input', pintar);
+pintar();
+</script>
+</body>
+</html>
