@@ -28,3 +28,16 @@ describe("carreras-a-sql", () => {
     expect(problemas(y)[0]).toMatch(/4 opciones distintas/);
   });
 });
+
+describe("carreras-a-sql --extra (2 dic)", () => {
+  it("la tanda extra de la temporada 1 vale y va detrás de las que ya hay", async () => {
+    const { readFileSync } = await import("node:fs");
+    const { sqlExtra } = await import("../../../scripts/carreras-a-sql.mjs");
+    const x = JSON.parse(readFileSync("data/carreras/temporada-1-extra.json", "utf8"));
+    expect(x.preguntas).toHaveLength(360);
+    const sql = sqlExtra(x);
+    expect(sql).toContain("(1, 'superviviente', 1, 1, 6, ");   // la 1.ª extra de una ronda de 5 va con orden 6
+    expect(sql).toContain("(1, 'hardcore', 3, 3, 80, ");       // la última de una ronda de 40 va con orden 80
+    expect(sql).not.toContain("carreras_temporadas");          // no vuelve a crear la temporada
+  });
+});
