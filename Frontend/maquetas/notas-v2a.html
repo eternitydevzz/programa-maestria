@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mis notas v2 · A «Cuaderno» · Código Maestria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="marca.css">
+<link rel="stylesheet" href="marca-v2.css">
+<link rel="stylesheet" href="marca-v3.css">
+<link rel="stylesheet" href="clase-v4.css">
+<link rel="stylesheet" href="notas-v2.css">
+<style>
+/* PROPUESTA A · «Cuaderno» (2 dic). Como la app de Notas del móvil: a la izquierda la lista (buscador, filtros y
+   todas las notas, las libres y las de cada clase); a la derecha la nota abierta, que se escribe y se guarda sola.
+   En móvil: primero la lista; al tocar una nota se abre a pantalla completa con «← Notas». */
+.a-zona { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 18px; margin-top: 16px; align-items: start; }
+.a-zona > *, .a-lista > * { min-width: 0; }
+.a-lista { border-radius: 24px; padding: 14px; display: grid; gap: 12px; position: sticky; top: 88px; max-height: calc(100vh - 110px); grid-template-rows: auto auto minmax(0, 1fr); }
+.a-items { overflow-y: auto; display: grid; align-content: start; gap: 4px; margin: 0 -6px; padding: 0 6px; scrollbar-width: thin; }
+.a-grupo { padding: 12px 8px 4px; }
+.a-item { display: grid; gap: 3px; width: 100%; text-align: left; padding: 11px 12px; border-radius: 14px; border: 1px solid transparent; background: none; color: var(--ink); font: inherit; cursor: pointer; }
+.a-item:hover { background: var(--glass-2); }
+.a-item[aria-current="true"] { background: rgba(0, 112, 248, .1); border-color: rgba(77, 163, 255, .45); }
+.a-item b { font-size: 14.5px; line-height: 1.3; }
+.a-item p { margin: 0; color: var(--muted); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.a-item .nv-fecha { font-size: 11.5px; }
+.a-editor { border-radius: 24px; padding: 22px 26px; display: grid; gap: 14px; min-height: 520px; align-content: start; }
+.a-volver { display: none; }
+.a-ed-cab { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.a-ed-cab .nv-fecha { margin-left: auto; }
+@media (max-width: 900px) {
+  .a-zona { grid-template-columns: minmax(0, 1fr); }
+  .a-lista { position: static; max-height: none; }
+  .a-editor { display: none; }
+  body.a-abierta .a-lista, body.a-abierta .nv-cab { display: none; }
+  body.a-abierta .a-editor { display: grid; min-height: 0; padding: 16px; }
+  .a-volver { display: inline-flex; align-items: center; gap: 4px; justify-self: start; min-height: 40px; padding: 0 10px 0 4px; border: 0; border-radius: 999px; background: none; color: var(--sky); font: 600 14.5px Inter, sans-serif; cursor: pointer; }
+  .a-volver svg { width: 18px; height: 18px; }
+  .nv-cab { padding: 16px; }
+  .nv-ed-titulo { font-size: 21px; }
+}
+</style>
+</head>
+<body>
+<div class="fondo"></div>
+<div class="bandera"><img src="assets/bandera.png" alt=""></div>
+<aside class="menu" id="menu" aria-label="Menú principal"></aside>
+<div class="velo-menu"></div>
+<div class="pagina">
+  <header class="cab glass" id="cab"></header>
+  <main>
+    <div class="nv-cab solido">
+      <div><span class="mono">Mis notas</span><h1>Tu cuaderno</h1><p>Tus notas libres y lo que apuntas en cada clase, en un solo sitio.</p></div>
+      <button type="button" class="btn prin nv-nueva" id="a-nueva"></button>
+    </div>
+    <div class="a-zona">
+      <aside class="a-lista solido" aria-label="Tus notas">
+        <label class="nv-buscar"><span id="a-lupa"></span><input type="search" id="a-busca" placeholder="Buscar en tus notas" aria-label="Buscar en tus notas"></label>
+        <div id="a-chips"></div>
+        <div class="a-items" id="a-items"></div>
+      </aside>
+      <section class="a-editor solido" id="a-editor" aria-label="Nota abierta"></section>
+    </div>
+    <p class="nota-boceto"><b>Propuesta A · «Cuaderno».</b> Como la app de Notas del móvil: la lista a la izquierda (busca, filtra por «Mis notas» o por módulo) y la nota abierta a la derecha, que se escribe y se guarda sola. «+ Nueva nota» crea una nota libre, sin clase. Las notas de clase también se editan aquí y llevan a su clase. En móvil: la lista y, al tocar una nota, la nota a pantalla completa. <b>Títulos de módulos y clases reales</b>; los textos de las notas son de ejemplo.</p>
+  </main>
+</div>
+<script src="marca.js"></script>
+<script src="insignias.js"></script>
+<script src="marca-v3.js"></script>
+<script src="notas-v2.js"></script>
+<script>
+iniciar('notas');
+const n = window.NV;
+let filtro = 'todas', abierta = n.NOTAS[0].id;
+document.getElementById('a-nueva').innerHTML = `${n.ic('mas')} Nueva nota`;
+document.getElementById('a-lupa').innerHTML = n.ic('buscar');
+function pintarLista() {
+  const q = document.getElementById('a-busca').value;
+  document.getElementById('a-chips').innerHTML = n.chips(filtro);
+  const vista = n.filtrar(filtro, q);
+  const libres = vista.filter((x) => x.libre), deClase = vista.filter((x) => !x.libre);
+  const item = (x) => `<button type="button" class="a-item" data-id="${x.id}" aria-current="${x.id === abierta}">${x.libre ? '' : `<span class="nv-etq">Clase ${x.num}</span>`}<b>${n.titulo(x)}</b><p>${n.esc(n.primera(x.texto))}</p><span class="nv-fecha">${x.fecha}</span></button>`;
+  document.getElementById('a-items').innerHTML = (libres.length ? `<div class="a-grupo mono">Mis notas</div>${libres.map(item).join('')}` : '')
+    + n.MODULOS.map((m) => { const g = deClase.filter((x) => x.modulo === m); return g.length ? `<div class="a-grupo mono">${n.esc(m)}</div>${g.map(item).join('')}` : ''; }).join('')
+    || '<p class="nv-fecha" style="padding:12px">No hay notas con eso.</p>';
+}
+function pintarEditor() {
+  const x = n.NOTAS.find((y) => y.id === abierta);
+  document.getElementById('a-editor').innerHTML = `<button type="button" class="a-volver" id="a-volver">${n.ic('izq')} Notas</button>
+    <div class="a-ed-cab">${n.etiqueta(x)}<span class="nv-fecha">Editada el ${x.fecha}</span></div>
+    ${x.libre ? `<input class="nv-ed-titulo" value="${n.esc(x.titulo)}" maxlength="120" aria-label="Título">` : `<h2 class="nv-ed-titulo">${n.titulo(x)}</h2>`}
+    <textarea class="nv-ed-texto" aria-label="Texto de la nota" maxlength="20000">${n.esc(x.texto)}</textarea>
+    <div class="nv-ed-pie"><span class="nv-guardado">Guardado ✓</span>
+      ${x.libre ? `<button type="button" class="nv-borrar">${n.ic('basura')} Borrar</button>` : `<a class="btn sec peque nv-ir" href="#" style="margin-left:auto">${n.ic('clase')} Ir a la clase ${x.num}</a>`}</div>`;
+  document.getElementById('a-volver').onclick = () => document.body.classList.remove('a-abierta');
+}
+document.addEventListener('click', (e) => {
+  const chip = e.target.closest('.nv-chip'); if (chip) { filtro = chip.dataset.filtro; pintarLista(); }
+  const it = e.target.closest('.a-item'); if (it) { abierta = it.dataset.id; pintarLista(); pintarEditor(); document.body.classList.add('a-abierta'); scrollTo(0, 0); }
+  if (e.target.closest('a[href="#"]')) e.preventDefault();
+});
+document.getElementById('a-busca').addEventListener('input', pintarLista);
+pintarLista(); pintarEditor();
+if (new URLSearchParams(location.search).has('abierta')) document.body.classList.add('a-abierta');
+</script>
+</body>
+</html>
