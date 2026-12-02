@@ -1,0 +1,5047 @@
+{
+ "temporada": 1,
+ "empieza": "2026-12-02",
+ "nota": "Las 360 aprobadas por Cristian el 2 dic. Empieza el 2 dic (Cristian: «hoy mismo»), dura 60 días.",
+ "preguntas": [
+  {
+   "modo": "superviviente",
+   "nivel": 1,
+   "rotacion": 1,
+   "p": "¿Qué empresa ha creado Claude Code?",
+   "o": [
+    "Microsoft",
+    "OpenAI",
+    "Google",
+    "Anthropic"
+   ],
+   "c": 3,
+   "fuente": "M02-02"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 1,
+   "rotacion": 1,
+   "p": "¿Con qué herramienta creas tu clon?",
+   "o": [
+    "Zernio",
+    "HeyGen",
+    "Vercel",
+    "GitHub"
+   ],
+   "c": 1,
+   "fuente": "M05-05"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 1,
+   "rotacion": 1,
+   "p": "¿Qué pestaña de la app de Claude usamos siempre?",
+   "o": [
+    "Música",
+    "Code",
+    "Chat",
+    "Fotos"
+   ],
+   "c": 1,
+   "fuente": "M02-02"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 1,
+   "rotacion": 1,
+   "p": "¿Qué pieza escribe el código de tu app?",
+   "o": [
+    "Claude Code",
+    "GitHub",
+    "Vercel",
+    "Supabase"
+   ],
+   "c": 0,
+   "fuente": "M06-02"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 1,
+   "rotacion": 1,
+   "p": "¿Cuánto tardas en hacer tu primera web?",
+   "o": [
+    "Unos 30 minutos",
+    "Una semana",
+    "Un mes",
+    "Un año"
+   ],
+   "c": 0,
+   "fuente": "M07-01"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 1,
+   "rotacion": 2,
+   "p": "¿Cuántos niveles de instrucciones enseña el programa?",
+   "o": [
+    "12",
+    "7",
+    "20",
+    "3"
+   ],
+   "c": 1,
+   "fuente": "M02-04"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 1,
+   "rotacion": 2,
+   "p": "¿En qué archivo va el plan de un proyecto?",
+   "o": [
+    "fotos.jpg",
+    "notas.mp3",
+    "plan.md",
+    "precios.xlsx"
+   ],
+   "c": 2,
+   "fuente": "M02-06"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 1,
+   "rotacion": 2,
+   "p": "¿Qué es el CLAUDE.md?",
+   "o": [
+    "Un plan de pago",
+    "Un texto con tus reglas",
+    "Una base de datos",
+    "Un vídeo de bienvenida"
+   ],
+   "c": 1,
+   "fuente": "M02-05"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 1,
+   "rotacion": 2,
+   "p": "¿Desde qué web descargas la app de Claude?",
+   "o": [
+    "google.com",
+    "chatgpt.com",
+    "apple.com",
+    "claude.com"
+   ],
+   "c": 3,
+   "fuente": "M02-03"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 1,
+   "rotacion": 2,
+   "p": "¿Dónde publicas la web del negocio?",
+   "o": [
+    "En Whisper",
+    "En Vercel",
+    "En HeyGen",
+    "En Zernio"
+   ],
+   "c": 1,
+   "fuente": "M07-01"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 1,
+   "rotacion": 3,
+   "p": "¿Cuántas piezas usan casi todas las apps?",
+   "o": [
+    "25",
+    "10",
+    "4",
+    "1"
+   ],
+   "c": 2,
+   "fuente": "M06-02"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 1,
+   "rotacion": 3,
+   "p": "¿Qué pieza publica tu app en internet?",
+   "o": [
+    "Zernio",
+    "Vercel",
+    "Supabase",
+    "GitHub"
+   ],
+   "c": 1,
+   "fuente": "M06-02"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 1,
+   "rotacion": 3,
+   "p": "¿Con qué símbolo empiezan los comandos?",
+   "o": [
+    "«&»",
+    "«*»",
+    "«$»",
+    "«/»"
+   ],
+   "c": 3,
+   "fuente": "M02-09"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 1,
+   "rotacion": 3,
+   "p": "¿Con qué símbolo se activa una skill?",
+   "o": [
+    "«%»",
+    "«/»",
+    "«#»",
+    "«@»"
+   ],
+   "c": 1,
+   "fuente": "M02-04"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 1,
+   "rotacion": 3,
+   "p": "¿Dónde trabaja Claude Code?",
+   "o": [
+    "Dentro de tu ordenador",
+    "En una hoja de Excel",
+    "Solo en el móvil",
+    "Solo en Google Docs"
+   ],
+   "c": 0,
+   "fuente": "M02-02"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 2,
+   "rotacion": 1,
+   "p": "¿Cómo cambias un detalle de la web?",
+   "o": [
+    "Lo señalas en la vista previa",
+    "Reescribes todo",
+    "Borras la web",
+    "Llamas al cliente"
+   ],
+   "c": 0,
+   "fuente": "M07-02"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 2,
+   "rotacion": 1,
+   "p": "¿Dónde nacieron los comandos de Claude Code?",
+   "o": [
+    "En la terminal",
+    "En Excel",
+    "En un papel",
+    "En Instagram"
+   ],
+   "c": 0,
+   "fuente": "M02-09"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 2,
+   "rotacion": 1,
+   "p": "¿Cuándo haces la auditoría completa?",
+   "o": [
+    "El primer día",
+    "Nunca hace falta",
+    "Al final del todo",
+    "En cada mensaje"
+   ],
+   "c": 2,
+   "fuente": "M02-06"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 2,
+   "rotacion": 1,
+   "p": "Bien configurada, ¿en cuánto sale una app?",
+   "o": [
+    "En 6 meses",
+    "En un año",
+    "En 10 minutos",
+    "En 2 o 3 días"
+   ],
+   "c": 3,
+   "fuente": "M02-08"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 2,
+   "rotacion": 1,
+   "p": "¿Cómo conectas las 4 piezas a Claude?",
+   "o": [
+    "Por email",
+    "Con un cable",
+    "Por WhatsApp",
+    "Con sus CLI"
+   ],
+   "c": 3,
+   "fuente": "M06-02"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 2,
+   "rotacion": 1,
+   "p": "En Claude Code, ¿qué es un hook?",
+   "o": [
+    "Un plan de pago",
+    "Una regla que se cumple sí o sí",
+    "Un tipo de vídeo",
+    "Un modelo de IA"
+   ],
+   "c": 1,
+   "fuente": "M02-02"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 2,
+   "rotacion": 1,
+   "p": "Con el kit, ¿qué hace Claude antes de programar?",
+   "o": [
+    "Te cobra más",
+    "Se apaga solo",
+    "No hace nada",
+    "Te hace preguntas"
+   ],
+   "c": 3,
+   "fuente": "M06-04"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 2,
+   "rotacion": 1,
+   "p": "¿Qué es un lenguaje de programación?",
+   "o": [
+    "Un servidor",
+    "Un kit ya montado",
+    "Un diseño",
+    "El idioma de la app"
+   ],
+   "c": 3,
+   "fuente": "M06-03"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 2,
+   "rotacion": 1,
+   "p": "¿Qué programa descarga vídeos?",
+   "o": [
+    "yt-dlp",
+    "Whisper",
+    "Canva",
+    "Excel"
+   ],
+   "c": 0,
+   "fuente": "M02-10"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 2,
+   "rotacion": 1,
+   "p": "¿Qué hace un agente en loop (nivel 6)?",
+   "o": [
+    "Se puntúa y se mejora solo",
+    "Borra tus archivos",
+    "Te cobra cada hora",
+    "Solo saluda"
+   ],
+   "c": 0,
+   "fuente": "M02-04"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 2,
+   "rotacion": 1,
+   "p": "¿Cómo se organizan los proyectos en Claude Code?",
+   "o": [
+    "Una carpeta por proyecto",
+    "En el escritorio suelto",
+    "Todo en una carpeta",
+    "En un pendrive"
+   ],
+   "c": 0,
+   "fuente": "M02-02"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 2,
+   "rotacion": 1,
+   "p": "¿Cómo se crearon las skills de YouTube?",
+   "o": [
+    "Copiando ChatGPT",
+    "Inventándolas",
+    "Con encuestas",
+    "Con vídeos de un experto"
+   ],
+   "c": 3,
+   "fuente": "M03-03"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 2,
+   "rotacion": 1,
+   "p": "¿Qué niveles necesitas para empezar a ganar dinero?",
+   "o": [
+    "Del 5 al 7",
+    "Solo el 7",
+    "Ninguno",
+    "Del 1 al 4"
+   ],
+   "c": 3,
+   "fuente": "M02-04"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 2,
+   "rotacion": 1,
+   "p": "¿Qué copia tu clon de HeyGen?",
+   "o": [
+    "Tu letra",
+    "Tu cara y tu voz",
+    "Tu contraseña",
+    "Tu coche"
+   ],
+   "c": 1,
+   "fuente": "M05-05"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 2,
+   "rotacion": 1,
+   "p": "¿Qué hace el comando /clear?",
+   "o": [
+    "Cambia de modelo",
+    "Limpia la conversación",
+    "Borra el ordenador",
+    "Crea un plan"
+   ],
+   "c": 1,
+   "fuente": "M02-09"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 2,
+   "rotacion": 2,
+   "p": "¿Cómo ordena ScrapeCreators los reels?",
+   "o": [
+    "Por colores",
+    "Al azar, sin orden",
+    "Por fecha de subida",
+    "Por comentarios y likes"
+   ],
+   "c": 3,
+   "fuente": "M05-03"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 2,
+   "rotacion": 2,
+   "p": "¿Puedes saltarte niveles de instrucciones?",
+   "o": [
+    "Da igual el orden",
+    "Solo el nivel 1",
+    "Sí, empieza por el 7",
+    "No, mejor ir en orden"
+   ],
+   "c": 3,
+   "fuente": "M02-04"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 2,
+   "rotacion": 2,
+   "p": "¿Cuándo merece la pena usar la terminal?",
+   "o": [
+    "Nunca, está prohibida",
+    "Antes de tu primera web",
+    "Cuando ya generes ingresos",
+    "El primer día"
+   ],
+   "c": 2,
+   "fuente": "M02-03"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 2,
+   "rotacion": 2,
+   "p": "¿Qué pack no se recomienda al empezar?",
+   "o": [
+    "Superpowers",
+    "Everything Claude Code",
+    "Playwright",
+    "humanizer"
+   ],
+   "c": 1,
+   "fuente": "M02-10"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 2,
+   "rotacion": 2,
+   "p": "¿Cuántas herramientas de IA te recomienda dominar?",
+   "o": [
+    "Tres a la vez",
+    "Ninguna en concreto",
+    "Todas las que salgan",
+    "Una sola: Claude"
+   ],
+   "c": 3,
+   "fuente": "M02-01"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 2,
+   "rotacion": 2,
+   "p": "¿Con qué rellenas la web del negocio?",
+   "o": [
+    "Datos de ejemplo",
+    "Fotos de stock",
+    "Textos inventados",
+    "Su Instagram y Google"
+   ],
+   "c": 3,
+   "fuente": "M07-01"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 2,
+   "rotacion": 2,
+   "p": "¿Qué hace el MCP de Playwright?",
+   "o": [
+    "Cobra pagos",
+    "Edita vídeos",
+    "Escribe guiones",
+    "Abre webs y prueba tus apps"
+   ],
+   "c": 3,
+   "fuente": "M02-10"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 2,
+   "rotacion": 2,
+   "p": "¿Qué kit saca el estilo de edición de un reel?",
+   "o": [
+    "Jarvis OS",
+    "Setter AI",
+    "Crear Vídeos Pro",
+    "Carrusel Creator Pro"
+   ],
+   "c": 2,
+   "fuente": "M05-02"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 2,
+   "rotacion": 2,
+   "p": "¿Qué archivo solo ves tú, fuera del repositorio?",
+   "o": [
+    "plan.md",
+    "CLAUDE.local.md",
+    "README.md",
+    "CLAUDE.md"
+   ],
+   "c": 1,
+   "fuente": "M02-08"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 2,
+   "rotacion": 2,
+   "p": "¿Cuánto tardas hoy en crear un vídeo completo?",
+   "o": [
+    "Una semana entera",
+    "Un mes de trabajo",
+    "Tres días seguidos",
+    "Menos de 30 minutos"
+   ],
+   "c": 3,
+   "fuente": "M05-01"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 2,
+   "rotacion": 2,
+   "p": "¿Qué añade el nivel 2 al prompt?",
+   "o": [
+    "Un pago mensual",
+    "Un director de agentes",
+    "Un vídeo explicativo",
+    "El contexto y tus archivos"
+   ],
+   "c": 3,
+   "fuente": "M02-04"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 2,
+   "rotacion": 2,
+   "p": "¿Qué te da ScrapeCreators conectado a Claude?",
+   "o": [
+    "Datos de Instagram",
+    "Música sin derechos",
+    "Tus contraseñas",
+    "Fotos de stock"
+   ],
+   "c": 0,
+   "fuente": "M02-04"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 2,
+   "rotacion": 2,
+   "p": "Si estás empezando, ¿dónde usas Claude Code?",
+   "o": [
+    "En JetBrains",
+    "En la terminal",
+    "En la app de escritorio",
+    "En Cursor"
+   ],
+   "c": 2,
+   "fuente": "M02-03"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 2,
+   "rotacion": 2,
+   "p": "¿Qué saca los reels de un competidor?",
+   "o": [
+    "ScrapeCreators",
+    "HeyGen",
+    "Zernio",
+    "Vercel"
+   ],
+   "c": 0,
+   "fuente": "M05-03"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 2,
+   "rotacion": 2,
+   "p": "En Carrusel Creator Pro, ¿quién diseña?",
+   "o": [
+    "Excel",
+    "Codex",
+    "Word",
+    "Canva"
+   ],
+   "c": 1,
+   "fuente": "M05-04"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 2,
+   "rotacion": 3,
+   "p": "¿Cómo pides la información a Claude?",
+   "o": [
+    "Que la invente",
+    "De memoria",
+    "Que la busque",
+    "Que la adivine"
+   ],
+   "c": 2,
+   "fuente": "M03-03"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 2,
+   "rotacion": 3,
+   "p": "¿Cómo debe ser el CLAUDE.md?",
+   "o": [
+    "Un documento corto",
+    "Una hoja de Excel",
+    "Lo más largo posible",
+    "Un vídeo"
+   ],
+   "c": 0,
+   "fuente": "M02-05"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 2,
+   "rotacion": 3,
+   "p": "¿Cuál de estas sirve para buscar información?",
+   "o": [
+    "Excel",
+    "Paint",
+    "Photoshop",
+    "Perplexity"
+   ],
+   "c": 3,
+   "fuente": "M03-03"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 2,
+   "rotacion": 3,
+   "p": "¿Cuál es el truco con Carrusel Creator Pro?",
+   "o": [
+    "Pedir 20 seguidos",
+    "Diseñarlos a mano",
+    "Hacer uno al mes",
+    "No usar Claude"
+   ],
+   "c": 0,
+   "fuente": "M05-04"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 2,
+   "rotacion": 3,
+   "p": "¿Cuántos mensajes hacen falta para tu primera web?",
+   "o": [
+    "3",
+    "8",
+    "20",
+    "50"
+   ],
+   "c": 0,
+   "fuente": "M07-01"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 2,
+   "rotacion": 3,
+   "p": "¿Qué pides al terminar los cambios?",
+   "o": [
+    "Otra web distinta",
+    "Un reembolso",
+    "Una auditoría del código",
+    "Un vídeo resumen"
+   ],
+   "c": 2,
+   "fuente": "M07-02"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 2,
+   "rotacion": 3,
+   "p": "¿Qué es una API?",
+   "o": [
+    "Una red social",
+    "Un tipo de skill",
+    "Un conector entre apps",
+    "Un idioma de programación"
+   ],
+   "c": 2,
+   "fuente": "M02-04"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 2,
+   "rotacion": 3,
+   "p": "¿Cuándo puede trabajar Claude Code?",
+   "o": [
+    "Una hora al día",
+    "Solo de 9 a 5",
+    "24/7, también de noche",
+    "Solo en fin de semana"
+   ],
+   "c": 2,
+   "fuente": "M02-02"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 2,
+   "rotacion": 3,
+   "p": "¿En qué editores puedes usar Claude Code?",
+   "o": [
+    "VS Code, Cursor o JetBrains",
+    "Word y PowerPoint",
+    "Canva y CapCut",
+    "Photoshop e Illustrator"
+   ],
+   "c": 0,
+   "fuente": "M02-03"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 2,
+   "rotacion": 3,
+   "p": "¿Con qué MCP crea Claude automatizaciones por ti?",
+   "o": [
+    "El de GitHub",
+    "El de Stripe",
+    "El de Playwright",
+    "El oficial de n8n"
+   ],
+   "c": 3,
+   "fuente": "M02-04"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 2,
+   "rotacion": 3,
+   "p": "¿En qué formato ves el manual de forma visual?",
+   "o": [
+    ".html",
+    ".csv",
+    ".wav",
+    ".mp4"
+   ],
+   "c": 0,
+   "fuente": "M03-03"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 2,
+   "rotacion": 3,
+   "p": "¿Qué es el back-end?",
+   "o": [
+    "El logo de la marca",
+    "Las fotos del cliente",
+    "Lo que no se ve y funciona",
+    "Los colores de la web"
+   ],
+   "c": 2,
+   "fuente": "M02-08"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 2,
+   "rotacion": 3,
+   "p": "¿Qué pieza guarda el código de tu app?",
+   "o": [
+    "Vercel",
+    "HeyGen",
+    "GitHub",
+    "Supabase"
+   ],
+   "c": 2,
+   "fuente": "M06-02"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 2,
+   "rotacion": 3,
+   "p": "Al acabar una fase, ¿cómo pides la revisión?",
+   "o": [
+    "Como un programador senior",
+    "Como un niño",
+    "No se revisa",
+    "Como un cliente enfadado"
+   ],
+   "c": 0,
+   "fuente": "M02-06"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 2,
+   "rotacion": 3,
+   "p": "Sin facturar 10.000 al mes, ¿qué kit usas?",
+   "o": [
+    "El avanzado",
+    "El principiante",
+    "Ningún kit",
+    "Los dos"
+   ],
+   "c": 1,
+   "fuente": "M06-04"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 1,
+   "p": "¿Qué es el nivel 5, el motor?",
+   "o": [
+    "Un chat nuevo",
+    "Un prompt corto",
+    "Una carpeta vacía",
+    "Una skill pasada a código"
+   ],
+   "c": 3,
+   "fuente": "M02-04"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 1,
+   "p": "Para la web de una panadería, ¿qué creas primero?",
+   "o": [
+    "Una cuenta de TikTok",
+    "Un vídeo promocional",
+    "Una carpeta del proyecto",
+    "Un logo en Canva"
+   ],
+   "c": 2,
+   "fuente": "M02-07"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 1,
+   "p": "Según el módulo, ¿qué es la web?",
+   "o": [
+    "Lo más caro",
+    "Un trámite",
+    "Un regalo sin valor",
+    "El producto de enganche"
+   ],
+   "c": 3,
+   "fuente": "M07-01"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 1,
+   "p": "¿Qué pasa si trabajas sin plan?",
+   "o": [
+    "La IA alucina y lo rompe",
+    "Todo sale perfecto",
+    "La IA va más rápido",
+    "No pasa nada"
+   ],
+   "c": 0,
+   "fuente": "M02-06"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 1,
+   "p": "Un MCP es como...",
+   "o": [
+    "Un enchufe",
+    "Una receta",
+    "Un vídeo",
+    "Una contraseña"
+   ],
+   "c": 0,
+   "fuente": "M02-10"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 1,
+   "p": "¿En qué se divide el plan?",
+   "o": [
+    "En vídeos",
+    "En canciones",
+    "En fases",
+    "En contraseñas"
+   ],
+   "c": 2,
+   "fuente": "M02-06"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 1,
+   "p": "Al terminar el módulo de apps, ¿qué tendrás?",
+   "o": [
+    "Un título oficial",
+    "Un móvil nuevo",
+    "Tu primera app publicada",
+    "Un trabajo fijo"
+   ],
+   "c": 2,
+   "fuente": "M06-01"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 1,
+   "p": "¿Qué hace Whisper?",
+   "o": [
+    "Transcribe en tu ordenador",
+    "Descarga vídeos",
+    "Diseña webs",
+    "Paga facturas"
+   ],
+   "c": 0,
+   "fuente": "M02-10"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 1,
+   "p": "¿Qué le pasas a Carrusel Creator Pro?",
+   "o": [
+    "Un vídeo largo",
+    "El link de un viral",
+    "Tu contraseña",
+    "Una factura"
+   ],
+   "c": 1,
+   "fuente": "M05-04"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 1,
+   "p": "¿Cuándo lee Claude el CLAUDE.md?",
+   "o": [
+    "Antes de cada conversación",
+    "Cuando se lo pides",
+    "Una vez al mes",
+    "Solo al instalarlo"
+   ],
+   "c": 0,
+   "fuente": "M02-05"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 1,
+   "p": "¿Hace falta ser programador para crear apps?",
+   "o": [
+    "No, no hace falta",
+    "Sí, con 5 años",
+    "Solo en Python",
+    "Sí, experto"
+   ],
+   "c": 0,
+   "fuente": "M06-01"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 1,
+   "p": "¿Qué es Next.js?",
+   "o": [
+    "Un lenguaje",
+    "Una base de datos",
+    "Un framework (un kit)",
+    "Una red social"
+   ],
+   "c": 2,
+   "fuente": "M06-03"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 1,
+   "p": "Con Claude Code, ¿qué tarda más?",
+   "o": [
+    "Configurarlo bien",
+    "Pagar el plan",
+    "El trabajo en sí",
+    "Descargarlo"
+   ],
+   "c": 0,
+   "fuente": "M02-02"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 1,
+   "p": "¿Qué tres instalas para tu app?",
+   "o": [
+    "Word, Excel y Paint",
+    "Ninguna herramienta",
+    "Superpowers, Ponytail y Spec Kit",
+    "HeyGen, Zernio y Canva"
+   ],
+   "c": 2,
+   "fuente": "M06-04"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 1,
+   "p": "¿Qué herramienta de búsqueda es más avanzada?",
+   "o": [
+    "Un foro",
+    "Una web",
+    "Google",
+    "NotebookLM"
+   ],
+   "c": 3,
+   "fuente": "M03-03"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 1,
+   "p": "¿Dónde copias las skills del programa?",
+   "o": [
+    "En la tele",
+    "En la Biblioteca",
+    "En la papelera",
+    "En Facebook"
+   ],
+   "c": 1,
+   "fuente": "M02-10"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 1,
+   "p": "Según la clase, ¿qué admite GoHighLevel?",
+   "o": [
+    "Solo HTML",
+    "Next.js",
+    "Cualquier app",
+    "Solo Python"
+   ],
+   "c": 0,
+   "fuente": "M02-08"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 1,
+   "p": "¿Cuántos tipos de CLAUDE.md hay?",
+   "o": [
+    "Uno por cada chat",
+    "Cinco, uno por día",
+    "Dos: global y de proyecto",
+    "Uno solo, el global"
+   ],
+   "c": 2,
+   "fuente": "M02-05"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 1,
+   "p": "Con IA, ¿tienes que grabarte cada vez?",
+   "o": [
+    "No hace falta",
+    "Solo con cámara cara",
+    "Solo los lunes",
+    "Sí, siempre"
+   ],
+   "c": 0,
+   "fuente": "M05-01"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 1,
+   "p": "¿Qué comando edita el CLAUDE.md?",
+   "o": [
+    "/rename",
+    "/loop",
+    "/clear",
+    "/memory"
+   ],
+   "c": 3,
+   "fuente": "M02-09"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 1,
+   "p": "Si necesitas algo concreto, ¿qué pides a Claude?",
+   "o": [
+    "Que deje de trabajar",
+    "Que te lo cobre aparte",
+    "Que busque si hay un MCP",
+    "Que se lo invente"
+   ],
+   "c": 2,
+   "fuente": "M02-10"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 1,
+   "p": "¿Qué decide la calidad de las respuestas de la IA?",
+   "o": [
+    "Tu pantalla",
+    "Tus instrucciones",
+    "Tu internet",
+    "La hora del día"
+   ],
+   "c": 1,
+   "fuente": "M02-04"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 1,
+   "p": "¿Qué hace Ponytail?",
+   "o": [
+    "Vídeos más largos",
+    "Emails masivos",
+    "Código más simple",
+    "Fotos más grandes"
+   ],
+   "c": 2,
+   "fuente": "M02-10"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 1,
+   "p": "¿Qué hace el modo orquestación?",
+   "o": [
+    "Un director coordina agentes",
+    "Traduce los chats",
+    "Pone música de fondo",
+    "Borra proyectos viejos"
+   ],
+   "c": 0,
+   "fuente": "M02-02"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 1,
+   "p": "¿Qué es una skill?",
+   "o": [
+    "Un vídeo tutorial",
+    "Un super prompt guardado",
+    "Una base de datos",
+    "Un plan de Claude"
+   ],
+   "c": 1,
+   "fuente": "M02-04"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 1,
+   "p": "¿Cuánto es realista cobrar por una web sencilla?",
+   "o": [
+    "Nada, es gratis",
+    "De 100 a 500 dólares",
+    "Más de 10.000",
+    "Solo 5 dólares"
+   ],
+   "c": 1,
+   "fuente": "M07-01"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 1,
+   "p": "¿Con qué programas tus publicaciones?",
+   "o": [
+    "HeyGen",
+    "Whisper",
+    "yt-dlp",
+    "Zernio"
+   ],
+   "c": 3,
+   "fuente": "M05-06"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 1,
+   "p": "Para usar la terminal, ¿qué necesitas saber?",
+   "o": [
+    "Diseño gráfico",
+    "Carpetas y algo de programación",
+    "Contabilidad",
+    "Nada en absoluto"
+   ],
+   "c": 1,
+   "fuente": "M02-03"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 1,
+   "p": "Para entrenar el clon, ¿cómo grabas?",
+   "o": [
+    "Con gafas de sol",
+    "De espaldas",
+    "De frente, sin moverte",
+    "Caminando"
+   ],
+   "c": 2,
+   "fuente": "M05-05"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 1,
+   "p": "¿Qué conectas a Vercel para tener empresa.com?",
+   "o": [
+    "Un email",
+    "Un vídeo",
+    "Un dominio propio",
+    "Una foto"
+   ],
+   "c": 2,
+   "fuente": "M07-02"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 2,
+   "p": "¿Para qué es ui-ux-pro-max?",
+   "o": [
+    "Hacer la contabilidad",
+    "Editar audio",
+    "Enviar emails",
+    "Diseñar webs y apps"
+   ],
+   "c": 3,
+   "fuente": "M02-10"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 2,
+   "p": "¿Dónde van las reglas por tema del proyecto?",
+   "o": [
+    "En la papelera",
+    "En .claude/rules",
+    "En Descargas",
+    "En el escritorio"
+   ],
+   "c": 1,
+   "fuente": "M02-08"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 2,
+   "p": "Si quieres cambiar tu CLAUDE.md, ¿qué haces?",
+   "o": [
+    "Esperar un mes",
+    "Pedírselo a Claude",
+    "Desinstalar Claude",
+    "Reinstalar el ordenador"
+   ],
+   "c": 1,
+   "fuente": "M02-05"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 2,
+   "p": "¿Qué comando pide primero el plan?",
+   "o": [
+    "/clear",
+    "/copy",
+    "/plan",
+    "/model"
+   ],
+   "c": 2,
+   "fuente": "M02-09"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 2,
+   "p": "¿Qué pieza guarda los datos de tu app?",
+   "o": [
+    "Supabase",
+    "GitHub",
+    "Vercel",
+    "Canva"
+   ],
+   "c": 0,
+   "fuente": "M06-02"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 2,
+   "p": "¿Tienes que memorizar lenguajes?",
+   "o": [
+    "No, Claude elige",
+    "Sí, todos",
+    "Solo Java",
+    "Sí, tres"
+   ],
+   "c": 0,
+   "fuente": "M06-03"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 2,
+   "p": "¿Qué skill le da memoria a Claude?",
+   "o": [
+    "HyperFrames",
+    "Ponytail",
+    "claude-mem",
+    "humanizer"
+   ],
+   "c": 2,
+   "fuente": "M02-10"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 2,
+   "p": "¿Qué comandos usas siempre al empezar?",
+   "o": [
+    "/memory e /init",
+    "/copy y /rename",
+    "/loop y /goal",
+    "Ninguno"
+   ],
+   "c": 0,
+   "fuente": "M02-09"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 2,
+   "p": "¿Qué haces con el manual después de crearlo?",
+   "o": [
+    "Lo imprimes",
+    "Lo borras",
+    "Lo analiza y lo puntúa",
+    "Lo vendes"
+   ],
+   "c": 2,
+   "fuente": "M03-03"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 2,
+   "p": "¿Qué es el nivel 1 de instrucciones?",
+   "o": [
+    "Un motor en código",
+    "Un agente en loop",
+    "Un sistema multiagente",
+    "Un prompt en el chat"
+   ],
+   "c": 3,
+   "fuente": "M02-04"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 2,
+   "p": "¿Qué comando enseña los comandos de tu versión?",
+   "o": [
+    "/help",
+    "/plan",
+    "/copy",
+    "/init"
+   ],
+   "c": 0,
+   "fuente": "M02-09"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 2,
+   "p": "¿Qué hace la skill humanizer?",
+   "o": [
+    "Edita fotos",
+    "Traduce vídeos",
+    "Crea bases de datos",
+    "Textos que no suenan a IA"
+   ],
+   "c": 3,
+   "fuente": "M02-10"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 2,
+   "p": "¿Qué hace Superpowers?",
+   "o": [
+    "Busca clientes",
+    "Diseña logos",
+    "Idea, plan, pruebas y código",
+    "Edita vídeos"
+   ],
+   "c": 2,
+   "fuente": "M02-10"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 2,
+   "p": "¿Qué es el front-end?",
+   "o": [
+    "La base de datos",
+    "Lo que se ve",
+    "Las contraseñas",
+    "El servidor"
+   ],
+   "c": 1,
+   "fuente": "M02-08"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 2,
+   "p": "Con decenas de guiones, ¿qué importa más?",
+   "o": [
+    "La música",
+    "La perfección",
+    "El volumen",
+    "El precio"
+   ],
+   "c": 2,
+   "fuente": "M05-03"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 2,
+   "p": "¿Qué archivo guarda permisos, hooks y plugins?",
+   "o": [
+    "plan.md",
+    "index.html",
+    "fotos.zip",
+    "settings.json"
+   ],
+   "c": 3,
+   "fuente": "M02-08"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 2,
+   "p": "¿Qué comando cambia de modelo?",
+   "o": [
+    "/init",
+    "/plan",
+    "/copy",
+    "/model"
+   ],
+   "c": 3,
+   "fuente": "M02-09"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 2,
+   "p": "Si corriges algo a Claude, ¿dónde lo apunta?",
+   "o": [
+    "En WhatsApp",
+    "En el CLAUDE.md",
+    "En un papel",
+    "En ningún sitio"
+   ],
+   "c": 1,
+   "fuente": "M02-07"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 2,
+   "p": "¿Tienes que crear las carpetas a mano?",
+   "o": [
+    "Solo con terminal",
+    "No, se lo pides a Claude",
+    "Sí, siempre",
+    "Solo los lunes"
+   ],
+   "c": 1,
+   "fuente": "M02-07"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 2,
+   "p": "¿Qué te enseña a ser el módulo Director AI?",
+   "o": [
+    "Diseñador gráfico",
+    "Quien dirige a la IA",
+    "Contable",
+    "Programador de C++"
+   ],
+   "c": 1,
+   "fuente": "M03-01"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 2,
+   "p": "¿Con qué plan puedes empezar en Claude Code?",
+   "o": [
+    "El de 20 al mes",
+    "El de 500 al año",
+    "El de 2.000 al mes",
+    "Uno gratis para siempre"
+   ],
+   "c": 0,
+   "fuente": "M02-02"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 2,
+   "p": "¿Cuántas fases trabajas a la vez?",
+   "o": [
+    "Las que quieras",
+    "Todas a la vez",
+    "Una cada vez",
+    "Tres seguidas"
+   ],
+   "c": 2,
+   "fuente": "M02-06"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 2,
+   "p": "¿Por qué las panaderías son buen cliente?",
+   "o": [
+    "Ya lo tienen todo",
+    "Muchas no tienen web",
+    "Pagan 10.000",
+    "No venden pan"
+   ],
+   "c": 1,
+   "fuente": "M07-01"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 2,
+   "p": "Si estás empezando, ¿dónde buscas información?",
+   "o": [
+    "En Context7",
+    "En Google",
+    "En Exa",
+    "En NotebookLM"
+   ],
+   "c": 1,
+   "fuente": "M03-03"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 2,
+   "p": "¿Por qué no le pides datos de memoria?",
+   "o": [
+    "Porque tarda más",
+    "No habla español",
+    "Porque es más caro",
+    "Pueden ser viejos o falsos"
+   ],
+   "c": 3,
+   "fuente": "M03-03"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 2,
+   "p": "¿Qué MCPs recomienda para aplicaciones?",
+   "o": [
+    "Canva y CapCut",
+    "TikTok y Reels",
+    "Word y Excel",
+    "Supabase, n8n y Stripe"
+   ],
+   "c": 3,
+   "fuente": "M02-10"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 2,
+   "p": "¿Qué es un MCP?",
+   "o": [
+    "Un conector pensado para IA",
+    "Un plan de pago",
+    "Un archivo de texto",
+    "Un tipo de vídeo"
+   ],
+   "c": 0,
+   "fuente": "M02-04"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 2,
+   "p": "¿Qué hace el comando /compact?",
+   "o": [
+    "Instala una skill",
+    "Crea una web",
+    "Abre Google",
+    "Compacta la conversación"
+   ],
+   "c": 3,
+   "fuente": "M02-09"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 2,
+   "p": "¿Por qué separas el trabajo en varios chats?",
+   "o": [
+    "Porque es más barato",
+    "Porque lo pide Google",
+    "Al llenarse se resume mal",
+    "Para tener más pestañas"
+   ],
+   "c": 2,
+   "fuente": "M02-06"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 2,
+   "p": "¿Qué pides al cambiar de sesión?",
+   "o": [
+    "Otra cuenta",
+    "Un vídeo resumen",
+    "Un prompt de traspaso",
+    "Un reembolso"
+   ],
+   "c": 2,
+   "fuente": "M02-06"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 3,
+   "p": "Una skill es como...",
+   "o": [
+    "Una receta guardada",
+    "Un enchufe",
+    "Un teléfono",
+    "Un disco duro"
+   ],
+   "c": 0,
+   "fuente": "M02-10"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 3,
+   "p": "¿Qué hace la skill last30days?",
+   "o": [
+    "Programa 30 posts",
+    "Borra 30 días de chats",
+    "Qué dice la gente en 30 días",
+    "Cobra 30 días"
+   ],
+   "c": 2,
+   "fuente": "M02-10"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 3,
+   "p": "Además de una por proyecto, ¿qué carpeta tienes?",
+   "o": [
+    "Una para cada día",
+    "Una general para preguntar",
+    "Ninguna más",
+    "Una de contraseñas"
+   ],
+   "c": 1,
+   "fuente": "M02-03"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 3,
+   "p": "¿Qué guardas en la carpeta de branding?",
+   "o": [
+    "Las contraseñas",
+    "Canciones",
+    "Fuentes y colores",
+    "Las facturas"
+   ],
+   "c": 2,
+   "fuente": "M02-07"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 3,
+   "p": "¿En qué formato guardas el manual para la IA?",
+   "o": [
+    "Programa (.exe)",
+    "Audio (.mp3)",
+    "Comprimido (.zip)",
+    "Markdown (.md)"
+   ],
+   "c": 3,
+   "fuente": "M03-03"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 3,
+   "p": "¿Qué plan recomienda la clase para una agencia?",
+   "o": [
+    "El de 1.000",
+    "El de 100",
+    "El de 20",
+    "El gratuito"
+   ],
+   "c": 1,
+   "fuente": "M02-03"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 3,
+   "p": "¿De dónde instalas skills y MCPs?",
+   "o": [
+    "De cualquier web",
+    "De un desconocido",
+    "De fuentes conocidas",
+    "De un email raro"
+   ],
+   "c": 2,
+   "fuente": "M02-10"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 3,
+   "p": "Si estás en nivel básico, ¿qué haces con los comandos?",
+   "o": [
+    "Usar solo /loop",
+    "Borrarlos",
+    "Memorizarlos todos",
+    "No preocuparte"
+   ],
+   "c": 3,
+   "fuente": "M02-09"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 3,
+   "p": "¿Qué creas con el manual al final?",
+   "o": [
+    "Una canción",
+    "Un vídeo de YouTube",
+    "Un logo nuevo",
+    "Una skill o un plan"
+   ],
+   "c": 3,
+   "fuente": "M03-03"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 3,
+   "p": "¿Qué pones en la carpeta de cada web?",
+   "o": [
+    "Solo el logo",
+    "Tus fotos personales",
+    "Nada todavía",
+    "Todo lo del cliente"
+   ],
+   "c": 3,
+   "fuente": "M02-07"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 3,
+   "p": "Editando con IA, ¿qué vídeo cuesta más?",
+   "o": [
+    "El primero",
+    "El último",
+    "Ninguno",
+    "El décimo"
+   ],
+   "c": 0,
+   "fuente": "M05-02"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 3,
+   "p": "¿Dónde buscas referencias para tu web?",
+   "o": [
+    "En revistas",
+    "Solo en tu móvil",
+    "En la tele",
+    "Webs bien posicionadas"
+   ],
+   "c": 3,
+   "fuente": "M02-07"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 3,
+   "p": "¿Qué pregunta le haces siempre a Claude?",
+   "o": [
+    "«¿Estás despierto?»",
+    "«¿Cuánto cobras?»",
+    "«¿Tienes alguna duda?»",
+    "«¿Qué hora es?»"
+   ],
+   "c": 2,
+   "fuente": "M02-07"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 3,
+   "p": "¿Para qué no merece la pena un CLAUDE.md de proyecto?",
+   "o": [
+    "Para una app grande",
+    "Para una web sencilla",
+    "Para un multiagente",
+    "Para un SaaS"
+   ],
+   "c": 1,
+   "fuente": "M02-05"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 3,
+   "p": "¿Con qué comando se crea el CLAUDE.md del proyecto?",
+   "o": [
+    "/clear",
+    "/rename",
+    "/init",
+    "/copy"
+   ],
+   "c": 2,
+   "fuente": "M02-08"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 3,
+   "p": "En el nivel 2, ¿qué le darías de un cliente?",
+   "o": [
+    "Nada en absoluto",
+    "Su contraseña",
+    "Su tarjeta",
+    "Su marca y sus fotos"
+   ],
+   "c": 3,
+   "fuente": "M02-04"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 3,
+   "p": "¿En qué se basa todo proyecto con IA?",
+   "o": [
+    "En la suerte",
+    "En el precio",
+    "En un plan",
+    "En el color"
+   ],
+   "c": 2,
+   "fuente": "M02-06"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 3,
+   "p": "¿Cuánto tardas en instalar Claude Code?",
+   "o": [
+    "Una semana",
+    "Un año",
+    "Una tarde",
+    "Un mes"
+   ],
+   "c": 2,
+   "fuente": "M02-02"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 3,
+   "p": "¿Qué hace /deep-research?",
+   "o": [
+    "Borra la memoria",
+    "Investiga y cita fuentes",
+    "Abre la terminal",
+    "Cambia el idioma"
+   ],
+   "c": 1,
+   "fuente": "M02-09"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 3,
+   "p": "¿Qué hace Claude Code que un chat normal no?",
+   "o": [
+    "Mandar SMS",
+    "Poner música",
+    "Crear y ejecutar archivos",
+    "Hablar más rápido"
+   ],
+   "c": 2,
+   "fuente": "M02-02"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 3,
+   "p": "Si comentan tu palabra clave, ¿qué haces?",
+   "o": [
+    "Lo borras",
+    "Respondes por DM",
+    "Les cobras",
+    "Les bloqueas"
+   ],
+   "c": 1,
+   "fuente": "M05-06"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 3,
+   "p": "Con el estilo ya pulido, ¿qué creas?",
+   "o": [
+    "Una web",
+    "Un logo",
+    "Un motor",
+    "Una cuenta nueva"
+   ],
+   "c": 2,
+   "fuente": "M05-02"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 3,
+   "p": "¿Para qué está pensado Claude Code?",
+   "o": [
+    "Para chatear con amigos",
+    "Para jugar online",
+    "Para editar fotos",
+    "Para construir webs y apps"
+   ],
+   "c": 3,
+   "fuente": "M02-02"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 3,
+   "p": "¿Cuántas veces conectas la API de Zernio?",
+   "o": [
+    "En cada vídeo",
+    "Cada hora",
+    "Una vez",
+    "Cada día"
+   ],
+   "c": 2,
+   "fuente": "M05-06"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 3,
+   "p": "¿Qué skills conviene instalar?",
+   "o": [
+    "Ninguna nunca",
+    "Solo las que vayas a usar",
+    "Todas las que encuentres",
+    "Las más caras"
+   ],
+   "c": 1,
+   "fuente": "M02-04"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 3,
+   "p": "¿Qué hace HyperFrames?",
+   "o": [
+    "Contraseñas",
+    "Fotos de stock",
+    "Vídeos con código",
+    "Facturas"
+   ],
+   "c": 2,
+   "fuente": "M02-10"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 3,
+   "p": "Según la clase, ¿qué es Higgsfield?",
+   "o": [
+    "Una base de datos",
+    "Un MCP para vídeos",
+    "Un editor de texto",
+    "Un banco online"
+   ],
+   "c": 1,
+   "fuente": "M02-04"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 3,
+   "p": "¿Cuál es el nivel más difícil?",
+   "o": [
+    "El 3: skill",
+    "El 2: contexto",
+    "El 7: multiagente",
+    "El 1: prompt"
+   ],
+   "c": 2,
+   "fuente": "M02-04"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 3,
+   "p": "¿Qué herramienta de IA recomienda el programa?",
+   "o": [
+    "Claude Code",
+    "Gemini",
+    "Base44",
+    "ChatGPT"
+   ],
+   "c": 0,
+   "fuente": "M02-01"
+  },
+  {
+   "modo": "superviviente",
+   "nivel": 3,
+   "rotacion": 3,
+   "p": "¿Qué comando cambia el nombre de la sesión?",
+   "o": [
+    "/compact",
+    "/init",
+    "/rename",
+    "/model"
+   ],
+   "c": 2,
+   "fuente": "M02-09"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 1,
+   "rotacion": 1,
+   "p": "Quieres pasar tus flujos de ManyChat a Zernio. ¿Qué haces?",
+   "o": [
+    "Imposible",
+    "Pagas más",
+    "Se lo pides a Claude",
+    "Los copias a mano"
+   ],
+   "c": 2,
+   "fuente": "M05-06"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 1,
+   "rotacion": 1,
+   "p": "Con un manual y un plan, ¿qué construyes?",
+   "o": [
+    "Una casa nueva",
+    "Nada en especial",
+    "Un coche nuevo",
+    "Una aplicación"
+   ],
+   "c": 3,
+   "fuente": "M03-03"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 1,
+   "rotacion": 1,
+   "p": "¿Qué es Markdown (.md)?",
+   "o": [
+    "Texto pensado para la IA",
+    "Un programa instalable",
+    "Un formato de vídeo",
+    "Una imagen comprimida"
+   ],
+   "c": 0,
+   "fuente": "M03-03"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 1,
+   "rotacion": 1,
+   "p": "¿Qué diferencia un MCP de una API?",
+   "o": [
+    "El MCP es solo para IA",
+    "El MCP es un vídeo",
+    "Son exactamente iguales",
+    "La API es solo para IA"
+   ],
+   "c": 0,
+   "fuente": "M02-04"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 1,
+   "rotacion": 1,
+   "p": "Quieres copiar la última respuesta. ¿Qué comando?",
+   "o": [
+    "/loop",
+    "/copy",
+    "/goal",
+    "/init"
+   ],
+   "c": 1,
+   "fuente": "M02-09"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 1,
+   "rotacion": 1,
+   "p": "Con la extensión de Playwright, ¿dónde trabaja Claude?",
+   "o": [
+    "En Excel",
+    "En la tele",
+    "En tu móvil",
+    "En tu navegador"
+   ],
+   "c": 3,
+   "fuente": "M02-10"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 1,
+   "rotacion": 1,
+   "p": "¿Dónde guarda Claude el documento de referencias?",
+   "o": [
+    "En la papelera",
+    "En la carpeta de referencias",
+    "En el escritorio",
+    "En Google Drive"
+   ],
+   "c": 1,
+   "fuente": "M02-07"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 1,
+   "rotacion": 1,
+   "p": "Tras conectar la API de Zernio, ¿a quién se lo pides todo?",
+   "o": [
+    "A un editor",
+    "A nadie",
+    "A Zernio por email",
+    "A Claude"
+   ],
+   "c": 3,
+   "fuente": "M05-06"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 1,
+   "rotacion": 1,
+   "p": "¿Qué hace Claude con estas skills antes de programar?",
+   "o": [
+    "Publica sola",
+    "Te cobra más",
+    "Nada en especial",
+    "Te hace preguntas"
+   ],
+   "c": 3,
+   "fuente": "M06-04"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 1,
+   "rotacion": 1,
+   "p": "¿Dónde va el archivo plan.md?",
+   "o": [
+    "En la carpeta del proyecto",
+    "En el móvil",
+    "En Descargas",
+    "En el escritorio"
+   ],
+   "c": 0,
+   "fuente": "M02-06"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 1,
+   "rotacion": 2,
+   "p": "¿A quién va dirigida la clase de nivel avanzado?",
+   "o": [
+    "A quien crea software",
+    "A diseñadores",
+    "A contables",
+    "A quien empieza hoy"
+   ],
+   "c": 0,
+   "fuente": "M02-08"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 1,
+   "rotacion": 2,
+   "p": "¿Qué MCP recomienda la clase «al 100 %»?",
+   "o": [
+    "El de n8n",
+    "El de Higgsfield",
+    "El de Stripe",
+    "El de Playwright"
+   ],
+   "c": 3,
+   "fuente": "M02-10"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 1,
+   "rotacion": 2,
+   "p": "¿Cuánto cobra un community manager, según la clase?",
+   "o": [
+    "5 al mes",
+    "50.000 al mes",
+    "Nada en especial",
+    "Unos 500 al mes"
+   ],
+   "c": 3,
+   "fuente": "M05-06"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 1,
+   "rotacion": 2,
+   "p": "Para ganar dinero ya, ¿qué niveles te sobran por ahora?",
+   "o": [
+    "Solo el 2",
+    "Solo el 3",
+    "Del 1 al 4",
+    "Del 5 al 7"
+   ],
+   "c": 3,
+   "fuente": "M02-04"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 1,
+   "rotacion": 2,
+   "p": "Haces un sistema multiagente. ¿CLAUDE.md de proyecto?",
+   "o": [
+    "Solo si es web",
+    "No, nunca",
+    "Solo en el móvil",
+    "Sí, merece la pena"
+   ],
+   "c": 3,
+   "fuente": "M02-05"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 1,
+   "rotacion": 2,
+   "p": "¿Qué pasa con el vibe coding sin CLAUDE.md?",
+   "o": [
+    "No pasa nada",
+    "La IA alucina y falla",
+    "Va perfecto",
+    "Es más seguro"
+   ],
+   "c": 1,
+   "fuente": "M02-08"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 1,
+   "rotacion": 2,
+   "p": "¿Qué kit no conviene si aún no facturas 10.000?",
+   "o": [
+    "Los dos",
+    "Ninguno de ellos",
+    "El avanzado",
+    "El principiante"
+   ],
+   "c": 2,
+   "fuente": "M06-04"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 1,
+   "rotacion": 2,
+   "p": "¿Cuánto no deberías cobrar por una web sencilla?",
+   "o": [
+    "Cien dólares",
+    "Mil dólares",
+    "Doscientos",
+    "Quinientos"
+   ],
+   "c": 1,
+   "fuente": "M07-01"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 1,
+   "rotacion": 2,
+   "p": "Necesitas una regla que se cumpla sí o sí. ¿Qué configuras?",
+   "o": [
+    "Una skill guardada",
+    "El comando /copy",
+    "Un hook del proyecto",
+    "Un MCP externo"
+   ],
+   "c": 2,
+   "fuente": "M02-02"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 1,
+   "rotacion": 2,
+   "p": "En Carrusel Creator Pro, ¿quién diseña y quién escribe?",
+   "o": [
+    "Canva escribe",
+    "Nadie, lo haces tú",
+    "Codex diseña, Claude escribe",
+    "Claude diseña y escribe"
+   ],
+   "c": 2,
+   "fuente": "M05-04"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 1,
+   "rotacion": 3,
+   "p": "¿Qué sabrás hacer al final del módulo de apps?",
+   "o": [
+    "Imprimirla",
+    "Venderla ya",
+    "Pintarla",
+    "Borrarla"
+   ],
+   "c": 1,
+   "fuente": "M06-01"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 1,
+   "rotacion": 3,
+   "p": "Claude puede conectarse a otras herramientas. ¿Por dónde?",
+   "o": [
+    "Por MCP o API",
+    "Por fax",
+    "Por Bluetooth",
+    "Por SMS"
+   ],
+   "c": 0,
+   "fuente": "M02-02"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 1,
+   "rotacion": 3,
+   "p": "En Carrusel Creator Pro, ¿qué hace Claude?",
+   "o": [
+    "Escribe el texto",
+    "Lo publica",
+    "Lo diseña",
+    "Lo cobra"
+   ],
+   "c": 0,
+   "fuente": "M05-04"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 1,
+   "rotacion": 3,
+   "p": "Vas a crear contenido. ¿Qué instalas desde Sistemas?",
+   "o": [
+    "La terminal de Mac",
+    "El kit de apps avanzado",
+    "El editor de vídeos",
+    "Nada en especial"
+   ],
+   "c": 2,
+   "fuente": "M02-10"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 1,
+   "rotacion": 3,
+   "p": "Si tienes dudas del módulo, ¿a quién preguntas?",
+   "o": [
+    "A nadie",
+    "A Google Maps",
+    "A Siri",
+    "A Maestro"
+   ],
+   "c": 3,
+   "fuente": "M05-01"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 1,
+   "rotacion": 3,
+   "p": "Quieres datos al día para tu web. ¿Qué pides?",
+   "o": [
+    "Que se los invente",
+    "Que los recuerde de memoria",
+    "Que los busque",
+    "Nada en especial"
+   ],
+   "c": 2,
+   "fuente": "M03-03"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 1,
+   "rotacion": 3,
+   "p": "Llevas una semana con una web. ¿Qué dice el módulo?",
+   "o": [
+    "Otra semana más",
+    "Cobra 1.000",
+    "No busques la perfecta",
+    "Hazla en Word"
+   ],
+   "c": 2,
+   "fuente": "M07-01"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 1,
+   "rotacion": 3,
+   "p": "¿Qué datos del negocio usas para la web?",
+   "o": [
+    "Sacados de ChatGPT",
+    "Ninguno de ellos",
+    "Instagram y Google",
+    "Datos inventados"
+   ],
+   "c": 2,
+   "fuente": "M07-01"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 1,
+   "rotacion": 3,
+   "p": "El cliente quiere su web en su propio nombre. ¿Qué haces?",
+   "o": [
+    "Hacer otra web nueva",
+    "Nada en especial",
+    "Conectar su dominio",
+    "Cambiar de IA del todo"
+   ],
+   "c": 2,
+   "fuente": "M07-02"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 1,
+   "rotacion": 3,
+   "p": "¿Qué edita Crear Vídeos Pro en tus vídeos?",
+   "o": [
+    "Nada en especial",
+    "Solo el título del vídeo",
+    "Solo la música de fondo",
+    "Cortes, subtítulos y b-rolls"
+   ],
+   "c": 3,
+   "fuente": "M05-02"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 2,
+   "rotacion": 1,
+   "p": "Llevas horas en un chat y quieres empezar limpio. ¿Qué escribes?",
+   "o": [
+    "/copy",
+    "/init",
+    "/clear",
+    "/model"
+   ],
+   "c": 2,
+   "fuente": "M02-09"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 2,
+   "rotacion": 1,
+   "p": "¿Qué es lo primero que lee Claude al empezar?",
+   "o": [
+    "Tu email",
+    "El plan.md",
+    "Tu historial",
+    "El CLAUDE.md"
+   ],
+   "c": 3,
+   "fuente": "M02-05"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 2,
+   "rotacion": 1,
+   "p": "¿Qué te ahorras con un clon de IA?",
+   "o": [
+    "Tu cuenta entera",
+    "Tu voz real",
+    "Tu marca personal",
+    "Grabarte cada vez"
+   ],
+   "c": 3,
+   "fuente": "M05-05"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 2,
+   "rotacion": 1,
+   "p": "¿Dónde señalas lo que quieres cambiar en la web?",
+   "o": [
+    "En el código a mano",
+    "En Excel",
+    "En la vista previa",
+    "En un email"
+   ],
+   "c": 2,
+   "fuente": "M07-02"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 2,
+   "rotacion": 1,
+   "p": "Sin plan, ¿qué deja la IA en tu proyecto?",
+   "o": [
+    "Más velocidad",
+    "Menos errores",
+    "Código muerto",
+    "Nada raro"
+   ],
+   "c": 2,
+   "fuente": "M02-06"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 2,
+   "rotacion": 1,
+   "p": "Tu primer vídeo con IA costó mucho. ¿Es normal?",
+   "o": [
+    "Nunca pasa",
+    "No, algo falla",
+    "Sí, el primero cuesta más",
+    "Solo en Mac"
+   ],
+   "c": 2,
+   "fuente": "M05-02"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 2,
+   "rotacion": 1,
+   "p": "¿Cuál es una regla de oro de las carpetas?",
+   "o": [
+    "Una carpeta por web",
+    "Sin carpetas",
+    "Una por día",
+    "Todo junto"
+   ],
+   "c": 0,
+   "fuente": "M02-07"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 2,
+   "rotacion": 1,
+   "p": "¿Qué ves primero en el módulo de apps?",
+   "o": [
+    "Una app por dentro",
+    "Cómo vender coches usados",
+    "Nada en especial",
+    "Edición de vídeo larga"
+   ],
+   "c": 0,
+   "fuente": "M06-01"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 2,
+   "rotacion": 1,
+   "p": "¿En qué año nació JavaScript, según la clase?",
+   "o": [
+    "1995",
+    "1980",
+    "2015",
+    "2024"
+   ],
+   "c": 0,
+   "fuente": "M06-03"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 2,
+   "rotacion": 1,
+   "p": "Un proyecto sin plan acaba siendo...",
+   "o": [
+    "Más seguro",
+    "Más rápido",
+    "Más barato",
+    "Lento y vulnerable"
+   ],
+   "c": 3,
+   "fuente": "M02-06"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 2,
+   "rotacion": 1,
+   "p": "Quieres que Claude trabaje mientras duermes. ¿Se puede?",
+   "o": [
+    "Sí, trabaja 24/7",
+    "Solo los domingos",
+    "No, solo de día",
+    "Solo con la terminal"
+   ],
+   "c": 0,
+   "fuente": "M02-02"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 2,
+   "rotacion": 1,
+   "p": "Quieres que Claude te llame siempre por tu nombre. ¿Qué lo hace?",
+   "o": [
+    "Un hook del proyecto",
+    "Un MCP externo",
+    "Su memoria",
+    "El modo orquestación"
+   ],
+   "c": 2,
+   "fuente": "M02-02"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 2,
+   "rotacion": 1,
+   "p": "Tu código sale demasiado complicado. ¿Qué ayuda?",
+   "o": [
+    "HyperFrames",
+    "humanizer",
+    "last30days",
+    "Ponytail"
+   ],
+   "c": 3,
+   "fuente": "M02-10"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 2,
+   "rotacion": 1,
+   "p": "Un amigo duda entre ChatGPT, Gemini y Base44. ¿Qué le dices?",
+   "o": [
+    "Que empiece por Base44",
+    "Que cambie cada semana",
+    "Que use las tres a la vez",
+    "Que se centre en Claude Code"
+   ],
+   "c": 3,
+   "fuente": "M02-01"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 2,
+   "rotacion": 1,
+   "p": "Quieres varios agentes con un director. ¿Qué modo es?",
+   "o": [
+    "Contexto",
+    "Memoria",
+    "Prompt simple",
+    "Orquestación"
+   ],
+   "c": 3,
+   "fuente": "M02-02"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 2,
+   "rotacion": 1,
+   "p": "El manual te ahorra horas de...",
+   "o": [
+    "Sueño",
+    "Gimnasio",
+    "Viajes",
+    "Cursos"
+   ],
+   "c": 3,
+   "fuente": "M03-03"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 2,
+   "rotacion": 1,
+   "p": "Quieres un informe con citas sobre un tema. ¿Qué comando?",
+   "o": [
+    "/deep-research",
+    "/compact",
+    "/rename",
+    "/clear"
+   ],
+   "c": 0,
+   "fuente": "M02-09"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 2,
+   "rotacion": 1,
+   "p": "Aún no has hecho tu primera web. ¿Usas la terminal?",
+   "o": [
+    "Solo para webs",
+    "Sí, desde el día 1",
+    "No, todavía no",
+    "Solo en el móvil"
+   ],
+   "c": 2,
+   "fuente": "M02-03"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 2,
+   "rotacion": 1,
+   "p": "¿Qué haces con el kit principiante?",
+   "o": [
+    "Lo borras entero",
+    "Lo instalas entero sin mirar",
+    "Eliges tu fila",
+    "Lo vendes tal cual"
+   ],
+   "c": 2,
+   "fuente": "M06-04"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 2,
+   "rotacion": 1,
+   "p": "Tu primer proyecto en la app de Claude. ¿Qué abres?",
+   "o": [
+    "La terminal de Mac",
+    "Una hoja de Excel",
+    "El chat sin carpeta",
+    "Code y una carpeta"
+   ],
+   "c": 3,
+   "fuente": "M02-02"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 2,
+   "rotacion": 2,
+   "p": "¿Qué chat da una nota al plan?",
+   "o": [
+    "El que lo revisa",
+    "El que construye",
+    "El que lo crea",
+    "Ninguno de ellos"
+   ],
+   "c": 0,
+   "fuente": "M02-06"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 2,
+   "rotacion": 2,
+   "p": "Trabajas en equipo con GitHub. ¿Qué archivo compartes?",
+   "o": [
+    "Ninguno de ellos",
+    "CLAUDE.md",
+    "El de tu móvil",
+    "CLAUDE.local.md"
+   ],
+   "c": 1,
+   "fuente": "M02-08"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 2,
+   "rotacion": 2,
+   "p": "¿Cuándo aprendes a vender tu app?",
+   "o": [
+    "Nunca, no hace falta",
+    "En la primera clase",
+    "En otro curso aparte",
+    "En la última clase"
+   ],
+   "c": 3,
+   "fuente": "M06-01"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 2,
+   "rotacion": 2,
+   "p": "¿Qué CLAUDE.md vale para todo tu Claude?",
+   "o": [
+    "El CLAUDE.local.md",
+    "El de cada proyecto",
+    "Ninguno de ellos",
+    "El global"
+   ],
+   "c": 3,
+   "fuente": "M02-05"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 2,
+   "rotacion": 2,
+   "p": "¿Qué nivel es una skill que se autopuntúa?",
+   "o": [
+    "El 1: prompt",
+    "El 2: contexto",
+    "El 6: agente en loop",
+    "El 4: herramientas"
+   ],
+   "c": 2,
+   "fuente": "M02-04"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 2,
+   "rotacion": 2,
+   "p": "Quieres traer comentarios de Instagram a Claude. ¿Qué usas?",
+   "o": [
+    "Una skill de diseño",
+    "El MCP de Playwright",
+    "El comando /init",
+    "La API de ScrapeCreators"
+   ],
+   "c": 3,
+   "fuente": "M02-04"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 2,
+   "rotacion": 2,
+   "p": "¿Qué tipo de negocio usa el módulo de ejemplo?",
+   "o": [
+    "Una aerolínea",
+    "Un hospital",
+    "Un banco",
+    "Una panadería"
+   ],
+   "c": 3,
+   "fuente": "M07-01"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 2,
+   "rotacion": 2,
+   "p": "Vas a programar: idea, plan, pruebas y código. ¿Qué skill?",
+   "o": [
+    "yt-dlp",
+    "humanizer",
+    "last30days",
+    "Superpowers"
+   ],
+   "c": 3,
+   "fuente": "M02-10"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 2,
+   "rotacion": 2,
+   "p": "¿Qué es más importante que ponerte a crear?",
+   "o": [
+    "Publicar ya",
+    "Comprar más planes",
+    "Hacer vídeos",
+    "Configurar y ordenar"
+   ],
+   "c": 3,
+   "fuente": "M02-08"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 2,
+   "rotacion": 2,
+   "p": "¿Cuánto cuesta Metricool al mes, según la clase?",
+   "o": [
+    "Nada en especial",
+    "500 dólares",
+    "Unos 5 dólares",
+    "50 dólares"
+   ],
+   "c": 3,
+   "fuente": "M05-06"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 2,
+   "rotacion": 2,
+   "p": "Empiezas con apps. ¿Qué tres piezas debes entender?",
+   "o": [
+    "GitHub, Vercel y Supabase",
+    "Canva y CapCut",
+    "Zoom y Meet",
+    "Word, Excel y Paint"
+   ],
+   "c": 0,
+   "fuente": "M06-02"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 2,
+   "rotacion": 2,
+   "p": "¿Por qué usar Claude Code y no solo el chat?",
+   "o": [
+    "Porque es gratis",
+    "Es más bonito",
+    "Habla más rápido",
+    "Le instalas herramientas"
+   ],
+   "c": 3,
+   "fuente": "M02-03"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 2,
+   "rotacion": 2,
+   "p": "Vas a montar una agencia con Claude. ¿Qué plan te conviene?",
+   "o": [
+    "El de 20",
+    "Dos de 20",
+    "El gratuito",
+    "El de 100"
+   ],
+   "c": 3,
+   "fuente": "M02-03"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 2,
+   "rotacion": 2,
+   "p": "Quieres que Claude puntúe cada tarea. ¿Dónde lo pides?",
+   "o": [
+    "En cada mensaje",
+    "En un vídeo",
+    "En Google",
+    "En el CLAUDE.md"
+   ],
+   "c": 3,
+   "fuente": "M02-05"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 2,
+   "rotacion": 2,
+   "p": "¿Qué orden de chats propone la clase?",
+   "o": [
+    "Todo en un solo chat",
+    "Revisar y borrar",
+    "Borrador, pulir, revisar, construir",
+    "Construir y luego planear"
+   ],
+   "c": 2,
+   "fuente": "M02-06"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 2,
+   "rotacion": 2,
+   "p": "¿Cuándo es fundamental hacer todo el plan?",
+   "o": [
+    "En un post de Instagram",
+    "En apps y proyectos complejos",
+    "Nunca hace falta",
+    "En una web sencilla"
+   ],
+   "c": 1,
+   "fuente": "M02-06"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 2,
+   "rotacion": 2,
+   "p": "Quieres que Claude busque en Google por ti. ¿Qué haces?",
+   "o": [
+    "Lo haces tú",
+    "Le instalas la herramienta",
+    "No se puede",
+    "Copias y pegas"
+   ],
+   "c": 1,
+   "fuente": "M02-03"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 2,
+   "rotacion": 2,
+   "p": "Claude no te llama por tu nombre en ningún proyecto. ¿Qué revisas?",
+   "o": [
+    "Un plan.md",
+    "El settings de una web",
+    "La terminal de Mac",
+    "El CLAUDE.md global"
+   ],
+   "c": 3,
+   "fuente": "M02-05"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 2,
+   "rotacion": 2,
+   "p": "Al entrenar el clon, ¿qué copia la IA del vídeo?",
+   "o": [
+    "Solo la voz",
+    "Nada de nada",
+    "Solo el fondo",
+    "Todo lo que ve"
+   ],
+   "c": 3,
+   "fuente": "M05-05"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 2,
+   "rotacion": 2,
+   "p": "¿Cuál NO es una herramienta de búsqueda de la clase?",
+   "o": [
+    "Context7",
+    "Perplexity",
+    "Exa (búsqueda)",
+    "Photoshop de Adobe"
+   ],
+   "c": 3,
+   "fuente": "M03-03"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 2,
+   "rotacion": 3,
+   "p": "¿Qué % de desarrolladores usa JavaScript, según la clase?",
+   "o": [
+    "99 %",
+    "6 %",
+    "20 %",
+    "66 %"
+   ],
+   "c": 3,
+   "fuente": "M06-03"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 2,
+   "rotacion": 3,
+   "p": "¿Cuánto te ahorras como mínimo con Zernio?",
+   "o": [
+    "100 dólares al mes",
+    "10.000 dólares",
+    "Solo 1 dólar",
+    "Nada en especial"
+   ],
+   "c": 0,
+   "fuente": "M05-06"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 2,
+   "rotacion": 3,
+   "p": "¿Para cuándo te sirve la teoría de lenguajes?",
+   "o": [
+    "Nunca, no hace falta",
+    "Para siempre jamás",
+    "Solo para el examen",
+    "Solo al principio"
+   ],
+   "c": 3,
+   "fuente": "M06-03"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 2,
+   "rotacion": 3,
+   "p": "Para una web sencilla, ¿hace falta tanto plan?",
+   "o": [
+    "No tanto",
+    "Un multiagente",
+    "Sí, es vital",
+    "Diez chats"
+   ],
+   "c": 0,
+   "fuente": "M02-06"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 2,
+   "rotacion": 3,
+   "p": "Las fotos y materiales del cliente, ¿dónde van?",
+   "o": [
+    "En el escritorio",
+    "En WhatsApp",
+    "En la carpeta del proyecto",
+    "En tu móvil"
+   ],
+   "c": 2,
+   "fuente": "M02-07"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 2,
+   "rotacion": 3,
+   "p": "Corriges algo a Claude y lo repite. ¿Qué faltó?",
+   "o": [
+    "Nada, es normal",
+    "Apuntarlo en el CLAUDE.md",
+    "Pagar un plan mayor",
+    "Repetirlo más alto"
+   ],
+   "c": 1,
+   "fuente": "M02-07"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 2,
+   "rotacion": 3,
+   "p": "Ya dominas Google. ¿Qué usas después para buscar?",
+   "o": [
+    "Revistas de papel",
+    "Nada más que eso",
+    "Transcripciones de cursos",
+    "La televisión"
+   ],
+   "c": 2,
+   "fuente": "M03-03"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 2,
+   "rotacion": 3,
+   "p": "¿Qué ganas conectando las CLI a Claude?",
+   "o": [
+    "Nada en especial",
+    "No entrar en sus webs",
+    "Pagar algo menos",
+    "Ir bastante más lento"
+   ],
+   "c": 1,
+   "fuente": "M06-02"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 2,
+   "rotacion": 3,
+   "p": "Tienes un manual de tu nicho. ¿Qué es lo siguiente?",
+   "o": [
+    "Que lo analice y puntúe",
+    "Publicarlo ya",
+    "Venderlo tal cual",
+    "Borrarlo sin más"
+   ],
+   "c": 0,
+   "fuente": "M03-03"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 2,
+   "rotacion": 3,
+   "p": "¿Qué CLAUDE.md es solo para un proyecto?",
+   "o": [
+    "El de proyecto",
+    "El global",
+    "El de tu móvil",
+    "Ninguno de ellos"
+   ],
+   "c": 0,
+   "fuente": "M02-05"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 2,
+   "rotacion": 3,
+   "p": "¿En qué otro editor, además de VS Code, va Claude Code?",
+   "o": [
+    "Word",
+    "Notepad",
+    "Cursor",
+    "Paint"
+   ],
+   "c": 2,
+   "fuente": "M02-03"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 2,
+   "rotacion": 3,
+   "p": "Quieres transcribir sin gastar tokens. ¿Qué usas?",
+   "o": [
+    "yt-dlp",
+    "Perplexity",
+    "Whisper",
+    "Firecrawl"
+   ],
+   "c": 2,
+   "fuente": "M02-10"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 2,
+   "rotacion": 3,
+   "p": "¿Cómo sale el carrusel de la app?",
+   "o": [
+    "Sin terminar",
+    "Listo para subir",
+    "En blanco",
+    "En inglés"
+   ],
+   "c": 1,
+   "fuente": "M05-04"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 2,
+   "rotacion": 3,
+   "p": "En tu web de panadería, ¿qué va en «referencias»?",
+   "o": [
+    "Las facturas del mes",
+    "Tu DNI escaneado",
+    "Webs y capturas que te gustan",
+    "Canciones de fondo"
+   ],
+   "c": 2,
+   "fuente": "M02-07"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 2,
+   "rotacion": 3,
+   "p": "Analizas la competencia cada semana. ¿Qué nivel usas?",
+   "o": [
+    "El 6: loop",
+    "El 7: multiagente",
+    "El 3: skill",
+    "El 1: prompt"
+   ],
+   "c": 2,
+   "fuente": "M02-04"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 2,
+   "rotacion": 3,
+   "p": "Con la web hecha, ¿dónde la pones online?",
+   "o": [
+    "En un PDF",
+    "En Word",
+    "En un USB",
+    "En Vercel"
+   ],
+   "c": 3,
+   "fuente": "M07-01"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 2,
+   "rotacion": 3,
+   "p": "Tu app tiene usuarios y datos. ¿Qué la hace funcionar online?",
+   "o": [
+    "Una hoja de Excel",
+    "Vercel con Supabase",
+    "Un archivo PDF",
+    "Un pendrive USB"
+   ],
+   "c": 1,
+   "fuente": "M06-02"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 2,
+   "rotacion": 3,
+   "p": "Ya sea web o app, ¿qué hay que hacer siempre?",
+   "o": [
+    "Grabar un vídeo",
+    "Cambiar de IA",
+    "Auditar el código",
+    "Comprar el dominio"
+   ],
+   "c": 2,
+   "fuente": "M02-06"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 2,
+   "rotacion": 3,
+   "p": "Necesitas encontrar un proyecto viejo. ¿Qué haces?",
+   "o": [
+    "Reinstalar todo el ordenador",
+    "Nada en especial",
+    "Pedírselo a Claude",
+    "Buscarlo a mano durante días"
+   ],
+   "c": 2,
+   "fuente": "M02-07"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 2,
+   "rotacion": 3,
+   "p": "Quieres que avise en cuanto se equivoque. ¿Dónde?",
+   "o": [
+    "En un MCP",
+    "En el plan.md",
+    "En el CLAUDE.md",
+    "En la terminal"
+   ],
+   "c": 2,
+   "fuente": "M02-05"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 1,
+   "p": "No sabes programar y empiezas hoy. ¿Qué versión eliges?",
+   "o": [
+    "La app de escritorio",
+    "JetBrains",
+    "Una extensión de Cursor",
+    "La terminal de Mac"
+   ],
+   "c": 0,
+   "fuente": "M02-03"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 1,
+   "p": "Ya instalaste la app e iniciaste sesión. ¿Qué abres?",
+   "o": [
+    "Un chat nuevo vacío",
+    "La pestaña Code",
+    "La terminal de Mac",
+    "El plan de 100"
+   ],
+   "c": 1,
+   "fuente": "M02-03"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 1,
+   "p": "¿Qué publicas con Zernio?",
+   "o": [
+    "Vídeos y carruseles",
+    "Nada en especial",
+    "Solo fotos sueltas",
+    "Solo textos sueltos"
+   ],
+   "c": 0,
+   "fuente": "M05-06"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 1,
+   "p": "Quieres bajar un vídeo de YouTube. ¿Qué programa?",
+   "o": [
+    "yt-dlp",
+    "Ponytail",
+    "Whisper",
+    "Context7"
+   ],
+   "c": 0,
+   "fuente": "M02-10"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 1,
+   "p": "¿Son iguales los comandos en la terminal y en la app?",
+   "o": [
+    "Sí, todos",
+    "Solo en Windows",
+    "Solo en la app",
+    "No todos"
+   ],
+   "c": 3,
+   "fuente": "M02-09"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 1,
+   "p": "Quieres que trabaje siempre con un plan. ¿Dónde lo pones?",
+   "o": [
+    "En el logo",
+    "En el CLAUDE.md",
+    "En la contraseña",
+    "En un vídeo"
+   ],
+   "c": 1,
+   "fuente": "M02-05"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 1,
+   "p": "¿Cuál NO es una skill de la clase?",
+   "o": [
+    "Ponytail",
+    "humanizer",
+    "last30days",
+    "Playwright"
+   ],
+   "c": 3,
+   "fuente": "M02-10"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 1,
+   "p": "Tu cliente pide 5 cambios. ¿Cómo los haces?",
+   "o": [
+    "No se pueden hacer",
+    "Por teléfono, uno a uno",
+    "Señalándolos en la vista previa",
+    "Rehaciendo la web entera"
+   ],
+   "c": 2,
+   "fuente": "M07-02"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 1,
+   "p": "¿Qué parte nadie ve pero es la más importante?",
+   "o": [
+    "El título",
+    "El logo",
+    "El color",
+    "El back-end"
+   ],
+   "c": 3,
+   "fuente": "M02-06"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 1,
+   "p": "Lo mínimo en una app, además del plan:",
+   "o": [
+    "Solo un logo",
+    "Un vídeo explicativo",
+    "Nada más que eso",
+    "CLAUDE.md, reglas y settings"
+   ],
+   "c": 3,
+   "fuente": "M02-08"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 1,
+   "p": "Las conexiones MCP del proyecto, ¿cuándo las pones?",
+   "o": [
+    "Siempre todas a la vez",
+    "Solo en las webs",
+    "Si las necesitas",
+    "Nunca, no hace falta"
+   ],
+   "c": 2,
+   "fuente": "M02-08"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 1,
+   "p": "Sacaste 40 guiones de un competidor. ¿Qué haces ya?",
+   "o": [
+    "Venderlos",
+    "Grabarlos en una tarde",
+    "Borrarlos",
+    "Pulirlos un mes"
+   ],
+   "c": 1,
+   "fuente": "M05-03"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 1,
+   "p": "¿Qué copia Crear Vídeos Pro de otro reel?",
+   "o": [
+    "Su audio",
+    "Su cuenta",
+    "Su estilo de edición",
+    "Sus seguidores"
+   ],
+   "c": 2,
+   "fuente": "M05-02"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 1,
+   "p": "¿Qué reels te interesan más del competidor?",
+   "o": [
+    "Los de más comentarios",
+    "Los sin likes",
+    "Los más antiguos",
+    "Los más cortos"
+   ],
+   "c": 0,
+   "fuente": "M05-03"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 1,
+   "p": "Quieres diseñar una app bonita. ¿Qué skill usas?",
+   "o": [
+    "claude-mem",
+    "yt-dlp",
+    "Whisper",
+    "ui-ux-pro-max"
+   ],
+   "c": 3,
+   "fuente": "M02-10"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 1,
+   "p": "¿Cuál NO es un MCP de la clase?",
+   "o": [
+    "humanizer",
+    "Perplexity",
+    "Playwright",
+    "Firecrawl"
+   ],
+   "c": 0,
+   "fuente": "M02-10"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 1,
+   "p": "¿Qué documentos tuyos puedes darle a la IA?",
+   "o": [
+    "Los resúmenes de clase",
+    "Tu tarjeta del banco",
+    "Nada en especial",
+    "Tu contraseña de correo"
+   ],
+   "c": 0,
+   "fuente": "M03-03"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 1,
+   "p": "¿Qué pone Carrusel Creator Pro en el carrusel?",
+   "o": [
+    "Nada en especial",
+    "Tu marca, cara y texto",
+    "Solo música",
+    "Solo el logo del negocio"
+   ],
+   "c": 1,
+   "fuente": "M05-04"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 1,
+   "p": "¿Qué ves en vivo con Zernio?",
+   "o": [
+    "Tus contraseñas",
+    "Tu calendario de posts",
+    "Tu saldo del banco",
+    "Tus correos"
+   ],
+   "c": 1,
+   "fuente": "M05-06"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 1,
+   "p": "¿Para quién puedes usar el clon de HeyGen?",
+   "o": [
+    "Para ti o un cliente",
+    "Solo para ti",
+    "Solo en TikTok",
+    "Para nadie"
+   ],
+   "c": 0,
+   "fuente": "M05-05"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 1,
+   "p": "«Hola, ayúdame con un guion». ¿Qué nivel es?",
+   "o": [
+    "El 1: prompt",
+    "El 7: multiagente",
+    "El 6: loop",
+    "El 3: skill"
+   ],
+   "c": 0,
+   "fuente": "M02-04"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 1,
+   "p": "¿Para qué sirve la web barata al negocio?",
+   "o": [
+    "De enganche",
+    "Para cerrar el negocio",
+    "Para nada útil",
+    "Solo para Instagram"
+   ],
+   "c": 0,
+   "fuente": "M07-01"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 1,
+   "p": "¿Cuánto cuesta una sesión de grabación con estudio?",
+   "o": [
+    "Unos 5 dólares",
+    "Nada en especial",
+    "De 500 a 1.000 dólares",
+    "50.000 dólares"
+   ],
+   "c": 2,
+   "fuente": "M05-05"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 1,
+   "p": "¿Qué más te sirve la web de la panadería?",
+   "o": [
+    "Un local nuevo",
+    "Nada más que eso",
+    "Venderle otros servicios",
+    "Pan gratis cada día"
+   ],
+   "c": 2,
+   "fuente": "M07-01"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 1,
+   "p": "¿Qué hace el chat que pule el plan?",
+   "o": [
+    "Escribe el código",
+    "Paga el plan",
+    "Ordena las fases",
+    "Publica la web"
+   ],
+   "c": 2,
+   "fuente": "M02-06"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 1,
+   "p": "En un motor, ¿qué pasa con las instrucciones?",
+   "o": [
+    "Se imprimen",
+    "Se borran",
+    "Pasan a ser código",
+    "Se traducen"
+   ],
+   "c": 2,
+   "fuente": "M03-02"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 1,
+   "p": "¿Qué incluye un vídeo completo con IA?",
+   "o": [
+    "Solo la voz",
+    "Solo subirlo",
+    "Guion, imagen, voz y subida",
+    "Solo el guion"
+   ],
+   "c": 2,
+   "fuente": "M05-01"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 1,
+   "p": "Quieres hacer vídeos con IA desde Claude. ¿Qué MCP?",
+   "o": [
+    "El de GitHub",
+    "El de Higgsfield",
+    "El de Stripe",
+    "El de Supabase"
+   ],
+   "c": 1,
+   "fuente": "M02-04"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 1,
+   "p": "Tienes capturas de webs que te gustan. ¿Qué pides?",
+   "o": [
+    "Que las borre todas",
+    "Que las publique en tu web",
+    "Nada en especial",
+    "Que lo apunte en un .md"
+   ],
+   "c": 3,
+   "fuente": "M02-07"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 1,
+   "p": "Abres la carpeta en Claude Code. ¿Qué pides después?",
+   "o": [
+    "La web ya terminada",
+    "El CLAUDE.md y el plan",
+    "Un logo nuevo",
+    "Un vídeo explicativo"
+   ],
+   "c": 1,
+   "fuente": "M02-07"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 1,
+   "p": "Un motor se ejecuta...",
+   "o": [
+    "Nunca, no hace falta",
+    "Siempre igual",
+    "Solo por la noche",
+    "Cada vez de forma distinta"
+   ],
+   "c": 1,
+   "fuente": "M03-02"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 1,
+   "p": "¿Qué haces antes de construir tu app con el kit?",
+   "o": [
+    "Nada en especial",
+    "El brainstorming",
+    "Publicarla ya",
+    "Venderla ya"
+   ],
+   "c": 1,
+   "fuente": "M06-04"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 1,
+   "p": "Haces webs de dentistas en Miami. ¿Dónde buscas ideas?",
+   "o": [
+    "En la tele",
+    "En Google, las primeras",
+    "En TikTok",
+    "En un libro"
+   ],
+   "c": 1,
+   "fuente": "M02-07"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 1,
+   "p": "Un cliente detallista que quiere lujo. ¿Qué le das a Claude?",
+   "o": [
+    "Solo «haz una web»",
+    "Ese contexto en detalle",
+    "Un precio",
+    "Nada más que eso"
+   ],
+   "c": 1,
+   "fuente": "M02-04"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 1,
+   "p": "Según la clase, ¿qué nivel es la terminal?",
+   "o": [
+    "Para niños",
+    "Avanzado",
+    "Obligatorio",
+    "Básico"
+   ],
+   "c": 1,
+   "fuente": "M02-03"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 1,
+   "p": "Claude resume solo un chat lleno. ¿Qué riesgo tiene?",
+   "o": [
+    "Ninguno de ellos",
+    "Que lo borre todo",
+    "Que lo resuma mal",
+    "Que te cobre más"
+   ],
+   "c": 2,
+   "fuente": "M02-06"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 1,
+   "p": "No sabes qué comandos tiene tu versión. ¿Qué escribes?",
+   "o": [
+    "/init",
+    "/goal",
+    "/copy",
+    "/help"
+   ],
+   "c": 3,
+   "fuente": "M02-09"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 1,
+   "p": "Antes de trabajar, casi siempre, ¿qué comando usas?",
+   "o": [
+    "/loop",
+    "/goal",
+    "/plan",
+    "/copy"
+   ],
+   "c": 2,
+   "fuente": "M02-09"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 1,
+   "p": "Tienes Claude pero solo usas el chat. ¿Qué te dice el programa?",
+   "o": [
+    "Sigue solo en el chat",
+    "Vuelve a ChatGPT",
+    "Úsalo solo en el móvil",
+    "Pasa a Claude Code"
+   ],
+   "c": 3,
+   "fuente": "M02-01"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 1,
+   "p": "Grabaste el clon moviendo la cabeza. ¿Qué pasa?",
+   "o": [
+    "Se borra solo",
+    "Sale perfecto igual",
+    "Nada en especial",
+    "La IA copia ese gesto"
+   ],
+   "c": 3,
+   "fuente": "M05-05"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 2,
+   "p": "En nivel avanzado, ¿con qué buscas?",
+   "o": [
+    "Solo con Google",
+    "Con ninguna herramienta",
+    "Con revistas de papel",
+    "NotebookLM y Perplexity"
+   ],
+   "c": 3,
+   "fuente": "M03-03"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 2,
+   "p": "¿Qué necesitas de los lenguajes para crear apps con IA?",
+   "o": [
+    "Nada de nada",
+    "Entender lo básico",
+    "Memorizarlos todos",
+    "Un título oficial"
+   ],
+   "c": 1,
+   "fuente": "M06-03"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 2,
+   "p": "Le preguntas el mejor branding sin buscar. ¿Qué arriesgas?",
+   "o": [
+    "Un dato viejo o falso",
+    "Que te cobre más caro",
+    "Que tarde muchísimo",
+    "Nada en especial"
+   ],
+   "c": 0,
+   "fuente": "M03-03"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 2,
+   "p": "¿Cuándo pides la auditoría de la web?",
+   "o": [
+    "Al terminar los cambios",
+    "Cada minuto sin parar",
+    "Nunca, no hace falta",
+    "Antes de empezar nada"
+   ],
+   "c": 0,
+   "fuente": "M07-02"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 2,
+   "p": "Las fotos y la marca del cliente, ¿en qué nivel entran?",
+   "o": [
+    "En el 5: motor",
+    "En el 2: contexto",
+    "En ninguno",
+    "En el 7"
+   ],
+   "c": 1,
+   "fuente": "M02-04"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 2,
+   "p": "¿Qué nivel coordina varios agentes con un director?",
+   "o": [
+    "El 4",
+    "El 2",
+    "El 5",
+    "El 7"
+   ],
+   "c": 3,
+   "fuente": "M02-04"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 2,
+   "p": "Tienes una web, una automatización y una app. ¿Cómo las guardas?",
+   "o": [
+    "En el móvil",
+    "Cada una en su carpeta",
+    "Todo en una carpeta",
+    "En el escritorio"
+   ],
+   "c": 1,
+   "fuente": "M02-02"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 2,
+   "p": "Le pides una web y sale genérica. ¿Qué nivel te falta?",
+   "o": [
+    "Un MCP de vídeo",
+    "Un plan de 100",
+    "El multiagente",
+    "El contexto"
+   ],
+   "c": 3,
+   "fuente": "M02-04"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 2,
+   "p": "¿Puedes pagar Claude Code en euros?",
+   "o": [
+    "No, solo en dólares",
+    "Solo si es gratis",
+    "Solo pagando un año",
+    "Sí, 20 euros al mes"
+   ],
+   "c": 3,
+   "fuente": "M02-02"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 2,
+   "p": "¿Qué nivel pasa las instrucciones a código?",
+   "o": [
+    "El 5: motor",
+    "El 2: contexto",
+    "El 7: multiagente",
+    "El 3: skill"
+   ],
+   "c": 0,
+   "fuente": "M02-04"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 2,
+   "p": "Instalaste 50 skills y Claude se lía. ¿Qué haces?",
+   "o": [
+    "Instalar más",
+    "Dejar solo las que usas",
+    "Cambiar de IA del todo",
+    "Pagar otro plan"
+   ],
+   "c": 1,
+   "fuente": "M02-04"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 2,
+   "p": "¿Cuánto tardas en configurar Claude Code, según la clase?",
+   "o": [
+    "Una semana entera",
+    "Unos cinco minutos",
+    "Un día entero",
+    "Un mes entero"
+   ],
+   "c": 1,
+   "fuente": "M02-02"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 2,
+   "p": "¿Qué es un archivo .html?",
+   "o": [
+    "Una contraseña",
+    "Un audio",
+    "Código de una web",
+    "Una base de datos"
+   ],
+   "c": 2,
+   "fuente": "M02-06"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 2,
+   "p": "Claude Code y ChatGPT: ¿cuál es para un uso masivo?",
+   "o": [
+    "Ninguno de los dos",
+    "Claude Code",
+    "ChatGPT",
+    "Los dos por igual"
+   ],
+   "c": 2,
+   "fuente": "M02-02"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 2,
+   "p": "¿Para qué sirve el motor de edición?",
+   "o": [
+    "Que todos salgan iguales",
+    "Borrar vídeos",
+    "Pagar algo menos",
+    "Subir más rápido"
+   ],
+   "c": 0,
+   "fuente": "M05-02"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 2,
+   "p": "Conectar Claude con otra app, ¿qué nivel es?",
+   "o": [
+    "El 1",
+    "El 6",
+    "El 4",
+    "El 2"
+   ],
+   "c": 2,
+   "fuente": "M02-04"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 2,
+   "p": "Le pides «ayúdame a crear contenido» sin más. ¿Qué pasa?",
+   "o": [
+    "Se niega",
+    "Se apaga",
+    "Sale perfecto igual",
+    "Te da algo básico"
+   ],
+   "c": 3,
+   "fuente": "M03-03"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 2,
+   "p": "¿Qué te da ScrapeCreators de cada reel?",
+   "o": [
+    "Su contraseña",
+    "Su transcripción",
+    "Su precio",
+    "Su dueño"
+   ],
+   "c": 1,
+   "fuente": "M05-03"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 2,
+   "p": "Con Zernio y Claude, ¿qué puesto te ahorras?",
+   "o": [
+    "Un abogado",
+    "Un contable",
+    "Un community manager",
+    "Un chófer"
+   ],
+   "c": 2,
+   "fuente": "M05-06"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 2,
+   "p": "Le dices a Claude «programa con Next.js». ¿Qué le das?",
+   "o": [
+    "Un framework",
+    "Un lenguaje",
+    "Una base de datos",
+    "Un servidor"
+   ],
+   "c": 0,
+   "fuente": "M06-03"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 2,
+   "p": "En VS Code, ¿cómo usas Claude Code?",
+   "o": [
+    "Con su extensión",
+    "No se puede",
+    "Con la de Excel",
+    "Con la de Zoom"
+   ],
+   "c": 0,
+   "fuente": "M02-03"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 2,
+   "p": "Tu primera app tendrá base de datos, diseño y...",
+   "o": [
+    "Coche",
+    "Dominio",
+    "Tienda física",
+    "Oficina"
+   ],
+   "c": 1,
+   "fuente": "M06-01"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 2,
+   "p": "Quieres reglas solo para ti en el proyecto. ¿Dónde?",
+   "o": [
+    "En plan.md",
+    "En CLAUDE.local.md",
+    "En CLAUDE.md",
+    "En README.md"
+   ],
+   "c": 1,
+   "fuente": "M02-08"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 2,
+   "p": "Quieres llamar «web panadería» a la sesión. ¿Qué usas?",
+   "o": [
+    "/rename",
+    "/clear",
+    "/init",
+    "/plan"
+   ],
+   "c": 0,
+   "fuente": "M02-09"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 2,
+   "p": "Repites cada semana la misma tarea larga. ¿Qué creas?",
+   "o": [
+    "Otro chat cada vez",
+    "Una skill guardada",
+    "Un motor",
+    "Un hook del proyecto"
+   ],
+   "c": 1,
+   "fuente": "M02-04"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 2,
+   "p": "Truco: ¿qué le pides a Claude cada día con Zernio?",
+   "o": [
+    "Que revise la conexión",
+    "Que borre tus posts",
+    "Nada en especial",
+    "Que pague facturas"
+   ],
+   "c": 0,
+   "fuente": "M05-06"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 2,
+   "p": "Quieres cobrar pagos en tu app. ¿Qué MCP te sirve?",
+   "o": [
+    "Playwright",
+    "Firecrawl",
+    "Stripe",
+    "Higgsfield"
+   ],
+   "c": 2,
+   "fuente": "M02-10"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 2,
+   "p": "¿Qué consejo da la clase de los 7 niveles?",
+   "o": [
+    "Empieza por el 7",
+    "Sáltate el 3",
+    "Céntrate en lo simple",
+    "Usa solo APIs"
+   ],
+   "c": 2,
+   "fuente": "M03-02"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 2,
+   "p": "Bien configurado, ¿cuánto tardas en una app?",
+   "o": [
+    "Lo mismo que antes",
+    "Un año entero",
+    "2-3 días en vez de un mes",
+    "Más que sin configurar nada"
+   ],
+   "c": 2,
+   "fuente": "M02-08"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 2,
+   "p": "¿Dónde se usa un motor (nivel 5)?",
+   "o": [
+    "En Instagram",
+    "En el chat",
+    "En aplicaciones",
+    "En el móvil"
+   ],
+   "c": 2,
+   "fuente": "M02-04"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 2,
+   "p": "¿Qué consiguen los carruseles virales de la clase?",
+   "o": [
+    "Ningún me gusta",
+    "Cientos de comentarios",
+    "Nada en especial",
+    "Un bloqueo de cuenta"
+   ],
+   "c": 1,
+   "fuente": "M05-04"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 2,
+   "p": "¿Por qué Claude te pregunta si algo no lo sabe?",
+   "o": [
+    "Por casualidad",
+    "Su CLAUDE.md global lo pide",
+    "Nunca pregunta",
+    "Porque paga más"
+   ],
+   "c": 1,
+   "fuente": "M02-07"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 2,
+   "p": "¿Qué aprendes en el módulo de contenido?",
+   "o": [
+    "Editar, guiones y clones",
+    "Solo diseño web",
+    "Solo ventas",
+    "Contabilidad"
+   ],
+   "c": 0,
+   "fuente": "M05-01"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 2,
+   "p": "¿Qué comandos son más avanzados, según la clase?",
+   "o": [
+    "/clear y /copy",
+    "/help y /plan",
+    "/init y /memory",
+    "/loop y /goal"
+   ],
+   "c": 3,
+   "fuente": "M02-09"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 2,
+   "p": "Solo quieres preguntar algo sin tocar archivos. ¿Qué vale?",
+   "o": [
+    "El chat también vale",
+    "Hace falta la terminal",
+    "Hace falta un MCP",
+    "Hace falta Cursor"
+   ],
+   "c": 0,
+   "fuente": "M02-03"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 2,
+   "p": "¿Qué hace el primer chat del plan?",
+   "o": [
+    "Publica la app",
+    "Audita el código",
+    "Pregunta y hace el borrador",
+    "Borra el proyecto"
+   ],
+   "c": 2,
+   "fuente": "M02-06"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 2,
+   "p": "Para que Claude cree flujos de n8n, ¿qué nivel usas?",
+   "o": [
+    "El 1: prompt",
+    "El 5: motor",
+    "El 4: herramientas",
+    "El 7: multiagente"
+   ],
+   "c": 2,
+   "fuente": "M02-04"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 2,
+   "p": "¿Para qué sirve un framework?",
+   "o": [
+    "Para logos",
+    "Para cobrar",
+    "Para nada útil",
+    "Para no empezar de cero"
+   ],
+   "c": 3,
+   "fuente": "M06-03"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 2,
+   "p": "El chat es largo pero quieres seguir en él. ¿Qué usas?",
+   "o": [
+    "/compact",
+    "/init",
+    "/clear",
+    "/help"
+   ],
+   "c": 0,
+   "fuente": "M02-09"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 2,
+   "p": "Quieres hacer vídeos con código. ¿Qué skill?",
+   "o": [
+    "claude-mem",
+    "HyperFrames",
+    "Ponytail",
+    "humanizer"
+   ],
+   "c": 1,
+   "fuente": "M02-10"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 3,
+   "p": "Antes, ¿qué hacía falta para un vídeo completo?",
+   "o": [
+    "Un solo amigo",
+    "Un equipo entero",
+    "Solo un móvil viejo",
+    "Nada en especial"
+   ],
+   "c": 1,
+   "fuente": "M05-01"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 3,
+   "p": "Tu CLAUDE.md tiene 40 páginas. ¿Qué dice la clase?",
+   "o": [
+    "Que está perfecto",
+    "Que sea un vídeo",
+    "Que tenga más",
+    "Que sea corto"
+   ],
+   "c": 3,
+   "fuente": "M02-05"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 3,
+   "p": "¿Cómo instalas una skill sin saber programar?",
+   "o": [
+    "No se puede",
+    "Se lo pides a Claude",
+    "Llamando a soporte",
+    "Con un USB"
+   ],
+   "c": 1,
+   "fuente": "M02-10"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 3,
+   "p": "Ejemplo de la clase: ¿cómo se llama el manual?",
+   "o": [
+    "manual-contenido.md",
+    "manual.mp3",
+    "contenido.exe",
+    "guion.zip"
+   ],
+   "c": 0,
+   "fuente": "M03-03"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 3,
+   "p": "¿Dónde está el creador de skills del programa?",
+   "o": [
+    "En Sistemas",
+    "En la tele",
+    "En Instagram",
+    "En YouTube"
+   ],
+   "c": 0,
+   "fuente": "M02-10"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 3,
+   "p": "En un plan desordenado, ¿qué suele faltar?",
+   "o": [
+    "Más fases sueltas",
+    "Lo más importante primero",
+    "Más colores vivos",
+    "Más chats abiertos"
+   ],
+   "c": 1,
+   "fuente": "M02-06"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 3,
+   "p": "Quieres guiones que no suenen a IA. ¿Qué skill?",
+   "o": [
+    "Ponytail",
+    "humanizer",
+    "claude-mem",
+    "last30days"
+   ],
+   "c": 1,
+   "fuente": "M02-10"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 3,
+   "p": "Quieres probar otro modelo de Claude. ¿Qué escribes?",
+   "o": [
+    "/memory",
+    "/model",
+    "/rename",
+    "/plan"
+   ],
+   "c": 1,
+   "fuente": "M02-09"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 3,
+   "p": "¿Cómo configuras tu CLAUDE.md global?",
+   "o": [
+    "Grabas un vídeo",
+    "Pagas un plan",
+    "Lo programas en Python",
+    "Pegas el texto y tu nombre"
+   ],
+   "c": 3,
+   "fuente": "M02-05"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 3,
+   "p": "Para tu web, ¿qué haces antes del CLAUDE.md?",
+   "o": [
+    "Comprar dominio",
+    "Grabar un vídeo",
+    "Buscar referencias",
+    "Publicarla ya"
+   ],
+   "c": 2,
+   "fuente": "M02-07"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 3,
+   "p": "¿Cuánto tardas en sacar decenas de guiones?",
+   "o": [
+    "Meses",
+    "Semanas",
+    "Minutos",
+    "Un año"
+   ],
+   "c": 2,
+   "fuente": "M05-03"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 3,
+   "p": "¿Qué funciona para entrenar a tu IA?",
+   "o": [
+    "Usar mayúsculas",
+    "Preguntar de memoria",
+    "Repetir el prompt",
+    "Data real del mercado"
+   ],
+   "c": 3,
+   "fuente": "M03-03"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 3,
+   "p": "Un super prompt guardado, ¿qué nivel es?",
+   "o": [
+    "El 1",
+    "El 5",
+    "El 7",
+    "El 3"
+   ],
+   "c": 3,
+   "fuente": "M02-04"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 3,
+   "p": "¿Cuánto cuesta ManyChat como mínimo, según la clase?",
+   "o": [
+    "Nada, es gratis",
+    "5 dólares al mes",
+    "500 dólares al mes",
+    "50 dólares al mes"
+   ],
+   "c": 3,
+   "fuente": "M05-06"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 3,
+   "p": "En Google, ¿qué webs están mejor posicionadas?",
+   "o": [
+    "Las últimas de todas",
+    "Ninguna de ellas",
+    "Las de la página 10",
+    "Las primeras"
+   ],
+   "c": 3,
+   "fuente": "M02-07"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 3,
+   "p": "Una pregunta suelta de cualquier tema. ¿Dónde la haces?",
+   "o": [
+    "En la de un cliente",
+    "En la carpeta general",
+    "En la terminal",
+    "En el escritorio"
+   ],
+   "c": 1,
+   "fuente": "M02-03"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 3,
+   "p": "¿Qué se lleva al repositorio de GitHub?",
+   "o": [
+    "El CLAUDE.local.md",
+    "Tus contraseñas guardadas",
+    "Nada en especial",
+    "El CLAUDE.md"
+   ],
+   "c": 3,
+   "fuente": "M02-08"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 3,
+   "p": "Quieres cambiar tu CLAUDE.md desde el chat. ¿Qué usas?",
+   "o": [
+    "/copy",
+    "/model",
+    "/memory",
+    "/compact"
+   ],
+   "c": 2,
+   "fuente": "M02-09"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 3,
+   "p": "¿Por qué hacer muchas webs?",
+   "o": [
+    "Para aburrirte más",
+    "No sirve para nada",
+    "Para gastar dinero",
+    "Más webs, más ventas"
+   ],
+   "c": 3,
+   "fuente": "M07-01"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 3,
+   "p": "¿De dónde salen las plantillas del kit?",
+   "o": [
+    "De programadores",
+    "De ningún sitio",
+    "De vídeos de TikTok",
+    "De plantillas de Canva"
+   ],
+   "c": 0,
+   "fuente": "M06-04"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 3,
+   "p": "Según la clase, ¿qué parte del trabajo hace Claude?",
+   "o": [
+    "El 10 %",
+    "Nada en especial",
+    "El 90 %",
+    "El 50 %"
+   ],
+   "c": 2,
+   "fuente": "M02-03"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 3,
+   "p": "Claude dice que usará Next.js. ¿Es un lenguaje?",
+   "o": [
+    "Es un servidor",
+    "Es una base de datos",
+    "No, es un framework",
+    "Sí, lo es"
+   ],
+   "c": 2,
+   "fuente": "M06-03"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 3,
+   "p": "La auditoría deja el código...",
+   "o": [
+    "Limpio y rápido",
+    "Igual que antes",
+    "Mucho más lento",
+    "Mucho más largo"
+   ],
+   "c": 0,
+   "fuente": "M07-02"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 3,
+   "p": "Una app en Next.js, ¿dónde funciona según la clase?",
+   "o": [
+    "En Vercel",
+    "En Excel",
+    "En Canva",
+    "En GoHighLevel"
+   ],
+   "c": 0,
+   "fuente": "M02-08"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 3,
+   "p": "Los botones y las maquetas, ¿qué parte son?",
+   "o": [
+    "Base de datos",
+    "Servidor",
+    "Back-end",
+    "Front-end"
+   ],
+   "c": 3,
+   "fuente": "M02-08"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 3,
+   "p": "Quieres que no se invente información. ¿Dónde se lo dices?",
+   "o": [
+    "En la contraseña",
+    "En ningún sitio",
+    "En el nombre del archivo",
+    "En el CLAUDE.md"
+   ],
+   "c": 3,
+   "fuente": "M02-05"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 3,
+   "p": "¿Qué pieza tiene tu base de datos?",
+   "o": [
+    "Claude Code",
+    "Supabase",
+    "Vercel",
+    "GitHub"
+   ],
+   "c": 1,
+   "fuente": "M06-02"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 3,
+   "p": "¿Qué opina la gente de un tema este mes? ¿Qué skill?",
+   "o": [
+    "Superpowers",
+    "HyperFrames",
+    "last30days",
+    "humanizer"
+   ],
+   "c": 2,
+   "fuente": "M02-10"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 3,
+   "p": "¿Qué buscas en Google para tu manual?",
+   "o": [
+    "Nada en concreto",
+    "Tus contraseñas guardadas",
+    "Memes graciosos",
+    "Webs y foros del tema"
+   ],
+   "c": 3,
+   "fuente": "M03-03"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 3,
+   "p": "¿Qué es hoy lo más importante, según Director AI?",
+   "o": [
+    "Memorizar teoría",
+    "Tener muchos planes",
+    "Programar a mano",
+    "Saber dirigir a la IA"
+   ],
+   "c": 3,
+   "fuente": "M03-01"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 3,
+   "p": "Cambias de sesión a mitad de proyecto. ¿Qué pegas?",
+   "o": [
+    "Una captura",
+    "El plan entero a mano",
+    "Un prompt de traspaso",
+    "Nada, de cero"
+   ],
+   "c": 2,
+   "fuente": "M02-06"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 3,
+   "p": "Con un framework, ¿cómo va Claude programando?",
+   "o": [
+    "No programa nada",
+    "Igual que antes",
+    "Mucho más rápido",
+    "Mucho más lento"
+   ],
+   "c": 2,
+   "fuente": "M06-03"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 3,
+   "p": "¿Por qué Director AI es el módulo clave?",
+   "o": [
+    "Porque es gratis",
+    "Es el más corto",
+    "Tiene más vídeos",
+    "Hace fáciles los demás"
+   ],
+   "c": 3,
+   "fuente": "M03-01"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 3,
+   "p": "Con un motor de edición, ¿cómo salen tus vídeos?",
+   "o": [
+    "Todos con el mismo estilo",
+    "Peor que antes",
+    "Sin subtítulos",
+    "Cada uno distinto"
+   ],
+   "c": 0,
+   "fuente": "M05-02"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 3,
+   "p": "¿Cómo activas una skill como comando?",
+   "o": [
+    "#nombre-de-skill",
+    "/nombre-de-la-skill",
+    "!nombre-de-skill",
+    "@nombre-de-skill"
+   ],
+   "c": 1,
+   "fuente": "M02-09"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 3,
+   "p": "¿Qué le pides a Claude con la web de referencia?",
+   "o": [
+    "Nada en especial",
+    "Que la borre del todo",
+    "Que la compre entera",
+    "Que copie su estilo"
+   ],
+   "c": 3,
+   "fuente": "M07-01"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 3,
+   "p": "Un cliente quiere su color de marca en todo. ¿Qué usas?",
+   "o": [
+    "Un vídeo explicativo",
+    "Un plan de pago",
+    "La terminal de Mac",
+    "Reglas del proyecto"
+   ],
+   "c": 3,
+   "fuente": "M02-02"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 3,
+   "p": "¿De dónde descargas Claude para el escritorio?",
+   "o": [
+    "De la página oficial",
+    "De un pendrive USB",
+    "De una web de descargas",
+    "De un enlace de WhatsApp"
+   ],
+   "c": 0,
+   "fuente": "M02-03"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 3,
+   "p": "¿Sirve este método solo con Claude?",
+   "o": [
+    "Con ninguna",
+    "No, con cualquier IA",
+    "Sí, solo Claude",
+    "Solo con ChatGPT"
+   ],
+   "c": 1,
+   "fuente": "M03-03"
+  },
+  {
+   "modo": "hardcore",
+   "nivel": 3,
+   "rotacion": 3,
+   "p": "¿Cuándo pasas a los niveles 5, 6 y 7?",
+   "o": [
+    "Al acabar el módulo",
+    "El primer día",
+    "Al facturar 5.000-10.000",
+    "Nunca jamás"
+   ],
+   "c": 2,
+   "fuente": "M02-04"
+  }
+ ]
+}

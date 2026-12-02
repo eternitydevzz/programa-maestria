@@ -4,11 +4,11 @@
 -- Ojo: nunca se llama por SQL a una función sin permiso de ejecución (en la imagen local tumba Postgres; 31 oct).
 \ir _comun.sql
 
--- Temporada de hoy (Nueva York) y preguntas de Superviviente nivel 1: rotación 1 completa (5) y rotación 2 a medias (4)
+-- Temporada de prueba 99 (la 1 real llega por migración con sus 360 preguntas), de hoy en Nueva York, y preguntas de Superviviente nivel 1: rotación 1 completa (5) y rotación 2 a medias (4)
 insert into public.carreras_temporadas (numero, empieza, termina)
-values (1, (now() at time zone 'America/New_York')::date - 1, (now() at time zone 'America/New_York')::date + 58);
+values (99, (now() at time zone 'America/New_York')::date - 1, (now() at time zone 'America/New_York')::date + 58);
 insert into public.carreras_preguntas (temporada, modo, nivel, rotacion, orden, p, o, c)
-select 1, 'superviviente', 1, r, n, format('Pregunta %s de la rotación %s', n, r), '["buena","mala 1","mala 2","mala 3"]', 0
+select 99, 'superviviente', 1, r, n, format('Pregunta %s de la rotación %s', n, r), '["buena","mala 1","mala 2","mala 3"]', 0
 from generate_series(1, 2) r, generate_series(1, 5) n where not (r = 2 and n = 5);
 
 -- Jugadas: el servidor calcula aquí (sin rol) qué botón es la buena, y el alumno juega con su rol
@@ -26,7 +26,7 @@ select pg_temp.ok(not has_function_privilege('authenticated', 'public.carrera_te
 
 -- 1) Estado: temporada 1, 6 niveles, Superviviente 1 listo y Hardcore 1 sin preguntas
 select pg_temp.como('00000000-0000-0000-0000-00000000000b');
-select pg_temp.ok((public.carrera_estado() -> 'temporada' ->> 'numero')::int = 1, 'estado: temporada 1');
+select pg_temp.ok((public.carrera_estado() -> 'temporada' ->> 'numero')::int = 99, 'estado: la temporada de prueba (99) es la de hoy');
 select pg_temp.ok(jsonb_array_length(public.carrera_estado() -> 'niveles') = 6, 'estado: 2 modos × 3 niveles');
 select pg_temp.ok((select (x ->> 'listo')::boolean and (x ->> 'total')::int = 5 and (x ->> 'puntos')::int = 50 and (x ->> 'segundos')::int = 10
   from jsonb_array_elements(public.carrera_estado() -> 'niveles') x where x ->> 'modo' = 'superviviente' and x ->> 'nivel' = '1'), 'Superviviente 1: 5 preguntas, 50 puntos, 10 s, listo');
@@ -63,7 +63,7 @@ select pg_temp.falla($$select public.carrera_empezar('superviviente', 1)$$, 'rot
 
 -- 4) Rotación 2 completa: un fallo es GAME OVER, sin decir cuál era la buena, y obliga a esperar 3 min
 select pg_temp.yo_mismo();
-insert into public.carreras_preguntas (temporada, modo, nivel, rotacion, orden, p, o, c) values (1, 'superviviente', 1, 2, 5, 'Pregunta 5 de la rotación 2', '["buena","mala 1","mala 2","mala 3"]', 0);
+insert into public.carreras_preguntas (temporada, modo, nivel, rotacion, orden, p, o, c) values (99, 'superviviente', 1, 2, 5, 'Pregunta 5 de la rotación 2', '["buena","mala 1","mala 2","mala 3"]', 0);
 select pg_temp.como('00000000-0000-0000-0000-00000000000b');
 insert into jugada (partida, res) select (x ->> 'partida')::uuid, x from public.carrera_empezar('superviviente', 1) x;
 select pg_temp.yo_mismo();
