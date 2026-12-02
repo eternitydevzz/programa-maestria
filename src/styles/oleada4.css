@@ -81,3 +81,4 @@
   .z-o4 .o4-botones { justify-content: flex-start; }
   .z-o4 .o4-msg { max-width: 90%; }
 }
+.z-o4 .o4-premio .o4-etq { justify-self: start; }   /* «Ya canjeado ✓» del tamaño del texto, no de la tarjeta */
