@@ -43,17 +43,17 @@ async function Contenido({ params, searchParams }: { params: Params; searchParam
     (club ? !mod.en_membresia : !mod.en_completo) && `El módulo no está en el ${club ? "Club" : "programa completo"}: este alumno no lo vería.`,
   ].filter(Boolean) as string[];
 
+  const cabecera = <CabeceraClase m={modulo} num={actual.num} total={lista.length} titulo={actual.titulo} grupo={actual.grupo} />;
   return (
     <Zona nombre="clase">
       <p className="aviso-vista" role="note">
         <b>Vista previa como alumno del {club ? "Club" : "programa completo"}.</b> Lo que marques aquí no se guarda y el drip no cuenta.
         {avisos.map((a) => <span key={a}> {a}</span>)}
       </p>
-      <CabeceraClase m={modulo} num={actual.num} total={lista.length} titulo={actual.titulo} grupo={actual.grupo} />
       {actual.candado ? (
-        <ClaseCerrada motivo="plan" />
+        <>{cabecera}<ClaseCerrada motivo="plan" /></>
       ) : (
-        <VistaClase modulo={modulo} clases={lista} actual={actual} club={club} {...await leerClaseCompleta(yo, id)} pasos={[]} nota="" vistaPrevia />
+        <VistaClase cabecera={cabecera} modulo={modulo} clases={lista} actual={actual} club={club} {...await leerClaseCompleta(yo, id)} pasos={[]} nota="" vistaPrevia />
       )}
     </Zona>
   );

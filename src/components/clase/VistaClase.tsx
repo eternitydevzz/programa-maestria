@@ -39,6 +39,7 @@ type Props = {
   equipo?: boolean;        // editor y admin: todas las pestañas, aunque estén vacías, para rellenarlas (Cristian, 2 nov)
   preguntasMaestro?: string[];   // 2-3 preguntas de esta clase con respuesta guardada: abren Maestro (Cristian, 3 nov)
   examen?: ReactNode;      // «Examen del módulo» al final de la lista de clases (27 nov; ExamenDelModulo, llega de la página)
+  cabecera?: ReactNode;    // ruta, título y «Te llevas» (CabeceraClase): van dentro de la tarjeta del vídeo (clase v4, 2 dic)
 };
 
 const tamano = (b: number) => (b < 1024 * 1024 ? `${Math.max(1, Math.round(b / 1024))} KB` : `${(b / 1024 / 1024).toFixed(1).replace(".", ",")} MB`);
@@ -146,15 +147,18 @@ export function VistaClase(p: Props) {
   // La lista va abierta al lado desde 1.200 px (clase v3; a 1.024 el vídeo quedaba en 346 px); por debajo, plegada al
   // entrar. Al abrir, su scroll (solo el de la lista, sin mover la página) deja la clase actual en el centro
   const refLista = useRef<HTMLDetailsElement>(null);
+  const refHoja = useRef<HTMLDialogElement>(null);
+  const centrar = (raiz: HTMLElement | null) => {
+    const caja = raiz?.querySelector<HTMLElement>(".grupos");
+    const actual = caja?.querySelector<HTMLElement>(".ep.actual");
+    if (caja && actual) caja.scrollTop += actual.getBoundingClientRect().top - caja.getBoundingClientRect().top - caja.clientHeight / 2 + actual.offsetHeight / 2;
+  };
+  // Clase v4: por debajo de 1.200 px la lista se abre en una hoja que sube desde abajo (maquetas/clase-v4a.html)
+  const abrirHoja = () => { refHoja.current?.showModal(); centrar(refHoja.current); };
   useEffect(() => {
-    const centrar = () => {
-      const caja = refLista.current?.querySelector<HTMLElement>(".grupos");
-      const actual = caja?.querySelector<HTMLElement>(".ep.actual");
-      if (caja && actual) caja.scrollTop += actual.getBoundingClientRect().top - caja.getBoundingClientRect().top - caja.clientHeight / 2 + actual.offsetHeight / 2;
-    };
-    const ajustar = () => { if (refLista.current && innerWidth >= 1200 && !refLista.current.open) { refLista.current.open = true; centrar(); } };
+    const ajustar = () => { if (refLista.current && innerWidth >= 1200 && !refLista.current.open) { refLista.current.open = true; centrar(refLista.current); } };
     ajustar();
-    centrar();
+    centrar(refLista.current);
     addEventListener("resize", ajustar);
     return () => removeEventListener("resize", ajustar);
   }, []);
@@ -220,9 +224,8 @@ export function VistaClase(p: Props) {
     if (ok) setTimeout(() => setCopiado(false), 2000);
   };
 
-  const lista = (
-    <details className="lista glass" ref={refLista}>
-      <summary>
+  const cabLista = (
+    <>
         {p.modulo.portada && (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={p.modulo.portada} alt="" width={128} height={72} />
@@ -232,8 +235,9 @@ export function VistaClase(p: Props) {
           <small>{hechas} de {delPlan.length} clases{minutos ? ` · ${minutos >= 60 ? `${Math.floor(minutos / 60)} h ${minutos % 60} min` : `${minutos} min`}` : ""}</small>
         </span>
         <span className="anillo" style={{ "--p": `${pct}%` } as React.CSSProperties} role="img" aria-label={`${pct}% del módulo`}>{pct}%</span>
-        <span className="flecha"><Icon nombre="abajo" /></span>
-      </summary>
+    </>
+  );
+  const listaClases = (
       <div className="grupos">
         {grupos.map((g) => (
           <div key={g}>
@@ -261,14 +265,35 @@ export function VistaClase(p: Props) {
         ))}
         {p.examen}
       </div>
+  );
+  const lista = (
+    <details className="lista glass" ref={refLista}>
+      <summary>{cabLista}<span className="flecha"><Icon nombre="abajo" /></span></summary>
+      {listaClases}
     </details>
+  );
+  const hoja = (
+    <>
+      <button type="button" className="ver-clases" onClick={abrirHoja}>
+        <span className="anillo" style={{ "--p": `${pct}%` } as React.CSSProperties} aria-hidden="true">{pct}%</span>
+        <span className="lista-tit"><b>Clase {p.actual.num} de {String(p.clases.length).padStart(2, "0")}</b><small>{p.modulo.titulo} · {hechas} hechas</small></span>
+        <span className="ir">Ver las clases <Icon nombre="abajo" /></span>
+      </button>
+      {/* Clic fuera, en una clase o en un candado (abre el popup del plan) = se cierra */}
+      <dialog className="hoja-clases" ref={refHoja} aria-label="Clases del módulo"
+        onClick={(ev) => { if (ev.target === ev.currentTarget || (ev.target as Element).closest(".grupos a, .grupos button")) ev.currentTarget.close(); }}>
+        <div className="hoja-cab">{cabLista}<button type="button" className="cerrar" aria-label="Cerrar" onClick={() => refHoja.current?.close()}>✕</button></div>
+        {listaClases}
+      </dialog>
+    </>
   );
 
   return (
     <div className="zona">
       {/* Clase v3 (maquetas/clase-v3b.html, Jose 28 nov): vídeo y acciones en una tarjeta; la lista justo después (al
           lado desde 1.024 px, a la misma altura; debajo del vídeo en móvil); el contenido en una tarjeta con pestañas */}
-      <section className="reproductor-clase glass" aria-label="Vídeo de la clase">
+      <section className="reproductor-clase glass" aria-label="Clase">
+        {p.cabecera}
         {c?.bunny_video_id ? (
           <ReproductorBunny
             key={p.actual.id}
@@ -303,6 +328,7 @@ export function VistaClase(p: Props) {
       </section>
 
       {lista}
+      {hoja}
 
       <div className="lectura">
         {aviso && <p className="login-error" role="alert">{aviso}</p>}
@@ -422,13 +448,14 @@ export function VistaClase(p: Props) {
         )}
       </div>
 
-      {/* Móvil: anterior y siguiente siempre a mano, abajo */}
-      {(anterior || siguiente) && (
-        <div className="barra-movil">
-          {anterior ? <Link href={enlace(anterior)} className="btn-sec"><Icon nombre="izquierda" /> Anterior</Link> : <span />}
-          {siguiente && <Link href={enlace(siguiente)} className="btn">Siguiente <Icon nombre="derecha" /></Link>}
-        </div>
-      )}
+      {/* Móvil (clase v4): anterior, completar y siguiente siempre a mano, abajo */}
+      <div className="barra-movil">
+        {anterior ? <Link href={enlace(anterior)} className="btn-sec ant"><Icon nombre="izquierda" /><span className="solo-lector">Anterior</span></Link> : <span />}
+        <button type="button" className={`btn-sec marcar${hechaVista ? " hecha" : ""}`} onClick={alternarHecha} aria-pressed={hechaVista}>
+          <i aria-hidden="true">{hechaVista && <Icon nombre="check" />}</i> {hechaVista ? "Hecha" : "Completar"}
+        </button>
+        {siguiente ? <Link href={enlace(siguiente)} className="btn">Siguiente <Icon nombre="derecha" /></Link> : <span />}
+      </div>
     </div>
   );
 }

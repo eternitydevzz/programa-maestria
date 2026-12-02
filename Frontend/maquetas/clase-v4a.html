@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clase v4 · A «Aula» · Código Maestria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="marca.css">
+<link rel="stylesheet" href="marca-v2.css">
+<link rel="stylesheet" href="marca-v3.css">
+<link rel="stylesheet" href="clase-v3.css">
+<link rel="stylesheet" href="clase-v4.css">
+<style>
+/* PROPUESTA A · «Aula» (2 dic). Como la v3 que ya conocen los alumnos (vídeo + lista al lado), pero la cabecera (ruta,
+   título, «Te llevas») entra DENTRO de la tarjeta del vídeo, sólida: ya no hay texto encima de la bandera. En móvil: vídeo
+   arriba de borde a borde, título debajo, «Clase 4 de 10 · Ver las clases» abre una hoja desde abajo y una barra fija
+   con ← · Completar · Siguiente. */
+.a-zona { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 20px; align-items: start; margin-top: 14px; }
+.a-zona > *, .a-izq > * { min-width: 0; }
+.a-izq { display: grid; gap: 16px; }
+.a-clase { border-radius: 26px; padding: 18px 18px 14px; display: grid; gap: 14px; }
+.a-clase .v3-video { border-radius: 18px; }
+.a-clase .v3-h1 { font-size: clamp(22px, 2.6vw, 32px); }
+.a-cab .v3-activo { background: rgba(255, 200, 60, .14); border-color: rgba(216, 154, 0, .35); }
+.a-clase .v3-ant { padding: 11px 13px; }
+.a-clase .v3-ant span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.a-lista { position: sticky; top: 88px; max-height: calc(100vh - 110px); border-radius: 24px; display: grid; grid-template-rows: auto minmax(0, 1fr); overflow: hidden; }
+.a-lista .v3-cablista { padding: 14px 14px 12px; border-bottom: 1px solid var(--line); }
+.a-lista .v3-items { overflow-y: auto; padding: 0 8px 10px; overscroll-behavior: contain; scrollbar-width: thin; }
+.a-contenido { border-radius: 24px; padding: 4px 22px 24px; }
+.a-contenido .v3-tabs { margin: 0 -8px; }
+.a-ver { display: none; }
+@media (max-width: 1023px) {
+  .a-zona { grid-template-columns: minmax(0, 1fr); }
+  .a-lista { display: none; }
+  .a-ver { display: block; }
+}
+@media (max-width: 720px) {
+  .a-zona { margin-top: 4px; }
+  .a-clase { margin: 0 -8px; padding: 0 0 14px; border-radius: 22px; overflow: hidden; gap: 12px; }
+  .a-clase .v3-video { order: -1; border-radius: 0; }
+  .a-cab { padding: 0 14px; }
+  .a-clase .v3-acciones { padding: 0 14px; }
+  .a-clase .v3-marcar, .a-clase .v3-nav { display: none; }       /* van en la barra fija de abajo */
+  .a-clase .v3-acciones .v3-copiar { flex: 0 1 auto; }
+  .a-contenido { padding: 2px 14px 18px; border-radius: 20px; }
+}
+</style>
+</head>
+<body>
+<div class="fondo"></div>
+<div class="bandera"><img src="assets/bandera.png" alt=""></div>
+<aside class="menu" id="menu" aria-label="Menú principal"></aside>
+<div class="velo-menu"></div>
+<div class="pagina">
+  <header class="cab glass" id="cab"></header>
+  <main>
+    <div class="a-zona">
+      <div class="a-izq">
+        <section class="a-clase solido" id="a-clase" aria-label="Clase"></section>
+        <div class="a-ver" id="a-ver"></div>
+        <div class="a-contenido solido" id="a-contenido"></div>
+        <div id="a-siguiente"></div>
+      </div>
+      <aside class="a-lista solido" id="a-lista" aria-label="Clases del módulo"></aside>
+    </div>
+    <p class="nota-boceto"><b>Propuesta A · «Aula».</b> La misma colocación que ya usan los alumnos (vídeo y lista al lado), arreglada: la ruta, el título y «Te llevas» van dentro de la tarjeta del vídeo, sobre fondo sólido, así que ya no se pierden sobre la bandera. En móvil, el vídeo va arriba de borde a borde, las clases se abren en una hoja desde abajo y «Completar» y «Siguiente» van siempre a mano en la barra de abajo. <b>Datos reales</b> de producción (M02 · Claude Code, clase 04); de ejemplo solo el avance (01 a 03 hechas).</p>
+  </main>
+</div>
+<script src="marca.js"></script>
+<script src="insignias.js"></script>
+<script src="marca-v3.js"></script>
+<script src="clase-v3-datos.js"></script>
+<script src="clase-v3.js"></script>
+<script src="clase-v4.js"></script>
+<script>
+iniciar('classroom');
+const v = window.V3, w = window.V4;
+document.getElementById('a-clase').innerHTML = `<div class="a-cab">${v.ruta()}${v.titulo()}${v.activo()}</div>${v.video()}${v.acciones()}`;
+document.getElementById('a-ver').innerHTML = w.verClases();
+document.getElementById('a-contenido').innerHTML = v.pestanas('a');
+document.getElementById('a-siguiente').innerHTML = v.siguienteCard();
+const lista = document.getElementById('a-lista');
+lista.innerHTML = v.lista();
+document.body.insertAdjacentHTML('beforeend', w.hoja() + w.barra());
+const caja = lista.querySelector('.v3-items'), act = lista.querySelector('.v3-ep.actual');
+caja.scrollTop = act.offsetTop - caja.offsetTop - caja.clientHeight / 2 + act.offsetHeight / 2;
+v.activarPestanas(document.getElementById('a-contenido'));
+v.activarComun();
+w.activarHoja();
+</script>
+</body>
+</html>

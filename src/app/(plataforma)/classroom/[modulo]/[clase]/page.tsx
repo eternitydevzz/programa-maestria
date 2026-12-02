@@ -82,9 +82,8 @@ async function Contenido({ params }: { params: Params }) {
   if (!todo) notFound();
   return (
     <>
-      {cabecera({ duracion: todo.duracion, activo: todo.activo })}
       {eq && <AdminClase arbol={eq.arbol} claseId={actual.id} moduloSlug={m.slug} moduloId={m.id} entregables={eq.entregables} />}
-      <VistaClase modulo={m} clases={datos.clases} actual={actual} club={v.plan === "membresia"} {...todo} equipo={equipo && !v.sim} preguntasMaestro={preguntas}
+      <VistaClase cabecera={cabecera({ duracion: todo.duracion, activo: todo.activo })} modulo={m} clases={datos.clases} actual={actual} club={v.plan === "membresia"} {...todo} equipo={equipo && !v.sim} preguntasMaestro={preguntas}
         entregable={<Suspense fallback={null}><Entregable claseId={actual.id} /></Suspense>}
         examen={examen ? <ExamenDelModulo examen={examen} /> : null} />
     </>
