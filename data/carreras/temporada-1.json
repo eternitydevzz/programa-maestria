@@ -2825,7 +2825,7 @@
    "o": [
     "Ninguno de ellos",
     "CLAUDE.md",
-    "tu móvil",
+    "El de tu móvil",
     "CLAUDE.local.md"
    ],
    "c": 1,
@@ -2852,7 +2852,7 @@
    "p": "¿Qué CLAUDE.md vale para todo tu Claude?",
    "o": [
     "El CLAUDE.local.md",
-    "cada proyecto",
+    "El de cada proyecto",
     "Ninguno de ellos",
     "El global"
    ],
@@ -2977,10 +2977,10 @@
    "rotacion": 2,
    "p": "Vas a montar una agencia con Claude. ¿Qué plan te conviene?",
    "o": [
-    "20",
+    "El de 20",
     "Dos de 20",
     "El gratuito",
-    "100"
+    "El de 100"
    ],
    "c": 3,
    "fuente": "M02-03"
@@ -3215,9 +3215,9 @@
    "rotacion": 3,
    "p": "¿Qué CLAUDE.md es solo para un proyecto?",
    "o": [
-    "proyecto",
+    "El de proyecto",
     "El global",
-    "tu móvil",
+    "El de tu móvil",
     "Ninguno de ellos"
    ],
    "c": 0,
