@@ -10,6 +10,7 @@ import { encolarEmail } from "@/lib/correo/enviar";
 import { avisosAntesDelFin, avisosDelCorte, avisosDirectos, inactivos } from "@/lib/correo/avisos";
 import { entorno } from "@/lib/entorno";
 import { clienteAdmin } from "@/lib/supabase/admin";
+import { avisoPreguntasCarreras } from "@/lib/carreras/aviso";
 
 export const maxDuration = 60;
 
@@ -82,7 +83,8 @@ async function biblioteca() {
   return { caducada: "biblioteca" };
 }
 
-const TAREAS: Record<string, () => Promise<unknown>> = { biblioteca, emails: enviarPendientes, accesos, drip, inactivos: () => inactivos(), directos: () => avisosDirectos(), niveles, limpieza, ghl: enviarPendientesGHL };
+// carreras (mejora 17): el día 50 de cada temporada avisa a los admins de que preparen las preguntas de la siguiente
+const TAREAS: Record<string, () => Promise<unknown>> = { biblioteca, emails: enviarPendientes, accesos, drip, inactivos: () => inactivos(), directos: () => avisosDirectos(), niveles, limpieza, ghl: enviarPendientesGHL, carreras: () => avisoPreguntasCarreras() };
 
 export async function GET(req: Request, ctx: RouteContext<"/api/cron/[tarea]">): Promise<Response> {
   if (!autorizado(req)) return new Response("No autorizado", { status: 401 });

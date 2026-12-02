@@ -34,6 +34,7 @@ import "@/styles/simulador.css";
 import "@/styles/notas.css";
 import "@/styles/avisos.css";
 import "@/styles/aviso-admin.css";
+import "@/styles/carreras.css";
 import "@/styles/legal.css";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
