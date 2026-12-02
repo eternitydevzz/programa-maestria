@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Popup de sanción · Código Maestria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="marca.css">
+<link rel="stylesheet" href="marca-v2.css">
+<link rel="stylesheet" href="marca-v3.css">
+<style>
+/* Popup de sanción (Cristian, 2 dic). Sale al alumno al entrar, una sola vez, cuando el equipo le quita puntos por usar
+   un fallo de las reglas. Explica qué pasó, qué se le quita y las reglas nuevas, sin humillar. Solo se cierra con
+   «Entendido» (queda apuntado que lo vio). Datos de ejemplo: nombre y cifras inventados. */
+body { min-height: 100dvh; margin: 0; }
+.sa-fondo { position: fixed; inset: 0; background: rgba(4, 12, 30, .55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.sa-pop { position: fixed; inset: 0; display: grid; place-items: center; padding: 16px; }
+.sa-caja { width: min(480px, 100%); max-height: calc(100dvh - 32px); overflow: auto; border-radius: 26px; padding: 26px 24px 22px; background: #fff; color: #0b1a33;
+  box-shadow: 0 30px 80px -20px rgba(4, 20, 60, .5); display: grid; gap: 16px; border-top: 6px solid #d97706; }
+[data-tema="oscuro"] .sa-caja { background: #071338; color: #dce7f7; }
+.sa-icono { justify-self: center; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: rgba(217, 119, 6, .14); color: #b45309; font-size: 30px; }
+[data-tema="oscuro"] .sa-icono { color: #ffc36b; }
+.sa-caja .mono { justify-self: center; color: #8a4b00; }
+[data-tema="oscuro"] .sa-caja .mono { color: #ffc36b; }
+.sa-caja h2 { margin: 0; text-align: center; font-size: 22px; letter-spacing: -.02em; line-height: 1.25; text-wrap: balance; }
+.sa-caja p { margin: 0; font-size: 15px; line-height: 1.6; color: #2a3a53; }
+[data-tema="oscuro"] .sa-caja p { color: #c9d6ea; }
+.sa-cifras { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.sa-cifras div { border-radius: 14px; padding: 12px; background: rgba(0, 70, 160, .05); border: 1px solid rgba(0, 70, 160, .12); text-align: center; }
+[data-tema="oscuro"] .sa-cifras div { background: rgba(255, 255, 255, .05); border-color: rgba(91, 156, 225, .22); }
+.sa-cifras b { display: block; font-size: 22px; letter-spacing: -.02em; }
+.sa-cifras small { color: #55667f; font-size: 12.5px; }
+[data-tema="oscuro"] .sa-cifras small { color: #8ea3c4; }
+.sa-cifras .menos b { color: #b42318; }
+[data-tema="oscuro"] .sa-cifras .menos b { color: #ff8a80; }
+.sa-reglas { margin: 0; padding: 12px 14px 12px 32px; border-radius: 14px; background: rgba(0, 88, 196, .06); font-size: 14px; line-height: 1.6; color: #2a3a53; }
+[data-tema="oscuro"] .sa-reglas { background: rgba(140, 198, 255, .08); color: #c9d6ea; }
+.sa-reglas b { color: inherit; }
+.sa-btn { justify-self: stretch; min-height: 48px; border: 0; border-radius: 999px; background: #0058c4; color: #fff; font: 700 15px Inter, sans-serif; cursor: pointer; }
+.sa-pie { margin: 0; text-align: center; font-size: 12.5px; color: #55667f; }
+[data-tema="oscuro"] .sa-pie { color: #8ea3c4; }
+</style>
+</head>
+<body>
+<div class="fondo"></div>
+<div class="bandera"><img src="assets/bandera.png" alt=""></div>
+<div class="sa-fondo" aria-hidden="true"></div>
+<div class="sa-pop">
+  <section class="sa-caja" role="alertdialog" aria-modal="true" aria-labelledby="sa-titulo" aria-describedby="sa-texto">
+    <span class="sa-icono" aria-hidden="true">⚠</span>
+    <span class="mono">Aviso del equipo</span>
+    <h2 id="sa-titulo">Alex, hemos tenido que quitarte tus puntos de Carreras</h2>
+    <p id="sa-texto">Repetiste muchas partidas seguidas cambiando de nivel para no esperar, hasta aprenderte las respuestas. Así se ganaban miles de puntos en una hora, y eso no es justo para tus compañeros: las Carreras son para demostrar lo que sabes.</p>
+    <div class="sa-cifras">
+      <div class="menos"><b>−4.900</b><small>puntos de Carreras quitados</small></div>
+      <div><b>83</b><small>partidas borradas</small></div>
+    </div>
+    <p>Tus demás puntos (clases, módulos, tests y comunidad) no cambian. Puedes volver a jugar con las reglas nuevas:</p>
+    <ul class="sa-reglas">
+      <li><b>1 carrera completada por semana</b> (se renueva el lunes).</li>
+      <li>Como mucho <b>3 partidas al día</b>.</li>
+      <li>Si pierdes, <b>3 minutos de espera</b> para jugar cualquier nivel.</li>
+    </ul>
+    <button type="button" class="sa-btn">Entendido</button>
+    <p class="sa-pie">Si crees que es un error, cuéntanoslo en la Comunidad.</p>
+  </section>
+</div>
+<script src="marca.js"></script>
+<script>iniciar('inicio', { sinMenu: true });</script>
+</body>
+</html>

@@ -23,7 +23,7 @@ export function CanjesEquipo({ canjes }: { canjes: Canje[] }) {
       <span className="o4-fila">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         {c.foto ? <img className="o4-av" src={c.foto} alt="" width={40} height={40} /> : <span className="o4-av" aria-hidden="true">{(c.alumno ?? "A").slice(0, 1)}</span>}
-        <span><b>{c.alumno}</b><small>{nombrePremio(c.premio, c.opcion)} · {c.puntos.toLocaleString("es-ES")} puntos · {new Date(c.fecha).toLocaleDateString("es-ES", { day: "numeric", month: "short" })}</small></span>
+        <span><b>{c.alumno}</b><small>{nombrePremio(c.premio, c.opcion)} · {c.puntos.toLocaleString("es-ES", { useGrouping: "always" })} puntos · {new Date(c.fecha).toLocaleDateString("es-ES", { day: "numeric", month: "short" })}</small></span>
       </span>
       {botones
         ? <div className="o4-botones"><button type="button" className="si" disabled={ocupado} onClick={() => revisar(c, true)}>Aprobar</button><button type="button" className="mal" disabled={ocupado} onClick={() => revisar(c, false)}>Rechazar</button></div>

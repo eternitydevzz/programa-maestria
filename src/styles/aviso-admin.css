@@ -39,3 +39,21 @@
 .aviso-al-pasos a { display: flex; gap: 10px; align-items: center; min-height: 44px; padding: 10px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--navy-2); color: var(--ink); font-weight: 600; font-size: 14.5px; }
 .aviso-al-pasos a::before { content: counter(paso); flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: #0058c4; color: #fff; font: 700 12px var(--mono); }
 .aviso-al-luego { margin-top: 4px; min-height: 44px; padding: 8px 16px; border: 0; background: none; color: var(--muted); font: 600 14px var(--sans); cursor: pointer; }
+
+/* Popup de sanción (Cristian, 2 dic; maquetas/popup-sancion.html), dentro de .pop (Modal) */
+.sancion { display: grid; gap: 14px; width: min(440px, 100%); margin: 0 auto; text-align: left; }
+.sancion-icono { justify-self: center; width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; background: rgba(217, 119, 6, .14); color: #b45309; font-size: 28px; }
+.sancion > .mono { justify-self: center; color: #8a4b00; }
+.sancion h2 { margin: 0; text-align: center; font-size: 21px; letter-spacing: -.02em; line-height: 1.25; text-wrap: balance; }
+.sancion p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--lectura); }
+.sancion-cifras { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.sancion-cifras div { border-radius: 14px; padding: 12px; border: 1px solid var(--line); background: var(--glass-2); text-align: center; }
+.sancion-cifras b { display: block; font-size: 22px; letter-spacing: -.02em; }
+.sancion-cifras small { color: var(--muted); font-size: 12.5px; }
+.sancion-cifras .menos b { color: #b42318; }
+.sancion-reglas { margin: 0; padding: 12px 14px 12px 32px; border-radius: 14px; background: rgba(0, 88, 196, .06); font-size: 14px; line-height: 1.6; color: var(--lectura); }
+.sancion-btn { justify-content: center; min-height: 48px; }
+.sancion-pie { text-align: center; font-size: 12.5px !important; color: var(--muted) !important; }
+[data-tema="oscuro"] .sancion-icono, [data-tema="oscuro"] .sancion > .mono { color: #ffc36b; }
+[data-tema="oscuro"] .sancion-cifras .menos b { color: #ff8a80; }
+[data-tema="oscuro"] .sancion-reglas { background: rgba(140, 198, 255, .08); }

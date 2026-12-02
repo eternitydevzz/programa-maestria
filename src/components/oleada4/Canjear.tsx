@@ -7,7 +7,7 @@ import { canjearPremio } from "@/lib/acciones/oleada4";
 import type { Canje } from "@/lib/datos/oleada4";
 import { PREMIOS, nombrePremio } from "@/lib/canjes/premios";
 
-const cifra = (n: number) => n.toLocaleString("es-ES");
+const cifra = (n: number) => n.toLocaleString("es-ES", { useGrouping: "always" });   // «1.500», no «1500»
 const ESTADO = { pendiente: ["Pendiente", "aviso"], aprobado: ["Aprobado ⭐", "ok"], rechazado: ["Rechazado: puntos devueltos", "mal"] } as const;
 
 export function Canjear({ saldo, ganados, estrellas, canjes, bloqueados = [] }: { saldo: number; ganados: number; estrellas: number; canjes: Canje[]; bloqueados?: string[] }) {
