@@ -28,3 +28,14 @@
 .ps-pie button { border: 0; background: none; color: var(--muted); font: inherit; font-weight: 600; cursor: pointer; }
 .ps-caja .login-error:empty { display: none; }
 @media (prefers-reduced-motion: reduce) { .ps-barra i { transition: none; } }
+
+/* Popups del alumno (mejora 8, 2 dic): dentro de .pop (Modal), con el estilo de los popups de módulo y de solicitudes */
+.aviso-al { display: grid; gap: 10px; text-align: center; justify-items: center; padding: 8px 4px 2px; width: min(420px, 100%); margin: 0 auto; }
+.aviso-al h2 { margin: 4px 0 0; font-size: 22px; letter-spacing: -.02em; line-height: 1.25; text-wrap: balance; }
+.aviso-al p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.5; }
+.aviso-al-botones { margin-top: 8px; display: flex; justify-content: center; }
+.aviso-al-pasos { margin: 4px 0 0; padding: 0; list-style: none; counter-reset: paso; display: grid; gap: 8px; width: 100%; text-align: left; }
+.aviso-al-pasos li { counter-increment: paso; }
+.aviso-al-pasos a { display: flex; gap: 10px; align-items: center; min-height: 44px; padding: 10px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--navy-2); color: var(--ink); font-weight: 600; font-size: 14.5px; }
+.aviso-al-pasos a::before { content: counter(paso); flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: #0058c4; color: #fff; font: 700 12px var(--mono); }
+.aviso-al-luego { margin-top: 4px; min-height: 44px; padding: 8px 16px; border: 0; background: none; color: var(--muted); font: 600 14px var(--sans); cursor: pointer; }

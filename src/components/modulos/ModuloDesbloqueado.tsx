@@ -4,7 +4,7 @@
 import { tieneAcceso, usuarioActual } from "@/lib/dal";
 import { leerBienvenida, leerCelebracion } from "@/lib/datos/niveles";
 import { modulosNuevosDe, tocaCelebrarModulos } from "@/lib/modulos/celebracion";
-import { clienteServidor } from "@/lib/supabase/servidor";
+import { leerModulosNuevos } from "@/lib/datos/avisos";
 import { ModuloDesbloqueadoModal } from "./ModuloDesbloqueadoModal";
 
 export async function ModuloDesbloqueado() {
@@ -13,8 +13,7 @@ export async function ModuloDesbloqueado() {
   const [bienvenida, nivel] = await Promise.all([leerBienvenida(yo), leerCelebracion(yo)]);
   const toca = tocaCelebrarModulos({ esAlumno: true, conAcceso: true, bienvenidaVista: bienvenida.vista, nivelPendiente: nivel !== null });
   if (!toca) return null;
-  const supabase = await clienteServidor();
-  const { data, error } = await supabase.rpc("mis_modulos_nuevos");
+  const { data, error } = await leerModulosNuevos();
   if (error) {
     console.error("No se pudieron leer los módulos nuevos", error.message);
     return null;

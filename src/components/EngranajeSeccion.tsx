@@ -7,6 +7,7 @@ import { useState, useTransition } from "react";
 import { createPortal } from "react-dom";
 import { Icon } from "@/components/Icon";
 import { Modal } from "@/components/ui/Modal";
+import { InterruptorDirecto } from "@/components/avisos/InterruptorDirecto";
 import { guardarSeccion } from "@/lib/acciones/secciones";
 import type { AjusteSeccion, Seccion } from "@/lib/secciones/secciones";
 
@@ -75,6 +76,9 @@ export function EngranajeSeccion({ seccion, nombre, ajuste }: { seccion: Seccion
               {!a.club && !a.completo && <small className="aviso-ed">Así no la ve ningún alumno.</small>}
               <small>El equipo la ve siempre. Cambia también lo que deja la base de datos (directos, sistemas y simulador).</small>
             </div>
+
+            {/* Popup del directo 10 min antes (mejora 8): apagado hasta que Cristian lo encienda */}
+            {seccion === "calendario" && <InterruptorDirecto />}
 
             {aviso && <p className="login-error" role="alert">{aviso}</p>}
           </div>
