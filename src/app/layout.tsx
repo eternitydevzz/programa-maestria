@@ -33,6 +33,7 @@ import "@/styles/calendario-b.css";
 import "@/styles/simulador.css";
 import "@/styles/notas.css";
 import "@/styles/tareas.css";
+import "@/styles/oleada4.css";
 import "@/styles/avisos.css";
 import "@/styles/aviso-admin.css";
 import "@/styles/carreras.css";

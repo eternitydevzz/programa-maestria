@@ -26,6 +26,10 @@ const PRINCIPAL: Item[] = [
   { href: "/sistemas", label: "Sistemas", icono: "sistemas", seccion: "sistemas" },
   { href: "/notas", label: "Mis notas", icono: "libro", seccion: "notas" },
   { href: "/tareas", label: "Mis tareas", icono: "check", seccion: "tareas" },
+  { href: "/bolsa", label: "Bolsa de trabajo", icono: "capas", seccion: "bolsa" },
+  { href: "/canjear", label: "Canjear puntos", icono: "estrella", seccion: "canjear" },
+  { href: "/buzon", label: "Buzón de mejoras", icono: "megafono", seccion: "buzon" },
+  { href: "/mentor", label: "Tu mentor", icono: "usuario", seccion: "mentor" },
   // Contrato C1: oculta en el engranaje hasta que Cristian diga que se enseñe (el equipo la ve para revisarla)
   { href: "/carreras", label: "Carreras", icono: "play", seccion: "carreras" },
 ];
@@ -46,6 +50,9 @@ const PANEL: (Item & { roles: Rol[] })[] = [
   { href: "/admin/directos", label: "Directos", icono: "video", roles: ["admin", "editor", "revisor"] },
   { href: "/admin/entregables", label: "Entregables", icono: "check", roles: ["revisor", "admin"] },
   { href: "/admin/tareas", label: "Tareas", icono: "check", roles: ["revisor", "admin"] },
+  { href: "/admin/bolsa", label: "Bolsa", icono: "capas", roles: ["revisor", "admin"] },
+  { href: "/admin/canjes", label: "Canjes", icono: "estrella", roles: ["admin"] },
+  { href: "/admin/mentor", label: "Mentor", icono: "usuario", roles: ["admin"] },
   { href: "/admin/equipo", label: "Equipo", icono: "escudo", roles: ["admin"] },
   { href: "/admin/anuncios", label: "Anuncios", icono: "megafono", roles: ["admin"] },
   { href: "/admin/simulador", label: "Simulador", icono: "herramienta", roles: ["admin"] },
