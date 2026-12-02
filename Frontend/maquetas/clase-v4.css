@@ -1,0 +1,48 @@
+/* Clase v4 (2 dic, mejora 1), encima de marca*.css + clase-v3.css. Arregla los 2 fallos de la v3 en producción:
+   1) texto sobre la bandera sin contraste (ruta, «Te llevas», etiquetas mono): ahora TODO el texto va en tarjetas
+      sólidas (fondo opaco), nunca sobre la imagen del fondo; 2) móvil: vídeo arriba de borde a borde, la lista en una
+      hoja que sube desde abajo y una sola barra fija con «Completar» y «Siguiente». */
+.solido { background: var(--navy-2); border: 1px solid var(--line); box-shadow: var(--sombra); }
+[data-tema="oscuro"] .solido { background: #071338; }
+main { max-width: 1280px; }
+
+/* Hoja de las clases (móvil y propuesta B): <dialog> que sube desde abajo en móvil y sale por la derecha en escritorio */
+.v4-hoja { padding: 0; border: 0; margin: auto 0 0; width: 100%; max-width: none; max-height: 82vh; border-radius: 24px 24px 0 0; color: var(--ink); background: var(--navy-2); box-shadow: 0 -20px 50px -20px rgba(0, 0, 0, .45); }
+[data-tema="oscuro"] .v4-hoja { background: #071338; }
+.v4-hoja::backdrop { background: rgba(3, 10, 34, .5); }
+.v4-hoja[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); }
+.v4-hoja-cab { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 14px 14px 12px; border-bottom: 1px solid var(--line); }
+.v4-hoja .v3-items { overflow-y: auto; padding: 0 8px 14px; overscroll-behavior: contain; }
+.v4-cerrar { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--glass-2); color: var(--ink); display: grid; place-items: center; cursor: pointer; }
+.v4-cerrar svg { width: 18px; height: 18px; }
+@media (min-width: 1024px) {
+  .v4-hoja { margin: 0 0 0 auto; width: 400px; height: 100vh; max-height: none; border-radius: 24px 0 0 24px; }
+}
+
+/* Botón «Clase 4 de 10 · Ver las clases» */
+.v4-ver-clases { display: flex; align-items: center; gap: 10px; width: 100%; padding: 12px 14px; border-radius: 18px; border: 1px solid var(--line); background: var(--navy-2); color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+[data-tema="oscuro"] .v4-ver-clases { background: #071338; }
+.v4-ver-clases b { font-size: 14.5px; }
+.v4-ver-clases small { display: block; color: var(--muted); font-size: 12.5px; }
+.v4-ver-clases .ir { margin-left: auto; display: inline-flex; align-items: center; gap: 4px; color: var(--sky); font-weight: 600; font-size: 13.5px; white-space: nowrap; }
+.v4-ver-clases .ir svg { width: 16px; height: 16px; }
+
+/* Barra fija de abajo en móvil: Completar + Siguiente (sustituye a la de v3, que solo tenía Anterior/Siguiente) */
+.v4-barra { display: none; }
+@media (max-width: 720px) {
+  .v3-barra-movil { display: none !important; }
+  .v4-barra { position: fixed; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); z-index: 40; display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1.3fr); gap: 8px; padding: 8px; border-radius: 999px; background: var(--navy-2); border: 1px solid var(--line); box-shadow: 0 14px 36px -14px rgba(10, 40, 90, .5); }
+  [data-tema="oscuro"] .v4-barra { background: #071338; }
+  .v4-barra .btn, .v4-barra .v3-marcar { justify-content: center; min-height: 44px; padding: 10px 12px; font-size: 13.5px; }
+  .v4-barra .v4-ant { width: 44px; padding: 0; }
+  .v4-barra .v4-ant svg { width: 18px; height: 18px; }
+  main { padding-bottom: 96px; }
+}
+
+/* Las cajas de rejilla no crecen con su contenido: sin esto, «Te llevas» (sin salto de línea) ensanchaba la tarjeta
+   y cortaba el título a 390 px (medido en la 1.ª captura) */
+:is(.a-clase, .a-cab, .b-info) > * { min-width: 0; }
+@media (max-width: 720px) {
+  .v3-activo { align-items: flex-start; border-radius: 14px; }
+  .v3-activo span { white-space: normal; }
+}

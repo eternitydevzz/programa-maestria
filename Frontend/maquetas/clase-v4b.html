@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clase v4 · B «Foco» · Código Maestria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="marca.css">
+<link rel="stylesheet" href="marca-v2.css">
+<link rel="stylesheet" href="marca-v3.css">
+<link rel="stylesheet" href="clase-v3.css">
+<link rel="stylesheet" href="clase-v4.css">
+<style>
+/* PROPUESTA B · «Foco» (2 dic). Una sola columna centrada: el vídeo grande y, debajo, título y acciones (como YouTube).
+   Arriba, una barra sólida con el módulo y una tira de avance (un tramo por clase: verde hecha, azul la actual); la
+   lista completa se abre en un panel (por la derecha en escritorio, desde abajo en móvil). Nada de texto sobre la bandera. */
+main { max-width: 960px; }
+.b-col { display: grid; gap: 14px; margin-top: 14px; }
+.b-col > * { min-width: 0; }
+.b-barra { border-radius: 20px; padding: 10px 10px 10px 16px; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; }
+.b-barra .v3-ruta { margin: 0; }
+.b-tira { grid-column: 1 / -1; display: flex; gap: 4px; }
+.b-tira i { flex: 1; height: 6px; border-radius: 99px; background: var(--line); }
+.b-tira i.hecha { background: linear-gradient(90deg, #1aa486, #2fd9a5); }
+.b-tira i.actual { background: var(--blue); box-shadow: 0 0 0 2px rgba(0, 112, 248, .25); }
+.b-clases { display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--glass-2); color: var(--ink); font: 600 14px Inter, sans-serif; cursor: pointer; white-space: nowrap; }
+.b-clases svg { width: 16px; height: 16px; }
+.b-video .v3-video { border-radius: 24px; box-shadow: 0 30px 60px -30px rgba(3, 10, 34, .7); }
+.b-info { border-radius: 24px; padding: 18px 20px 16px; display: grid; gap: 14px; }
+.b-info .v3-h1 { margin: 0; font-size: clamp(22px, 2.8vw, 32px); }
+.b-info .v3-activo { margin: 0; background: rgba(255, 200, 60, .14); border-color: rgba(216, 154, 0, .35); justify-self: start; }
+.b-contenido { border-radius: 24px; padding: 4px 22px 24px; }
+.b-contenido .v3-tabs { margin: 0 -8px; }
+@media (max-width: 720px) {
+  .b-col { margin-top: 4px; gap: 12px; }
+  .b-video { margin: 0 -8px; }
+  .b-video .v3-video { border-radius: 18px; }
+  .b-barra { padding: 10px 10px 12px 14px; }
+  .b-barra .v3-ruta a:first-child, .b-barra .v3-ruta svg:first-of-type, .b-barra .v3-ruta-min { display: none; }  /* en móvil: «Claude Code › Clase 04 de 10» */
+  .b-info { padding: 14px; }
+  .b-info .v3-marcar, .b-info .v3-nav { display: none; }       /* van en la barra fija de abajo */
+  .b-info .v3-acciones .v3-copiar { flex: 0 1 auto; }
+  .b-contenido { padding: 2px 14px 18px; border-radius: 20px; }
+}
+</style>
+</head>
+<body>
+<div class="fondo"></div>
+<div class="bandera"><img src="assets/bandera.png" alt=""></div>
+<aside class="menu" id="menu" aria-label="Menú principal"></aside>
+<div class="velo-menu"></div>
+<div class="pagina">
+  <header class="cab glass" id="cab"></header>
+  <main>
+    <div class="b-col">
+      <div class="b-barra solido" id="b-barra"></div>
+      <section class="b-video" id="b-video" aria-label="Vídeo de la clase"></section>
+      <section class="b-info solido" id="b-info"></section>
+      <div class="b-contenido solido" id="b-contenido"></div>
+      <div id="b-siguiente"></div>
+    </div>
+    <p class="nota-boceto"><b>Propuesta B · «Foco».</b> Una sola columna: el vídeo grande y, debajo, el título y las acciones, como en YouTube. Arriba, una barra con el módulo y una tira de avance (un tramo por clase); la lista entera se abre en un panel con «Clases». Más espacio para el vídeo en escritorio, y en móvil el mismo orden. Todo el texto va sobre fondo sólido. <b>Datos reales</b> de producción (M02 · Claude Code, clase 04); de ejemplo solo el avance (01 a 03 hechas).</p>
+  </main>
+</div>
+<script src="marca.js"></script>
+<script src="insignias.js"></script>
+<script src="marca-v3.js"></script>
+<script src="clase-v3-datos.js"></script>
+<script src="clase-v3.js"></script>
+<script src="clase-v4.js"></script>
+<script>
+iniciar('classroom');
+const v = window.V3, w = window.V4;
+const tira = v.C.clases.map((x) => `<i class="${v.C.hechas.includes(x.num) ? 'hecha' : ''}${x.num === v.C.actual ? ' actual' : ''}" title="${v.esc(x.titulo)}"></i>`).join('');
+document.getElementById('b-barra').innerHTML = `${v.ruta()}<button type="button" class="b-clases" data-abre-hoja>${v.ic('lista')} Clases</button>
+  <div class="b-tira" role="img" aria-label="${v.hechas} de ${v.total} clases hechas; estás en la ${v.actual.num}">${tira}</div>`;
+document.getElementById('b-video').innerHTML = v.video();
+document.getElementById('b-info').innerHTML = v.titulo() + v.activo() + v.acciones();
+document.getElementById('b-contenido').innerHTML = v.pestanas('b');
+document.getElementById('b-siguiente').innerHTML = v.siguienteCard();
+document.body.insertAdjacentHTML('beforeend', w.hoja() + w.barra());
+v.activarPestanas(document.getElementById('b-contenido'));
+v.activarComun();
+w.activarHoja();
+</script>
+</body>
+</html>
