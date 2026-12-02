@@ -25,3 +25,14 @@ export async function leerMisNotas(alumnoId: string): Promise<MiNota[]> {
     }))
     .sort((a, b) => a.modulo.orden - b.modulo.orden || a.clase.num.localeCompare(b.clase.num));
 }
+
+// Notas libres (C8, 2 dic): sin clase, las más recientes primero
+export type NotaLibre = { id: string; titulo: string; texto: string; actualizada: string };
+
+export async function leerNotasLibres(alumnoId: string): Promise<NotaLibre[]> {
+  const supabase = await clienteServidor();
+  const { data, error } = await supabase.from("notas_libres").select("id, titulo, texto, actualizada_en")
+    .eq("alumno_id", alumnoId).order("actualizada_en", { ascending: false }).limit(1000);
+  if (error) throw new Error(`No se pudieron leer tus notas: ${error.message}`);
+  return (data ?? []).map((f) => ({ id: f.id as string, titulo: f.titulo as string, texto: f.texto as string, actualizada: f.actualizada_en as string }));
+}
