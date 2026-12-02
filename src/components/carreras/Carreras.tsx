@@ -134,6 +134,7 @@ export function Carreras({ estado }: { estado: EstadoCarreras }) {
       {cabecera}
       {!t && <p className="cr-aviso">Ahora mismo no hay ninguna temporada abierta. Vuelve pronto.</p>}
       {aviso && <p className="cr-aviso" role="alert">{aviso}</p>}
+      {t && estado.hoy_quedan !== undefined && <p className="cr-aviso">{estado.hoy_quedan ? `Te ${estado.hoy_quedan === 1 ? "queda 1 partida" : `quedan ${estado.hoy_quedan} partidas`} hoy (máximo 3 al día). Si pierdes, esperas 3 minutos para jugar cualquier nivel.` : "Ya jugaste tus 3 partidas de hoy. Vuelve mañana."}</p>}
       <section className="cr-modos">
         {(["superviviente", "hardcore"] as const).map((m) => (
           <article key={m} className={`cr-modo${m === "hardcore" ? " hard" : ""}`}>
@@ -141,7 +142,7 @@ export function Carreras({ estado }: { estado: EstadoCarreras }) {
             <p>{m === "hardcore" ? "Preguntas más complejas. Mismas reglas, más puntos." : "Preguntas fáciles. Un fallo o se acaba el tiempo: GAME OVER."}</p>
             <div className="cr-niveles">
               {estado.niveles.filter((n) => n.modo === m).map((n) => {
-                const b = botonNivel(n, ahora);
+                const b = botonNivel(n, ahora, estado.hoy_quedan);
                 return (
                   <div key={n.nivel} className="cr-nivel">
                     <span className="cr-num" aria-hidden="true">{n.nivel}</span>
