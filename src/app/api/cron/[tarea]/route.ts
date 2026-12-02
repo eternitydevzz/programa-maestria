@@ -83,8 +83,15 @@ async function biblioteca() {
   return { caducada: "biblioteca" };
 }
 
+// Contenido cambiado fuera del editor (por ejemplo, un script del equipo con la clave de servicio): caduca la caché del
+// catálogo para que los alumnos vean los títulos nuevos (2 dic, títulos de M01). Sin cron en vercel.json: se llama a mano
+async function contenido() {
+  revalidateTag("contenido", { expire: 0 });
+  return { caducada: "contenido" };
+}
+
 // carreras (mejora 17): el día 50 de cada temporada avisa a los admins de que preparen las preguntas de la siguiente
-const TAREAS: Record<string, () => Promise<unknown>> = { biblioteca, emails: enviarPendientes, accesos, drip, inactivos: () => inactivos(), directos: () => avisosDirectos(), niveles, limpieza, ghl: enviarPendientesGHL, carreras: () => avisoPreguntasCarreras() };
+const TAREAS: Record<string, () => Promise<unknown>> = { biblioteca, contenido, emails: enviarPendientes, accesos, drip, inactivos: () => inactivos(), directos: () => avisosDirectos(), niveles, limpieza, ghl: enviarPendientesGHL, carreras: () => avisoPreguntasCarreras() };
 
 export async function GET(req: Request, ctx: RouteContext<"/api/cron/[tarea]">): Promise<Response> {
   if (!autorizado(req)) return new Response("No autorizado", { status: 401 });
