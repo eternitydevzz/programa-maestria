@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carreras A · Código Maestria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="marca.css">
+<link rel="stylesheet" href="marca-v2.css">
+<link rel="stylesheet" href="marca-v3.css">
+<style>
+/* PROPUESTA A · «Pista arcade» (mejora 17, 1 dic). La pantalla de elegir nivel va en el cristal claro de la app; el
+   juego se mete en una «pista» azul noche con la barrita de tiempo en neón, y el GAME OVER es arcade (letras grandes en
+   mono, explosión de chispas y temblor). Con «reducir movimiento»: sin explosión ni temblor, solo la pantalla.
+   Ver otro estado: ?ver=elegir | jugando | gameover | superada (o los botones de abajo). Datos de ejemplo. */
+body { margin: 0; min-height: 100dvh; font-family: Inter, system-ui, sans-serif; color: var(--ink); }
+.cr { position: relative; z-index: 1; max-width: 1040px; margin: 0 auto; padding: clamp(16px, 4vw, 40px); display: grid; gap: 18px; }
+.cr-cab { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px; }
+.cr-cab small { font-family: "JetBrains Mono", monospace; font-size: 12px; letter-spacing: .14em; color: var(--blue); text-transform: uppercase; }
+.cr-cab h1 { margin: 6px 0 0; font-size: clamp(30px, 5vw, 46px); letter-spacing: -.04em; line-height: 1; }
+.cr-temp { font-size: 14px; color: var(--muted); padding: 8px 14px; border-radius: 999px; background: rgba(255, 255, 255, .7); border: 1px solid var(--line); }
+.cr-temp b { color: var(--ink); }
+.cr-modos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.cr-modo { border-radius: 26px; padding: 20px; background: linear-gradient(160deg, rgba(255, 255, 255, .88), rgba(255, 255, 255, .7)); border: 1px solid rgba(255, 255, 255, .9);
+  box-shadow: 0 30px 70px -36px rgba(10, 40, 90, .5); backdrop-filter: blur(18px); display: grid; gap: 12px; }
+.cr-modo h2 { margin: 0; font-size: 22px; letter-spacing: -.02em; display: flex; align-items: center; gap: 10px; }
+.cr-modo h2 span { font-size: 12px; font-family: "JetBrains Mono", monospace; padding: 4px 10px; border-radius: 999px; background: rgba(0, 112, 248, .1); color: var(--blue); }
+.cr-modo.hard h2 span { background: rgba(230, 57, 70, .1); color: #d63447; }
+.cr-modo p { margin: 0; color: var(--muted); font-size: 14px; }
+.cr-niveles { display: grid; gap: 10px; }
+.cr-nivel { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 18px; border: 1px solid var(--line); background: #fff; }
+.cr-num { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; font: 800 18px "JetBrains Mono", monospace; color: #fff; background: linear-gradient(135deg, var(--blue), #43a5ff); }
+.hard .cr-num { background: linear-gradient(135deg, #e63946, #ff7a59); }
+.cr-dat b { display: block; font-size: 15px; }
+.cr-dat span { display: block; font-size: 13px; color: var(--muted); }
+.cr-dat .cr-puntos { display: flex; gap: 4px; margin-top: 6px; }   /* .cr-dat span lo ponía en bloque y las rayitas no se veían */
+.cr-puntos i { width: 18px; height: 6px; border-radius: 3px; background: rgba(0, 70, 160, .12); }
+.cr-puntos i.si { background: #1aa486; }
+.cr-ir { font: inherit; font-weight: 700; font-size: 14px; padding: 10px 16px; border-radius: 999px; border: 0; color: #fff; background: var(--blue); cursor: pointer; white-space: nowrap; }
+.hard .cr-ir { background: #d63447; }
+.cr-ir[disabled] { background: rgba(0, 0, 0, .08); color: var(--muted); cursor: not-allowed; }
+/* La pista: el juego */
+.cr-pista { border-radius: 30px; padding: clamp(18px, 4vw, 34px); color: #eaf3ff; background: radial-gradient(120% 90% at 50% 0%, #0d2a5c, #050d1f 70%);
+  box-shadow: 0 40px 90px -40px rgba(0, 20, 60, .8), inset 0 0 0 1px rgba(120, 180, 255, .18); display: grid; gap: 18px; position: relative; overflow: hidden; }
+.cr-pista-cab { display: flex; justify-content: space-between; align-items: center; font: 700 13px "JetBrains Mono", monospace; letter-spacing: .08em; text-transform: uppercase; color: #8cc6ff; }
+.cr-pista-cab em { font-style: normal; color: #ffd166; }
+.cr-tiempo { height: 14px; border-radius: 999px; background: rgba(140, 198, 255, .14); overflow: hidden; box-shadow: inset 0 0 0 1px rgba(140, 198, 255, .25); }
+.cr-tiempo i { display: block; height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, #36d1ff, #3a7bff 60%, #ff4d6d); box-shadow: 0 0 18px #36d1ff; animation: llena 8s linear forwards; }
+@keyframes llena { to { width: 100%; } }
+.cr-seg { justify-self: end; font: 800 28px "JetBrains Mono", monospace; color: #fff; text-shadow: 0 0 14px rgba(54, 209, 255, .7); margin-top: -8px; }
+.cr-preg { font-size: clamp(20px, 3vw, 28px); font-weight: 800; letter-spacing: -.02em; line-height: 1.25; margin: 0; }
+.cr-ops { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.cr-ops button { font: inherit; font-size: 16px; font-weight: 600; text-align: left; padding: 16px 18px; border-radius: 18px; color: #eaf3ff; cursor: pointer;
+  background: rgba(140, 198, 255, .08); border: 1px solid rgba(140, 198, 255, .28); display: flex; gap: 12px; align-items: center; }
+.cr-ops button b { flex: none; width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; font: 800 14px "JetBrains Mono", monospace; background: rgba(140, 198, 255, .18); }
+.cr-ops button:hover { border-color: #36d1ff; box-shadow: 0 0 0 1px #36d1ff, 0 0 24px -6px #36d1ff; }
+/* GAME OVER */
+.cr-go { text-align: center; justify-items: center; padding-block: clamp(30px, 7vw, 60px); animation: tiembla .5s 1; }
+.cr-go h2 { margin: 0; font: 900 clamp(48px, 11vw, 104px) "JetBrains Mono", monospace; letter-spacing: -.02em; color: #ff4d6d; text-shadow: 0 0 30px rgba(255, 77, 109, .8), 0 0 2px #fff; }
+.cr-go p { margin: 0; max-width: 520px; color: #c9dcff; font-size: 16px; line-height: 1.5; }
+.cr-go p b { color: #fff; }
+.cr-espera { font: 800 22px "JetBrains Mono", monospace; color: #ffd166; padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(255, 209, 102, .4); }
+.cr-boom { position: absolute; left: 50%; top: 45%; width: 0; height: 0; pointer-events: none; }
+.cr-boom::before { content: ""; position: absolute; inset: -120px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 220, 120, .9), rgba(255, 77, 109, .5) 40%, transparent 70%); animation: flash .6s ease-out forwards; }
+.cr-boom i { position: absolute; width: 10px; height: 10px; border-radius: 2px; background: #ffd166; animation: chispa .9s cubic-bezier(.2, .7, .3, 1) forwards; }
+.cr-boom i:nth-child(3n) { background: #ff4d6d; } .cr-boom i:nth-child(3n+1) { background: #36d1ff; }
+@keyframes chispa { from { transform: translate(0, 0) scale(1); opacity: 1; } to { transform: translate(var(--x), var(--y)) scale(.3) rotate(220deg); opacity: 0; } }
+@keyframes flash { from { opacity: 1; transform: scale(.2); } to { opacity: 0; transform: scale(1.4); } }
+@keyframes tiembla { 0%, 100% { transform: none; } 20% { transform: translate(-8px, 2px); } 40% { transform: translate(7px, -3px); } 60% { transform: translate(-5px, 2px); } 80% { transform: translate(3px, -1px); } }
+/* Superada */
+.cr-ok { text-align: center; justify-items: center; padding-block: clamp(30px, 7vw, 60px); }
+.cr-ok h2 { margin: 0; font: 900 clamp(38px, 8vw, 72px) Inter, sans-serif; letter-spacing: -.04em; color: #fff; }
+.cr-ok .cr-mas { font: 800 30px "JetBrains Mono", monospace; color: #7dffb3; text-shadow: 0 0 20px rgba(125, 255, 179, .6); }
+.cr-ok p { margin: 0; color: #c9dcff; }
+.cr-btns { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.cr-btns button { font: inherit; font-weight: 700; padding: 12px 20px; border-radius: 999px; border: 1px solid rgba(140, 198, 255, .35); background: transparent; color: #eaf3ff; cursor: pointer; }
+.cr-btns button.p { background: #3a7bff; border-color: #3a7bff; }
+.cr-btns button[disabled] { opacity: .45; cursor: not-allowed; }
+.cr-ver { position: fixed; right: 12px; bottom: 12px; z-index: 5; display: flex; gap: 6px; padding: 6px; border-radius: 999px; background: rgba(255, 255, 255, .85); border: 1px solid var(--line); box-shadow: 0 10px 30px -10px rgba(0, 0, 0, .3); }
+.cr-ver a { font-size: 12px; font-weight: 700; padding: 6px 10px; border-radius: 999px; color: var(--ink); text-decoration: none; }
+.cr-ver a[aria-current] { background: var(--blue); color: #fff; }
+[hidden] { display: none !important; }
+@media (max-width: 760px) { .cr-modos, .cr-ops { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .cr-boom { display: none; } .cr-go { animation: none; } .cr-tiempo i { animation: none; width: 62%; } }
+</style>
+</head>
+<body data-tema="claro">
+<main class="cr">
+  <div class="cr-cab">
+    <div><small>Test express · ganas puntos</small><h1>Carreras</h1></div>
+    <span class="cr-temp">Temporada 1 · <b>del 2 dic al 30 ene</b> · quedan 60 días</span>
+  </div>
+
+  <section id="v-elegir" class="cr-modos">
+    <article class="cr-modo">
+      <h2>Superviviente <span>10 s por pregunta</span></h2>
+      <p>Preguntas fáciles. Un fallo o se acaba el tiempo: GAME OVER.</p>
+      <div class="cr-niveles">
+        <div class="cr-nivel"><span class="cr-num">1</span><span class="cr-dat"><b>5 preguntas · +50 puntos</b><span>Superado 2 de 3 esta temporada</span><span class="cr-puntos"><i class="si"></i><i class="si"></i><i></i></span></span><button class="cr-ir">Jugar</button></div>
+        <div class="cr-nivel"><span class="cr-num">2</span><span class="cr-dat"><b>15 preguntas · +150 puntos</b><span>Puedes volver a intentarlo en 2:41</span><span class="cr-puntos"><i></i><i></i><i></i></span></span><button class="cr-ir" disabled>2:41</button></div>
+        <div class="cr-nivel"><span class="cr-num">3</span><span class="cr-dat"><b>30 preguntas · +300 puntos</b><span>Sin superar todavía</span><span class="cr-puntos"><i></i><i></i><i></i></span></span><button class="cr-ir">Jugar</button></div>
+      </div>
+    </article>
+    <article class="cr-modo hard">
+      <h2>Hardcore <span>8 s por pregunta</span></h2>
+      <p>Preguntas más complejas. Mismas reglas, más puntos.</p>
+      <div class="cr-niveles">
+        <div class="cr-nivel"><span class="cr-num">1</span><span class="cr-dat"><b>10 preguntas · +200 puntos</b><span>Superado 3 de 3 · se renueva el 31 ene</span><span class="cr-puntos"><i class="si"></i><i class="si"></i><i class="si"></i></span></span><button class="cr-ir" disabled>31 ene</button></div>
+        <div class="cr-nivel"><span class="cr-num">2</span><span class="cr-dat"><b>20 preguntas · +400 puntos</b><span>Superado 1 de 3 esta temporada</span><span class="cr-puntos"><i class="si"></i><i></i><i></i></span></span><button class="cr-ir">Jugar</button></div>
+        <div class="cr-nivel"><span class="cr-num">3</span><span class="cr-dat"><b>40 preguntas · +800 puntos</b><span>Sin superar todavía</span><span class="cr-puntos"><i></i><i></i><i></i></span></span><button class="cr-ir">Jugar</button></div>
+      </div>
+    </article>
+  </section>
+
+  <section id="v-jugando" class="cr-pista" hidden>
+    <div class="cr-pista-cab"><span>Hardcore · Nivel 2</span><em>+400 en juego</em><span>7 / 20</span></div>
+    <div class="cr-tiempo" role="progressbar" aria-label="Tiempo" aria-valuemin="0" aria-valuemax="8"><i></i></div>
+    <span class="cr-seg" aria-live="off">5</span>
+    <p class="cr-preg">Quieres que Claude te hable siempre en español en todos tus proyectos. ¿Dónde lo pones?</p>
+    <div class="cr-ops">
+      <button><b>A</b>En el CLAUDE.md de un proyecto</button>
+      <button><b>B</b>En el CLAUDE.md global</button>
+      <button><b>C</b>En cada mensaje que le escribas</button>
+      <button><b>D</b>En una skill que activas con «/»</button>
+    </div>
+  </section>
+
+  <section id="v-gameover" class="cr-pista cr-go" hidden>
+    <div class="cr-boom" aria-hidden="true"></div>
+    <h2>GAME OVER</h2>
+    <p>Se acabó el tiempo en la pregunta <b>7 de 20</b>. No gasta ninguna de tus 3 superadas de esta temporada.</p>
+    <span class="cr-espera">Vuelve en 3:00</span>
+    <div class="cr-btns"><button>Elegir otro nivel</button><button class="p" disabled>Reintentar (3:00)</button></div>
+  </section>
+
+  <section id="v-superada" class="cr-pista cr-ok" hidden>
+    <h2>¡Nivel superado!</h2>
+    <span class="cr-mas">+150 puntos</span>
+    <p>Superviviente · Nivel 2 · 15 de 15. Llevas <b>2 de 3</b> esta temporada.</p>
+    <div class="cr-btns"><button>Elegir otro nivel</button><button class="p">Jugar el nivel 3</button></div>
+  </section>
+</main>
+<nav class="cr-ver" aria-label="Ver estado de la maqueta">
+  <a href="?ver=elegir">Elegir</a><a href="?ver=jugando">Jugando</a><a href="?ver=gameover">GAME OVER</a><a href="?ver=superada">Superada</a>
+</nav>
+<script>
+// Solo para la maqueta: qué estado se ve, la cuenta atrás y las chispas de la explosión
+const ver = new URLSearchParams(location.search).get("ver") || "elegir";
+document.getElementById("v-" + ver)?.removeAttribute("hidden");
+if (ver !== "elegir") document.getElementById("v-elegir").hidden = true;
+document.querySelectorAll(".cr-ver a").forEach((a) => a.href.endsWith(ver) && a.setAttribute("aria-current", "page"));
+const boom = document.querySelector(".cr-boom");
+for (let i = 0; i < 36; i++) { const s = document.createElement("i"); const ang = (i / 36) * Math.PI * 2, r = 120 + (i * 37) % 160;
+  s.style.setProperty("--x", `${Math.cos(ang) * r}px`); s.style.setProperty("--y", `${Math.sin(ang) * r}px`); boom.append(s); }
+let t = 8; const seg = document.querySelector(".cr-seg"); setInterval(() => { t = t > 0 ? t - 1 : 0; seg.textContent = t; }, 1000);
+</script>
+</body>
+</html>

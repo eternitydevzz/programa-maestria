@@ -25,6 +25,8 @@ const PRINCIPAL: Item[] = [
   { href: "/calendario", label: "Calendario", icono: "calendario", vivo: true, seccion: "calendario" },
   { href: "/sistemas", label: "Sistemas", icono: "sistemas", seccion: "sistemas" },
   { href: "/notas", label: "Mis notas", icono: "libro", seccion: "notas" },
+  // Contrato C1: oculta en el engranaje hasta que Cristian diga que se enseñe (el equipo la ve para revisarla)
+  { href: "/carreras", label: "Carreras", icono: "play", seccion: "carreras" },
 ];
 const HERRAMIENTAS: Item[] = [
   { href: "/maestro", label: "Maestro", icono: "maestro", seccion: "maestro" },

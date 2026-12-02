@@ -8,6 +8,7 @@
     { "path": "/api/cron/directos", "schedule": "*/15 * * * *" },
     { "path": "/api/cron/niveles", "schedule": "20 9 * * *" },
     { "path": "/api/cron/inactivos", "schedule": "40 14 * * *" },
-    { "path": "/api/cron/limpieza", "schedule": "50 8 * * *" }
+    { "path": "/api/cron/limpieza", "schedule": "50 8 * * *" },
+    { "path": "/api/cron/carreras", "schedule": "0 14 * * *" }
   ]
 }
