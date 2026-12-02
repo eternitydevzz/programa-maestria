@@ -23,3 +23,11 @@ export function agruparTareas(t: Tarea[]): { grupo: string; tareas: Tarea[] }[] 
 }
 
 export const porHacer = (t: Tarea[]): number => t.filter((x) => x.estado === "pendiente" || x.estado === "devuelta").length;
+
+// El módulo en el que está el alumno: el primero abierto que ya empezó y tiene clases sin hacer; si no, el primero
+// abierto con clases sin hacer (orden del Classroom). null si lo tiene todo hecho.
+type ModuloParaActual = { abierto: boolean; proximamente: boolean; hechas: number; siguienteClase: unknown };
+export function moduloActual<M extends ModuloParaActual>(modulos: M[]): M | null {
+  const vivos = modulos.filter((m) => m.abierto && !m.proximamente && m.siguienteClase);
+  return vivos.find((m) => m.hechas > 0) ?? vivos[0] ?? null;
+}
