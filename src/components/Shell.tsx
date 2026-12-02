@@ -25,6 +25,7 @@ const PRINCIPAL: Item[] = [
   { href: "/calendario", label: "Calendario", icono: "calendario", vivo: true, seccion: "calendario" },
   { href: "/sistemas", label: "Sistemas", icono: "sistemas", seccion: "sistemas" },
   { href: "/notas", label: "Mis notas", icono: "libro", seccion: "notas" },
+  { href: "/tareas", label: "Mis tareas", icono: "check", seccion: "tareas" },
   // Contrato C1: oculta en el engranaje hasta que Cristian diga que se enseñe (el equipo la ve para revisarla)
   { href: "/carreras", label: "Carreras", icono: "play", seccion: "carreras" },
 ];
@@ -44,6 +45,7 @@ const PANEL: (Item & { roles: Rol[] })[] = [
   { href: "/admin/sistemas", label: "Sistemas", icono: "sistemas", roles: ["editor", "admin"] },
   { href: "/admin/directos", label: "Directos", icono: "video", roles: ["admin", "editor", "revisor"] },
   { href: "/admin/entregables", label: "Entregables", icono: "check", roles: ["revisor", "admin"] },
+  { href: "/admin/tareas", label: "Tareas", icono: "check", roles: ["revisor", "admin"] },
   { href: "/admin/equipo", label: "Equipo", icono: "escudo", roles: ["admin"] },
   { href: "/admin/anuncios", label: "Anuncios", icono: "megafono", roles: ["admin"] },
   { href: "/admin/simulador", label: "Simulador", icono: "herramienta", roles: ["admin"] },

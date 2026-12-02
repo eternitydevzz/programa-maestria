@@ -1,0 +1,67 @@
+/* Mis tareas (mejora 15) y Panel → Tareas, con el estilo de «Mis notas» v2 (notas-v2a, Cristian 2 dic): todo el texto
+   sobre fondo sólido. Todo con .z-tareas delante. La importa app/layout.tsx. */
+.z-tareas .solido { background: var(--navy-2); border: 1px solid var(--line); box-shadow: var(--sombra); }
+.z-tareas .tr, .z-tareas .tq { max-width: 980px; margin: 0 auto; display: grid; gap: 14px; }
+.z-tareas .nv-cab { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 20px 22px; border-radius: 24px; }
+.z-tareas .nv-cab h1 { margin: 4px 0 0; font-size: clamp(24px, 3vw, 34px); letter-spacing: -.03em; }
+.z-tareas .nv-cab p { margin: 4px 0 0; color: var(--muted); font-size: 14.5px; }
+.z-tareas .nv-chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 2px; }
+.z-tareas .nv-chips::-webkit-scrollbar { display: none; }
+.z-tareas .nv-chip { flex: none; display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--navy-2); color: var(--ink); font: 600 13.5px var(--sans); cursor: pointer; }
+.z-tareas .nv-chip span { font: 600 11px var(--mono); color: var(--muted); }
+.z-tareas .nv-chip[aria-pressed="true"] { background: #0058c4; border-color: transparent; color: #fff; }
+.z-tareas .nv-chip[aria-pressed="true"] span { color: #fff; }
+.z-tareas .tr-grupo { display: grid; gap: 10px; margin-top: 8px; }
+.z-tareas .tr-grupo-tit { justify-self: start; display: inline-flex; align-items: baseline; gap: 10px; margin: 0; padding: 9px 14px; border-radius: 14px; font-size: 17px; letter-spacing: -.01em; }
+.z-tareas .tr-grupo-tit small { color: var(--muted); font: 600 12px var(--mono); }
+.z-tareas .tr-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.z-tareas .tr-tarea { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px; align-items: start; padding: 14px 16px 14px 12px; border-radius: 18px; }
+.z-tareas .tr-tarea.devuelta { border-color: rgba(216, 120, 0, .55); }
+.z-tareas .tr-check { width: 44px; height: 44px; border-radius: 12px; border: 2px solid var(--line); background: var(--navy-2); color: #fff; display: grid; place-items: center; cursor: pointer; }
+.z-tareas .tr-check svg { width: 20px; height: 20px; }
+.z-tareas .tr-check[aria-pressed="true"] { background: #1aa486; border-color: #1aa486; }
+.z-tareas .tr-check:disabled { cursor: default; border-style: dashed; }
+.z-tareas .tr-check[aria-pressed="true"]:disabled { border-style: solid; }
+.z-tareas .tr-cuerpo { min-width: 0; display: grid; gap: 6px; }
+.z-tareas .tr-arriba { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.z-tareas .tr-arriba b { font-size: 15.5px; line-height: 1.35; margin-right: 4px; }
+.z-tareas .tr-tarea.ok .tr-arriba b { color: var(--muted); }
+.z-tareas .tr-estado { font: 600 11px var(--mono); letter-spacing: .03em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; background: rgba(0, 88, 196, .08); color: #0058c4; }
+.z-tareas .tr-estado.hecha, .z-tareas .tr-estado.aprobada { background: rgba(26, 164, 134, .12); color: #0f7a3f; }
+.z-tareas .tr-estado.devuelta { background: rgba(216, 120, 0, .12); color: #8a4b00; }
+.z-tareas .tr-estado.ent { background: rgba(0, 0, 0, .05); color: var(--muted); }
+[data-tema="oscuro"] .z-tareas .tr-estado { color: #8cc6ff; background: rgba(140, 198, 255, .1); }
+[data-tema="oscuro"] .z-tareas .tr-estado.hecha, [data-tema="oscuro"] .z-tareas .tr-estado.aprobada { color: #4be38a; }
+[data-tema="oscuro"] .z-tareas .tr-estado.devuelta { color: #ffc36b; }
+[data-tema="oscuro"] .z-tareas .tr-estado.ent { color: var(--muted); background: rgba(255, 255, 255, .06); }
+.z-tareas .tr-cuerpo p { margin: 0; color: var(--lectura); font-size: 14.5px; line-height: 1.55; white-space: pre-line; overflow-wrap: anywhere; }
+.z-tareas .tr-ir { justify-self: start; display: inline-flex; align-items: center; gap: 4px; min-height: 36px; color: var(--sky); font-weight: 600; font-size: 14px; }
+.z-tareas .tr-ir svg { width: 15px; height: 15px; }
+.z-tareas .tr-vacio { border-radius: 22px; padding: 36px 24px; display: grid; justify-items: center; gap: 10px; text-align: center; }
+.z-tareas .tr-vacio > svg { width: 34px; height: 34px; color: #1aa486; }
+.z-tareas .tr-vacio h2 { margin: 0; font-size: 20px; }
+.z-tareas .tr-vacio p { margin: 0; color: var(--muted); max-width: 460px; font-size: 14.5px; line-height: 1.55; }
+
+/* Panel → Tareas (equipo) */
+.z-tareas .tq-form { border-radius: 22px; padding: 18px; display: grid; gap: 12px; }
+.z-tareas .tq-form h2, .z-tareas .tq-sec h2 { margin: 0; font-size: 18px; }
+.z-tareas .tq-campos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+.z-tareas .tq-campos label { display: grid; gap: 5px; font-size: 13px; font-weight: 600; }
+.z-tareas .tq-campos .ancho { grid-column: 1 / -1; }
+.z-tareas .tq-campos :is(input, select, textarea) { font: 16px var(--sans); padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--navy-2); color: var(--ink); }
+.z-tareas .tq-sec { border-radius: 22px; padding: 18px; display: grid; gap: 10px; }
+.z-tareas .tq-fila { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+.z-tareas .tq-fila:first-of-type { border-top: 0; }
+.z-tareas .tq-av { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; display: grid; place-items: center; background: #0058c4; color: #fff; font-weight: 700; }
+.z-tareas .tq-fila b { display: block; font-size: 14.5px; }
+.z-tareas .tq-fila small { color: var(--muted); font-size: 13px; }
+.z-tareas .tq-botones { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.z-tareas .tq-botones button { min-height: 36px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--navy-2); color: var(--ink); font: 600 13px var(--sans); cursor: pointer; }
+.z-tareas .tq-botones .si { background: #1aa486; border-color: #1aa486; color: #fff; }
+.z-tareas .tq-botones .mal { color: #b42318; }
+@media (max-width: 720px) {
+  .z-tareas .nv-cab { padding: 16px; }
+  .z-tareas .tq-campos { grid-template-columns: minmax(0, 1fr); }
+  .z-tareas .tq-fila { grid-template-columns: 40px minmax(0, 1fr); }
+  .z-tareas .tq-botones { grid-column: 1 / -1; justify-content: flex-start; }
+}
