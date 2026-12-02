@@ -6,7 +6,7 @@ export type Nivel = {
   modo: Modo; nivel: number; superadas: number; bloqueado_hasta: string | null; espera_hasta: string | null; listo: boolean;
   total: number; puntos: number; segundos: number;
 };
-export type EstadoCarreras = { ahora: string; hoy_quedan?: number; manana?: string; temporada: { numero: number; empieza: string; termina: string } | null; niveles: Nivel[] };
+export type EstadoCarreras = { ahora: string; hoy_quedan?: number; manana?: string; semana_completada?: boolean; lunes?: string; temporada: { numero: number; empieza: string; termina: string } | null; niveles: Nivel[] };
 export type Pregunta = { n: number; total: number; p: string; o: string[]; segundos: number };
 export type Respuesta =
   | { resultado: "siguiente"; pregunta: Pregunta }
@@ -23,9 +23,10 @@ export const cuenta = (ms: number): string => { const s = Math.max(0, Math.ceil(
 
 export type Boton = { puede: boolean; texto: string; detalle: string };
 // hoyQuedan: partidas que le quedan hoy entre todos los niveles (máximo 3 al día, Cristian 2 dic)
-export function botonNivel(n: Nivel, ahora: number, hoyQuedan = 3): Boton {
+export function botonNivel(n: Nivel, ahora: number, hoyQuedan = 3, semanaCompletada = false): Boton {
   if (n.bloqueado_hasta) return { puede: false, texto: fechaCorta(n.bloqueado_hasta), detalle: `Superado 3 de 3 · se renueva el ${fechaCorta(n.bloqueado_hasta)}` };
   if (!n.listo) return { puede: false, texto: "Pronto", detalle: "Preguntas de esta temporada en camino" };
+  if (semanaCompletada) return { puede: false, texto: "Lunes", detalle: "Ya completaste tu carrera de esta semana" };
   if (hoyQuedan <= 0) return { puede: false, texto: "Mañana", detalle: "Ya jugaste tus 3 partidas de hoy" };
   const espera = n.espera_hasta ? new Date(n.espera_hasta).getTime() - ahora : 0;
   if (espera > 0) return { puede: false, texto: cuenta(espera), detalle: `Puedes volver a intentarlo en ${cuenta(espera)}` };
@@ -39,6 +40,7 @@ const ERRORES: Record<string, string> = {
   nivel_completo: "Ya superaste este nivel 3 veces esta temporada.",
   espera: "Tienes que esperar 3 minutos desde tu último GAME OVER (en cualquier nivel).",
   limite_diario: "Ya jugaste tus 3 partidas de hoy. Vuelve mañana.",
+  limite_semanal: "Ya completaste tu carrera de esta semana. Vuelve el lunes.",
   sin_preguntas: "Las preguntas de este nivel todavía no están listas.",
   partida_no_valida: "Esta partida ya terminó.",
   nivel_no_valido: "Ese nivel no existe.",
