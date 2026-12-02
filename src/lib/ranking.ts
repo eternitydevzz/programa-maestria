@@ -11,7 +11,7 @@ export type Periodo = (typeof PERIODOS)[number]["clave"];
 // Lo que llega en ?periodo=: si no es válido, 30 días (como la maqueta)
 export const esquemaPeriodo = z.enum(["7d", "30d", "siempre"]).catch("30d");
 
-export type FilaRanking = { puesto: number; nombre: string; foto_url: string | null; nivel: string | null; nivel_nombre: string | null; puntos: number; soy_yo: boolean };
+export type FilaRanking = { puesto: number; nombre: string; foto_url: string | null; nivel: string | null; nivel_nombre: string | null; puntos: number; soy_yo: boolean; estrellas?: number };
 
 // En la tabla, el podio y el mini ranking de Inicio solo salen alumnos con puntos; tampoco «Tú» con 0 (Cristian, 3 nov).
 // ranking() de la base sí devuelve tu fila aunque tengas 0.

@@ -78,3 +78,8 @@
   .z-ranking .mapa-rk::before { display: none; }
 }
 @media (max-width: 560px) { .z-ranking .tabla .oc { display: none; } }
+
+/* Oleada 4 (2 dic): estrellas en la tabla y «Canjear mis puntos» */
+.z-ranking .estrellas-rk { flex: none; font-size: 12.5px; font-weight: 700; color: #8a5a00; background: rgba(255, 200, 60, .18); padding: 1px 7px; border-radius: 999px; white-space: nowrap; }
+[data-tema="oscuro"] .z-ranking .estrellas-rk { color: #ffd36b; }
+.z-ranking .canjear-rk { display: inline-flex; margin-top: 10px; margin-left: 8px; }

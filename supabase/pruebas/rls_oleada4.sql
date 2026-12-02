@@ -36,7 +36,8 @@ grant select on pf to authenticated;
 insert into public.bolsa_fases_alumno (postulacion_id, fase_id, estado) values ((select post from pf), (select f1 from pf), 'hecha');
 select pg_temp.falla($$insert into public.bolsa_fases_alumno (postulacion_id, fase_id, estado) values ((select post from pf), (select f2 from pf), 'aprobada')$$, 'el alumno NO se aprueba una fase');
 select pg_temp.falla($$select public.revisar_fase((select post from pf), (select f1 from pf), true)$$, 'el alumno NO revisa fases');
-select pg_temp.falla($$update public.bolsa_fases_alumno set estado = 'aprobada'$$, 'el alumno NO cambia una fase a aprobada');
+update public.bolsa_fases_alumno set estado = 'aprobada';   -- RLS: no toca ninguna fila (solo se re-marca una devuelta)
+select pg_temp.ok((select estado from public.bolsa_fases_alumno where fase_id = (select f1 from pf)) = 'hecha', 'el alumno NO cambia una fase a aprobada');
 
 -- El admin aprueba la 1 (200 puntos) y devuelve la 2 cuando la marca; al aprobar la 2, ⭐
 select pg_temp.como('00000000-0000-0000-0000-0000000000a1');
