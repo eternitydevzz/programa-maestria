@@ -18,7 +18,7 @@ export function SancionModal({ sancion: s, nombre }: { sancion: Sancion; nombre:
         <h2 id="sancion-titulo">{nombre ? `${nombre}, hemos` : "Hemos"} tenido que quitarte tus puntos de Carreras</h2>
         <p id="sancion-texto">Repetiste muchas partidas seguidas cambiando de nivel para no esperar, hasta aprenderte las respuestas. Así se ganaban miles de puntos en una hora, y eso no es justo para tus compañeros: las Carreras son para demostrar lo que sabes.</p>
         <div className="sancion-cifras">
-          <div className="menos"><b>−{s.puntos.toLocaleString("es-ES")}</b><small>puntos de Carreras quitados</small></div>
+          <div className="menos"><b>−{s.puntos.toLocaleString("es-ES", { useGrouping: "always" })}</b><small>puntos de Carreras quitados</small></div>
           <div><b>{s.partidas}</b><small>partidas borradas</small></div>
         </div>
         <p>Tus demás puntos (clases, módulos, tests y comunidad) no cambian. Puedes volver a jugar con las reglas nuevas:</p>
