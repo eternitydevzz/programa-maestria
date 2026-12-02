@@ -7,7 +7,7 @@ import type { TestLista } from "@/lib/acciones/tests";
 import { leerClassroom } from "@/lib/datos/programa";
 import { firmarPropias } from "@/lib/foto-perfil";
 import { clienteServidor } from "@/lib/supabase/servidor";
-import { ordenarTareas, type EstadoTarea, type Tarea } from "@/lib/tareas/tareas";
+import { moduloActual, ordenarTareas, type EstadoTarea, type Tarea } from "@/lib/tareas/tareas";
 
 type FilaEstado = { origen: "clase" | "manual"; referencia: string; estado: EstadoTarea | "borrada"; fecha: string };
 
@@ -26,7 +26,10 @@ export const leerMisTareas = cache(async (yo: Perfil): Promise<Tarea[]> => {
   const est = new Map(((estados.data ?? []) as FilaEstado[]).map((e) => [`${e.origen}:${e.referencia}`, e.estado]));
   const ent = new Map<string, string>();
   for (const e of entregables.data ?? []) if (!ent.has(e.clase_id as string)) ent.set(e.clase_id as string, e.estado as string);   // el último
-  const abiertos = new Map(modulos.filter((m) => m.abierto && !m.proximamente).map((m) => [m.id, m]));
+  // Solo el módulo actual (Cristian, 2 dic: con todos salían 30-37 tareas): el primero abierto que ya empezó y no ha
+  // terminado; si no, el primero abierto sin terminar. Sus clases y su examen; el test de nivel y las del equipo, siempre.
+  const actual = moduloActual(modulos);
+  const abiertos = new Map(actual ? [[actual.id, actual]] : []);
   const estadoDe = (clave: string): EstadoTarea | null => {
     const e = est.get(clave);
     return e === "borrada" ? null : (e ?? "pendiente");
@@ -37,7 +40,7 @@ export const leerMisTareas = cache(async (yo: Perfil): Promise<Tarea[]> => {
     const e = estadoDe(`manual:${t.id}`);
     if (e) lista.push({ origen: "manual", id: t.id as string, titulo: t.titulo as string, detalle: t.detalle as string, enlace: (t.enlace as string | null) ?? null, grupo: "Del equipo", orden: 0, estado: e, marcable: true });
   }
-  for (const t of ((tests.data ?? []) as TestLista[]).filter((x) => !x.borrador)) {
+  for (const t of ((tests.data ?? []) as TestLista[]).filter((x) => !x.borrador && (x.tipo === "nivel" || x.modulo === actual?.codigo))) {
     const m = t.modulo ? modulos.find((x) => x.codigo === t.modulo) : null;
     lista.push({
       origen: t.tipo === "modulo" ? "examen" : "nivel", id: t.id, titulo: t.titulo, detalle: t.tipo === "modulo" ? `Al final de la lista de clases del módulo. +${t.puntos} puntos al aprobarlo.` : `Sube de nivel al aprobarlo (+${t.puntos} puntos).`,

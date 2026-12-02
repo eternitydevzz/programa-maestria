@@ -13,7 +13,7 @@ import { leerMisTareas } from "@/lib/datos/tareas";
 import { ventana, zonaValida } from "@/lib/directos/horario";
 import { modulosNuevosDe } from "@/lib/modulos/celebracion";
 import { clienteServidor } from "@/lib/supabase/servidor";
-import { porHacer } from "@/lib/tareas/tareas";
+import { moduloActual, porHacer } from "@/lib/tareas/tareas";
 import { AvisoModal } from "./AvisoModal";
 
 export async function Avisos(): Promise<React.ReactNode> {
@@ -33,8 +33,7 @@ async function prepararAviso(yo: Perfil): Promise<Aviso | null> {
     const [vistos, modulos, tests, directoSi, verTareas] = await Promise.all([
       leerAvisosVistos(yo.id), leerClassroom(yo), (await clienteServidor()).rpc("mis_tests"), avisoDirectoEncendido(), accesoSeccion(yo, "tareas"),
     ]);
-    const abiertos = modulos.filter((m) => m.abierto && !m.proximamente && m.siguienteClase);
-    const m = abiertos.find((x) => x.hechas > 0) ?? abiertos[0];
+    const m = moduloActual(modulos);
     const siguiente = m?.siguienteClase ? { titulo: m.siguienteClase.titulo, num: m.siguienteClase.num, modulo: m.titulo, enlace: `/classroom/${m.slug}/${m.siguienteClase.num}` } : null;
     const t = ((tests.data ?? []) as TestLista[]).find((x) => !x.borrador && !x.aprobado);
     const mt = t?.modulo ? modulos.find((x) => x.codigo === t.modulo) : null;

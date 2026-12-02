@@ -1,7 +1,7 @@
 // Mejoras 15 y 8 (2 dic): orden de «Mis tareas» y qué popup toca.
 import { describe, expect, it } from "vitest";
 import { elegirAviso, hoyEn, semanaIso } from "../avisos/elegir";
-import { agruparTareas, ordenarTareas, porHacer, type Tarea } from "../tareas/tareas";
+import { agruparTareas, moduloActual, ordenarTareas, porHacer, type Tarea } from "../tareas/tareas";
 
 const t = (o: Partial<Tarea>): Tarea => ({ origen: "clase", id: "x", titulo: "T", detalle: "", enlace: null, grupo: "M", orden: 10, estado: "pendiente", marcable: true, ...o });
 
@@ -11,6 +11,15 @@ describe("Mis tareas", () => {
     expect(l.map((x) => x.id)).toEqual(["d", "c", "b", "a"]);
     expect(agruparTareas(l).map((g) => g.grupo)).toEqual(["Del equipo", "M"]);
     expect(porHacer(l)).toBe(3);
+  });
+});
+
+describe("Módulo actual", () => {
+  const m = (id: string, o: object) => ({ id, abierto: true, proximamente: false, hechas: 0, siguienteClase: { num: "01" }, ...o });
+  it("el primero empezado y sin terminar; si no, el primero sin terminar; null si todo hecho", () => {
+    expect(moduloActual([m("a", { siguienteClase: null, hechas: 5 }), m("b", {}), m("c", { hechas: 2 })])?.id).toBe("c");
+    expect(moduloActual([m("a", { abierto: false }), m("b", {})])?.id).toBe("b");
+    expect(moduloActual([m("a", { siguienteClase: null })])).toBeNull();
   });
 });
 
