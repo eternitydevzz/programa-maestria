@@ -332,3 +332,46 @@
 .z-clase .preguntas-maestro a:hover { border-color: rgba(77, 163, 255, .55); color: var(--sky); }
 /* En Maestro (ordenador), el mini reproductor va arriba a la derecha: abajo tapaba el botón «Enviar» (Cristian, 3 nov) */
 @media (min-width: 561px) { body:has(.z-maestro .escribir) .repro-mini { top: 96px; bottom: auto; } }
+
+/* ---------- Clase v4 «Aula» (maquetas/clase-v4a.html, Cristian 2 dic) ---------- */
+/* Todo el texto sobre fondo sólido, nunca sobre la bandera: en v3 la ruta, «Te llevas» y las etiquetas azules se
+   perdían encima de la imagen. La cabecera (ruta, título, «Te llevas») va dentro de la tarjeta del vídeo. */
+.z-clase :is(.reproductor-clase, .lista, .contenido-clase, .preguntas-maestro, .ver-clases, .hoja-clases) { background: var(--navy-2); }
+.z-clase .reproductor-clase { padding: 18px 18px 14px; gap: 14px; }
+.z-clase .reproductor-clase > * { min-width: 0; }
+.z-clase .reproductor-clase > .titulo-clase { margin: 0; }
+.z-clase .reproductor-clase .titulo-clase h1 { font-size: clamp(22px, 2.6vw, 32px); }
+.z-clase .te-llevas { background: rgba(255, 200, 60, .14); border-color: rgba(216, 154, 0, .35); }
+/* Clase cerrada (o vista previa con candado): la cabecera sola, también en tarjeta sólida */
+.z-clase .titulo-clase:not(.reproductor-clase > .titulo-clase) { padding: 18px 20px; border-radius: 24px; background: var(--navy-2); border: 1px solid var(--line); box-shadow: var(--sombra); }
+
+/* Por debajo de 1.200 px: «Clase 4 de 10 · Ver las clases» abre la lista en una hoja desde abajo */
+.z-clase .ver-clases { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 14px; border-radius: 20px; border: 1px solid var(--line); box-shadow: var(--sombra); color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.z-clase .ver-clases .lista-tit b { font-size: 14.5px; }
+.z-clase .ver-clases .ir { margin-left: auto; display: inline-flex; align-items: center; gap: 4px; color: var(--sky); font-weight: 600; font-size: 13.5px; white-space: nowrap; }
+.z-clase .ver-clases .ir svg { width: 16px; height: 16px; }
+.z-clase .hoja-clases { padding: 0; border: 0; margin: auto 0 0; width: 100%; max-width: none; max-height: 82vh; border-radius: 24px 24px 0 0; color: var(--ink); box-shadow: 0 -20px 50px -20px rgba(0, 0, 0, .45); }
+.z-clase .hoja-clases::backdrop { background: rgba(3, 10, 34, .5); }
+.z-clase .hoja-clases[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); }
+.z-clase .hoja-cab { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto auto; align-items: center; gap: 12px; padding: 14px; border-bottom: 1px solid var(--line); }
+.z-clase .hoja-cab img { width: 64px; height: auto; aspect-ratio: 16/9; object-fit: cover; border-radius: 8px; }
+.z-clase .hoja-clases .grupos { padding: 0 8px 14px; display: grid; align-content: start; gap: 2px; overflow-y: auto; overscroll-behavior: contain; }
+.z-clase .hoja-clases .g { margin: 12px 8px 4px; }
+.z-clase .hoja-clases .cerrar { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--glass-2); color: var(--ink); font-size: 16px; cursor: pointer; }
+@media (min-width: 1200px) { .z-clase .ver-clases, .z-clase .hoja-clases { display: none !important; } }
+@media (max-width: 1199px) { .z-clase .lista { display: none; } }
+
+/* Móvil: vídeo arriba de borde a borde y la cabecera debajo; «Completar» pasa a la barra fija de abajo */
+@media (max-width: 720px) {
+  .z-clase .reproductor-clase { padding: 0 0 14px; gap: 12px; overflow: hidden; margin-inline: -8px; }
+  .z-clase .reproductor-clase > .video { order: -1; border-radius: 0; }
+  .z-clase .reproductor-clase > :not(.video) { margin-inline: 14px; }
+  .z-clase .reproductor-clase .acciones .marcar { display: none; }
+  .z-clase .zona .acciones > .btn-sec { flex: 0 1 auto; }
+  .z-clase .te-llevas { align-items: flex-start; border-radius: 14px; }
+  .z-clase .te-llevas span { white-space: normal; }
+  .z-clase .ver-clases .lista-tit small { display: none; }
+  .z-clase .barra-movil { grid-template-columns: 44px minmax(0, 1fr) minmax(0, 1.3fr); gap: 8px; }
+  .z-clase .barra-movil > * { min-height: 44px; }
+  .z-clase .barra-movil .ant { padding: 0; justify-content: center; }
+}

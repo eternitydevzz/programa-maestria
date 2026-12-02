@@ -64,3 +64,24 @@ describe("CabeceraClase (v3)", () => {
     expect(html.indexOf("Clase 04 de 10")).toBeLessThan(html.indexOf("<h1"));
   });
 });
+
+// Clase v4 «Aula» (Cristian, 2 dic: maquetas/clase-v4a.html)
+describe("VistaClase (v4 · Aula)", () => {
+  const clases = [clase("01", true), clase("02"), clase("03")];
+  const contenido = leerContenidoSeguro({ resumen: "En corto.", transcripcion: null, checklist: [], diagrama: null, prompts: [], tu_tarea: null, rubrica: [], bunny_video_id: null });
+  const html = renderToStaticMarkup(
+    <VistaClase cabecera={<CabeceraClase m={m02} num="02" total={3} titulo="Título de la clase" />} modulo={m02} clases={clases} actual={clases[1]} club={false}
+      contenido={contenido} activo={null} duracion={10} skills={[]} archivos={[]} relacionados={[]} pasos={[]} nota="" />,
+  );
+  it("la cabecera (ruta y título) va dentro de la tarjeta del vídeo, no sobre la bandera", () => {
+    expect(html).toMatch(/class="reproductor-clase[^"]*"[^>]*><section class="titulo-clase[\s\S]*<h1>Título de la clase<\/h1>[\s\S]*class="video/);
+  });
+  it("hay botón «Ver las clases» y la hoja con la lista (para menos de 1.200 px)", () => {
+    expect(html).toContain("Clase 02 de 03");
+    expect(html).toContain("Ver las clases");
+    expect(html).toMatch(/<dialog class="hoja-clases"[\s\S]*href="\/classroom\/m02\/03"[\s\S]*<\/dialog>/);
+  });
+  it("la barra de móvil lleva anterior, «Completar» y siguiente", () => {
+    expect(html).toMatch(/class="barra-movil"[\s\S]*href="\/classroom\/m02\/01"[\s\S]*Completar[\s\S]*href="\/classroom\/m02\/03"/);
+  });
+});
