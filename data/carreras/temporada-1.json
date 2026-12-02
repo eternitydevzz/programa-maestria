@@ -2825,7 +2825,7 @@
    "o": [
     "Ninguno de ellos",
     "CLAUDE.md",
-    "El de tu móvil",
+    "tu móvil",
     "CLAUDE.local.md"
    ],
    "c": 1,
@@ -2852,7 +2852,7 @@
    "p": "¿Qué CLAUDE.md vale para todo tu Claude?",
    "o": [
     "El CLAUDE.local.md",
-    "El de cada proyecto",
+    "cada proyecto",
     "Ninguno de ellos",
     "El global"
    ],
@@ -2977,10 +2977,10 @@
    "rotacion": 2,
    "p": "Vas a montar una agencia con Claude. ¿Qué plan te conviene?",
    "o": [
-    "El de 20",
+    "20",
     "Dos de 20",
     "El gratuito",
-    "El de 100"
+    "100"
    ],
    "c": 3,
    "fuente": "M02-03"
@@ -3215,9 +3215,9 @@
    "rotacion": 3,
    "p": "¿Qué CLAUDE.md es solo para un proyecto?",
    "o": [
-    "El de proyecto",
+    "proyecto",
     "El global",
-    "El de tu móvil",
+    "tu móvil",
     "Ninguno de ellos"
    ],
    "c": 0,
@@ -3581,7 +3581,7 @@
    "o": [
     "humanizer",
     "Perplexity",
-    "El de Playwright",
+    "Playwright",
     "Firecrawl"
    ],
    "c": 0,
@@ -4293,10 +4293,10 @@
    "rotacion": 2,
    "p": "Quieres cobrar pagos en tu app. ¿Qué MCP te sirve?",
    "o": [
-    "El de Playwright",
+    "Playwright",
     "Firecrawl",
-    "El de Stripe",
-    "El de Higgsfield"
+    "Stripe",
+    "Higgsfield"
    ],
    "c": 2,
    "fuente": "M02-10"
