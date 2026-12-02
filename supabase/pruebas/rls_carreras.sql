@@ -71,6 +71,15 @@ select pg_temp.ok((select res ->> 'resultado' = 'superada' and (res ->> 'puntos'
 select pg_temp.ok((select count(*) = 1 and sum(puntos) = 50 from public.puntos where motivo = 'carrera'), 'los 50 puntos están en sus puntos');
 select pg_temp.falla($$select public.carrera_responder(pg_temp.ultima(), 0)$$, 'una partida terminada NO admite más respuestas');
 
+-- 2b) Como mucho 1 nivel superado por semana en total (2 dic): ni otro nivel ni el otro modo
+select pg_temp.ok((public.carrera_estado() ->> 'semana_completada')::boolean and (public.carrera_estado() ->> 'hoy_quedan')::int = 0, 'el estado dice que la carrera de la semana ya está hecha');
+select pg_temp.falla_con($$select public.carrera_empezar('superviviente', 2)$$, 'limite_semanal', 'tras superar un nivel, NO se juega otro esa semana');
+select pg_temp.falla_con($$select public.carrera_empezar('hardcore', 1)$$, 'limite_semanal', 'ni en el otro modo');
+-- (para seguir probando lo demás, esa superada pasa a la semana anterior)
+select pg_temp.yo_mismo();
+update public.carreras_partidas set terminada_en = terminada_en - interval '8 days' where alumno_id = '00000000-0000-0000-0000-00000000000b' and estado = 'superada';
+select pg_temp.como('00000000-0000-0000-0000-00000000000b');
+
 -- 3) Rotación 2 a medias: no se juega (no repite la rotación 1)
 select pg_temp.falla($$select public.carrera_empezar('superviviente', 1)$$, 'rotación 2 incompleta: no se empieza (P9)');
 

@@ -45,3 +45,10 @@ describe("límite diario (2 dic)", () => {
     expect(mensajeError("limite_diario")).toBe("Ya jugaste tus 3 partidas de hoy. Vuelve mañana.");
   });
 });
+
+describe("límite semanal (2 dic)", () => {
+  it("con la carrera de la semana hecha, ningún nivel se juega hasta el lunes", () => {
+    expect(botonNivel(n(), AHORA, 3, true)).toEqual({ puede: false, texto: "Lunes", detalle: "Ya completaste tu carrera de esta semana" });
+    expect(mensajeError("limite_semanal")).toBe("Ya completaste tu carrera de esta semana. Vuelve el lunes.");
+  });
+});
