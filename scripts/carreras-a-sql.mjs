@@ -50,8 +50,28 @@ ${filas.join(",\n")};
 `;
 }
 
+// Preguntas de más para una temporada ya cargada (Cristian, 2 dic: «el doble»): temporada-N-extra.json trae otra tanda
+// con justo sus preguntas por ronda y se insertan detrás de las que ya hay (orden desde total + 1). Así cada ronda tiene el
+// doble de las que se juegan y carrera_empezar() saca una selección al azar en cada intento.
+export function sqlExtra(x) {
+  const mal = problemas(x);
+  if (mal.length) throw new Error(`temporada-${x.temporada}-extra.json no vale:\n- ${mal.join("\n- ")}`);
+  const orden = {};
+  const filas = x.preguntas.map((q) => {
+    const k = `${q.modo}-${q.nivel}-${q.rotacion}`; orden[k] = (orden[k] ?? TOTAL[q.modo][q.nivel - 1]) + 1;
+    return `(${x.temporada}, ${lit(q.modo)}, ${q.nivel}, ${q.rotacion}, ${orden[k]}, ${lit(q.p)}, ${lit(JSON.stringify(q.o))}::jsonb, ${q.c}, ${q.fuente ? lit(q.fuente) : "null"})`;
+  });
+  return `-- Carreras · temporada ${x.temporada}: ${x.preguntas.length} preguntas más (el doble por ronda). Generado con
+-- scripts/carreras-a-sql.mjs --extra desde data/carreras/temporada-${x.temporada}-extra.json, aprobado por Cristian.
+insert into public.carreras_preguntas (temporada, modo, nivel, rotacion, orden, p, o, c, fuente) values
+${filas.join(",\n")};
+`;
+}
+
 if (import.meta.url === `file://${process.argv[1]}`) {
   const n = Number(process.argv[2]);
-  if (!Number.isInteger(n) || n < 1) { console.error("Uso: node scripts/carreras-a-sql.mjs <número de temporada>"); process.exit(1); }
-  process.stdout.write(sqlTemporada(JSON.parse(readFileSync(join("data/carreras", `temporada-${n}.json`), "utf8"))));
+  if (!Number.isInteger(n) || n < 1) { console.error("Uso: node scripts/carreras-a-sql.mjs <número de temporada> [--extra]"); process.exit(1); }
+  const extra = process.argv.includes("--extra");
+  const x = JSON.parse(readFileSync(join("data/carreras", `temporada-${n}${extra ? "-extra" : ""}.json`), "utf8"));
+  process.stdout.write(extra ? sqlExtra(x) : sqlTemporada(x));
 }
