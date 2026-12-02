@@ -51,7 +51,7 @@ const nextConfig: NextConfig = {
   // El PDF de los certificados lee las fuentes y el logo del disco: que viajen con la función en Vercel (Fase 8)
   // y la guía común de los Sistemas (leerGuiaComun lee data/guias/_comun.json con readFile: el build no lo ve solo; L3.6)
   outputFileTracingIncludes: {
-    "/api/certificados/**": ["./src/lib/niveles/fuentes/*.ttf", "./public/marca/logo.png"],
+    "/api/certificados/**": ["./src/lib/niveles/fuentes/*.ttf", "./public/marca/logo.png", "./src/lib/niveles/certificado-fondo.jpg"],
     "/api/contratos/**": ["./src/lib/niveles/fuentes/*.ttf"],
     "/sistemas/**": ["./data/guias/*.json"],
   },

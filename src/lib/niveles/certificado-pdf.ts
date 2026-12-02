@@ -1,5 +1,7 @@
-// PDF del certificado de un nivel (técnico §8.11): A4 apaisado con la marca (Inter, colores de §4.1, logo e insignia
-// del nivel). Se genera la primera vez que se descarga y se guarda en el bucket «certificados». Lo usa solo el servidor.
+// PDF del certificado de un nivel (técnico §8.11): A4 apaisado con la marca (Inter, logo e insignia del nivel). Mejora 11
+// (2 dic): de fondo, la plantilla de Cristian (bandera y águila en azul, respaldos/certificado-plantilla.webp → JPEG),
+// oscurecida para que el texto blanco se lea bien. Se genera la primera vez que se descarga y se guarda en el bucket
+// «certificados». Lo usa solo el servidor.
 import "server-only";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -15,21 +17,23 @@ const rgbTexto = (t: string) => {
   const [r, g, b] = t.split(",").map((x) => Number(x.trim()) / 255);
   return rgb(r, g, b);
 };
-const TINTA = hex("#0b1a33");
-const APAGADO = hex("#55667f");
-const AZUL = hex("#0070f8");
-const GLOW = hex("#0058c4");
-const LINEA = hex("#d6e2f3");
-const FONDO = hex("#eef3fb");
+// Sobre fondo oscuro (#040c2a): blanco, azul claro y gris claro de la marca en oscuro (§4.1)
+const TINTA = rgb(1, 1, 1);
+const APAGADO = hex("#c9d6ea");
+const AZUL = hex("#8cc6ff");
+const GLOW = hex("#8cc6ff");
+const LINEA = hex("#4da3ff");
+const NOCHE = hex("#040c2a");
 
 // Fuentes y logo: se leen una vez por instancia (next.config: outputFileTracingIncludes los lleva a Vercel)
-let recursos: Promise<{ regular: Uint8Array; negrita: Uint8Array; logo: Uint8Array }> | null = null;
+let recursos: Promise<{ regular: Uint8Array; negrita: Uint8Array; logo: Uint8Array; fondo: Uint8Array }> | null = null;
 function leerRecursos() {
   recursos ??= Promise.all([
     readFile(join(process.cwd(), "src/lib/niveles/fuentes/Inter-Regular.ttf")),
     readFile(join(process.cwd(), "src/lib/niveles/fuentes/Inter-Bold.ttf")),
     readFile(join(process.cwd(), "public/marca/logo.png")),
-  ]).then(([regular, negrita, logo]) => ({ regular, negrita, logo }));
+    readFile(join(process.cwd(), "src/lib/niveles/certificado-fondo.jpg")),
+  ]).then(([regular, negrita, logo, fondo]) => ({ regular, negrita, logo, fondo }));
   return recursos;
 }
 
@@ -42,23 +46,27 @@ function centrado(page: PDFPage, texto: string, y: number, fuente: PDFFont, tam:
 }
 
 export async function crearPdfCertificado(d: DatosCertificado): Promise<Uint8Array> {
-  const { regular, negrita, logo } = await leerRecursos();
+  const { regular, negrita, logo, fondo } = await leerRecursos();
   const pdf = await PDFDocument.create();
   pdf.registerFontkit(fontkit);
   pdf.setTitle(`Certificado de ${d.nivelNombre} · Código Maestria`);
   pdf.setAuthor("Código Maestria");
   pdf.setCreator("Código Maestria");
-  const [fr, fb, img] = await Promise.all([pdf.embedFont(regular, { subset: true }), pdf.embedFont(negrita, { subset: true }), pdf.embedPng(logo)]);
+  const [fr, fb, img, foto] = await Promise.all([pdf.embedFont(regular, { subset: true }), pdf.embedFont(negrita, { subset: true }), pdf.embedPng(logo), pdf.embedJpg(fondo)]);
   const t = textosCertificado(d);
   const ins = INSIGNIAS[d.nivel];
 
   const page = pdf.addPage([842, 595]);
   const W = page.getWidth();
-  page.drawRectangle({ x: 0, y: 0, width: W, height: 595, color: FONDO });
-  page.drawRectangle({ x: 28, y: 28, width: W - 56, height: 539, color: rgb(1, 1, 1), borderColor: LINEA, borderWidth: 1.2 });
-  page.drawRectangle({ x: 28, y: 561, width: W - 56, height: 6, color: AZUL });
+  // Fondo: la plantilla a toda la altura, pegada a la derecha (el águila se ve entera) y oscurecida con un velo de #040c2a
+  const alto = 595;
+  const ancho = (foto.width / foto.height) * alto;
+  page.drawImage(foto, { x: W - ancho, y: 0, width: ancho, height: alto });
+  page.drawRectangle({ x: 0, y: 0, width: W, height: alto, color: NOCHE, opacity: 0.5 });
+  page.drawRectangle({ x: 28, y: 28, width: W - 56, height: 539, borderColor: LINEA, borderWidth: 1, borderOpacity: 0.55 });
 
   // Marca arriba a la izquierda: placa del logo + «Código MaestrIA» (solo el logo escribe «IA» en azul, §4.2)
+  page.drawRectangle({ x: 55, y: 503, width: 36, height: 36, color: rgb(1, 1, 1) });   // placa blanca: el logo es oscuro
   page.drawImage(img, { x: 58, y: 506, width: 30, height: 30 });
   page.drawText("Código Maestr", { x: 98, y: 515, size: 15, font: fb, color: TINTA });
   page.drawText("IA", { x: 98 + fb.widthOfTextAtSize("Código Maestr", 15), y: 515, size: 15, font: fb, color: GLOW });
@@ -78,7 +86,7 @@ export async function crearPdfCertificado(d: DatosCertificado): Promise<Uint8Arr
   centrado(page, t.motivo, 214, fr, 13, APAGADO);
 
   // Pie: fecha a la izquierda; código y enlace de verificación a la derecha
-  page.drawLine({ start: { x: 58, y: 128 }, end: { x: W - 58, y: 128 }, thickness: 0.8, color: LINEA });
+  page.drawLine({ start: { x: 58, y: 128 }, end: { x: W - 58, y: 128 }, thickness: 0.8, color: LINEA, opacity: 0.5 });
   page.drawText("Fecha", { x: 58, y: 104, size: 9.5, font: fb, color: GLOW });
   page.drawText(t.fecha, { x: 58, y: 86, size: 12.5, font: fr, color: TINTA });
   const derecha = (texto: string, y: number, f: PDFFont, tam: number, color = TINTA) =>
