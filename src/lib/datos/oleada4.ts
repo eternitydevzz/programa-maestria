@@ -61,17 +61,18 @@ export async function leerBolsaEquipo(): Promise<{ ofertas: (Omit<Oferta, "postu
 // ---------- Canjes ----------
 export type Canje = { id: string; premio: string; opcion: string | null; puntos: number; estado: "pendiente" | "aprobado" | "rechazado"; fecha: string; alumno?: string; foto?: string | null };
 
-export async function leerMisCanjes(alumnoId: string): Promise<{ saldo: number; ganados: number; estrellas: number; canjes: Canje[] }> {
+export async function leerMisCanjes(alumnoId: string): Promise<{ saldo: number; ganados: number; estrellas: number; canjes: Canje[]; bloqueados: string[] }> {
   const supabase = await clienteServidor();
-  const [saldo, puntos, estrellas, canjes] = await Promise.all([
+  const [saldo, puntos, estrellas, canjes, bloq] = await Promise.all([
     supabase.rpc("mi_saldo"),
     supabase.from("puntos").select("puntos").eq("alumno_id", alumnoId),
     supabase.from("estrellas").select("id", { count: "exact", head: true }).eq("alumno_id", alumnoId),
     supabase.from("canjes").select("id, premio, opcion, puntos, estado, fecha").eq("alumno_id", alumnoId).order("fecha", { ascending: false }),
+    supabase.from("premios_bloqueados").select("premio").eq("alumno_id", alumnoId),   // ya canjeados fuera (Cristian, 2 dic)
   ]);
   falla("tus puntos", saldo.error ?? puntos.error ?? canjes.error);
   return { saldo: (saldo.data as number | null) ?? 0, ganados: (puntos.data ?? []).reduce((n, p) => n + (p.puntos as number), 0),
-    estrellas: estrellas.count ?? 0, canjes: (canjes.data ?? []) as Canje[] };
+    estrellas: estrellas.count ?? 0, canjes: (canjes.data ?? []) as Canje[], bloqueados: (bloq.data ?? []).map((b) => b.premio as string) };
 }
 
 export async function leerCanjesEquipo(): Promise<Canje[]> {
