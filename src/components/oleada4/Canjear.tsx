@@ -10,7 +10,7 @@ import { PREMIOS, nombrePremio } from "@/lib/canjes/premios";
 const cifra = (n: number) => n.toLocaleString("es-ES");
 const ESTADO = { pendiente: ["Pendiente", "aviso"], aprobado: ["Aprobado ⭐", "ok"], rechazado: ["Rechazado: puntos devueltos", "mal"] } as const;
 
-export function Canjear({ saldo, ganados, estrellas, canjes }: { saldo: number; ganados: number; estrellas: number; canjes: Canje[] }) {
+export function Canjear({ saldo, ganados, estrellas, canjes, bloqueados = [] }: { saldo: number; ganados: number; estrellas: number; canjes: Canje[]; bloqueados?: string[] }) {
   const router = useRouter();
   const [opcion, setOpcion] = useState<"claude_pro" | "club">("claude_pro");
   const [aviso, setAviso] = useState("");
@@ -43,16 +43,18 @@ export function Canjear({ saldo, ganados, estrellas, canjes }: { saldo: number; 
           <section key={p.id} className="o4-premio solido">
             <span className="precio">{cifra(p.puntos)} puntos</span>
             <h3>{p.titulo}</h3>
-            {p.id === "pro_club_2000" && (
+            {p.id === "pro_club_2000" && !bloqueados.includes(p.id) && (
               <div className="o4-fila" role="radiogroup" aria-label="Elige el mes gratis">
                 {(["claude_pro", "club"] as const).map((o) => (
                   <label key={o} className="o4-fila"><input type="radio" name="opcion" checked={opcion === o} onChange={() => setOpcion(o)} /> {o === "claude_pro" ? "Claude Pro" : "Club Maestria"}</label>
                 ))}
               </div>
             )}
-            <button type="button" className="btn" disabled={ocupado || saldo < p.puntos} onClick={() => canjear(p.id, p.puntos)}>
-              {saldo < p.puntos ? `Te faltan ${cifra(p.puntos - saldo)}` : "Canjear"}
-            </button>
+            {bloqueados.includes(p.id)
+              ? <span className="o4-etq ok">Ya canjeado ✓</span>
+              : <button type="button" className="btn" disabled={ocupado || saldo < p.puntos} onClick={() => canjear(p.id, p.puntos)}>
+                  {saldo < p.puntos ? `Te faltan ${cifra(p.puntos - saldo)}` : "Canjear"}
+                </button>}
           </section>
         ))}
       </div>

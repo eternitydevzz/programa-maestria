@@ -12,6 +12,7 @@ const MENSAJES: Record<string, string> = {
   fases_no_suman_800: "Las fases tienen que sumar 800 puntos.",
   fases_con_postulaciones: "Ya hay alumnos postulados: las fases no se pueden cambiar (sí el título y los textos).",
   saldo_insuficiente: "No tienes saldo suficiente para este premio.",
+  premio_ya_canjeado: "Este premio ya lo tienes canjeado.",
   opcion_no_valida: "Elige Claude Pro o Club Maestria.",
   no_pendiente: "Este canje ya está revisado.",
   no_marcada: "El alumno todavía no ha marcado esta fase.",
