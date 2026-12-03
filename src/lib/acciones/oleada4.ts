@@ -62,6 +62,7 @@ const oferta = z.object({
   subtitulo: z.string().trim().max(200),
   info: z.string().trim().max(4000),
   activa: z.boolean(),
+  proximamente: z.boolean().default(false),
   fases: z.array(z.object({ nombre: z.string().trim().min(2, "Cada fase necesita un nombre.").max(80), puntos: z.number().int().positive("Cada fase suma puntos.") })).min(1).max(20),
 });
 
@@ -74,6 +75,7 @@ export async function guardarOferta(entrada: z.input<typeof oferta>): Promise<Re
   if (error) return fallo("error", traducir(error, "No se ha podido guardar la oferta."));
   await clienteAdmin().from("auditoria").insert({ quien: yo.id, accion: "bolsa_oferta", objeto: `oferta:${data}`, despues: d.data });
   revalidatePath("/admin/bolsa");
+  revalidatePath("/bolsa");
   return { ok: true, datos: { id: data as string } };
 }
 

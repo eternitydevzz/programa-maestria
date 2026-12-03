@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { CANDADOS, SoloCompleto } from "@/components/planes/SoloCompleto";
 import { Bolsa } from "@/components/oleada4/Bolsa";
 import { exigirSesion } from "@/lib/dal";
-import { leerBolsa } from "@/lib/datos/oleada4";
+import { leerBolsa, leerTerminados } from "@/lib/datos/oleada4";
 import { accesoSeccion } from "@/lib/datos/secciones";
 
 export const metadata: Metadata = { title: "Bolsa de trabajo" };
@@ -12,7 +12,8 @@ export const metadata: Metadata = { title: "Bolsa de trabajo" };
 async function Contenido() {
   const yo = await exigirSesion("/bolsa");
   if ((await accesoSeccion(yo, "bolsa")) === "candado") return <SoloCompleto {...CANDADOS.bolsa} />;
-  return <Bolsa ofertas={await leerBolsa(yo.id)} />;
+  const [ofertas, terminados] = await Promise.all([leerBolsa(yo.id), leerTerminados()]);
+  return <Bolsa ofertas={ofertas} terminados={terminados} />;
 }
 
 export default function PaginaBolsa() {
