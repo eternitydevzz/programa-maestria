@@ -66,3 +66,22 @@
 .cr-aviso { margin: 0; padding: 12px 16px; border-radius: 16px; background: rgb(var(--p-blanco) / .8); border: 1px solid var(--line); color: var(--ink); font-size: 15px; }
 @media (max-width: 760px) { .cr-modos, .cr-ops { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .cr-boom { display: none; } .cr-go { animation: none; } .cr-tiempo i { animation: none; width: 62%; } }
+/* Oscuro (rebranding, 3 dic: oscuro por defecto). Antes las tarjetas eran blancas fijas y el texto, claro: no se leía */
+[data-tema="oscuro"] .cr-cab small { color: var(--sky); }
+[data-tema="oscuro"] .cr-temp, [data-tema="oscuro"] .cr-aviso { background: var(--glass); }
+[data-tema="oscuro"] .cr-modo { background: var(--glass); border-color: var(--line); box-shadow: var(--sombra); }
+[data-tema="oscuro"] .cr-modo h2 span { background: rgb(var(--p-cielo) / .14); color: var(--sky); }
+[data-tema="oscuro"] .cr-modo.hard h2 span { background: rgb(var(--p-rojo) / .14); color: rgb(var(--p-rojo-claro)); }
+[data-tema="oscuro"] .cr-nivel { background: rgb(var(--p-blanco) / .03); }
+[data-tema="oscuro"] .cr-puntos i { background: rgb(var(--p-blanco) / .14); }
+[data-tema="oscuro"] .cr-puntos i.si { background: rgb(var(--p-verde)); }
+
+[data-tema="oscuro"] .cr-ir[disabled] { background: rgb(var(--p-blanco) / .08); color: var(--muted); }
+/* AA en los dos temas (medido el 3 dic en la vista previa: había textos entre 1,0 y 4,49:1) */
+.cr-cab small { display: inline-block; padding: 5px 12px; border-radius: 999px; background: var(--glass-2); border: 1px solid var(--line); color: rgb(var(--p-azul-osc)); }   /* va sobre la bandera: con fondo propio se lee siempre */
+[data-tema="oscuro"] .cr-cab small { background: rgb(5 8 15 / .7); }
+.cr-temp { background: var(--glass-2); }
+.cr-modo h2 span { color: rgb(var(--p-azul-osc)); }
+.cr-num { background: linear-gradient(135deg, #006ae9, #0057d8); }   /* blanco: 4,95 y 6,26:1 (antes 3,0) */
+.hard .cr-num { background: linear-gradient(135deg, rgb(var(--p-rojo-osc)), #b45309); }   /* blanco: 5,6 y 5,0:1 (antes 2,5) */
+.cr-ir { background: #006ae9; }
