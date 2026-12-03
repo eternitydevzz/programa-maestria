@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="es" data-tema="oscuro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inicio · mezcla (nuestro + Genesis) · maqueta · Código Maestria</title>
+<!-- Maqueta (rebranding, 3 dic, v2). La estructura y los detalles del /inicio de antes (portada con misión, clase destacada,
+     anillo del nivel con insignia, cuenta atrás, ruta numerada, etiquetas mono) con el aire de Genesis (fondo de luces,
+     bordes finos, menos brillo, más aire, cifras finas). Bandera A un 30 % más visible. Menú lateral que se abre al pasar
+     el ratón y mascota «Maestro» más grande (template de un alumno: menú C-01 y mascota C-02, dibujos en assets/mascota).
+     Fuentes: DM Sans y JetBrains Mono; en la app, con next/font desde la propia app. Datos: cuenta de prueba completa. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#05080f; --text:#eef2f8; --muted:rgba(238,242,248,.66); --suave2:rgba(238,242,248,.52);
+  --acento:#4da3ff; --azul:#0070f8; --acento-suave:rgba(77,163,255,.14); --acento-linea:rgba(77,163,255,.45);
+  --line:rgba(255,255,255,.09); --glass:rgba(8,13,26,.56); --glass-hover:rgba(12,20,40,.72);
+  --radio:20px; --ease:cubic-bezier(.22,1,.36,1); --f:"DM Sans",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:15px/1.5 var(--f);color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased;min-height:100vh}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acento);outline-offset:3px;border-radius:8px}
+/* Fondo de Genesis en azul + bandera A (tela en gris azulado, ahora un 30 % más visible: .55 → .72) */
+.ambiente{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(ellipse at 20% 30%,#0a1630 0%,var(--bg) 70%)}
+.mancha,.sombra{position:absolute;border-radius:50%;filter:blur(110px)}
+.m-a{width:55vw;height:70vh;top:-18vh;right:-6vw;background:radial-gradient(circle,rgba(0,112,248,.62),rgba(20,60,160,.28) 60%,transparent 75%);animation:a 26s ease-in-out infinite alternate}
+.m-b{width:50vw;height:60vh;bottom:-25vh;left:-15vw;background:radial-gradient(circle,rgba(30,80,200,.4),transparent 70%);animation:b 32s ease-in-out infinite alternate}
+.m-c{width:30vw;height:35vh;top:10vh;left:15vw;background:radial-gradient(circle,rgba(77,163,255,.2),transparent 70%);animation:c 22s ease-in-out infinite alternate}
+.sombra{width:38vw;height:120vh;top:-10vh;left:42vw;background:#000;opacity:.72;filter:blur(90px);transform:rotate(-24deg);animation:s 30s ease-in-out infinite alternate}
+.grano{position:absolute;inset:-50%;opacity:.06;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.bandera{position:absolute;top:0;right:0;width:68vw;height:78vh;pointer-events:none;background:url(assets/bandera.png) right top/cover;filter:grayscale(1) brightness(1.6) contrast(1.1);mix-blend-mode:soft-light;opacity:.72;
+  -webkit-mask-image:radial-gradient(ellipse at 80% 20%,#000 0%,transparent 72%);mask-image:radial-gradient(ellipse at 80% 20%,#000 0%,transparent 72%)}
+@keyframes a{to{transform:translate(-8vw,10vh) scale(1.12)}}@keyframes b{to{transform:translate(12vw,-8vh) scale(1.15)}}
+@keyframes c{to{transform:translate(6vw,12vh) scale(.9)}}@keyframes s{to{transform:rotate(-14deg) translate(-6vw,4vh)}}
+/* Menú lateral: plegado (iconos) y se abre al pasar el ratón POR ENCIMA del contenido, sin moverlo (C-01 del alumno) */
+.menu{position:fixed;top:12px;left:12px;bottom:12px;z-index:20;width:72px;overflow:hidden;display:flex;flex-direction:column;gap:2px;padding:16px 12px;border-radius:24px;border:1px solid var(--line);background:rgba(6,10,20,.78);backdrop-filter:blur(16px);transition:width .35s var(--ease),box-shadow .35s}
+.marca{display:flex;align-items:center;gap:12px;min-height:44px;padding-left:6px;margin-bottom:14px;white-space:nowrap}
+.marca img{width:34px;height:34px;flex:none;border-radius:10px;background:#fff;padding:3px}
+.marca .logo{font-weight:600;font-size:15px}.marca .logo b{color:var(--acento)}
+.menu a.it{display:flex;align-items:center;gap:14px;min-height:44px;padding-left:13px;border-radius:14px;font-size:14px;color:var(--muted);white-space:nowrap;position:relative;transition:color .3s,background .3s}
+.menu a.it:hover{color:var(--text);background:rgba(255,255,255,.04)}
+.menu a.it.on{color:var(--acento);background:var(--acento-suave)}
+.menu svg{width:20px;height:20px;flex:none;stroke-width:1.7}
+.menu .vivo{position:absolute;left:30px;top:10px;width:7px;height:7px;border-radius:50%;background:#ff4d6d;box-shadow:0 0 8px #ff4d6d}
+.menu .grupo{font:500 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--suave2);white-space:nowrap;max-height:0;overflow:hidden;padding-left:14px}
+.menu .txt,.menu .logo,.menu .avance{opacity:0;transform:translateX(-8px);transition:opacity .35s,transform .35s}
+.avance{margin-top:auto;width:214px;flex:none;padding:14px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.avance small{font:500 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--acento)}
+.avance b{display:block;font-weight:500;font-size:14.5px;margin:6px 0 10px}
+.avance p{font-size:12.5px;color:var(--muted);margin-top:10px}
+.barra{height:4px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden}
+.barra i{display:block;height:100%;background:linear-gradient(90deg,var(--azul),var(--acento));border-radius:inherit}
+@media (hover:hover) and (min-width:1024px){
+  .menu:hover,.menu:focus-within{width:240px;box-shadow:0 30px 80px -30px #000}
+  .menu:hover .txt,.menu:hover .logo,.menu:hover .avance,.menu:focus-within .txt,.menu:focus-within .logo,.menu:focus-within .avance{opacity:1;transform:none}
+  .menu:hover .grupo,.menu:focus-within .grupo{max-height:40px;padding-block:14px 4px}
+}
+.vista{padding-left:96px}
+.arriba{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:16px clamp(16px,3vw,40px);background:linear-gradient(rgba(5,8,15,.82),rgba(5,8,15,0));backdrop-filter:blur(8px)}
+.buscar{flex:1;max-width:440px;display:flex;align-items:center;gap:10px;height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--glass);color:var(--suave2);font-size:14px}
+.buscar kbd{margin-left:auto;font:500 11px var(--mono);border:1px solid var(--line);border-radius:6px;padding:2px 7px}
+.redondo{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--glass);display:grid;place-items:center;cursor:pointer;position:relative}
+.redondo .punto{position:absolute;top:10px;right:11px;width:7px;height:7px;border-radius:50%;background:#ff4d6d}
+.der{margin-left:auto}.hamb{display:none}
+.yo{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--azul),var(--acento));color:#fff;font-weight:600}
+main{padding:12px clamp(16px,3vw,40px) 120px;max-width:1240px}
+/* Piezas comunes: lo nuestro (etiqueta mono con raya) + lo de Genesis (cristal fino) */
+.etq{display:inline-flex;align-items:center;gap:10px;font:500 11.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--acento)}
+.etq::before{content:"";width:22px;height:1px;background:currentColor;opacity:.7}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:var(--radio);backdrop-filter:blur(18px);transition:border-color .4s var(--ease),background .4s var(--ease),transform .4s var(--ease)}
+a.glass:hover{border-color:var(--acento-linea);background:var(--glass-hover);transform:translateY(-2px)}
+.btn-luz{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;background:#fff;color:#06142e;font-weight:600;font-size:15.5px;box-shadow:0 10px 30px -10px rgba(77,163,255,.6);transition:transform .3s var(--ease)}
+.btn-luz:hover{transform:translateY(-2px)}
+.btn-fino{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:999px;border:1px solid var(--line);font-size:15.5px;transition:border-color .3s,color .3s}
+.btn-fino:hover{border-color:var(--acento-linea);color:var(--acento)}
+.ver{color:var(--acento);font-weight:500;font-size:14.5px;display:inline-flex;align-items:center;gap:8px;min-height:44px;transition:gap .3s}
+.ver:hover{gap:12px}
+.entra{animation:entra .7s var(--ease) both}.d1{animation-delay:.08s}.d2{animation-delay:.16s}.d3{animation-delay:.24s}
+@keyframes entra{from{opacity:.001;transform:translateY(10px)}}
+@media (prefers-reduced-motion:reduce){.mancha,.sombra,.entra,.mascota button{animation:none!important}.menu,.menu *{transition:none!important}}
+/* 1 · Portada: la de antes, más ligera. Lienzo azul que se funde con el fondo, titular con la parte en azul, misión en lista */
+.portada{position:relative;overflow:hidden;display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;padding:48px 44px;border-radius:28px;border:1px solid var(--line);
+  background:linear-gradient(135deg,rgba(0,90,220,.38),rgba(8,20,48,.5) 45%,rgba(5,8,15,.35))}
+.portada h1{font-weight:600;font-size:clamp(38px,4.4vw,58px);line-height:1.02;letter-spacing:-.035em;margin:18px 0 16px}
+.portada h1 em{font-style:normal;color:var(--acento)}
+.portada .sub{color:var(--muted);font-size:16.5px;max-width:44ch}
+.mision{list-style:none;margin:22px 0 26px;border-top:1px solid var(--line)}
+.mision a{display:grid;grid-template-columns:42px 1fr auto;gap:12px;align-items:center;padding:14px 4px;border-bottom:1px solid var(--line);transition:background .3s}
+.mision a:hover{background:rgba(255,255,255,.03)}
+.mision .n{font:500 13px var(--mono);color:var(--acento)}
+.mision b{font-weight:500;font-size:15.5px;line-height:1.35}
+.mision .ahora b{font-weight:600}
+.mision small{font:500 12px var(--mono);color:var(--acento);white-space:nowrap}
+.botones{display:flex;gap:12px;flex-wrap:wrap}
+.cine{display:grid;gap:16px}
+.pantalla{position:relative;display:block;aspect-ratio:16/10;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#08142c url(https://kjnyvoxiqvyayxxjimru.supabase.co/storage/v1/object/public/portadas/modulos/57599953-09bf-497e-94bb-15bd1adbc5cf-1793617487447.webp) center/cover;box-shadow:0 30px 70px -30px rgba(0,60,180,.7)}
+.pantalla .play{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(10px);transition:transform .3s var(--ease)}
+.pantalla:hover .play{transform:scale(1.08)}
+.cine .datos{display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.cine h2{font-weight:500;font-size:20px;line-height:1.25}
+.cine small{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--suave2);text-align:right;max-width:24ch}
+/* 2 · Maestro: barra fina */
+.mando{display:flex;align-items:center;gap:12px;margin-top:18px;padding:8px 8px 8px 12px;border-radius:999px}
+.mando .chispa{width:42px;height:42px;flex:none;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,var(--acento),var(--azul))}
+.mando input{flex:1;min-width:0;border:0;background:none;color:var(--text);font:inherit;font-size:15.5px;height:44px}
+.mando input::placeholder{color:var(--suave2)}
+.mando .sug{display:flex;gap:8px}
+.mando .sug a{font-size:13.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 14px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap;transition:color .3s,border-color .3s}
+.mando .sug a:hover{color:var(--acento);border-color:var(--acento-linea)}
+.mando .ir{width:44px;height:44px;flex:none;border-radius:50%;border:0;background:var(--azul);color:#fff;display:grid;place-items:center;cursor:pointer}
+/* 3 · Nivel, directo y ranking: el anillo con la insignia, la cuenta atrás y el puesto, con cifras finas */
+.trio{display:grid;grid-template-columns:1.45fr 1.2fr .9fr;gap:16px;margin-top:18px}
+.nivel .etq{white-space:nowrap}
+.nivel{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;padding:26px}
+.anillo{--p:50;position:relative;width:136px;height:136px;flex:none;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--acento) calc(var(--p)*1%),rgba(255,255,255,.07) 0)}
+.anillo::before{content:"";position:absolute;inset:6px;border-radius:50%;background:#070c19}
+.insignia{position:relative;width:92px;height:92px;border-radius:24px;display:grid;place-items:center;background:linear-gradient(145deg,#38bdf8,#0070f8);box-shadow:0 12px 30px -10px rgba(56,189,248,.7),inset 0 2px 0 rgba(255,255,255,.35)}
+.pts{font-weight:300;font-size:52px;letter-spacing:-.04em;line-height:1;margin:12px 0 6px}
+.pts small{font-size:17px;color:var(--muted);letter-spacing:0}
+.nivel p{color:var(--muted);margin-bottom:16px}
+.btn-peq{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;background:#fff;color:#06142e;font-weight:600;font-size:14px}
+.directo{padding:26px;display:flex;flex-direction:column;gap:12px}
+.directo h3{font-weight:500;font-size:22px}
+.cuenta{display:flex;gap:22px;align-items:flex-end}
+.cuenta b{font-weight:300;font-size:46px;letter-spacing:-.04em;line-height:1}
+.cuenta span{font:500 10.5px var(--mono);letter-spacing:.12em;color:var(--muted);margin-left:4px}
+.directo p{color:var(--muted)}
+.vivo-etq{display:inline-flex;align-items:center;gap:8px}
+.vivo-etq i{width:8px;height:8px;border-radius:50%;background:var(--acento);box-shadow:0 0 10px var(--acento)}
+.rk{padding:26px;display:flex;flex-direction:column;gap:10px}
+.rk .grande{font-weight:300;font-size:64px;letter-spacing:-.05em;line-height:1}
+.rk p{color:var(--muted)}
+/* 4 · Ruta: tarjetas con el número en círculo */
+.cab{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin:64px 0 18px}
+.cab h2{font-weight:600;font-size:clamp(26px,3vw,36px);letter-spacing:-.025em;margin-top:10px}
+.ruta{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.paso{padding:20px;display:flex;flex-direction:column;gap:10px;min-height:150px}
+.paso .c{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font:500 13px var(--mono);border:1px solid var(--line);color:var(--muted)}
+.paso.ya .c{background:#006ae9;border-color:#006ae9;color:#fff;box-shadow:0 0 0 5px rgba(0,112,248,.18)}
+.paso small{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--suave2);margin-top:6px}
+.paso.ya small{color:var(--acento)}
+.paso b{font-weight:500;font-size:16px;line-height:1.35}
+/* 5 · Tu programa (sustituye a la constelación) */
+.prog{padding:28px}
+.prog .fila{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px;color:var(--muted)}
+.prog .fila b{color:var(--text);font-weight:500}
+.linea{display:grid;grid-template-columns:repeat(22,1fr);gap:6px}
+.linea i{height:34px;border-radius:8px;background:rgba(255,255,255,.06)}
+.linea i.ab{background:linear-gradient(180deg,var(--acento),var(--azul))}
+.linea i.sig{background:transparent;border:1px dashed var(--acento-linea)}
+.linea-num{display:grid;grid-template-columns:repeat(22,1fr);gap:6px;margin-top:8px;font:500 10.5px var(--mono);color:var(--suave2);text-align:center}
+/* Mascota «Maestro» más grande (120 px; en el template era 84) en lugar del botón «Pregúntale a Maestro» */
+.mascota{position:fixed;right:22px;bottom:18px;z-index:30;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.mascota button.mu{width:120px;height:120px;border:0;background:none;cursor:pointer;animation:flota 4s ease-in-out infinite;filter:drop-shadow(0 18px 24px rgba(0,40,120,.55))}
+.mascota img{width:100%;height:100%}
+@keyframes flota{50%{transform:translateY(-6px)}}
+.mascota .saludo{font-size:13.5px;padding:10px 14px;border-radius:16px 16px 4px 16px;border:1px solid var(--line);background:rgba(6,10,20,.88);backdrop-filter:blur(10px)}
+.mascota .panel{display:none;width:270px;padding:12px;border-radius:20px;border:1px solid var(--line);background:rgba(6,10,20,.94);backdrop-filter:blur(14px)}
+.mascota[data-abierta="1"] .panel{display:grid;gap:8px}.mascota[data-abierta="1"] .saludo{display:none}
+.panel b{font-weight:600;padding:4px 6px 6px}
+.panel a{min-height:44px;display:flex;align-items:center;padding:0 14px;border-radius:12px;border:1px solid var(--line);font-size:14.5px;transition:border-color .3s,color .3s}
+.panel a:hover{border-color:var(--acento-linea);color:var(--acento)}
+@media (max-width:1100px){.portada{grid-template-columns:1fr;padding:36px 28px}.trio{grid-template-columns:1fr 1fr}.trio .nivel{grid-column:1/-1}.mando .sug{display:none}}
+@media (max-width:1023px){.menu{display:none}.vista{padding-left:0}.hamb{display:grid}.ruta{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){
+  .buscar{display:none}.portada{padding:28px 20px;border-radius:24px}.portada h1{font-size:38px}
+  .mision a{grid-template-columns:34px 1fr}.mision small{grid-column:2}
+  .botones a{flex:1 1 100%;justify-content:center}
+  .trio{grid-template-columns:1fr}.nivel{grid-template-columns:1fr;justify-items:start}.anillo{width:120px;height:120px}.insignia{width:72px;height:72px;border-radius:18px}
+  .cine .datos{flex-direction:column;align-items:flex-start}.cine small{text-align:left}
+  .cab{flex-direction:column;align-items:flex-start;gap:4px;margin-top:48px}
+  .ruta{grid-template-columns:1fr}.paso{min-height:0;flex-direction:row;align-items:center;flex-wrap:wrap}
+  .linea{grid-template-columns:repeat(11,1fr)}.linea-num{display:none}
+  .mascota button.mu{width:92px;height:92px}.mascota .saludo{display:none}
+}
+</style>
+</head>
+<body>
+<div class="ambiente" aria-hidden="true"><div class="bandera"></div><i class="mancha m-a"></i><i class="mancha m-b"></i><i class="mancha m-c"></i><i class="sombra"></i><i class="grano"></i></div>
+
+<nav class="menu" aria-label="Menú principal">
+  <a class="marca" href="#"><img src="assets/logo.png" alt=""><span class="logo">Código Maestr<b>IA</b></span></a>
+  <a class="it on" href="#" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg><span class="txt">Inicio</span></a>
+  <a class="it" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M2 8l10-5 10 5-10 5z"/><path d="M6 10v5c3 2 9 2 12 0v-5"/></svg><span class="txt">Classroom</span></a>
+  <a class="it" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 12a8 8 0 0 1-12 7l-5 1 1-4a8 8 0 1 1 16-4z"/></svg><span class="txt">Comunidad</span></a>
+  <a class="it" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/></svg><span class="txt">Ranking</span></a>
+  <a class="it" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="txt">Calendario</span><i class="vivo" aria-label="En directo pronto"></i></a>
+  <a class="it" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3 3 8l9 5 9-5zM3 13l9 5 9-5"/></svg><span class="txt">Sistemas</span></a>
+  <a class="it" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 7h18v13H3zM8 7V4h8v3"/></svg><span class="txt">Bolsa de trabajo</span></a>
+  <a class="it" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-6a3 3 0 0 0-3 3"/></svg><span class="txt">Biblioteca</span></a>
+  <span class="grupo">Herramientas IA</span>
+  <a class="it" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/></svg><span class="txt">Maestro</span></a>
+  <div class="avance"><small>Tu avance</small><b>1 de 198 clases completadas</b><div class="barra"><i style="width:2%"></i></div><p>Próximo desbloqueo: Fundamentos de IA y Prompt Engineering · en 3 días</p></div>
+</nav>
+
+<div class="vista">
+  <header class="arriba">
+    <button class="redondo hamb" aria-label="Abrir el menú"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <div class="buscar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Buscar clases, recursos y sistemas<kbd>/</kbd></div>
+    <button class="redondo der" aria-label="Notificaciones, 1 nueva"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></svg><i class="punto"></i></button>
+    <button class="redondo" aria-label="Cambiar a modo claro"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+    <span class="yo" aria-label="Tu perfil">A</span>
+  </header>
+
+  <main>
+    <section class="portada entra">
+      <div>
+        <span class="etq">Hola, Alumno</span>
+        <h1>Sigue construyendo tu <em>negocio con IA</em></h1>
+        <p class="sub">No veas 1.000 horas de vídeo: dale 1.000 horas de trabajo a la IA. Tu misión de hoy:</p>
+        <nav class="mision" aria-label="Tu misión de hoy">
+          <a class="ahora" href="#"><span class="n">01</span><b>Ver Primer paso Maestria · Clase 01 · Bienvenida: por qué Maestria y por qué ahora</b><small>+10 pts</small></a>
+          <a href="#"><span class="n">02</span><b>Aprobar el examen de Director AI</b><small>+50 pts</small></a>
+          <a href="#"><span class="n">03</span><b>Contar en la Comunidad qué estás construyendo</b><small>+10 pts</small></a>
+        </nav>
+        <div class="botones"><a class="btn-luz" href="#">Continuar la clase <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0070f8" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn-fino" href="#">Ver el Classroom</a></div>
+      </div>
+      <div class="cine">
+        <a class="pantalla" href="#" aria-label="Ver la clase destacada: ¿Qué IA debo usar? Claude Code"><span class="play"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span></a>
+        <div class="datos"><h2>¿Qué IA debo usar? Claude Code</h2><small>Clase destacada · Claude Code · Clase 01</small></div>
+      </div>
+    </section>
+
+    <form class="mando glass entra d1" role="search" onsubmit="return false">
+      <span class="chispa" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/></svg></span>
+      <input aria-label="Pregunta para Maestro" placeholder="Pregúntale a Maestro lo que sea sobre tu negocio…">
+      <span class="sug"><a href="#">¿Qué tengo que hacer esta semana?</a><a href="#">¿Cómo consigo mi primer cliente en USA?</a></span>
+      <button class="ir" aria-label="Preguntar a Maestro"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </form>
+
+    <section class="trio">
+      <div class="nivel glass entra d1">
+        <div class="anillo" style="--p:50" role="img" aria-label="Nivel Curioso, 50 % hacia Aprendiz"><span class="insignia"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="13.5" cy="10.5" r="5.5"/><path d="m9.5 14.5-6 6"/></svg></span></div>
+        <div><span class="etq">Tu nivel · Curioso</span><div class="pts">150<small> / 300 pts</small></div><p>150 puntos para Aprendiz.</p><a class="btn-peq" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0070f8" stroke-width="2"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/></svg>Subir de nivel</a></div>
+      </div>
+      <a class="directo glass entra d2" href="#"><span class="etq vivo-etq"><i></i>Próximo directo · sábado 5 dic</span><h3>Preguntas y respuestas</h3>
+        <span class="cuenta"><b>01<span>DÍAS</span></b><b>19<span>HORAS</span></b><b>11<span>MIN</span></b></span><p>01:00 en tu hora (Madrid)</p></a>
+      <a class="rk glass entra d3" href="#"><span class="etq">Ranking · 30 días</span><span class="grande">1.º</span><p>Vas primero. Que no te alcancen.</p><span class="ver">Ver el ranking →</span></a>
+    </section>
+
+    <div class="cab"><div><span class="etq">Tu ruta</span><h2>Lo siguiente en Primer paso Maestria</h2></div><a class="ver" href="#">Ver el Classroom →</a></div>
+    <section class="ruta">
+      <a class="paso glass ya" href="#"><span class="c">01</span><small>Ahora</small><b>Bienvenida: por qué Maestria y por qué ahora</b></a>
+      <a class="paso glass" href="#"><span class="c">03</span><small>Clase 03</small><b>Los 5 principios de Maestria</b></a>
+      <a class="paso glass" href="#"><span class="c">04</span><small>Clase 04</small><b>Tu compromiso con los resultados</b></a>
+      <a class="paso glass" href="#"><span class="c">05</span><small>Clase 05</small><b>Preséntate en la comunidad</b></a>
+    </section>
+
+    <div class="cab"><div><span class="etq">Tu programa</span><h2>9 de 22 módulos abiertos</h2></div><a class="ver" href="#">Ver los 22 módulos →</a></div>
+    <section class="prog glass">
+      <div class="fila"><span><b>Siguiente:</b> Fundamentos de IA y Prompt Engineering · se abre el 6 de diciembre</span><span>13 por llegar</span></div>
+      <div class="linea" role="img" aria-label="9 módulos abiertos y 13 por llegar; el siguiente se abre el 6 de diciembre"><i class="ab"></i><i class="ab"></i><i class="ab"></i><i class="ab"></i><i class="ab"></i><i class="ab"></i><i class="ab"></i><i class="ab"></i><i class="ab"></i><i class="sig"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="linea-num" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span></div>
+    </section>
+  </main>
+</div>
+
+<div class="mascota" data-abierta="0">
+  <div class="panel" role="dialog" aria-label="Accesos de Maestro"><b>¿Por dónde empezamos?</b><a href="#">Pregúntale a Maestro</a><a href="#">Seguir en el Classroom</a><a href="#">Comunidad</a><a href="#">Calendario</a><a href="#">Mis notas</a></div>
+  <span class="saludo">¿Te ayudo? Pregúntale a Maestro</span>
+  <button class="mu" aria-label="Abrir Maestro" aria-expanded="false"><img src="assets/mascota/mascota-idle.webp" alt=""></button>
+</div>
+<script>
+// Mascota: reposo, saludo al pasar el ratón y contenta al abrir (como el template del alumno)
+const m=document.querySelector(".mascota"),b=m.querySelector(".mu"),img=b.querySelector("img"),S=n=>"assets/mascota/mascota-"+n+".webp";
+let abierta=false;const pinta=(h)=>img.src=S(abierta?"open":h?"hover":"idle");
+b.onmouseenter=()=>pinta(true);b.onmouseleave=()=>pinta(false);
+b.onclick=()=>{abierta=!abierta;m.dataset.abierta=abierta?"1":"0";b.setAttribute("aria-expanded",abierta);pinta(false)};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&abierta)b.click()});
+if(new URLSearchParams(location.search).get("mascota"))b.click();
+</script>
+</body>
+</html>
