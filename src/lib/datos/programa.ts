@@ -102,7 +102,9 @@ async function hechasDe(yo: Perfil): Promise<Set<string>> {
   return new Set((data ?? []).map((p) => p.clase_id as string));
 }
 
-export async function leerClassroom(yo: Perfil): Promise<ModuloTarjeta[]> {
+// Una vez por petición (cache de React): la piden «Tu avance» y los Avisos del layout y la página; sin cache eran 3
+// apertura_modulos() y 3 mis_modulos_bloqueados() por carga (medido 3 dic, «toda la app va lenta»)
+export const leerClassroom = cache(async (yo: Perfil): Promise<ModuloTarjeta[]> => {
   const v = await vistaDe(yo);
   const drip = await dripEquipo(v);
   const [{ modulos, clases }, aps, hechas, bloqueos] = await Promise.all([catalogoVista(yo, v), aperturas(v, drip), hechasDe(yo), bloqueosPorExamen(v)]);
@@ -126,7 +128,7 @@ export async function leerClassroom(yo: Perfil): Promise<ModuloTarjeta[]> {
       bloqueadoPor: bloqueos.get(m.id) ?? null,
     };
   });
-}
+});
 
 // El id de una clase por su módulo y número, del catálogo en caché: deja pedir su contenido a la vez que el módulo
 // (la página de la clase hacía 3 tandas de consultas seguidas; 1 nov, velocidad)
