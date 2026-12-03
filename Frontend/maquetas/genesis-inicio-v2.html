@@ -156,6 +156,8 @@ a.glass:hover{border-color:var(--acento-linea);background:var(--glass-hover);tra
 .mascota button.mu{width:120px;height:120px;border:0;background:none;cursor:pointer;animation:flota 4s ease-in-out infinite;filter:drop-shadow(0 18px 24px rgba(0,40,120,.55))}
 .mascota img{width:100%;height:100%}
 @keyframes flota{50%{transform:translateY(-6px)}}
+.mascota .saludo{opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s;pointer-events:none;}
+.mascota[data-saludo="1"] .saludo{opacity:1;transform:none}
 .mascota .saludo{font-size:13.5px;padding:10px 14px;border-radius:16px 16px 4px 16px;border:1px solid var(--line);background:rgba(6,10,20,.88);backdrop-filter:blur(10px)}
 .mascota .panel{display:none;width:270px;padding:12px;border-radius:20px;border:1px solid var(--line);background:rgba(6,10,20,.94);backdrop-filter:blur(14px)}
 .mascota[data-abierta="1"] .panel{display:grid;gap:8px}.mascota[data-abierta="1"] .saludo{display:none}
@@ -270,6 +272,8 @@ b.onmouseenter=()=>pinta(true);b.onmouseleave=()=>pinta(false);
 b.onclick=()=>{abierta=!abierta;m.dataset.abierta=abierta?"1":"0";b.setAttribute("aria-expanded",abierta);pinta(false)};
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&abierta)b.click()});
 if(new URLSearchParams(location.search).get("mascota"))b.click();
+// El saludo sale una vez por sesión, 4 s (como el template)
+if(!sessionStorage.getItem("cm-saludo")){setTimeout(()=>{if(abierta)return;m.dataset.saludo="1";sessionStorage.setItem("cm-saludo","1");setTimeout(()=>m.dataset.saludo="0",3800)},900)}
 </script>
 </body>
 </html>
