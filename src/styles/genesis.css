@@ -99,7 +99,10 @@ a.ig-caja:hover { border-color: rgb(77 163 255 / .45); transform: translateY(-2p
 /* Portada compacta */
 .ig-portada { display: grid; grid-template-columns: 1.35fr 1fr; gap: 32px; align-items: center; padding: 24px 30px; border-radius: 24px; border: 1px solid var(--line);
   background: linear-gradient(135deg, rgb(0 90 220 / .34), rgb(8 20 48 / .5) 50%, rgb(5 8 15 / .35)); color: rgb(238 242 248); }
-:root:not([data-tema="oscuro"]) .ig-portada { background: linear-gradient(135deg, #0b3f9e, #071a44 60%, #050c22); }
+:root:not([data-tema="oscuro"]) .ig-portada { background: linear-gradient(135deg, #062868, #071a44 60%, #050c22); }   /* #4da3ff sobre #062868: 5,3:1 (con #0b3f9e daba 3,6) */
+/* Etiquetas azules en claro: #004ba8 (las de la portada siguen en #4da3ff porque la portada es oscura) */
+:root:not([data-tema="oscuro"]) .ig-etq, :root:not([data-tema="oscuro"]) .ig .mono { color: #004ba8; }
+:root:not([data-tema="oscuro"]) .ig-portada .ig-etq, :root:not([data-tema="oscuro"]) .ig-portada .mono { color: #4da3ff; }
 .ig-portada .ig-etq, .ig-portada .mono { color: #4da3ff; }   /* la portada es oscura también en claro */
 .ig-portada h1 { font-weight: 600; font-size: clamp(28px, 2.6vw, 34px); line-height: 1.08; letter-spacing: -.03em; margin: 10px 0 14px; }
 .ig-portada h1 em { font-style: normal; color: #4da3ff; }
