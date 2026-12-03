@@ -401,20 +401,22 @@ export function VistaClase(p: Props) {
         </section>
 
         <section className="bloque" role="tabpanel" id="panel-tarea" aria-labelledby="pest-tarea" hidden={ver("tarea")}>
-          <span className="mono">Activo que te llevas</span>
+          {/* Rebranding (3 dic): pasos numerados (haz esto → lo que miramos → entrégalo) y el activo como meta arriba */}
           {editar("rubrica", !p.activo && !c?.tu_tarea, "la tarea")}
           {p.activo && (
             <div className="activo-card">
               <i><Icon nombre="estrella" /></i>
-              <div><span className="mono">Activo</span><strong>{p.activo}</strong></div>
+              <div><span className="mono">Activo que te llevas</span><strong>{p.activo}</strong></div>
             </div>
           )}
-          {c?.tu_tarea && <div className="tarea"><span className="mono">Tu tarea</span><p>{c.tu_tarea}</p></div>}
-          {/* Rúbrica y entregable: solo programa completo (en el Club sale «Tu tarea» sin ellos, decisión 12) */}
-          {!p.club && !!c?.rubrica.length && (
-            <div className="rubrica"><span className="mono">Lo que miramos al revisar</span><ul>{c.rubrica.map((r, i) => <li key={i}>{r}</li>)}</ul></div>
-          )}
-          {p.entregable}
+          <ol className="tt-pasos">
+            {c?.tu_tarea && <li className="tarea"><span className="mono">Tu tarea</span><p>{c.tu_tarea}</p></li>}
+            {/* Rúbrica y entregable: solo programa completo (en el Club sale «Tu tarea» sin ellos, decisión 12) */}
+            {!p.club && !!c?.rubrica.length && (
+              <li className="rubrica"><span className="mono">Lo que miramos al revisar</span><ul>{c.rubrica.map((r, i) => <li key={i}>{r}</li>)}</ul></li>
+            )}
+            {p.entregable && <li className="tt-entrega"><span className="mono">Entrégalo</span>{p.entregable}</li>}
+          </ol>
         </section>
 
         <section className="bloque" role="tabpanel" id="panel-leer" aria-labelledby="pest-leer" hidden={ver("leer")}>

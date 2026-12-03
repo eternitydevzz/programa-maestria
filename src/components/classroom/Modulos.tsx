@@ -178,7 +178,7 @@ export function Modulos({ modulos, club, hoy, edicion, nivel = null, reglas = {}
         <div className="avance-cr">
           {nivel ? (
             <div className="nivel-cr">
-              <Insignia clave={nivel.clave} tam={84} titulo={`Nivel ${nivel.nombre}`} />
+              <Insignia clave={nivel.clave} tam={56} titulo={`Nivel ${nivel.nombre}`} />
               <div>
                 <span className="mono">Tu nivel</span>
                 <b>Nivel {nivel.nombre}</b>
