@@ -13,8 +13,9 @@ const nota = z.object({
   texto: z.string().max(20000, "La nota es demasiado larga (máximo 20.000 caracteres)"),
 });
 
+// Cualquier rol con sesión (Cristian, 3 dic): el equipo también escribe sus notas (antes le salía «Inicia sesión»)
 async function alumno() {
-  const yo = await perfilParaAccion("alumno");
+  const yo = await perfilParaAccion();
   if (!yo) return fallo("sin_sesion", "Inicia sesión para guardar tus notas.");
   if (!tieneAcceso(yo)) return fallo("pausado", "Tu acceso está pausado.");
   return yo;

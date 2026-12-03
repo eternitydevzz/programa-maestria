@@ -42,7 +42,7 @@ export async function marcarPaso(claseId: string, indice: number, hecho: boolean
 export async function guardarNota(claseId: string, texto: string): Promise<Resultado<{ guardadaEn: string }>> {
   const datos = z.object({ claseId: z.uuid(), texto: z.string().max(20000, "La nota es demasiado larga (máximo 20.000 caracteres)") }).safeParse({ claseId, texto });
   if (!datos.success) return fallo("datos", datos.error.issues[0]?.message ?? "Nota no válida.");
-  const yo = await perfilParaAccion("alumno");
+  const yo = await perfilParaAccion();   // el equipo también (3 dic); la RLS decide qué clases puede anotar
   if (!yo || !tieneAcceso(yo)) return fallo("sin_sesion", "Inicia sesión para guardar tus notas.");
   const supabase = await clienteServidor();
   const ahora = new Date().toISOString();
