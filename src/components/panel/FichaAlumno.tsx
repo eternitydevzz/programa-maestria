@@ -4,6 +4,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Fragment, useState, useTransition } from "react";
+import { pasarAlumnoAlEquipo } from "@/lib/acciones/equipo";
 import { cambiarAlumno, corregirPrograma, enlaceAcceso, reenviarAcceso, revisarBorrado, type AccionFicha } from "@/lib/acciones/alumnos-panel";
 import { nombrePrograma } from "@/lib/contratos/textos";
 import type { Ficha } from "@/lib/datos/panel";
@@ -21,7 +22,7 @@ export function FichaAlumno({ f, esAdmin, certificados }: { f: Ficha; esAdmin: b
   const a = f.alumno;
   const router = useRouter();
   const [aviso, setAviso] = useState("");
-  const [abierta, setAbierta] = useState<"" | "plan" | "fin" | "alta">("");
+  const [abierta, setAbierta] = useState<"" | "plan" | "fin" | "alta" | "equipo">("");
   const [valor, setValor] = useState("");
   const [enlace, setEnlace] = useState("");
   const [haciendo, empezar] = useTransition();
@@ -152,11 +153,26 @@ export function FichaAlumno({ f, esAdmin, certificados }: { f: Ficha; esAdmin: b
             <button type="button" className="btn-sec" onClick={() => { setAbierta("plan"); setValor(a.plan === "completo" ? "membresia" : "completo"); }}>Cambiar plan</button>
             <button type="button" className="btn-sec" onClick={() => { setAbierta("fin"); setValor(a.acceso_hasta?.slice(0, 10) ?? ""); }}>Cambiar fecha de fin</button>
             <button type="button" className="btn-sec" onClick={() => { setAbierta("alta"); setValor(a.fecha_alta.slice(0, 10)); }}>Cambiar fecha de alta</button>
+            <button type="button" className="btn-sec" onClick={() => { setAbierta("equipo"); setValor("editor"); }}>Pasar al equipo</button>
             {a.estado !== "baja" && <button type="button" className="btn-sec rojo" disabled={haciendo} onClick={() => hacer("baja", {}, `¿Dar de baja a ${a.nombre}? Pierde el acceso; su progreso se guarda.`)}>Dar de baja</button>}
           </div>
           {abierta && (
-            <form className="acciones campo" onSubmit={(e) => { e.preventDefault(); hacer(abierta, abierta === "plan" ? { plan: valor } : abierta === "fin" ? { hasta: valor || null } : { desde: valor }); }}>
-              {abierta === "plan" ? (
+            <form className="acciones campo" onSubmit={(e) => {
+              e.preventDefault();
+              if (abierta === "equipo") {
+                if (!window.confirm(`¿Pasar a ${a.nombre} al equipo como ${valor}? Conserva su plan; si lo quitas del equipo, vuelve a ser alumno.`)) return;
+                return empezar(async () => {
+                  const r = await pasarAlumnoAlEquipo(a.id, valor);
+                  setAviso(r.ok ? `${a.nombre} ya es del equipo (${valor}). Lo ves en Panel → Equipo.` : r.error.mensaje);
+                  if (r.ok) { setAbierta(""); router.refresh(); }
+                });
+              }
+              hacer(abierta, abierta === "plan" ? { plan: valor } : abierta === "fin" ? { hasta: valor || null } : { desde: valor }); }}>
+              {abierta === "equipo" ? (
+                <label className="campo">Rol en el equipo
+                  <select value={valor} onChange={(e) => setValor(e.target.value)}><option value="editor">Editor · contenido</option><option value="revisor">Revisor · entregables</option><option value="admin">Admin · todo</option></select>
+                </label>
+              ) : abierta === "plan" ? (
                 <label className="campo">Nuevo plan
                   <select value={valor} onChange={(e) => setValor(e.target.value)}><option value="membresia">Club Código Maestria</option><option value="completo">Programa completo</option></select>
                 </label>
