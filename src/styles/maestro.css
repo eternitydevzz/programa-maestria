@@ -7,24 +7,24 @@
 .z-maestro .contador { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-radius: 16px; padding: 12px 16px; font-size: 14px; }
 .z-maestro .contador .barra { width: 140px; }
 .z-maestro .msg { display: flex; gap: 12px; align-items: flex-start; }
-.z-maestro .msg .yo-av, .z-maestro .msg .m-av { width: 34px; height: 34px; border-radius: 12px; display: grid; place-items: center; flex: none; color: #fff; font-weight: 700; font-size: 13px; }
-.z-maestro .m-av { background: linear-gradient(135deg, #1aa0ff, #0057d8); }
+.z-maestro .msg .yo-av, .z-maestro .msg .m-av { width: 34px; height: 34px; border-radius: 12px; display: grid; place-items: center; flex: none; color: rgb(var(--p-blanco)); font-weight: 700; font-size: 13px; }
+.z-maestro .m-av { background: linear-gradient(135deg, rgb(var(--p-cielo)), rgb(var(--p-azul-osc))); }
 .z-maestro .m-av svg { width: 18px; height: 18px; }
-.z-maestro .yo-av { background: #a46bff; }
+.z-maestro .yo-av { background: rgb(var(--p-morado)); }
 .z-maestro .burbuja { border-radius: 18px; padding: 14px 16px; font-size: 15px; line-height: 1.6; display: grid; gap: 8px; max-width: 680px; min-width: 0; overflow-wrap: anywhere; }
 .z-maestro .msg.yo { flex-direction: row-reverse; }
-.z-maestro .msg.yo .burbuja { background: var(--blue); color: #fff; border-radius: 18px 4px 18px 18px; white-space: pre-wrap; }
+.z-maestro .msg.yo .burbuja { background: var(--blue); color: rgb(var(--p-blanco)); border-radius: 18px 4px 18px 18px; white-space: pre-wrap; }
 .z-maestro .burbuja ul { padding-left: 18px; }
 .z-maestro .burbuja a { color: var(--sky); font-weight: 600; }
 .z-maestro .respuesta-txt { display: grid; gap: 8px; }
 .z-maestro .respuesta-txt ul { display: grid; gap: 4px; }
 .z-maestro .respuesta-txt li::marker { color: var(--sky); }
-.z-maestro .msg.error .burbuja { border-color: rgba(255, 154, 60, .5); background: rgba(255, 154, 60, .1); }
+.z-maestro .msg.error .burbuja { border-color: rgb(var(--p-naranja) / .5); background: rgb(var(--p-naranja) / .1); }
 .z-maestro .rapida { display: inline-flex; width: fit-content; }
 .z-maestro .tipo.gris { color: var(--muted); background: var(--glass); border-color: var(--line); }
 .z-maestro .votos { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
 .z-maestro .votos button:not(.enlace) { border: 1px solid var(--line); background: var(--glass-2); border-radius: 999px; padding: 4px 10px; cursor: pointer; font-size: 13px; }
-.z-maestro .votos button[aria-pressed="true"] { border-color: var(--sky); background: rgba(0, 112, 248, .12); }
+.z-maestro .votos button[aria-pressed="true"] { border-color: var(--sky); background: rgb(var(--p-azul) / .12); }
 .z-maestro .enlace { border: 0; background: none; padding: 0; font: 600 13px var(--font-inter), sans-serif; color: var(--sky); cursor: pointer; text-align: left; }
 .z-maestro .enlace:disabled { opacity: .5; cursor: default; }
 .z-maestro .sugeridas { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -35,12 +35,12 @@
 .z-maestro .escribir .btn:disabled { opacity: .5; cursor: default; transform: none; box-shadow: none; }
 .z-maestro .escribir:focus-within { border-color: var(--sky); }
 .z-maestro .aviso-ia { text-align: center; font-size: 12px; color: var(--muted); }
-.z-maestro .limite { border-radius: 16px; padding: 14px 16px; font-size: 14px; border: 1px solid rgba(255, 154, 60, .45); background: rgba(255, 154, 60, .08); }
+.z-maestro .limite { border-radius: 16px; padding: 14px 16px; font-size: 14px; border: 1px solid rgb(var(--p-naranja) / .45); background: rgb(var(--p-naranja) / .08); }
 .z-maestro .limite .enlace { font-size: 14px; font-weight: 700; }
 
 /* De la versión anterior, se mantiene: códigos de módulo como enlace, puntos de «escribiendo» y énfasis en color */
-.z-maestro .ref-modulo { display: inline; padding: 0 5px; border-radius: 6px; font-weight: 700; color: var(--sky); background: rgba(0, 112, 248, .1); border: 1px solid rgba(0, 112, 248, .2); }   /* el título del módulo (3 nov) */
-.z-maestro .ref-modulo:hover { background: rgba(0, 112, 248, .2); }
+.z-maestro .ref-modulo { display: inline; padding: 0 5px; border-radius: 6px; font-weight: 700; color: var(--sky); background: rgb(var(--p-azul) / .1); border: 1px solid rgb(var(--p-azul) / .2); }   /* el título del módulo (3 nov) */
+.z-maestro .ref-modulo:hover { background: rgb(var(--p-azul) / .2); }
 .z-maestro .escribiendo { display: inline-flex; gap: 5px; padding: 4px 0; }
 .z-maestro .escribiendo i { width: 8px; height: 8px; border-radius: 50%; background: var(--sky); animation: punto 1.2s infinite ease-in-out; }
 .z-maestro .escribiendo i:nth-child(2) { animation-delay: .15s; }
@@ -55,10 +55,10 @@
 .z-maestro .portada-m { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 28px; align-items: end; padding: 34px 34px 30px; margin-bottom: 6px; }
 .z-maestro .portada-m .pm-texto { display: grid; gap: 14px; }
 .z-maestro .portada-m .pd-titular { font-size: clamp(34px, 4vw, 52px); }
-.z-maestro .portada-m .sugeridas button { background: rgba(255, 255, 255, .08); border-color: rgba(140, 198, 255, .3); color: #e6f0ff; }
-.z-maestro .portada-m .sugeridas button:hover:not(:disabled) { background: rgba(77, 163, 255, .22); border-color: rgba(140, 198, 255, .6); }
-.z-maestro .pm-usos { display: grid; gap: 8px; padding: 18px; border-radius: 20px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(140, 198, 255, .22); }
+.z-maestro .portada-m .sugeridas button { background: rgb(var(--p-blanco) / .08); border-color: rgb(var(--p-glow) / .3); color: rgb(var(--p-nieve)); }
+.z-maestro .portada-m .sugeridas button:hover:not(:disabled) { background: rgb(var(--p-cielo) / .22); border-color: rgb(var(--p-glow) / .6); }
+.z-maestro .pm-usos { display: grid; gap: 8px; padding: 18px; border-radius: 20px; background: rgb(var(--p-blanco) / .06); border: 1px solid rgb(var(--p-glow) / .22); }
 .z-maestro .pm-usos b { font-size: 40px; line-height: 1; letter-spacing: -.04em; }
-.z-maestro .pm-usos b small { font-size: 16px; color: #8cc6ff; font-weight: 600; }
-.z-maestro .pm-usos > small { color: #b9cbe6; font-size: 12.5px; }
+.z-maestro .pm-usos b small { font-size: 16px; color: rgb(var(--p-glow)); font-weight: 600; }
+.z-maestro .pm-usos > small { color: rgb(var(--p-hielo)); font-size: 12.5px; }
 @media (max-width: 760px) { .z-maestro .portada-m { grid-template-columns: minmax(0, 1fr); padding: 24px 20px; border-radius: 24px; } }

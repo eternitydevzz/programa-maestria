@@ -4,9 +4,9 @@
 .antes-pasos { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 2px 0 6px; }
 .antes-pasos li { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 6px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); font-size: 13px; font-weight: 600; }
 .antes-pasos li b { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; background: var(--glass-2); }
-.antes-pasos li.actual { color: var(--ink); border-color: rgba(0, 112, 248, .5); }
-.antes-pasos li.actual b { background: var(--blue); color: #fff; }
-.antes-pasos li.hecho b { background: #1aa486; color: #fff; }
+.antes-pasos li.actual { color: var(--ink); border-color: rgb(var(--p-azul) / .5); }
+.antes-pasos li.actual b { background: var(--blue); color: rgb(var(--p-blanco)); }
+.antes-pasos li.hecho b { background: rgb(var(--p-verde-osc)); color: rgb(var(--p-blanco)); }
 
 .antes-form { display: grid; gap: 12px; }
 .antes-intro, .antes-nota { color: var(--muted); font-size: 15px; line-height: 1.55; }
@@ -41,7 +41,7 @@
 .antes-agencia { display: flex; gap: 14px; align-items: flex-start; padding: 16px 18px; border-radius: 16px; border: 1px solid var(--line); background: var(--glass-2); }
 .antes-agencia p { font-size: 15px; line-height: 1.55; margin: 0; }
 .antes-agencia-icono { flex: none; width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; background: linear-gradient(135deg, var(--blue), var(--glow)); }
-.antes-agencia-icono svg { width: 22px; height: 22px; color: #fff; }
+.antes-agencia-icono svg { width: 22px; height: 22px; color: rgb(var(--p-blanco)); }
 
 body:has(.antes) .flota-maestro { display: none; }
 
@@ -60,20 +60,20 @@ body:has(.antes) .flota-maestro { display: none; }
 .antes-opts button { display: flex; align-items: center; gap: 10px; text-align: left; font: inherit; font-size: 15px; padding: 14px 16px; border-radius: 16px;
   border: 1px solid var(--line); background: var(--glass-2); color: var(--ink); cursor: pointer; }
 .antes-opts button span { font-size: 20px; }
-.antes-opts button:hover { border-color: rgba(0, 112, 248, .5); }
-.antes-opts button.elegida { border-color: var(--blue); background: rgba(0, 112, 248, .08); box-shadow: inset 0 0 0 1px var(--blue); }
+.antes-opts button:hover { border-color: rgb(var(--p-azul) / .5); }
+.antes-opts button.elegida { border-color: var(--blue); background: rgb(var(--p-azul) / .08); box-shadow: inset 0 0 0 1px var(--blue); }
 .antes-opts button:focus-visible, .antes-texto:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 .antes-texto { width: 100%; font: inherit; font-size: 16px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--glass-2); color: var(--ink); resize: vertical; }
 .antes-saltar { justify-self: start; }
 .antes-botones { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 /* margin: auto: el reset global (base.css) quita el centrado que el navegador da al <dialog> modal */
-.antes-aviso { margin: auto; height: fit-content; width: min(460px, calc(100% - 32px)); max-width: 460px; border: 1px solid var(--line); border-radius: 20px; padding: 22px; background: var(--bg, #fff); color: var(--ink); box-shadow: 0 24px 60px rgba(4, 20, 60, .25); }
-.antes-aviso::backdrop { background: rgba(4, 12, 30, .45); }
+.antes-aviso { margin: auto; height: fit-content; width: min(460px, calc(100% - 32px)); max-width: 460px; border: 1px solid var(--line); border-radius: 20px; padding: 22px; background: var(--bg, rgb(var(--p-blanco))); color: var(--ink); box-shadow: 0 24px 60px rgb(var(--p-noche-2) / .25); }
+.antes-aviso::backdrop { background: rgb(var(--p-noche) / .45); }
 .antes-aviso p { font-size: 16px; line-height: 1.55; margin: 0 0 16px; font-weight: 600; }
 .antes-aviso-botones { display: flex; gap: 10px; justify-content: flex-end; }
-.antes-video { position: relative; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: #000; }
+.antes-video { position: relative; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: rgb(var(--p-negro)); }
 .antes-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-.antes-video p { color: #fff; padding: 16px; }
+.antes-video p { color: rgb(var(--p-blanco)); padding: 16px; }
 .antes-subtitulo { font-size: 15px; margin: 4px 0 0; }
 .antes-lista { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
 .antes-lista li { display: flex; gap: 10px; font-size: 15px; }

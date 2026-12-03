@@ -8,25 +8,25 @@
   border: 1px solid var(--line);
   backdrop-filter: blur(18px) saturate(140%);
   -webkit-backdrop-filter: blur(18px) saturate(140%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 20px 50px -20px rgba(0, 0, 0, .6);}
-.bib-o .btn {display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; flex: none; padding: 10px 16px; border-radius: 999px; font-weight: 700; font-size: 13px; background: var(--blue); color: #fff; box-shadow: 0 0 24px rgba(0, 112, 248, .55); transition: transform .2s;}
+  box-shadow: inset 0 1px 0 rgb(var(--p-blanco) / .08), 0 20px 50px -20px rgb(var(--p-negro) / .6);}
+.bib-o .btn {display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; flex: none; padding: 10px 16px; border-radius: 999px; font-weight: 700; font-size: 13px; background: var(--blue); color: rgb(var(--p-blanco)); box-shadow: 0 0 24px rgb(var(--p-azul) / .55); transition: transform .2s;}
 .bib-o .btn:hover {transform: translateY(-1px);}
 .bib-o .buscar {position: relative;}
 .bib-o .buscar input {width: 100%; padding: 18px 20px 18px 52px; border-radius: 18px; font: inherit; font-size: 16px; color: var(--ink);
-  background: rgba(0, 66, 160, .38); border: 1px solid rgba(77, 163, 255, .55); outline: none;
+  background: rgb(var(--p-azul-osc) / .38); border: 1px solid rgb(var(--p-cielo) / .55); outline: none;
   backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-  box-shadow: 0 0 0 1px rgba(0, 112, 248, .15), 0 0 28px rgba(0, 112, 248, .35);}
-.bib-o .buscar input::placeholder {color: #a9c6ee;}
-.bib-o .buscar input:focus {border-color: var(--sky); box-shadow: 0 0 0 4px rgba(77, 163, 255, .15);}
+  box-shadow: 0 0 0 1px rgb(var(--p-azul) / .15), 0 0 28px rgb(var(--p-azul) / .35);}
+.bib-o .buscar input::placeholder {color: rgb(var(--p-glow));}
+.bib-o .buscar input:focus {border-color: var(--sky); box-shadow: 0 0 0 4px rgb(var(--p-cielo) / .15);}
 .bib-o .buscar svg {position: absolute; z-index: 1; pointer-events: none; left: 18px; top: 50%; translate: 0 -50%; width: 20px; color: var(--glow);}
 .bib-o .buscar kbd {position: absolute; right: 16px; top: 50%; translate: 0 -50%; font: 11px "JetBrains Mono", monospace; color: var(--muted); border: 1px solid var(--line); padding: 3px 7px; border-radius: 6px;}
 .bib-o .chips {display: flex; flex-wrap: wrap; gap: 8px;}
 .bib-o .chip {padding: 9px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--muted); border: 1px solid var(--line); background: var(--glass); cursor: pointer;}
 .bib-o .chip span {margin-left: 6px; opacity: .6; font-weight: 500;}
-.bib-o .chip[aria-pressed="true"] {color: #fff; background: rgba(0, 112, 248, .25); border-color: var(--sky);}
+.bib-o .chip[aria-pressed="true"] {color: rgb(var(--p-blanco)); background: rgb(var(--p-azul) / .25); border-color: var(--sky);}
 .bib-o .chip.vacia {opacity: .45;}
-.bib-o .tipo {display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; border-radius: 999px; font: 600 10px "JetBrains Mono", monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--glow); background: rgba(0, 112, 248, .14); border: 1px solid rgba(77, 163, 255, .3);}
-.bib-o .prompt {position: relative; border-radius: 14px; padding: 16px 92px 16px 16px; background: rgba(0, 0, 0, .35); border: 1px dashed rgba(77, 163, 255, .35); font: 13px/1.6 "JetBrains Mono", monospace; color: var(--ink);}
+.bib-o .tipo {display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; border-radius: 999px; font: 600 10px "JetBrains Mono", monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--glow); background: rgb(var(--p-azul) / .14); border: 1px solid rgb(var(--p-cielo) / .3);}
+.bib-o .prompt {position: relative; border-radius: 14px; padding: 16px 92px 16px 16px; background: rgb(var(--p-negro) / .35); border: 1px dashed rgb(var(--p-cielo) / .35); font: 13px/1.6 "JetBrains Mono", monospace; color: var(--ink);}
 .bib-o .prompt button {position: absolute; top: 10px; right: 10px; font: 600 11px "JetBrains Mono", monospace; color: var(--navy); background: var(--glow); border: 0; border-radius: 8px; padding: 6px 10px; cursor: pointer;}
 .bib-o .sin-resultados {display: none; text-align: center; color: var(--muted); padding: 40px 0;}
 @media (max-width: 720px) {
@@ -50,14 +50,14 @@
 .bib-o .b-hero p {color: var(--muted); margin-top: 12px;}
 .bib-o .b-video {grid-column: span 2; grid-row: span 2; padding: 0; display: block;}
 .bib-o .b-video img {width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0;}
-.bib-o .b-video::after {content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 35%, rgba(3, 10, 34, .95));}
+.bib-o .b-video::after {content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 35%, rgb(var(--p-noche) / .95));}
 .bib-o .b-video .txt {position: absolute; left: 22px; right: 22px; bottom: 20px; z-index: 1;}
 .bib-o .b-video h3 {font-size: 24px; letter-spacing: -.02em; margin-top: 8px;}
-.bib-o .b-video .play {position: absolute; z-index: 1; top: 50%; left: 50%; translate: -50% -50%; width: 66px; height: 66px; border-radius: 50%; display: grid; place-items: center; background: rgba(0, 112, 248, .85); box-shadow: 0 0 40px var(--blue); transition: scale .3s;}
+.bib-o .b-video .play {position: absolute; z-index: 1; top: 50%; left: 50%; translate: -50% -50%; width: 66px; height: 66px; border-radius: 50%; display: grid; place-items: center; background: rgb(var(--p-azul) / .85); box-shadow: 0 0 40px var(--blue); transition: scale .3s;}
 .bib-o .b-video:hover .play {scale: 1.08;}
 .bib-o .b-video .play svg {width: 26px;}
 .bib-o .b-red {display: flex; flex-direction: column; justify-content: space-between; transition: border-color .3s;}
-.bib-o .b-red:hover {background: linear-gradient(160deg, rgba(0, 112, 248, .2), rgba(0, 112, 248, .06));}
+.bib-o .b-red:hover {background: linear-gradient(160deg, rgb(var(--p-azul) / .2), rgb(var(--p-azul) / .06));}
 .bib-o .b-red svg {width: 30px; height: 30px; color: var(--glow);}
 .bib-o .b-red strong {font-size: 17px;}
 .bib-o .b-red small {color: var(--muted); display: block; margin-top: 2px;}
@@ -72,19 +72,19 @@
 .bib-o .tit .mono {color: var(--glow); display: block; margin-bottom: 8px;}
 .bib-o .clases {display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;}
 .bib-o .clase {border-radius: var(--radius); overflow: hidden; transition: transform .3s, border-color .3s;}
-.bib-o .clase:hover {transform: translateY(-4px); border-color: rgba(77, 163, 255, .5);}
+.bib-o .clase:hover {transform: translateY(-4px); border-color: rgb(var(--p-cielo) / .5);}
 .bib-o .clase .img {position: relative;}
 .bib-o .clase img {aspect-ratio: 16/9; object-fit: cover; width: 100%;}
-.bib-o .clase .img::after {content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 40%, rgba(3, 10, 34, .9));}
+.bib-o .clase .img::after {content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 40%, rgb(var(--p-noche) / .9));}
 .bib-o .clase .play {position: absolute; left: 14px; bottom: 12px; z-index: 1; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--blue); box-shadow: 0 0 20px var(--blue);}
 .bib-o .clase .play svg {width: 16px;}
 .bib-o .clase h3 {font-size: 15px; padding: 14px 16px 18px; line-height: 1.35;}
 .bib-o .guias {display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;}
 .bib-o .guia {border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; transition: transform .3s, border-color .3s;}
-.bib-o .guia:hover {transform: translateY(-4px); border-color: rgba(77, 163, 255, .5);}
+.bib-o .guia:hover {transform: translateY(-4px); border-color: rgb(var(--p-cielo) / .5);}
 .bib-o .guia img {aspect-ratio: 16/10; object-fit: cover; width: 100%;}
 .bib-o .guia .miniatura {aspect-ratio: 16/10; width: 100%; display: grid; place-content: center; text-align: center; gap: 4px;
-  background: radial-gradient(80% 90% at 70% 20%, rgba(77, 163, 255, .45), transparent 60%), radial-gradient(70% 80% at 10% 100%, rgba(0, 112, 248, .55), transparent 60%), #061235;}
+  background: radial-gradient(80% 90% at 70% 20%, rgb(var(--p-cielo) / .45), transparent 60%), radial-gradient(70% 80% at 10% 100%, rgb(var(--p-azul) / .55), transparent 60%), rgb(var(--p-noche-2));}
 .bib-o .guia .miniatura b {font-size: 64px; letter-spacing: -.05em; line-height: 1;}
 .bib-o .guia .miniatura span {font: 600 11px "JetBrains Mono", monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--glow);}
 .bib-o .guia .cuerpo {padding: 18px; display: flex; flex-direction: column; gap: 10px; flex: 1;}
@@ -99,7 +99,7 @@
 .bib-o .caja > p {color: var(--muted); font-size: 14px; margin-bottom: 16px;}
 .bib-o .pronto {display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 18px;}
 .bib-o .pronto div {border-radius: 16px; padding: 16px; text-align: center; color: var(--muted); font-size: 13px;}
-.bib-o .pronto b {display: block; color: #fff; font-size: 15px; margin-bottom: 4px;}
+.bib-o .pronto b {display: block; color: rgb(var(--p-blanco)); font-size: 15px; margin-bottom: 4px;}
 @media (max-width: 900px) {
 .bib-o .bento {grid-template-columns: repeat(2, 1fr);}
 .bib-o .clases {grid-template-columns: repeat(2, 1fr);}
@@ -113,7 +113,7 @@
 .bib-o .b-hero .mono {display: none;}
 .bib-o .b-hero h1 {font-size: 21px; font-weight: 600; letter-spacing: -.02em; line-height: 1.15; margin-top: 6px;}
 .bib-o .b-hero p {display: none;}
-.bib-o .b-hero .btn {padding: 8px 14px; font-size: 12.5px; box-shadow: 0 0 16px rgba(0, 112, 248, .45);}
+.bib-o .b-hero .btn {padding: 8px 14px; font-size: 12.5px; box-shadow: 0 0 16px rgb(var(--p-azul) / .45);}
 .bib-o .b-video {aspect-ratio: 16/10;}
 .bib-o .b-video .txt {left: 16px; right: 16px; bottom: 14px;}
 .bib-o .b-video h3 {font-size: 18px;}
@@ -194,8 +194,8 @@
 }
 .bib-o .herr.plegado .cmd {display: none;}
 .bib-o .mas-prompts {display: block; width: 100%; margin-top: 4px; padding: 11px; border-radius: 12px; cursor: pointer;
-  border: 1px dashed rgba(77, 163, 255, .4); background: rgba(0, 112, 248, .1); color: var(--glow); font: 600 13px "Inter", sans-serif;}
-.bib-o .mas-prompts:hover {background: rgba(0, 112, 248, .18);}
+  border: 1px dashed rgb(var(--p-cielo) / .4); background: rgb(var(--p-azul) / .1); color: var(--glow); font: 600 13px "Inter", sans-serif;}
+.bib-o .mas-prompts:hover {background: rgb(var(--p-azul) / .18);}
 .bib-o .buscar-seccion {display: block; max-width: 520px; margin: -6px 0 18px;}
 .bib-o .buscar-seccion input {padding: 12px 14px 12px 42px; font-size: 15px; border-radius: 14px;}
 .bib-o .buscar-seccion svg {left: 14px; width: 17px;}
@@ -223,7 +223,7 @@
 
 .bib-o .menu {position: fixed; z-index: 40; top: 0; bottom: 0; left: 0; width: 256px;
   display: flex; flex-direction: column; gap: 18px; padding: 22px 14px 18px;
-  background: rgba(3, 10, 34, .88); border-right: 1px solid var(--line);
+  background: rgb(var(--p-noche) / .88); border-right: 1px solid var(--line);
   backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);}
 .bib-o .menu .marca {padding: 0 8px 16px; border-bottom: 1px solid var(--line);}
 .bib-o .menu nav {display: flex; flex-direction: column; gap: 2px; flex: 1 1 auto; min-height: 0; overflow-y: auto;}
@@ -241,14 +241,14 @@
 .bib-o .m-item svg, .bib-o .m-pie svg {width: 20px; height: 20px; flex: none;}
 .bib-o .m-item em {margin-left: auto; font-style: normal; font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--muted); opacity: .8;}
 .bib-o .m-item:hover {background: var(--glass-2); color: var(--ink);}
-.bib-o .m-item.activo {background: rgba(0, 112, 248, .16); color: var(--glow);}
+.bib-o .m-item.activo {background: rgb(var(--p-azul) / .16); color: var(--glow);}
 .bib-o .m-item.activo::before {content: ""; position: absolute; left: -14px; top: 8px; bottom: 8px; width: 3px; border-radius: 3px; background: var(--sky); box-shadow: 0 0 10px var(--blue);}
 .bib-o .m-pie {margin-top: auto; display: flex; flex-direction: column; gap: 10px; padding-top: 16px; border-top: 1px solid var(--line);}
 .bib-o .m-comunidad {display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; font-weight: 700; font-size: 14px;}
 .bib-o .btn.m-llamada {justify-content: center; padding: 13px 16px; font-size: 14px;}
 .bib-o .btn.m-llamada svg {width: 18px; height: 18px;}
-.bib-o .m-comunidad {color: #4be38a; background: rgba(37, 211, 102, .1); border: 1px solid rgba(37, 211, 102, .35);}
-.bib-o .m-comunidad:hover {background: rgba(37, 211, 102, .18);}
+.bib-o .m-comunidad {color: rgb(var(--p-wa)); background: rgb(var(--p-wa) / .1); border: 1px solid rgb(var(--p-wa) / .35);}
+.bib-o .m-comunidad:hover {background: rgb(var(--p-wa) / .18);}
 .bib-o .menu-boton {display: none;}
 .bib-o .menu-velo {display: none;}
 .bib-o #ultimos-posts .sub {color: var(--muted); margin: -8px 0 18px;}
@@ -257,7 +257,7 @@
 .bib-o .e-pasos {display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;}
 .bib-o .e-paso {display: flex; align-items: center; gap: 14px; padding: 18px; border-radius: 18px; transition: transform .2s, border-color .2s;}
 .bib-o .e-paso:hover {transform: translateY(-2px); border-color: var(--sky);}
-.bib-o .e-paso > b {flex: none; width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; background: rgba(0, 112, 248, .2); color: var(--glow); font-size: 16px;}
+.bib-o .e-paso > b {flex: none; width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; background: rgb(var(--p-azul) / .2); color: var(--glow); font-size: 16px;}
 .bib-o .e-paso h3 {font-size: 15px; line-height: 1.35; margin-top: 4px;}
 .bib-o .e-paso .mono {color: var(--muted);}
 .bib-o .e-paso .flecha {margin-left: auto; color: var(--sky); font-weight: 700;}
@@ -265,7 +265,7 @@
 .bib-o .ruta {border-radius: 20px; overflow: hidden;}
 .bib-o .ruta summary {list-style: none; cursor: pointer; display: flex; align-items: flex-start; gap: 16px; padding: 20px;}
 .bib-o .ruta summary::-webkit-details-marker {display: none;}
-.bib-o .ruta summary i {flex: none; width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; color: #fff;}
+.bib-o .ruta summary i {flex: none; width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; color: rgb(var(--p-blanco));}
 .bib-o .ruta summary i svg {width: 24px; height: 24px;}
 .bib-o .ruta h3 {font-size: 17px;}
 .bib-o .ruta summary p {color: var(--muted); font-size: 14px; margin: 4px 0 8px;}
@@ -273,15 +273,15 @@
 .bib-o .ruta .abrir {margin-left: auto; color: var(--muted); font-size: 20px; transition: transform .2s;}
 .bib-o .ruta[open] .abrir {transform: rotate(180deg);}
 .bib-o .ruta ol {list-style: none; padding: 0 20px 18px 84px; display: flex; flex-direction: column; gap: 6px;}
-.bib-o .ruta li a {display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px; background: rgba(3, 10, 34, .45); border: 1px solid var(--line); font-size: 14px;}
+.bib-o .ruta li a {display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px; background: rgb(var(--p-noche) / .45); border: 1px solid var(--line); font-size: 14px;}
 .bib-o .ruta li a:hover {border-color: var(--sky);}
 .bib-o .ruta li b {flex: none; width: 24px; height: 24px; border-radius: 8px; display: grid; place-items: center; background: var(--glass-2); font-size: 12px;}
 .bib-o .ruta li small {margin-left: auto; color: var(--muted); white-space: nowrap;}
-.bib-o .ruta-azul summary i {background: linear-gradient(135deg, #1aa0ff, #0057d8);}
-.bib-o .ruta-verde summary i {background: linear-gradient(135deg, #20c997, #0f8f6a);}
-.bib-o .ruta-morado summary i {background: linear-gradient(135deg, #a46bff, #6a2bd9);}
-.bib-o .ruta-rosa summary i {background: linear-gradient(135deg, #ff5fa2, #c72474);}
-.bib-o .ruta-naranja summary i {background: linear-gradient(135deg, #ff9a3c, #e35d12);}
+.bib-o .ruta-azul summary i {background: linear-gradient(135deg, rgb(var(--p-cielo)), rgb(var(--p-azul-osc)));}
+.bib-o .ruta-verde summary i {background: linear-gradient(135deg, rgb(var(--p-verde)), rgb(var(--p-verde-osc)));}
+.bib-o .ruta-morado summary i {background: linear-gradient(135deg, rgb(var(--p-morado)), rgb(var(--p-morado-osc)));}
+.bib-o .ruta-rosa summary i {background: linear-gradient(135deg, rgb(var(--p-rosa)), rgb(var(--p-rosa)));}
+.bib-o .ruta-naranja summary i {background: linear-gradient(135deg, rgb(var(--p-naranja)), rgb(var(--p-naranja-osc)));}
 .bib-o .menu-plegar {display: none;}
 @media (min-width: 1024px) {
 .bib-o .menu {transition: width .2s ease, padding .2s ease;}
@@ -302,9 +302,9 @@
 .bib-o .menu-plegar {top: 16px;}
 }
 @media (max-width: 1023px) {
-.bib-o .menu {width: min(300px, 84vw); transform: translateX(-100%); transition: transform .25s ease; box-shadow: 20px 0 60px rgba(0, 0, 0, .5);}
+.bib-o .menu {width: min(300px, 84vw); transform: translateX(-100%); transition: transform .25s ease; box-shadow: 20px 0 60px rgb(var(--p-negro) / .5);}
 .bib-o .menu-abierto .menu {transform: none;}
-.bib-o .menu-velo {display: block; position: fixed; inset: 0; z-index: 35; background: rgba(0, 0, 0, .5); opacity: 0; pointer-events: none; transition: opacity .25s;}
+.bib-o .menu-velo {display: block; position: fixed; inset: 0; z-index: 35; background: rgb(var(--p-negro) / .5); opacity: 0; pointer-events: none; transition: opacity .25s;}
 .bib-o .menu-abierto .menu-velo {opacity: 1; pointer-events: auto;}
 .bib-o .menu {z-index: 50;}
 .bib-o .menu-velo {z-index: 45;}
@@ -333,46 +333,46 @@
   --glass: rgba(255, 255, 255, .62);
   --glass-2: rgba(255, 255, 255, .92);
   color-scheme: light;}
-:root:not([data-tema="oscuro"]) .bib-o .glass {box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 14px 36px -18px rgba(10, 40, 90, .28);}
-:root:not([data-tema="oscuro"]) .bib-o .buscar input {background: rgba(255, 255, 255, .94); border-color: rgba(0, 112, 248, .45); box-shadow: 0 6px 20px -10px rgba(10, 40, 90, .3);}
-:root:not([data-tema="oscuro"]) .bib-o .chip {background: rgba(255, 255, 255, .85);}
-:root:not([data-tema="oscuro"]) .bib-o .chip[aria-pressed="true"] {color: #fff; background: var(--blue); border-color: var(--blue);}
+:root:not([data-tema="oscuro"]) .bib-o .glass {box-shadow: inset 0 1px 0 rgb(var(--p-blanco) / .9), 0 14px 36px -18px rgb(var(--p-azul-hondo) / .28);}
+:root:not([data-tema="oscuro"]) .bib-o .buscar input {background: rgb(var(--p-blanco) / .94); border-color: rgb(var(--p-azul) / .45); box-shadow: 0 6px 20px -10px rgb(var(--p-azul-hondo) / .3);}
+:root:not([data-tema="oscuro"]) .bib-o .chip {background: rgb(var(--p-blanco) / .85);}
+:root:not([data-tema="oscuro"]) .bib-o .chip[aria-pressed="true"] {color: rgb(var(--p-blanco)); background: var(--blue); border-color: var(--blue);}
 :root:not([data-tema="oscuro"]) .bib-o .chip[aria-pressed="true"] span {opacity: .8;}
-:root:not([data-tema="oscuro"]) .bib-o .buscar input::placeholder {color: #6a7f9e;}
-:root:not([data-tema="oscuro"]) .bib-o .buscar input:focus {box-shadow: 0 0 0 4px rgba(0, 112, 248, .12);}
-:root:not([data-tema="oscuro"]) .bib-o .prompt {background: rgba(0, 50, 120, .05); border-color: rgba(0, 112, 248, .35);}
-:root:not([data-tema="oscuro"]) .bib-o .prompt button {background: var(--blue); color: #fff;}
-:root:not([data-tema="oscuro"]) .bib-o .b-video .txt, :root:not([data-tema="oscuro"]) .bib-o .guia .miniatura b, :root:not([data-tema="oscuro"]) .bib-o .cta-card h3, :root:not([data-tema="oscuro"]) .bib-o .modal-izq h2, :root:not([data-tema="oscuro"]) .bib-o .modal-izq li {color: #fff;}
-:root:not([data-tema="oscuro"]) .bib-o .b-video .txt .mono, :root:not([data-tema="oscuro"]) .bib-o .b-video .tipo, :root:not([data-tema="oscuro"]) .bib-o .guia .miniatura span, :root:not([data-tema="oscuro"]) .bib-o .modal-izq .etq, :root:not([data-tema="oscuro"]) .bib-o .modal-izq li::before {color: #8cc6ff;}
+:root:not([data-tema="oscuro"]) .bib-o .buscar input::placeholder {color: rgb(var(--p-gris));}
+:root:not([data-tema="oscuro"]) .bib-o .buscar input:focus {box-shadow: 0 0 0 4px rgb(var(--p-azul) / .12);}
+:root:not([data-tema="oscuro"]) .bib-o .prompt {background: rgb(var(--p-azul-hondo) / .05); border-color: rgb(var(--p-azul) / .35);}
+:root:not([data-tema="oscuro"]) .bib-o .prompt button {background: var(--blue); color: rgb(var(--p-blanco));}
+:root:not([data-tema="oscuro"]) .bib-o .b-video .txt, :root:not([data-tema="oscuro"]) .bib-o .guia .miniatura b, :root:not([data-tema="oscuro"]) .bib-o .cta-card h3, :root:not([data-tema="oscuro"]) .bib-o .modal-izq h2, :root:not([data-tema="oscuro"]) .bib-o .modal-izq li {color: rgb(var(--p-blanco));}
+:root:not([data-tema="oscuro"]) .bib-o .b-video .txt .mono, :root:not([data-tema="oscuro"]) .bib-o .b-video .tipo, :root:not([data-tema="oscuro"]) .bib-o .guia .miniatura span, :root:not([data-tema="oscuro"]) .bib-o .modal-izq .etq, :root:not([data-tema="oscuro"]) .bib-o .modal-izq li::before {color: rgb(var(--p-glow));}
 :root:not([data-tema="oscuro"]) .bib-o .pronto b {color: var(--ink);}
-:root:not([data-tema="oscuro"]) .bib-o .modal {background: rgba(10, 25, 55, .45);}
-:root:not([data-tema="oscuro"]) .bib-o .modal-caja {background: #fff;}
-:root:not([data-tema="oscuro"]) .bib-o .op {background: #f5f8fd;}
-:root:not([data-tema="oscuro"]) .bib-o .barra-prog div {background: rgba(0, 40, 100, .1);}
-:root:not([data-tema="oscuro"]) .bib-o .campos input, :root:not([data-tema="oscuro"]) .bib-o .campos textarea, :root:not([data-tema="oscuro"]) .bib-o .campos .tel select, :root:not([data-tema="oscuro"]) .bib-o .cerrar-modal {background: #f5f8fd;}
-:root:not([data-tema="oscuro"]) .bib-o .error-campo {color: #c62828;}
-:root:not([data-tema="oscuro"]) .bib-o .btn-blanco {color: #030a22;}
-:root:not([data-tema="oscuro"]) .bib-o .modal-der .btn-blanco {background: var(--blue); color: #fff; box-shadow: 0 0 0 4px rgba(0, 112, 248, .18);}
-:root:not([data-tema="oscuro"]) .bib-o .menu {background: rgba(255, 255, 255, .9);}
-:root:not([data-tema="oscuro"]) .bib-o .m-item.activo {background: rgba(0, 112, 248, .1);}
-:root:not([data-tema="oscuro"]) .bib-o .m-comunidad {color: #0f7a3f; background: rgba(37, 211, 102, .1); border-color: rgba(20, 150, 70, .35);}
-:root:not([data-tema="oscuro"]) .bib-o .ruta li a {background: rgba(255, 255, 255, .75);}
-:root:not([data-tema="oscuro"]) .bib-o .menu-velo {background: rgba(10, 25, 55, .35);}
-:root:not([data-tema="oscuro"]) .bib-o .lectura p, :root:not([data-tema="oscuro"]) .bib-o .lectura li {color: #2a3a53;}
+:root:not([data-tema="oscuro"]) .bib-o .modal {background: rgb(var(--p-noche-2) / .45);}
+:root:not([data-tema="oscuro"]) .bib-o .modal-caja {background: rgb(var(--p-blanco));}
+:root:not([data-tema="oscuro"]) .bib-o .op {background: rgb(var(--p-nieve));}
+:root:not([data-tema="oscuro"]) .bib-o .barra-prog div {background: rgb(var(--p-azul-hondo) / .1);}
+:root:not([data-tema="oscuro"]) .bib-o .campos input, :root:not([data-tema="oscuro"]) .bib-o .campos textarea, :root:not([data-tema="oscuro"]) .bib-o .campos .tel select, :root:not([data-tema="oscuro"]) .bib-o .cerrar-modal {background: rgb(var(--p-nieve));}
+:root:not([data-tema="oscuro"]) .bib-o .error-campo {color: rgb(var(--p-rojo-osc));}
+:root:not([data-tema="oscuro"]) .bib-o .btn-blanco {color: rgb(var(--p-noche));}
+:root:not([data-tema="oscuro"]) .bib-o .modal-der .btn-blanco {background: var(--blue); color: rgb(var(--p-blanco)); box-shadow: 0 0 0 4px rgb(var(--p-azul) / .18);}
+:root:not([data-tema="oscuro"]) .bib-o .menu {background: rgb(var(--p-blanco) / .9);}
+:root:not([data-tema="oscuro"]) .bib-o .m-item.activo {background: rgb(var(--p-azul) / .1);}
+:root:not([data-tema="oscuro"]) .bib-o .m-comunidad {color: rgb(var(--p-wa-osc)); background: rgb(var(--p-wa) / .1); border-color: rgb(var(--p-wa-osc) / .35);}
+:root:not([data-tema="oscuro"]) .bib-o .ruta li a {background: rgb(var(--p-blanco) / .75);}
+:root:not([data-tema="oscuro"]) .bib-o .menu-velo {background: rgb(var(--p-noche-2) / .35);}
+:root:not([data-tema="oscuro"]) .bib-o .lectura p, :root:not([data-tema="oscuro"]) .bib-o .lectura li {color: rgb(var(--p-tinta));}
 :root:not([data-tema="oscuro"]) .bib-o .lectura b, :root:not([data-tema="oscuro"]) .bib-o .lectura strong {color: var(--ink);}
-:root:not([data-tema="oscuro"]) .bib-o .lectura .cta-card p {color: #c7d6ee;}
-:root:not([data-tema="oscuro"]) .bib-o .g-prompt pre {background: rgba(0, 50, 120, .05);}
-:root:not([data-tema="oscuro"]) .bib-o .g-check {color: #0f8f6a;}
+:root:not([data-tema="oscuro"]) .bib-o .lectura .cta-card p {color: rgb(var(--p-hielo));}
+:root:not([data-tema="oscuro"]) .bib-o .g-prompt pre {background: rgb(var(--p-azul-hondo) / .05);}
+:root:not([data-tema="oscuro"]) .bib-o .g-check {color: rgb(var(--p-verde-osc));}
 :root:not([data-tema="oscuro"]) .bib-o .g-uso-etq {color: rgb(var(--c)); filter: brightness(.7) saturate(1.3);}
-:root:not([data-tema="oscuro"]) .bib-o .g-uso {background: linear-gradient(160deg, rgba(var(--c), .12), rgba(255, 255, 255, .7));}
-:root:not([data-tema="oscuro"]) .bib-o .g-aviso i {color: #c86a12;}
-:root:not([data-tema="oscuro"]) .bib-o .placa-logo {box-shadow: 0 0 0 1px rgba(0, 70, 160, .14), 0 8px 20px -10px rgba(10, 40, 90, .35);}
-:root:not([data-tema="oscuro"]) .bib-o .lectura .g-pasos b {color: #fff;}
+:root:not([data-tema="oscuro"]) .bib-o .g-uso {background: linear-gradient(160deg, rgba(var(--c), .12), rgb(var(--p-blanco) / .7));}
+:root:not([data-tema="oscuro"]) .bib-o .g-aviso i {color: rgb(var(--p-naranja-osc));}
+:root:not([data-tema="oscuro"]) .bib-o .placa-logo {box-shadow: 0 0 0 1px rgb(var(--p-azul-osc) / .14), 0 8px 20px -10px rgb(var(--p-azul-hondo) / .35);}
+:root:not([data-tema="oscuro"]) .bib-o .lectura .g-pasos b {color: rgb(var(--p-blanco));}
 :root:not([data-tema="oscuro"]) .bib-o .g-portada::before {background: radial-gradient(closest-side, color-mix(in srgb, var(--marca) 22%, transparent), transparent);}
-:root:not([data-tema="oscuro"]) .bib-o .g-hueco {background: rgba(255, 190, 40, .25); color: #8a5a00; border-color: rgba(200, 140, 0, .5);}
+:root:not([data-tema="oscuro"]) .bib-o .g-hueco {background: rgb(var(--p-oro) / .25); color: rgb(var(--p-oro-osc)); border-color: rgb(var(--p-oro-osc) / .5);}
 :root:not([data-tema="oscuro"]) .bib-o .g-ruta-etq {filter: brightness(.75) saturate(1.3);}
-:root:not([data-tema="oscuro"]) .bib-o .lectura .g-pasos button b {color: #fff;}
-:root:not([data-tema="oscuro"]) .bib-o .g-progreso.completo span::after {color: #0f8f6a;}
+:root:not([data-tema="oscuro"]) .bib-o .lectura .g-pasos button b {color: rgb(var(--p-blanco));}
+:root:not([data-tema="oscuro"]) .bib-o .g-progreso.completo span::after {color: rgb(var(--p-verde-osc));}
 
 /* Ajustes propios (no los genera el script): el espacio entre secciones de la original con menú lateral (menu.css,
    «body.con-menu main > section:not(#inicio)») y sin el margen de 90 px de la sección sola */

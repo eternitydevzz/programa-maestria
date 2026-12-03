@@ -3,7 +3,7 @@
    la marca (popup.css) y el campo, el .buscar de ui.css. La importa el director (contrato 6). */
 .buscador-global { display: contents; }
 .buscador-global .bg-pildora { flex: 1; max-width: 420px; display: flex; align-items: center; gap: 10px; padding: 9px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--glass-2); color: var(--muted); font: 400 14px var(--font-inter), sans-serif; cursor: pointer; text-align: left; }
-.buscador-global .bg-pildora:hover { border-color: rgba(77, 163, 255, .5); }
+.buscador-global .bg-pildora:hover { border-color: rgb(var(--p-cielo) / .5); }
 .buscador-global .bg-pildora svg { width: 17px; height: 17px; color: var(--glow); flex: none; }
 .buscador-global .bg-pildora span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .buscador-global .bg-pildora kbd { margin-left: auto; font: 11px var(--mono); border: 1px solid var(--line); padding: 2px 7px; border-radius: 6px; }
@@ -16,7 +16,7 @@
 .buscador-global .bg-grupo { display: grid; gap: 8px; }
 .buscador-global .bg-grupo .mono { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--glow); }
 .buscador-global .bg-res { display: grid; gap: 4px; border-radius: 14px; padding: 12px 14px; color: var(--ink); min-width: 0; }
-.buscador-global .bg-res:hover { border-color: rgba(77, 163, 255, .5); }
+.buscador-global .bg-res:hover { border-color: rgb(var(--p-cielo) / .5); }
 .buscador-global .bg-res b { font-size: 15px; }
 .buscador-global .bg-res span { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
 @media (max-width: 720px) { .buscador-global .bg-pildora { display: none; } .buscador-global .bg-lupa { display: grid; } }

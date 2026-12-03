@@ -2,14 +2,14 @@
    (web/guia.css, web/biblioteca.css, web/programa.css) y pasados a las variables de Programa (claro y oscuro). */
 
 /* Etiqueta de sección de las guías (.g-etq ya está en guia-visual.css) */
-.g-etq-pastilla { display: inline-block; padding: 5px 11px; border-radius: 999px; background: rgba(0, 112, 248, .16); }
+.g-etq-pastilla { display: inline-block; padding: 5px 11px; border-radius: 999px; background: rgb(var(--p-azul) / .16); }
 
 /* Buscador de sección y «Ver todos» */
 .buscar { position: relative; display: block; }
 .buscar svg { position: absolute; z-index: 1; pointer-events: none; left: 14px; top: 50%; translate: 0 -50%; width: 17px; height: 17px; color: var(--glow); }
 .buscar input { width: 100%; padding: 12px 14px 12px 42px; border-radius: 14px; font: inherit; font-size: 15px; color: var(--ink); background: var(--glass-2); border: 1px solid var(--line); outline: none; }
 .buscar input::placeholder { color: var(--muted); }
-.buscar input:focus { border-color: var(--sky); box-shadow: 0 0 0 4px rgba(77, 163, 255, .15); }
+.buscar input:focus { border-color: var(--sky); box-shadow: 0 0 0 4px rgb(var(--p-cielo) / .15); }
 .buscar-seccion { max-width: 520px; margin: -6px 0 18px; }
 .sin-resultados-seccion { color: var(--muted); padding: 18px 0; }
 .ver-todos { display: flex; margin: 18px auto 0; padding: 12px 22px; font-size: 14px; }
@@ -23,7 +23,7 @@
 .g-ficha h2 { margin: 4px 0 14px; font-size: 22px; }
 .g-ficha dl > div { display: grid; grid-template-columns: 170px 1fr; gap: 16px; padding: 15px 0; border-top: 1px solid var(--line); }
 .g-ficha dt { display: flex; align-items: flex-start; gap: 10px; font: 600 11.5px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
-.g-ficha dt i { flex: none; width: 26px; height: 26px; margin-top: -4px; border-radius: 8px; display: grid; place-items: center; color: var(--glow); background: rgba(0, 112, 248, .14); }
+.g-ficha dt i { flex: none; width: 26px; height: 26px; margin-top: -4px; border-radius: 8px; display: grid; place-items: center; color: var(--glow); background: rgb(var(--p-azul) / .14); }
 .g-ficha dt svg { width: 15px; height: 15px; }
 .g-ficha dd { font-size: 15.5px; line-height: 1.55; color: var(--ink); }
 @media (max-width: 560px) { .g-ficha { padding: 22px 18px 6px; } .g-ficha dl > div { grid-template-columns: 1fr; gap: 6px; } }
@@ -33,7 +33,7 @@
 
 /* Placa de logo (blanca también en oscuro, como en la Biblioteca) */
 .placa-logo { width: 52px; height: 52px; border-radius: 15px; display: grid; place-items: center; flex: none;
-  background: linear-gradient(160deg, #fff, #eef4ff); box-shadow: 0 0 0 1px rgba(255, 255, 255, .6) inset, 0 10px 26px -10px rgba(0, 0, 0, .35), 0 0 0 4px rgba(77, 163, 255, .12); }
+  background: linear-gradient(160deg, rgb(var(--p-blanco)), rgb(var(--p-nieve))); box-shadow: 0 0 0 1px rgb(var(--p-blanco) / .6) inset, 0 10px 26px -10px rgb(var(--p-negro) / .35), 0 0 0 4px rgb(var(--p-cielo) / .12); }
 .placa-logo.peque { width: 38px; height: 38px; border-radius: 11px; }
 .placa-logo img { width: 60%; height: 60%; object-fit: contain; }
 .placa-logo b { font: 800 20px/1 var(--sans); letter-spacing: -.03em; }
@@ -41,16 +41,16 @@
 .placa-logo i { width: 58%; height: 58%; background: var(--c); -webkit-mask: var(--logo) center / contain no-repeat; mask: var(--logo) center / contain no-repeat; }
 
 /* Tarjeta CTA: oscura también en claro (§4.1) */
-.cta-card { position: relative; width: min(720px, 100%); margin: 0 auto; border-radius: 28px; padding: 40px; overflow: hidden; color: #fff;
-  background: radial-gradient(120% 140% at 85% 20%, rgba(77, 163, 255, .55), transparent 55%), radial-gradient(90% 120% at 10% 110%, rgba(0, 112, 248, .7), transparent 60%), #040c2a;
-  border: 1px solid rgba(140, 198, 255, .35); box-shadow: 0 30px 80px -20px rgba(0, 112, 248, .55); }
+.cta-card { position: relative; width: min(720px, 100%); margin: 0 auto; border-radius: 28px; padding: 40px; overflow: hidden; color: rgb(var(--p-blanco));
+  background: radial-gradient(120% 140% at 85% 20%, rgb(var(--p-cielo) / .55), transparent 55%), radial-gradient(90% 120% at 10% 110%, rgb(var(--p-azul) / .7), transparent 60%), rgb(var(--p-noche));
+  border: 1px solid rgb(var(--p-glow) / .35); box-shadow: 0 30px 80px -20px rgb(var(--p-azul) / .55); }
 .cta-card h3 { font-size: clamp(24px, 3vw, 34px); letter-spacing: -.025em; line-height: 1.1; max-width: 520px; }
-.cta-card p { color: #c7d6ee; margin: 12px 0 24px; max-width: 460px; }
+.cta-card p { color: rgb(var(--p-hielo)); margin: 12px 0 24px; max-width: 460px; }
 @media (max-width: 560px) { .cta-card { padding: 28px 22px; border-radius: 22px; } }
 
 /* Botón blanco (sobre fondo oscuro) */
 .btn-blanco { display: inline-flex; align-items: center; gap: 8px; padding: 14px 22px; border-radius: 14px; border: 0; cursor: pointer;
-  font: 700 15px var(--sans); color: #040c2a; background: #fff; box-shadow: 0 0 0 4px rgba(77, 163, 255, .45); transition: transform .2s; }
+  font: 700 15px var(--sans); color: rgb(var(--p-noche)); background: rgb(var(--p-blanco)); box-shadow: 0 0 0 4px rgb(var(--p-cielo) / .45); transition: transform .2s; }
 .btn-blanco:hover { transform: translateY(-1px); }
 .btn-blanco:disabled { opacity: .6; cursor: wait; }
 .btn-blanco svg { width: 16px; height: 16px; }
