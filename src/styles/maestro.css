@@ -1,6 +1,7 @@
 /* Maestro (Fase 6 · A3a), copiado de maquetas/maestro.html (pantalla 9, §7.9 y §5.8): respuestas guardadas primero
    (no gastan usos) y, si no hay, IA. Sin cursivas. Todo con .z-maestro delante. */
 .z-maestro .chat { max-width: 920px; margin: 0 auto; display: grid; gap: 14px; }
+.z-maestro .msg.yo { scroll-margin-top: 96px; }   /* al enviar, tu pregunta queda bajo la barra superior (fallo 3, 3 dic) */
 .z-maestro .tit { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin: 0 0 8px; }
 .z-maestro .tit h1 { font-size: clamp(26px, 3.4vw, 38px); letter-spacing: -.025em; line-height: 1.1; }
 .z-maestro .tit .mono { display: block; margin-bottom: 8px; }

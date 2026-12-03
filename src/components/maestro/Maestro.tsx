@@ -72,12 +72,14 @@ export function Maestro({ nombre, club, modulos, clases, usos: inicial, pregunta
   const [texto, setTexto] = useState(pregunta);
   const [pensando, setPensando] = useState(false);
   const [usos, setUsos] = useState(inicial);
-  const finRef = useRef<HTMLDivElement>(null);
+  const yoRef = useRef<HTMLDivElement>(null);
   const { abrir } = useSubirPlan();
 
+  // Solo al enviar (Cristian, 3 dic): tu pregunta sube bajo la barra y la respuesta se escribe debajo sin mover la página.
+  // Antes seguía el final en cada trozo: el principio quedaba bajo la barra y el final tapado por la caja de escribir.
   useEffect(() => {
-    if (turnos.length) finRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
-  }, [turnos]);
+    if (turnos.length) yoRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [turnos.length]);
 
   const preguntar = async (pregunta: string, forzarIA = false) => {
     const limpia = pregunta.trim();
@@ -132,6 +134,7 @@ export function Maestro({ nombre, club, modulos, clases, usos: inicial, pregunta
 
   const enviar = (e: FormEvent<HTMLFormElement>) => { e.preventDefault(); void preguntar(texto); };
   const ultimaPregunta = [...turnos].reverse().find((t) => t.role === "user")?.content ?? "";
+  const ultimaYo = turnos.findLastIndex((t) => t.role === "user");
 
   return (
     <Refs.Provider value={mapaRefs}>
@@ -156,7 +159,7 @@ export function Maestro({ nombre, club, modulos, clases, usos: inicial, pregunta
       </section>
 
       {turnos.map((t, i) => {
-        if (t.role === "user") return <div key={i} className="msg yo"><span className="yo-av" aria-hidden="true">{nombre.slice(0, 1).toUpperCase()}</span><div className="burbuja">{t.content}</div></div>;
+        if (t.role === "user") return <div key={i} ref={i === ultimaYo ? yoRef : undefined} className="msg yo"><span className="yo-av" aria-hidden="true">{nombre.slice(0, 1).toUpperCase()}</span><div className="burbuja">{t.content}</div></div>;
         if (t.fuente === "limite")
           return (
             <div key={i} className="limite" role="status">
@@ -185,7 +188,6 @@ export function Maestro({ nombre, club, modulos, clases, usos: inicial, pregunta
           </div>
         );
       })}
-      <div ref={finRef} />
 
       <form className="escribir glass" onSubmit={enviar}>
         <input value={texto} onChange={(e) => setTexto(e.target.value)} maxLength={4000} placeholder="Pregúntale a Maestro sobre tus clases…" aria-label="Tu pregunta" />
