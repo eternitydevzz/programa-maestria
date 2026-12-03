@@ -220,3 +220,4 @@ a.ig-caja:hover { border-color: rgb(77 163 255 / .45); transform: translateY(-2p
   .ig-ruta { grid-template-columns: 1fr; } .ig-paso { min-height: 0; flex-direction: row; align-items: center; flex-wrap: wrap; }
   .ig-pr-izq { padding: 22px 18px; } .ig-pr-der { padding: 18px; } .ig-pr-cifras b { font-size: 44px; } .ig-rail .pin.sig { display: none; }
 }
+:root:not([data-tema="oscuro"]) .ig-ver { color: #004ba8; }   /* «Ver el ranking» daba 4,18:1 en claro */
