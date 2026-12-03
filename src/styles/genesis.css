@@ -263,3 +263,23 @@ a.ig-caja:hover { border-color: rgb(77 163 255 / .45); transform: translateY(-2p
 .z-clase .tt-entrega:not(:has(.entregable)) { display: none; }   /* Club y equipo: Entregable no pinta nada */
 :root:not([data-tema="oscuro"]) .z-clase .tt-pasos > li > .mono { color: #004ba8; }
 .z-clase .tt-pasos > li:has(+ .tt-entrega:not(:has(.entregable)))::after { display: none; }
+
+/* ── Oleada 2 (3 dic): pantallas de alumno (Mis notas, Mis tareas, Bolsa, Canjear, Buzón, Mentor) ── */
+/* Cabeceras: la misma portada azul de /inicio y Classroom (oscura también en claro) */
+.z-o4 .o4-cab, .z-notas .nv-cab, .z-tareas .nv-cab { border: 1px solid var(--line); box-shadow: none; color: rgb(238 242 248);
+  background: linear-gradient(135deg, rgb(0 90 220 / .34), rgb(8 20 48 / .5) 50%, rgb(5 8 15 / .35)); }
+:root:not([data-tema="oscuro"]) :is(.z-o4 .o4-cab, .z-notas .nv-cab, .z-tareas .nv-cab) { background: linear-gradient(135deg, #062868, #071a44 60%, #050c22); }
+:is(.z-o4 .o4-cab, .z-notas .nv-cab, .z-tareas .nv-cab) .mono { color: #4da3ff; }
+:is(.z-o4 .o4-cab, .z-notas .nv-cab, .z-tareas .nv-cab) h1 { color: rgb(238 242 248); font-weight: 600; font-size: clamp(24px, 2.5vw, 32px); }
+:is(.z-o4 .o4-cab, .z-notas .nv-cab, .z-tareas .nv-cab) p { color: rgb(238 242 248 / .72); }
+
+/* Mis tareas: el nombre del módulo es un título de sección, no otra tarjeta */
+.z-tareas .tr-grupo-tit { background: none; border: 0; box-shadow: none; padding: 0 2px; font-size: 18px; }
+
+/* Bolsa: fases con el número en azul lleno (el «1» en azul oscuro no se leía en oscuro) */
+.z-o4 .o4-fases li::before { background: #006ae9; color: #fff; font-family: var(--sans); font-weight: 600; }
+
+/* Canjear: «Te faltan …» ya no parece un botón que se puede pulsar; barra con lo que lleva */
+.z-o4 .o4-premio .btn:disabled { background: transparent; color: var(--ink); border: 1px solid var(--line); box-shadow: none; cursor: default; opacity: 1; }
+.z-o4 .o4-avance { display: block; height: 6px; border-radius: 99px; background: var(--line); overflow: hidden; }
+.z-o4 .o4-avance i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #006ae9, #4da3ff); }
