@@ -85,3 +85,4 @@
 .cr-num { background: linear-gradient(135deg, #006ae9, #0057d8); }   /* blanco: 4,95 y 6,26:1 (antes 3,0) */
 .hard .cr-num { background: linear-gradient(135deg, rgb(var(--p-rojo-osc)), #b45309); }   /* blanco: 5,6 y 5,0:1 (antes 2,5) */
 .cr-ir { background: #006ae9; }
+.cr-modo.hard h2 span { color: #aa1e1e; }   /* 5,4:1 sobre su rosa (rojo-osc daba 4,31) */
