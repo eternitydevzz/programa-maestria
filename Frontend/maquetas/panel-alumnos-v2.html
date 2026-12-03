@@ -49,7 +49,16 @@
 .al-roles label:has(input:checked){border-color:var(--sky);background:rgb(var(--p-azul) / .08)}
 .al-roles small{display:block;color:var(--muted);font-size:13px}
 .al-panel[hidden]{display:none}
+.al-exp-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px}
+.al-exp-btn svg{width:18px;height:18px}
 @media (max-width:720px){
+  .al-barra{flex-wrap:nowrap}
+  .al-exportar{align-self:stretch;display:flex}.al-exp-btn{width:56px;height:100%;justify-content:center;padding:0;border-radius:999px}
+  .al-tabla td{white-space:normal}.al-tabla .tipo{white-space:nowrap}.al-exp-btn span{display:none}
+  .al-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px 16px;padding:2px 16px 4px;scroll-padding:16px;scroll-snap-type:x proximity;
+    -webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+  .al-chips::-webkit-scrollbar{display:none}
+  .al-chips .chip{flex:none;scroll-snap-align:start;min-height:44px}
   .al-tabla .oc2,.al-tabla .plan{display:none}
   .al-ficha{top:0;right:0;bottom:0;width:100vw;border-radius:0}
   .al-datos{grid-template-columns:1fr}
@@ -65,7 +74,7 @@
 
 <div class="al-barra">
   <label class="buscar"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg><input type="search" placeholder="Buscar por nombre o email" aria-label="Buscar alumno por nombre o email"></label>
-  <details class="al-exportar"><summary class="btn-sec">Exportar CSV</summary><div class="al-menu glass"><a href="#">Alumnos</a><a href="#">Progreso</a><a href="#">Entregables</a></div></details>
+  <details class="al-exportar"><summary class="btn-sec al-exp-btn" aria-label="Exportar en CSV"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"></path></svg><span>Exportar CSV</span></summary><div class="al-menu glass"><a href="#">Alumnos</a><a href="#">Progreso</a><a href="#">Entregables</a></div></details>
 </div>
 <div class="al-chips chips" role="group" aria-label="Filtrar alumnos">
   <button class="chip" aria-pressed="true">Todos<span>47</span></button><button class="chip" aria-pressed="false">Club<span>25</span></button><button class="chip" aria-pressed="false">Completo<span>22</span></button><button class="chip" aria-pressed="false">Pago fallido<span>0</span></button><button class="chip" aria-pressed="false">Cancelan<span>0</span></button><button class="chip" aria-pressed="false">Gratis<span>5</span></button><button class="chip" aria-pressed="false">Sin acceso<span>6</span></button><button class="chip" aria-pressed="false">Equipo<span>4</span></button>
