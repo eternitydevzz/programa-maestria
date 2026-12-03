@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="es" data-tema="oscuro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inicio · estilo Genesis en azul · maqueta · Código Maestria</title>
+<!-- Maqueta (rebranding, 3 dic): el estilo de Genesis (fondo de luces, DM Sans fina, un solo acento, cristal oscuro)
+     en azul, con la bandera discreta. ?bandera=a (tela muy tenue), b (solo estrellas), no (sin bandera). Menú lateral.
+     En la app, DM Sans se sirve con next/font desde la propia app (CSP font-src 'self'). Datos: cuenta de prueba completa. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#05080f; --text:#eef2f8; --muted:rgba(238,242,248,.64); --suave2:rgba(238,242,248,.5);
+  --acento:#4da3ff; --acento-suave:rgba(77,163,255,.14); --acento-linea:rgba(77,163,255,.45);
+  --line:rgba(255,255,255,.08); --glass:rgba(8,13,26,.58); --glass-hover:rgba(12,20,40,.72);
+  --radio:16px; --ease:cubic-bezier(.22,1,.36,1); --f:"DM Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:15px/1.5 var(--f);color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased;min-height:100vh}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acento);outline-offset:3px;border-radius:8px}
+/* Fondo: luces azules difuminadas que se mueven despacio, sombra en diagonal y grano (como Genesis) */
+.ambiente{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(ellipse at 20% 30%,#0a1630 0%,var(--bg) 70%)}
+.mancha,.sombra{position:absolute;border-radius:50%;filter:blur(110px)}
+.m-a{width:55vw;height:70vh;top:-18vh;right:-6vw;background:radial-gradient(circle,rgba(0,112,248,.62),rgba(20,60,160,.28) 60%,transparent 75%);animation:a 26s ease-in-out infinite alternate}
+.m-b{width:50vw;height:60vh;bottom:-25vh;left:-15vw;background:radial-gradient(circle,rgba(30,80,200,.4),transparent 70%);animation:b 32s ease-in-out infinite alternate}
+.m-c{width:30vw;height:35vh;top:10vh;left:15vw;background:radial-gradient(circle,rgba(77,163,255,.2),transparent 70%);animation:c 22s ease-in-out infinite alternate}
+.sombra{width:38vw;height:120vh;top:-10vh;left:42vw;background:#000;opacity:.8;filter:blur(90px);transform:rotate(-24deg);animation:s 30s ease-in-out infinite alternate}
+.grano{position:absolute;inset:-50%;opacity:.06;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+@keyframes a{to{transform:translate(-8vw,10vh) scale(1.12)}}@keyframes b{to{transform:translate(12vw,-8vh) scale(1.15)}}
+@keyframes c{to{transform:translate(6vw,12vh) scale(.9)}}@keyframes s{to{transform:rotate(-14deg) translate(-6vw,4vh)}}
+/* Bandera discreta: A = la tela, en gris azulado, al 9 % y solo arriba a la derecha; B = solo un campo de estrellas tenue */
+.bandera{position:absolute;top:0;right:0;width:62vw;height:70vh;display:none;pointer-events:none;
+  -webkit-mask-image:radial-gradient(ellipse at 80% 20%,#000 0%,transparent 70%);mask-image:radial-gradient(ellipse at 80% 20%,#000 0%,transparent 70%)}
+[data-bandera="a"] .bandera.tela{display:block;background:url(assets/bandera.png) right top/cover;filter:grayscale(1) brightness(1.6) contrast(1.1);mix-blend-mode:soft-light;opacity:.55}
+[data-bandera="b"] .bandera.estrellas{display:block;opacity:.22;background-image:radial-gradient(#fff 1px,transparent 1.6px);background-size:34px 30px;background-position:0 0,17px 15px}
+@media (prefers-reduced-motion:reduce){.mancha,.sombra{animation:none}.entra{animation:none}}
+/* Marco: menú lateral con el estilo Genesis */
+.app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+.menu{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:2px;padding:22px 14px;border-right:1px solid var(--line);background:linear-gradient(180deg,rgba(5,8,15,.7),rgba(5,8,15,.35));backdrop-filter:blur(10px)}
+.menu .marca{display:flex;align-items:center;gap:10px;padding:4px 10px 0;margin-bottom:22px;min-height:44px;border-radius:12px}.menu .marca:hover{background:none}
+.marca img{width:28px;height:28px;border-radius:8px;background:#fff;padding:2px}
+.marca .logo{font-size:15px;font-weight:600;letter-spacing:-.01em;color:var(--text)}.marca .logo b{color:var(--acento);font-weight:600}
+.menu a{display:flex;align-items:center;gap:12px;min-height:42px;padding:0 12px;border-radius:999px;font-size:14px;color:var(--muted);transition:color .3s,background .3s}
+.menu a:hover{color:var(--text)}
+.menu a.on{color:var(--acento);background:var(--acento-suave)}
+.menu svg{width:18px;height:18px;flex:none;stroke-width:1.6}
+.menu .grupo{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--suave2);padding:18px 12px 6px}
+.menu .vivo{margin-left:auto;width:7px;height:7px;border-radius:50%;background:#ff4d6d;box-shadow:0 0 8px #ff4d6d}
+.avance{margin-top:auto;padding:16px;border-radius:var(--radio);border:1px solid var(--line);background:var(--glass)}
+.avance small{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--suave2)}
+.avance b{display:block;font-weight:400;font-size:15px;margin:6px 0 10px}
+.avance p{font-size:12.5px;color:var(--muted);margin-top:10px}
+.barra{height:3px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden}
+.barra i{display:block;height:100%;background:linear-gradient(90deg,#1b5fd6,var(--acento));border-radius:inherit}
+.arriba{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:16px clamp(16px,3.4vw,44px);background:linear-gradient(rgba(5,8,15,.8),rgba(5,8,15,0));backdrop-filter:blur(8px)}
+.buscar{flex:1;max-width:420px;display:flex;align-items:center;gap:10px;height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--glass);color:var(--suave2);font-size:14px}
+.redondo{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--glass);display:grid;place-items:center;cursor:pointer}
+.der{margin-left:auto}
+.yo{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--acento-suave);color:var(--acento);font-weight:500;border:1px solid var(--acento-linea)}
+.hamb{display:none}
+main{padding:20px clamp(16px,3.4vw,44px) 80px;max-width:1180px}
+/* Tipografía y piezas de Genesis */
+.etq{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.num{font-weight:300;color:var(--acento);letter-spacing:.06em}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:var(--radio);backdrop-filter:blur(18px);transition:border-color .4s var(--ease),background .4s var(--ease),transform .4s var(--ease)}
+a.glass:hover{border-color:var(--acento-linea);background:var(--glass-hover);transform:translateY(-2px)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 20px;border-radius:12px;border:1px solid var(--line);font-size:14.5px;transition:all .3s var(--ease);cursor:pointer;background:transparent}
+.btn.prin{background:var(--acento);border-color:var(--acento);color:#03101f;font-weight:500}
+.btn.prin:hover{filter:brightness(1.1)}
+.btn:not(.prin):hover{border-color:var(--acento-linea);color:var(--acento)}
+.ir{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:14px;transition:gap .3s,color .3s;min-height:44px}
+a:hover .ir{gap:12px;color:var(--acento)}
+.entra{animation:entra .7s var(--ease) both}.d1{animation-delay:.08s}.d2{animation-delay:.16s}.d3{animation-delay:.24s}
+@keyframes entra{from{opacity:.001;transform:translateY(10px)}}
+/* Portada */
+.portada{text-align:center;padding:48px 0 40px}
+.portada h1{font-weight:300;font-size:clamp(40px,5.4vw,64px);letter-spacing:-.03em;line-height:1.05;margin:14px 0 12px}
+.portada p{color:var(--muted);font-size:16px}
+/* Hoy: tres tarjetas numeradas (es una secuencia: 1, 2, 3) */
+.hoy{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tarea{display:flex;flex-direction:column;gap:12px;min-height:250px;padding:28px}
+.tarea .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:auto}
+.tarea .num{font-size:14px;letter-spacing:.2em}
+.tarea .pts{font-size:12px;letter-spacing:.12em;color:var(--acento);border:1px solid var(--acento-linea);border-radius:999px;padding:4px 10px}
+.tarea h2{font-weight:400;font-size:21px;line-height:1.3}
+.tarea p{color:var(--muted);font-size:14px}
+.tarea.ya{border-color:var(--acento-linea);background:linear-gradient(160deg,rgba(0,112,248,.18),var(--glass) 60%)}
+/* Fila: clase destacada + Maestro */
+.fila{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;margin-top:16px}
+.cine{display:grid;grid-template-columns:200px 1fr;gap:20px;align-items:center;padding:16px}
+.cine .img{aspect-ratio:16/10;border-radius:12px;background:#08142c url(https://kjnyvoxiqvyayxxjimru.supabase.co/storage/v1/object/public/portadas/modulos/57599953-09bf-497e-94bb-15bd1adbc5cf-1793617487447.webp) center/cover}
+.cine h3{font-weight:400;font-size:19px;line-height:1.3;margin:8px 0 4px}
+.maestro{display:flex;flex-direction:column;gap:14px;padding:22px}
+.maestro form{display:flex;gap:8px;align-items:center;height:56px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);padding:0 5px 0 18px}
+.maestro input{flex:1;min-width:0;border:0;background:none;color:var(--text);font:inherit;font-size:14.5px;height:100%}
+.maestro input::placeholder{color:var(--suave2)}
+.maestro form button{width:44px;height:44px;flex:none;border-radius:50%;border:0;background:var(--acento);color:#03101f;display:grid;place-items:center;cursor:pointer}
+.sug{display:flex;gap:8px;flex-wrap:wrap}
+.sug a{font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 14px;min-height:44px;display:inline-flex;align-items:center}
+.sug a:hover{color:var(--acento);border-color:var(--acento-linea)}
+/* Cómo vas */
+.sec{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:56px 0 18px}
+.sec h2{font-weight:300;font-size:30px;letter-spacing:-.02em}
+.sec a{color:var(--muted);font-size:14px;min-height:44px;display:inline-flex;align-items:center}
+.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.dato{padding:24px;display:flex;flex-direction:column;gap:8px}
+.dato .grande{font-weight:300;font-size:44px;letter-spacing:-.03em;line-height:1}
+.dato .grande small{font-size:16px;color:var(--muted)}
+.dato p{color:var(--muted);font-size:14px}
+.cuenta{display:flex;gap:14px}
+.cuenta div{display:grid}.cuenta b{font-weight:300;font-size:34px;line-height:1}.cuenta span{font-size:10.5px;letter-spacing:.2em;color:var(--muted)}
+/* Ruta */
+.ruta{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.paso{padding:20px;display:flex;flex-direction:column;gap:10px;min-height:150px}
+.paso .num{font-size:30px}
+.paso b{font-weight:400;font-size:15.5px;line-height:1.35}
+.paso.ya{border-color:var(--acento-linea)}
+/* Programa: sustituye a la constelación. Una línea con los 22 módulos; abiertos en azul, el siguiente con su fecha */
+.prog{padding:26px}
+.prog p{color:var(--muted);font-size:14.5px;margin-bottom:18px}
+.linea{display:grid;grid-template-columns:repeat(22,1fr);gap:5px}
+.linea i{height:30px;border-radius:6px;background:rgba(255,255,255,.06);position:relative}
+.linea i.ab{background:linear-gradient(180deg,var(--acento),#1b5fd6)}
+.linea i.sig{background:transparent;border:1px dashed var(--acento-linea)}
+.prog .pie{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:16px;font-size:14px;color:var(--muted)}
+.prog .pie b{color:var(--text);font-weight:400}
+.selector{position:fixed;right:16px;bottom:16px;z-index:9;display:flex;gap:6px;padding:6px;border-radius:999px;border:1px solid var(--line);background:rgba(5,8,15,.85);backdrop-filter:blur(10px);font-size:12.5px}
+.selector a{padding:0 12px;min-height:36px;display:inline-flex;align-items:center;border-radius:999px;color:var(--muted)}
+.selector a.on{background:var(--acento-suave);color:var(--acento)}
+@media (max-width:1023px){
+  .app{grid-template-columns:1fr}.menu{display:none}.hamb{display:grid}
+  .hoy,.tres{grid-template-columns:1fr}.fila{grid-template-columns:1fr}.ruta{grid-template-columns:1fr 1fr}
+  .tarea{min-height:0;gap:10px}.tarea .top{margin-bottom:18px}
+}
+@media (max-width:560px){
+  .buscar{display:none}.portada{padding:28px 0 28px}.cine{grid-template-columns:110px 1fr;gap:14px}
+  .ruta{grid-template-columns:1fr}.paso{min-height:0}.linea{grid-template-columns:repeat(11,1fr)}.linea i{height:22px}
+  .sec{margin-top:44px;flex-direction:column;align-items:flex-start;gap:2px}.sec h2{font-size:26px}
+}
+</style>
+</head>
+<body>
+<div class="ambiente" aria-hidden="true"><div class="bandera tela"></div><div class="bandera estrellas"></div><i class="mancha m-a"></i><i class="mancha m-b"></i><i class="mancha m-c"></i><i class="sombra"></i><i class="grano"></i></div>
+<div class="app">
+  <nav class="menu" aria-label="Menú principal">
+    <a class="marca" href="#"><img src="assets/logo.png" alt=""><span class="logo">Código Maestr<b>IA</b></span></a>
+    <a class="on" href="#" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>Inicio</a>
+    <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M2 8l10-5 10 5-10 5z"/><path d="M6 10v5c3 2 9 2 12 0v-5"/></svg>Classroom</a>
+    <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 12a8 8 0 0 1-12 7l-5 1 1-4a8 8 0 1 1 16-4z"/></svg>Comunidad</a>
+    <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/></svg>Ranking</a>
+    <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Calendario<i class="vivo" aria-label="En directo"></i></a>
+    <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3 3 8l9 5 9-5zM3 13l9 5 9-5"/></svg>Sistemas</a>
+    <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 7h18v13H3zM8 7V4h8v3"/></svg>Bolsa de trabajo</a>
+    <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-6a3 3 0 0 0-3 3"/></svg>Biblioteca</a>
+    <span class="grupo">Herramientas IA</span>
+    <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/></svg>Maestro</a>
+    <div class="avance"><small>Tu avance</small><b>1 de 198 clases</b><div class="barra"><i style="width:2%"></i></div><p>El 6 dic se abre Fundamentos de IA y Prompt Engineering</p></div>
+  </nav>
+
+  <div>
+    <header class="arriba">
+      <button class="redondo hamb" aria-label="Abrir el menú"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <div class="buscar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Buscar clases, recursos y sistemas</div>
+      <button class="redondo der" aria-label="Notificaciones"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></svg></button>
+      <button class="redondo" aria-label="Cambiar a modo claro"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+      <span class="yo" aria-label="Tu perfil">A</span>
+    </header>
+
+    <main>
+      <section class="portada entra">
+        <span class="etq">Código Maestria</span>
+        <h1>Hola, Alumno</h1>
+        <p>Hoy te tocan tres cosas. Empieza por la primera.</p>
+      </section>
+
+      <section class="hoy" aria-label="Lo de hoy">
+        <a class="tarea glass ya entra d1" href="#"><span class="top"><span class="num">01</span><span class="pts">+10 PTS</span></span><h2>Bienvenida: por qué Maestria y por qué ahora</h2><p>Primer paso Maestria · clase 1</p><span class="ir">Ver la clase →</span></a>
+        <a class="tarea glass entra d2" href="#"><span class="top"><span class="num">02</span><span class="pts">+50 PTS</span></span><h2>Aprobar el examen de Director AI</h2><p>Cierra el módulo</p><span class="ir">Hacer el examen →</span></a>
+        <a class="tarea glass entra d3" href="#"><span class="top"><span class="num">03</span><span class="pts">+10 PTS</span></span><h2>Contar en la Comunidad qué estás construyendo</h2><p>Un mensaje corto vale</p><span class="ir">Ir a la Comunidad →</span></a>
+      </section>
+
+      <div class="fila">
+        <a class="cine glass" href="#"><span class="img" role="img" aria-label="Portada de Claude Code"></span><span><span class="etq">Clase destacada · Claude Code</span><h3>¿Qué IA debo usar? Claude Code</h3><span class="ir">Verla →</span></span></a>
+        <section class="maestro glass" aria-label="Maestro"><span class="etq">Maestro · tu tutor</span>
+          <form role="search" onsubmit="return false"><input aria-label="Pregunta para Maestro" placeholder="Pregúntale lo que sea sobre tu negocio"><button aria-label="Preguntar a Maestro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
+          <div class="sug"><a href="#">¿Qué tengo que hacer esta semana?</a><a href="#">¿Cómo consigo mi primer cliente en USA?</a></div></section>
+      </div>
+
+      <div class="sec"><h2>Cómo vas</h2></div>
+      <section class="tres">
+        <a class="dato glass" href="#"><span class="etq">Nivel · Curioso</span><span class="grande">150 <small>/ 300 pts</small></span><div class="barra"><i style="width:50%"></i></div><p>150 puntos para Aprendiz.</p><span class="ir">Cómo ganar puntos →</span></a>
+        <a class="dato glass" href="#"><span class="etq">Próximo directo · sábado 5</span><span class="cuenta"><div><b>01</b><span>DÍAS</span></div><div><b>19</b><span>HORAS</span></div><div><b>11</b><span>MIN</span></div></span><p>Preguntas y respuestas · 01:00 en tu hora (Madrid)</p><span class="ir">Ver el calendario →</span></a>
+        <a class="dato glass" href="#"><span class="etq">Ranking · 30 días</span><span class="grande">1.º</span><p>Vas primero. Que no te alcancen.</p><span class="ir">Ver el ranking →</span></a>
+      </section>
+
+      <div class="sec"><h2>Lo siguiente en Primer paso</h2><a href="#">Ver el Classroom →</a></div>
+      <section class="ruta">
+        <a class="paso glass ya" href="#"><span class="num">01</span><b>Bienvenida: por qué Maestria y por qué ahora</b></a>
+        <a class="paso glass" href="#"><span class="num">03</span><b>Los 5 principios de Maestria</b></a>
+        <a class="paso glass" href="#"><span class="num">04</span><b>Tu compromiso con los resultados</b></a>
+        <a class="paso glass" href="#"><span class="num">05</span><b>Preséntate en la comunidad</b></a>
+      </section>
+
+      <div class="sec"><h2>Tu programa</h2><a href="#">Ver los 22 módulos →</a></div>
+      <section class="prog glass">
+        <p>Tienes abiertos 9 de 22 módulos. Cada semana se abre uno nuevo.</p>
+        <div class="linea" role="img" aria-label="9 módulos abiertos y 13 por llegar; el siguiente se abre el 6 de diciembre"><i class="ab"></i><i class="ab"></i><i class="ab"></i><i class="ab"></i><i class="ab"></i><i class="ab"></i><i class="ab"></i><i class="ab"></i><i class="ab"></i><i class="sig"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="pie"><span><b>Siguiente:</b> Fundamentos de IA y Prompt Engineering, el 6 de diciembre</span><span>13 por llegar</span></div>
+      </section>
+    </main>
+  </div>
+</div>
+<nav class="selector" aria-label="Probar la bandera"><a href="?bandera=a">Bandera A</a><a href="?bandera=b">B · estrellas</a><a href="?bandera=no">Sin bandera</a></nav>
+<script>const b=new URLSearchParams(location.search).get("bandera")||"a";document.documentElement.dataset.bandera=b;document.querySelectorAll(".selector a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="?bandera="+b))</script>
+</body>
+</html>
