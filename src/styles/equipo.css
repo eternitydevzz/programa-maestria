@@ -15,8 +15,8 @@
 .ver-como-casilla { display: flex; gap: 10px; align-items: flex-start; max-width: 380px; font-size: 14px; color: var(--muted); }
 .ver-como-casilla b { color: var(--ink); }
 .ver-como-casilla input { width: 18px; height: 18px; accent-color: var(--blue); margin-top: 1px; flex: none; }
-.ver-como-error { font-size: 13px; color: #c62828; }
-[data-tema="oscuro"] .ver-como-error { color: #ff8f8f; }
+.ver-como-error { font-size: 13px; color: rgb(var(--p-rojo-osc)); }
+[data-tema="oscuro"] .ver-como-error { color: rgb(var(--p-rojo-claro)); }
 .ver-como .pop-botones .btn:disabled, .ver-como .pop-botones .btn-sec:disabled { opacity: .5; cursor: default; transform: none; box-shadow: none; }
 .ver-como .vc-corto { display: none; }
 @media (max-width: 560px) {

@@ -1,0 +1,200 @@
+<!doctype html><html lang="es" data-tema="claro" class="LINzvG_variable j_or4W_variable"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Panel · Alumnos · maqueta · Código Maestria</title><link rel="stylesheet" href="actual/app.css"><style>:root {
+  --p-blanco: 255 255 255;
+  --p-negro: 0 0 0;
+  --p-noche: 3 10 34;
+  --p-noche-2: 7 19 56;
+  --p-marino: 10 31 92;
+  --p-azul: 0 112 248;
+  --p-azul-osc: 0 88 196;
+  --p-azul-hondo: 0 50 120;
+  --p-cielo: 77 163 255;
+  --p-glow: 140 198 255;
+  --p-cian: 54 209 255;
+  --p-hielo: 220 231 247;
+  --p-nieve: 238 243 251;
+  --p-tinta: 11 26 51;
+  --p-gris: 85 102 127;
+  --p-gris-claro: 142 163 196;
+  --p-carbon: 22 27 34;
+  --p-verde: 32 201 151;
+  --p-verde-osc: 26 164 134;
+  --p-wa: 75 227 138;
+  --p-wa-osc: 15 122 63;
+  --p-rojo: 255 59 92;
+  --p-rojo-osc: 198 40 40;
+  --p-rojo-claro: 255 143 143;
+  --p-rosa: 255 95 162;
+  --p-naranja: 255 154 60;
+  --p-naranja-osc: 162 75 0;
+  --p-oro: 255 200 60;
+  --p-oro-claro: 255 211 107;
+  --p-oro-osc: 138 90 0;
+  --p-morado: 164 107 255;
+  --p-morado-osc: 106 43 217;
+}</style><style>
+/* Panel → Alumnos v2 (rebranding, 3 dic). Mismo estilo de la app; cambia el orden:
+   1) los botones de alta van dentro de la portada; 2) buscador + Exportar en una fila y los filtros debajo, sin pisarse;
+   3) tabla a todo el ancho con 6 columnas; 4) la ficha se abre en un panel lateral ancho con pestañas (antes era una columna
+   estrecha y el texto salía letra a letra); 5) «Pasar al equipo» con su rol, en Acciones. */
+.portada-d .pdd-derecha{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.al-barra{display:flex;gap:12px;align-items:center;margin:18px 0 10px;flex-wrap:wrap}
+.z-panel .al-barra .buscar{flex:1 1 320px;min-width:0;max-width:none;width:auto}
+.al-exportar{position:relative}
+.al-exportar summary{list-style:none;cursor:pointer}
+.al-exportar summary::-webkit-details-marker{display:none}
+.al-exportar[open] .al-menu{display:flex}
+.al-menu{display:none;position:absolute;right:0;top:calc(100% + 6px);z-index:5;flex-direction:column;min-width:220px;padding:6px;border-radius:16px}
+.al-menu a{padding:10px 12px;border-radius:10px;min-height:44px;display:flex;align-items:center}
+.al-menu a:hover{background:var(--glass-2)}
+.al-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.al-tabla{width:100%}
+.al-tabla td,.al-tabla th{white-space:nowrap}
+.al-tabla .quien{display:flex;align-items:center;gap:12px}
+.al-tabla .quien small{display:block;color:var(--muted);font-size:12.5px;font-weight:400}
+.al-av{display:flex;align-items:center;gap:8px;min-width:120px}
+.al-av i{flex:1;height:6px;border-radius:6px;background:var(--hundido);overflow:hidden;display:block}
+.al-av i b{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--glow))}
+.al-tabla tbody tr{cursor:pointer}
+.al-tabla tbody tr.abierta td{background:rgb(var(--p-azul) / .1)}
+/* Ficha: panel lateral ancho; en el móvil, hoja a pantalla completa */
+.al-velo{position:fixed;inset:0;background:rgb(var(--p-noche) / .45);z-index:60;display:none}
+.al-ficha{position:fixed;top:12px;right:12px;bottom:12px;width:min(560px,calc(100vw - 24px));z-index:61;display:none;flex-direction:column;border-radius:24px;overflow:hidden}
+.ver-ficha .al-velo{display:block}.ver-ficha .al-ficha{display:flex}
+.al-ficha header{display:flex;gap:14px;align-items:center;padding:20px 22px 14px}
+.al-ficha header b{font-size:18px;display:block}
+.al-ficha header p{color:var(--muted);font-size:13.5px;overflow-wrap:anywhere}
+.al-ficha .cerrar{margin-left:auto;flex:none}
+.al-pest{display:flex;gap:4px;padding:0 16px;border-bottom:1px solid var(--line);overflow-x:auto}
+.al-pest button{background:none;border:0;color:var(--muted);font:600 14px var(--sans);padding:12px 12px;min-height:44px;border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap}
+.al-pest button[aria-selected="true"]{color:var(--ink);border-color:var(--sky)}
+.al-cuerpo{padding:18px 22px 24px;overflow-y:auto;flex:1}
+.al-datos{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px;margin-bottom:20px}
+.al-datos div{min-width:0}
+.al-datos dt{color:var(--muted);font-size:12.5px}
+.al-datos dd{font-weight:600;overflow-wrap:anywhere}
+.al-bloque{border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
+.al-bloque h3{font-size:15px;margin-bottom:4px}
+.al-bloque p{color:var(--muted);font-size:13.5px;margin-bottom:12px}
+.al-bloque .fila{display:flex;gap:8px;flex-wrap:wrap}
+.al-bloque.peligro{border-color:rgb(var(--p-rojo-osc) / .35)}
+.al-roles{display:grid;gap:8px;margin-bottom:12px}
+.al-roles label{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start;border:1px solid var(--line);border-radius:14px;padding:12px;cursor:pointer;min-height:44px}
+.al-roles label:has(input:checked){border-color:var(--sky);background:rgb(var(--p-azul) / .08)}
+.al-roles small{display:block;color:var(--muted);font-size:13px}
+.al-panel[hidden]{display:none}
+.al-exp-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px}
+.al-exp-btn svg{width:18px;height:18px}
+@media (max-width:720px){
+  .al-barra{flex-wrap:nowrap}
+  .al-exportar{align-self:stretch;display:flex}.al-exp-btn{width:56px;height:100%;justify-content:center;padding:0;border-radius:999px}
+  .al-tabla td{white-space:normal}.al-tabla .tipo{white-space:nowrap}.al-exp-btn span{display:none}
+  .al-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px 16px;padding:2px 16px 4px;scroll-padding:16px;scroll-snap-type:x proximity;
+    -webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+  .al-chips::-webkit-scrollbar{display:none}
+  .al-chips .chip{flex:none;scroll-snap-align:start;min-height:44px}
+  .al-tabla .oc2,.al-tabla .plan{display:none}
+  .al-ficha{top:0;right:0;bottom:0;width:100vw;border-radius:0}
+  .al-datos{grid-template-columns:1fr}
+}
+.al-ficha.glass{background:var(--navy-2);backdrop-filter:none}
+/* Móvil: todo lo que se toca, 44 px o más */
+@media (max-width:720px){.z-panel .btn,.z-panel .btn-sec{min-height:46px}.al-tabla .quien{min-height:44px}.z-panel .redondo{width:44px;height:44px}}
+/* v3: el avance como anillo alrededor de la foto y un punto de último acceso (verde: hoy o ayer; ámbar: esta semana; gris: más) */
+.al-anillo{--p:0;position:relative;width:44px;height:44px;border-radius:50%;flex:none;display:grid;place-items:center;
+  background:conic-gradient(var(--blue) calc(var(--p)*1%),rgb(var(--p-gris-claro) / .35) 0)}
+.al-anillo .mini{width:36px;height:36px;font-size:14px;box-shadow:none}
+.al-anillo .pt{position:absolute;right:-1px;bottom:-1px;width:12px;height:12px;border-radius:50%;border:2px solid var(--navy-2);background:var(--d)}
+.al-anillo.g{width:88px;height:88px}.al-anillo.g .mini{width:76px;height:76px;font-size:28px}.al-anillo.g .pt{width:18px;height:18px;border-width:3px}
+.d-hoy{--d:rgb(var(--p-verde))}.d-sem{--d:rgb(var(--p-oro))}.d-no{--d:rgb(var(--p-gris-claro))}
+.al-pct{font:600 12px var(--mono);color:var(--muted)}
+.al-dato{display:inline-block;white-space:nowrap;margin-right:10px}
+.al-niv{display:inline-flex;align-items:center;gap:6px;font-weight:600}
+.al-niv::before{content:"";width:8px;height:8px;border-radius:2px;transform:rotate(45deg);background:var(--sky)}
+.al-resumen{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.al-resumen span{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:rgb(var(--p-blanco) / .1);border:1px solid rgb(var(--p-blanco) / .18);color:#fff;font-size:13px;font-weight:600}
+.al-resumen span i{width:8px;height:8px;border-radius:50%;background:var(--d)}
+/* Ficha tipo tarjeta: cabecera con lienzo azul noche, anillo grande y 3 cifras */
+.al-ficha header.al-cara{position:relative;flex-direction:column;align-items:flex-start;gap:12px;padding:22px;color:#fff;
+  background:radial-gradient(120% 90% at 85% 0%,rgb(var(--p-azul) / .55),transparent 60%),linear-gradient(160deg,rgb(var(--p-marino)),rgb(var(--p-noche)))}
+.al-cara .fila1{display:flex;gap:16px;align-items:center;width:100%}
+.al-cara b{font-size:21px}.al-cara p{color:rgb(var(--p-hielo) / .8)!important}
+.al-cara .cerrar{position:absolute;top:16px;right:16px;color:#fff}
+.al-cara .tres{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}
+.al-cara .tres div{background:rgb(var(--p-blanco) / .08);border:1px solid rgb(var(--p-blanco) / .14);border-radius:14px;padding:10px 12px}
+.al-cara .tres span{display:block;font:500 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:rgb(var(--p-glow))}
+.al-cara .tres strong{font-size:20px;letter-spacing:-.02em}
+/* AA: botón y filtro elegido en #006ae9 (4,95:1) */
+.z-panel .btn,.z-panel .chip[aria-pressed="true"]{background-color:#006ae9}
+[data-tema="oscuro"] .z-panel .chip[aria-pressed="true"]{background-color:rgb(var(--p-azul) / .25)}
+</style></head><body class=""><div hidden=""><!--$--><!--/$--></div><!--&--><div><div class="fondo"></div><aside class="menu" aria-label="Menú principal"><a class="marca" href="/inicio"><i><img src="assets/logo.png" alt=""></i><span>Código Maestr<b>IA</b></span></a><button type="button" class="plegar" aria-label="Plegar el menú"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg></button><nav><!--$--><a class="m-item" title="Inicio" href="/inicio"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg><span>Inicio</span></a><a class="m-item" title="Classroom" href="/classroom"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"></path><path d="M22 10v6"></path><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"></path></svg><span>Classroom</span></a><a class="m-item" title="Comunidad" href="/comunidad"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg><span>Comunidad</span></a><a class="m-item" title="Ranking" href="/ranking"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg><span>Ranking</span></a><a class="m-item" title="Calendario" href="/calendario"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M16 2v4"></path><path d="M8 2v4"></path><path d="M3 10h18"></path></svg><span>Calendario</span><i class="vivo" aria-label="Sesiones en directo"></i></a><a class="m-item" title="Sistemas" href="/sistemas"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><span>Sistemas</span></a><a class="m-item" title="Bolsa de trabajo" href="/bolsa"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1"></rect><rect width="7" height="5" x="14" y="3" rx="1"></rect><rect width="7" height="9" x="14" y="12" rx="1"></rect><rect width="7" height="5" x="3" y="16" rx="1"></rect></svg><span>Bolsa de trabajo</span></a><details class="m-desp"><summary class="m-item"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg><span>Biblioteca</span><span class="flecha"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></span></summary><div class="m-sub"><a href="/biblioteca?seccion=rutas">Rutas<em>5</em></a><a href="/biblioteca?seccion=guias">Guías PDF<em>58</em></a><a href="/biblioteca?seccion=rapidas">Guías rápidas<em>313</em></a><a href="/biblioteca?seccion=prompts">Prompts<em>116</em></a><a href="/biblioteca?seccion=skills">Skills y plugins<em>66</em></a><a href="/biblioteca?seccion=mcp">MCP<em>19</em></a><a href="/biblioteca?seccion=herramientas">Herramientas<em>66</em></a><a href="/biblioteca?seccion=posts">De mis posts<em>20</em></a><a href="/biblioteca?seccion=repos">Mapa de repos<em>64</em></a><a class="destacado" href="/biblioteca?seccion=pro"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>Maestria Pro<em>10</em></a></div></details><div class="m-etq">Herramientas IA</div><a class="m-item" title="Maestro" href="/maestro"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path></svg><span>Maestro</span></a><div class="m-etq">Panel</div><a class="m-item" title="Resumen" href="/admin/resumen"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg><span>Resumen</span></a><a class="m-item activo" title="Alumnos" href="/admin/alumnos"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg><span>Alumnos</span></a><a class="m-item" title="Solicitudes" href="/admin/solicitudes"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg><span>Solicitudes</span></a><a class="m-item" title="Contenido" href="/admin/contenido"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg><span>Contenido</span></a><a class="m-item" title="Respuestas" href="/admin/respuestas"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg><span>Respuestas</span></a><a class="m-item" title="Tests" href="/admin/tests"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg><span>Tests</span></a><a class="m-item" title="Entregables" href="/admin/entregables"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg><span>Entregables</span></a><a class="m-item" title="Tareas" href="/admin/tareas"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg><span>Tareas</span></a><a class="m-item" title="Bolsa" href="/admin/bolsa"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg><span>Bolsa</span></a><a class="m-item" title="Canjes" href="/admin/canjes"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg><span>Canjes</span></a><a class="m-item" title="Equipo" href="/admin/equipo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg><span>Equipo</span></a><a class="m-item" title="Ajustes" href="/admin/ajustes"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg><span>Ajustes</span></a><!--/$--></nav><!--$--><div class="avance glass"><span class="mono">Tu avance</span><strong>1<!-- --> de <!-- -->198<!-- --> clases completadas</strong><div class="barra"><div style="width:2%"></div></div><p>Próximo desbloqueo: <b>Fundamentos de IA y Prompt Engineering</b> · en <!-- -->3<!-- --> <!-- -->días</p></div><!--/$--></aside><div class="menu-velo"></div><div class="contenido"><div class="bandera" aria-hidden="true"><img src="assets/bandera.png" alt=""></div><header class="cab glass"><button type="button" class="redondo menu-boton" aria-label="Abrir menú"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></button><!--$--><div class="buscador-global"><button type="button" class="bg-pildora"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg><span>Buscar clases, recursos y sistemas</span><kbd>/</kbd></button><button type="button" class="redondo bg-lupa" aria-label="Buscar"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg></button></div><!--/$--><div class="der"><!--$--><div class="campana"><button type="button" class="redondo" aria-label="Avisos: 2 sin leer" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"></path></svg><span class="aviso" aria-hidden="true"></span></button></div><!--/$--><button type="button" class="redondo" aria-label="Cambiar a modo oscuro"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg></button><!--$--><div class="micuenta"><button type="button" class="micuenta-boton" aria-haspopup="menu" aria-expanded="false" aria-label="Tu cuenta: Cristian"><i class="avatar"><img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Crect width=%2240%22 height=%2240%22 fill=%22%230057d8%22/%3E%3Ctext x=%2220%22 y=%2226%22 font-family=%22Inter,sans-serif%22 font-size=%2218%22 font-weight=%22700%22 fill=%22white%22 text-anchor=%22middle%22%3EC%3C/text%3E%3C/svg%3E" alt=""></i></button><div class="micuenta-menu" role="menu" hidden=""><div class="micuenta-quien"><b>Cristian</b><small>admin@ejemplo.com</small></div><a role="menuitem" href="/perfil"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg> Mi perfil</a><form action="" enctype="multipart/form-data" method="POST"><input type="hidden" name="$ACTION_ID_0077d6a53b66f266bcd884e2d4771af465eca9de8f"><button type="submit" role="menuitem"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg> Cerrar sesión</button></form></div></div><!--/$--></div></header><main class="pagina">
+<div class="z-panel" data-envoltura="1">
+<section class="pd-lienzo portada-d pd-entra con-derecha">
+  <div class="pd-aurora" aria-hidden="true"><i></i><i></i><i></i></div><div class="pd-rejilla" aria-hidden="true"></div>
+  <div class="pdd-texto"><span class="pd-etiqueta">Panel</span><h1 class="pd-titular">Alumnos</h1><p class="pd-sub">Busca a un alumno y ábrelo para ver su avance, sus pagos y cambiar su acceso.</p><div class="al-resumen"><span>47 alumnos</span><span class="d-hoy"><i></i>31 activos esta semana</span><span style="--d:rgb(var(--p-rojo))"><i></i>1 pago fallido</span></div></div>
+  <div class="pdd-derecha"><button type="button" class="btn">Alta a mano</button><button type="button" class="btn-sec">Dar acceso gratis</button></div>
+</section>
+
+<div class="al-barra">
+  <label class="buscar"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg><input type="search" placeholder="Buscar por nombre o email" aria-label="Buscar alumno por nombre o email"></label>
+  <details class="al-exportar"><summary class="btn-sec al-exp-btn" aria-label="Exportar en CSV"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"></path></svg><span>Exportar CSV</span></summary><div class="al-menu glass"><a href="#">Alumnos</a><a href="#">Progreso</a><a href="#">Entregables</a></div></details>
+</div>
+<div class="al-chips chips" role="group" aria-label="Filtrar alumnos">
+  <button class="chip" aria-pressed="true">Todos<span>47</span></button><button class="chip" aria-pressed="false">Club<span>25</span></button><button class="chip" aria-pressed="false">Completo<span>22</span></button><button class="chip" aria-pressed="false">Pago fallido<span>0</span></button><button class="chip" aria-pressed="false">Cancelan<span>0</span></button><button class="chip" aria-pressed="false">Gratis<span>5</span></button><button class="chip" aria-pressed="false">Sin acceso<span>6</span></button><button class="chip" aria-pressed="false">Equipo<span>4</span></button>
+</div>
+
+<div class="envoltura-tabla glass">
+  <table class="tabla al-tabla">
+    <thead><tr><th>Alumno</th><th class="plan">Plan</th><th>Estado</th><th class="oc2">Nivel</th><th class="oc2">Último acceso</th><th class="oc2">Puntos</th></tr></thead>
+    <tbody id="filas"></tbody>
+  </table>
+</div>
+
+<div class="al-velo" onclick="document.body.classList.remove('ver-ficha')"></div>
+<aside class="al-ficha glass" role="dialog" aria-modal="true" aria-label="Ficha de Laura Gómez">
+  <header class="al-cara"><div class="fila1"><span class="al-anillo g d-hoy" style="--p:36"><span class="mini grande" style="background:#7c3aed" aria-hidden="true">L</span><span class="pt" title="Entró hoy"></span></span><div><b>Laura Gómez</b><p><span class="al-dato">laura@ejemplo.com</span> <span class="al-dato">+34 600 000 000</span></p></div></div><div class="tres"><div><span>Avance</span><strong>36 %</strong></div><div><span>Puntos</span><strong>590</strong></div><div><span>Nivel</span><strong>Aprendiz</strong></div></div>
+    <button class="redondo cerrar" aria-label="Cerrar la ficha" onclick="document.body.classList.remove('ver-ficha')"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
+  </header>
+  <nav class="al-pest" role="tablist">
+    <button role="tab" aria-selected="true" data-p="resumen">Resumen</button><button role="tab" aria-selected="false" data-p="avance">Avance</button><button role="tab" aria-selected="false" data-p="contrato">Contrato</button><button role="tab" aria-selected="false" data-p="acciones">Acciones</button>
+  </nav>
+  <div class="al-cuerpo">
+    <section class="al-panel" id="p-resumen">
+      <dl class="al-datos">
+        <div><dt>Plan</dt><dd>Programa completo</dd></div><div><dt>Estado</dt><dd><span class="tipo verde">Activo</span></dd></div>
+        <div><dt>Alta</dt><dd>2 nov · semana 5</dd></div><div><dt>Fin de acceso</dt><dd>2 may</dd></div>
+        
+        <div><dt>Último acceso</dt><dd>hoy</dd></div><div><dt>Origen</dt><dd>Alta a mano</dd></div>
+        <div><dt>Maestro (30 días)</dt><dd>14 preguntas · 9 con IA</dd></div><div><dt>Simulador</dt><dd>0 llamadas hoy · 3 en total</dd></div>
+        <div><dt>Pago</dt><dd>Al día · 2/6 cuotas</dd></div><div><dt>Stripe</dt><dd><a href="#">Ver cliente</a></dd></div>
+      </dl>
+    </section>
+    <section class="al-panel" id="p-avance" hidden>
+      <div class="barras"><div class="barra-mod"><span class="mono">M01</span><div class="barra"><div style="width:100%"></div></div><span>100 %</span></div><div class="barra-mod"><span class="mono">M02</span><div class="barra"><div style="width:60%"></div></div><span>60 %</span></div><div class="barra-mod"><span class="mono">M03</span><div class="barra"><div style="width:20%"></div></div><span>20 %</span></div></div>
+    </section>
+    <section class="al-panel" id="p-contrato" hidden>
+      <dl class="al-datos"><div><dt>Nombre completo</dt><dd>Laura Gómez Ruiz</dd></div><div><dt>Dónde</dt><dd>Calle Ejemplo 6, Valencia, España</dd></div><div><dt>Compra como</dt><dd>Persona</dd></div><div><dt>DNI o pasaporte</dt><dd>00000000X</dd></div><div><dt>Programa</dt><dd>Grupal · a plazos</dd></div><div><dt>Contrato</dt><dd>Firmado el 2/11/2026 · <a href="#">Descargar PDF</a></dd></div></dl>
+    </section>
+    <section class="al-panel" id="p-acciones" hidden>
+      <div class="al-bloque"><h3>Acceso</h3><p>Si no puede entrar, reenvíale el email o pásale un enlace de un solo uso.</p><div class="fila"><button class="btn-sec">Reenviar acceso</button><button class="btn-sec">Copiar enlace de acceso</button><button class="btn-sec">Pausar</button></div></div>
+      <div class="al-bloque"><h3>Plan y fechas</h3><p>Cambiar el plan aquí no toca Stripe.</p><div class="fila"><button class="btn-sec">Cambiar plan</button><button class="btn-sec">Cambiar fecha de fin</button><button class="btn-sec">Cambiar fecha de alta</button></div></div>
+      <div class="al-bloque"><h3>Pasar al equipo</h3><p>Sigue con su plan. Si lo quitas del equipo, vuelve a ser alumno.</p>
+        <div class="al-roles" role="radiogroup" aria-label="Rol en el equipo">
+          <label><input type="radio" name="rol" checked><span><b>Editor</b><small>Contenido: clases, tests, respuestas de Maestro y Sistemas</small></span></label>
+          <label><input type="radio" name="rol"><span><b>Revisor</b><small>Entregables, tareas y Bolsa; ve alumnos sin poder cambiarlos</small></span></label>
+          <label><input type="radio" name="rol"><span><b>Admin</b><small>Todo el Panel</small></span></label>
+        </div>
+        <button class="btn">Pasar al equipo como Editor</button></div>
+      <div class="al-bloque peligro"><h3>Dar de baja</h3><p>Pierde el acceso; su progreso se guarda.</p><button class="btn-sec rojo">Dar de baja</button></div>
+    </section>
+  </div>
+</aside>
+</div>
+<script>
+// Datos de ejemplo (nombres inventados)
+const F=[["Laura Gómez","laura@ejemplo.com","Completo","Activo","verde",36,"hoy",590,"Aprendiz","d-hoy"],["Marcos Ruiz","marcos@ejemplo.com","Club","Activo","verde",60,"hoy",140,"Curioso","d-hoy"],["Sofía Pérez","sofia@ejemplo.com","Completo","Activo","verde",72,"ayer",410,"Aprendiz","d-hoy"],["Diego Martín","diego@ejemplo.com","Club","Gratis","morado",32,"hoy",150,"Curioso","d-hoy"],["Ana Torres","ana@ejemplo.com","Club","Cancela al final","naranja",11,"hace 5 días",40,"Curioso","d-sem"],["Javier López","javier@ejemplo.com","Completo","Activo","verde",48,"hace 2 días",260,"Curioso","d-sem"],["Elena Castro","elena@ejemplo.com","Club","Sin acceso","gris",0,"nunca",0,"Curioso","d-no"]];
+const C=["#7c3aed","#0057d8","#0f7a5a","#c2185b","#b45309","#1e40af"];
+document.getElementById("filas").innerHTML=F.map((f,i)=>`<tr class="${i===0&&document.body.classList.contains('ver-ficha')?'abierta':''}" onclick="document.body.classList.add('ver-ficha')"><td><a href="#" class="quien" onclick="event.preventDefault()"><span class="al-anillo ${f[9]}" style="--p:${f[5]}" title="Avance ${f[5]} %"><span class="mini" style="background:${C[i%6]}" aria-hidden="true">${f[0][0]}</span><span class="pt"></span></span><span>${f[0]}<small>${f[1]}</small></span></a></td><td class="plan">${f[2]}</td><td><span class="tipo ${f[4]}">${f[3]}</span></td><td class="oc2"><span class="al-niv">${f[8]}</span></td><td class="oc2">${f[6]}</td><td class="oc2 num">${f[7]}</td></tr>`).join("");
+document.querySelectorAll(".al-pest button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".al-pest button").forEach(x=>x.setAttribute("aria-selected",x===b));document.querySelectorAll(".al-panel").forEach(p=>p.hidden=p.id!=="p-"+b.dataset.p)});
+const q=new URLSearchParams(location.search);if(q.get("ficha")){document.body.classList.add("ver-ficha");const t=document.querySelector(`.al-pest [data-p="${q.get("ficha")}"]`);if(t)t.click()}
+</script>
+</main></div><!--$--><a class="flota-maestro" href="/maestro"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path></svg><span>Pregúntale a Maestro</span></a><!--/$--></div><!--/&--><meta name="sentry-trace" content="00404728630b49e485a4403742231662-b1b0b5c2c8b1768a-0"><meta name="baggage" content="sentry-environment=production,sentry-release=3933d42e8bb314027d5a5ffdbe5ecb914f5cc396,sentry-public_key=b473418f12d8c1dfed5270c89e6274fa,sentry-trace_id=00404728630b49e485a4403742231662,sentry-org_id=4512358428508160,sentry-transaction=POST,sentry-sampled=false,sentry-sample_rand=0.4786961379347604,sentry-sample_rate=0"><table hidden=""><tbody></tbody></table><script>const t=new URLSearchParams(location.search).get("tema");if(t)document.documentElement.dataset.tema=t;</script></body></html>

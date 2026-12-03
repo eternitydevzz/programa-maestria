@@ -11,14 +11,14 @@
 .login-form label { display: grid; gap: 6px; font-size: 13px; font-weight: 600; }
 .login-form label > span small { font-weight: 400; color: var(--muted); }
 .login-form input { width: 100%; font: 400 16px var(--sans); color: var(--ink); background: var(--glass-2); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; outline: none; transition: border-color .2s, box-shadow .2s; }
-.login-form input:focus { border-color: var(--sky); box-shadow: 0 0 0 4px rgba(0, 112, 248, .14); }
+.login-form input:focus { border-color: var(--sky); box-shadow: 0 0 0 4px rgb(var(--p-azul) / .14); }
 .login-clave { position: relative; }
 .login-clave input { padding-right: 82px; }
 .login-clave button { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); padding: 6px 10px; border-radius: 9px; border: 1px solid var(--line);
   background: transparent; font: 600 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); cursor: pointer; }
 .login-clave button:hover { color: var(--sky); border-color: var(--sky); }
-.login-error { min-height: 20px; font-size: 13.5px; color: #c62828; }
-[data-tema="oscuro"] .login-error { color: #ff8f8f; }
+.login-error { min-height: 20px; font-size: 13.5px; color: rgb(var(--p-rojo-osc)); }
+[data-tema="oscuro"] .login-error { color: rgb(var(--p-rojo-claro)); }
 .login-form .login-error:empty { position: absolute; min-height: 0; }   /* sin error no deja hueco antes del botón (maqueta); sigue en el DOM para el aviso */
 .login-form .btn { width: 100%; padding: 13px 18px; font-size: 15px; }
 .login-form .btn:disabled { opacity: .65; cursor: wait; transform: none; }
@@ -33,14 +33,14 @@
 .login-ok strong { font-size: 26px; letter-spacing: -.025em; line-height: 1.15; }
 .login-ok p { color: var(--muted); font-size: 14px; }
 .login-ok a { color: var(--sky); font-weight: 600; font-size: 14px; }
-.login-ok-icono { width: 56px; height: 56px; border-radius: 18px; display: grid; place-items: center; background: rgba(32, 201, 151, .16); color: #0f7a3f; font-size: 26px; }
-[data-tema="oscuro"] .login-ok-icono { color: #4be38a; }
+.login-ok-icono { width: 56px; height: 56px; border-radius: 18px; display: grid; place-items: center; background: rgb(var(--p-verde) / .16); color: rgb(var(--p-wa-osc)); font-size: 26px; }
+[data-tema="oscuro"] .login-ok-icono { color: rgb(var(--p-wa)); }
 .trampa { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 @media (max-width: 720px) { .login-caja { padding: 22px 18px; border-radius: 24px; } }
 /* Logo antiguo de las páginas públicas: lo usa aún la página de verificación del certificado */
 .login-marca { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 17px; margin-bottom: 28px; }
-.login-marca i { width: 40px; height: 40px; border-radius: 12px; background: #fff; padding: 4px; display: grid; place-items: center;
-  box-shadow: 0 0 0 1px rgba(0, 70, 160, .18), 0 0 18px rgba(0, 112, 248, .35); }
+.login-marca i { width: 40px; height: 40px; border-radius: 12px; background: rgb(var(--p-blanco)); padding: 4px; display: grid; place-items: center;
+  box-shadow: 0 0 0 1px rgb(var(--p-azul-osc) / .18), 0 0 18px rgb(var(--p-azul) / .35); }
 .login-marca img { width: 100%; height: 100%; object-fit: contain; }
 .login-marca b { color: var(--sky); }
 .login-marca small { display: block; font: 600 9.5px var(--mono); letter-spacing: .14em; color: var(--muted); margin-top: 2px; }
@@ -48,24 +48,24 @@
 
 /* Login v2 (maquetas/acceso-v2b.html, Jose 28 nov): tarjeta de cristal CLARO en lugar de la azul noche con aurora
    (estilo D, 3 nov). Solo cambia lo visual. En oscuro, cristal oscuro con borde azul. */
-.login-caja { position: relative; background: linear-gradient(160deg, rgba(255, 255, 255, .86), rgba(255, 255, 255, .66)); border: 1px solid rgba(255, 255, 255, .9);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 30px 70px -30px rgba(10, 40, 90, .45); backdrop-filter: blur(22px) saturate(150%); -webkit-backdrop-filter: blur(22px) saturate(150%); }
+.login-caja { position: relative; background: linear-gradient(160deg, rgb(var(--p-blanco) / .86), rgb(var(--p-blanco) / .66)); border: 1px solid rgb(var(--p-blanco) / .9);
+  box-shadow: inset 0 1px 0 rgb(var(--p-blanco) / .9), 0 30px 70px -30px rgb(var(--p-azul-hondo) / .45); backdrop-filter: blur(22px) saturate(150%); -webkit-backdrop-filter: blur(22px) saturate(150%); }
 /* oscuro: más opaca que en la maqueta (visto en la app: las estrellas de la bandera se leían a través del título) */
-[data-tema="oscuro"] .login-caja { background: linear-gradient(160deg, rgba(10, 26, 72, .86), rgba(3, 10, 34, .8)); border-color: rgba(140, 198, 255, .22);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 30px 70px -30px rgba(0, 0, 0, .7); }
+[data-tema="oscuro"] .login-caja { background: linear-gradient(160deg, rgb(var(--p-marino) / .86), rgb(var(--p-noche) / .8)); border-color: rgb(var(--p-glow) / .22);
+  box-shadow: inset 0 1px 0 rgb(var(--p-blanco) / .08), 0 30px 70px -30px rgb(var(--p-negro) / .7); }
 .login-caja h1 { font-size: 28px; letter-spacing: -.03em; line-height: 1.1; }
 /* Pestañas «Entrar | Solicitar acceso» (solo en esas dos páginas) */
-.login-pestanas { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; margin-bottom: 4px; border-radius: 999px; background: rgba(0, 70, 160, .07); border: 1px solid var(--line); }
+.login-pestanas { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; margin-bottom: 4px; border-radius: 999px; background: rgb(var(--p-azul-osc) / .07); border: 1px solid var(--line); }
 .login-pestanas a { padding: 9px 12px; border-radius: 999px; text-align: center; font-weight: 700; font-size: 14px; color: var(--muted); white-space: nowrap; transition: background .2s, color .2s; }
 .login-pestanas a:hover { color: var(--ink); }
-.login-pestanas a[aria-current="page"] { background: var(--navy-2); color: var(--ink); box-shadow: 0 4px 14px -6px rgba(10, 40, 90, .35); }
-[data-tema="oscuro"] .login-pestanas a[aria-current="page"] { background: rgba(255, 255, 255, .12); }
+.login-pestanas a[aria-current="page"] { background: var(--navy-2); color: var(--ink); box-shadow: 0 4px 14px -6px rgb(var(--p-azul-hondo) / .35); }
+[data-tema="oscuro"] .login-pestanas a[aria-current="page"] { background: rgb(var(--p-blanco) / .12); }
 .login-pestanas a:focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; }
 /* Campos blancos de 48 px (oscuro: los de la marca) y el error en una caja roja solo cuando hay error */
 .login-form input { height: 48px; padding-block: 0; background: var(--navy-2); }
 .login-form input.login-codigo { height: 56px; }
-.login-form .login-error:not(:empty) { padding: 10px 12px; border-radius: 12px; font-weight: 600; background: rgba(198, 40, 40, .08); border: 1px solid rgba(198, 40, 40, .3); }
-[data-tema="oscuro"] .login-form .login-error:not(:empty) { background: rgba(255, 143, 143, .1); border-color: rgba(255, 143, 143, .35); }
+.login-form .login-error:not(:empty) { padding: 10px 12px; border-radius: 12px; font-weight: 600; background: rgb(var(--p-rojo-osc) / .08); border: 1px solid rgb(var(--p-rojo-osc) / .3); }
+[data-tema="oscuro"] .login-form .login-error:not(:empty) { background: rgb(var(--p-rojo-claro) / .1); border-color: rgb(var(--p-rojo-claro) / .35); }
 .login-form .btn { height: 50px; }
 @media (max-width: 560px) { .login-caja h1 { font-size: 25px; } }
 @media (prefers-reduced-motion: reduce) { .login-pestanas a, .login-form input { transition: none; } }

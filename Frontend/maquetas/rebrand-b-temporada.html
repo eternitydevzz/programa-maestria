@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inicio · Dirección B «Temporada» · Código Maestria</title>
+<!-- Maqueta estática (rebranding, 3 dic). En la app la fuente se sirve con next/font desde la propia app (CSP font-src 'self'). -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* Dirección B «Temporada»: el programa como una temporada que juegas. Lo fuerte es el marcador de arriba (nivel, puntos, puesto, directo).
+   Una sola familia (Archivo) y su anchura como personalidad: ancha para las cifras, normal para leer. */
+:root{
+  --fondo:#EAF0FB; --hoja:#FFFFFF; --tinta:#0B1430; --suave:#45526B; --linea:#D3DCEB;
+  --noche:#071338; --noche-2:#0D2160; --azul:#0062D6; --cielo:#7DB8FF; --oro:#FFC233; --oro-tx:#7A4E00; --verde:#0B7A57;
+  --f:"Archivo",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:16px/1.5 var(--f);color:var(--tinta);background:var(--fondo);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--azul);outline-offset:2px;border-radius:6px}
+.ancha{font-stretch:125%}
+.app{display:grid;grid-template-columns:220px 1fr;min-height:100vh;background:linear-gradient(90deg,var(--noche) 220px,transparent 220px)}
+.menu{background:var(--noche);color:#C9D6F0;padding:20px 12px;display:flex;flex-direction:column;gap:2px;position:sticky;top:0;height:100vh}
+.marca{display:flex;align-items:center;gap:10px;font-weight:800;color:#fff;padding:4px 8px 20px;font-size:15px}
+.marca img{width:32px;height:32px;border-radius:9px;background:#fff;padding:3px}.marca b{color:var(--cielo)}
+.menu a{display:flex;align-items:center;gap:10px;padding:10px;border-radius:10px;font-size:14.5px;font-weight:500;min-height:42px}
+.menu a:hover{background:rgba(255,255,255,.07);color:#fff}
+.menu a.on{background:var(--azul);color:#fff;font-weight:700}
+.menu svg{width:18px;height:18px}
+.menu .grupo{font-size:12.5px;padding:16px 10px 6px;color:#9FB2D6;font-weight:600}
+main{padding:20px clamp(16px,3vw,36px) 64px;max-width:1200px;width:100%}
+.arriba{display:flex;gap:10px;align-items:center;margin-bottom:18px}
+.buscar{flex:1;max-width:440px;height:44px;border-radius:12px;background:var(--hoja);border:1px solid var(--linea);display:flex;align-items:center;gap:10px;padding:0 14px;color:var(--suave);font-size:14.5px}
+.icono{width:44px;height:44px;border-radius:12px;border:1px solid var(--linea);background:var(--hoja);display:grid;place-items:center}
+.der{margin-left:auto}
+.foto{width:44px;height:44px;border-radius:50%;background:var(--noche);color:#fff;display:grid;place-items:center;font-weight:700}
+.hamb{display:none}
+/* Marcador: la pieza fuerte. Banda oscura con la bandera muy apagada de fondo */
+.marcador{position:relative;overflow:hidden;background:var(--noche);color:#fff;border-radius:24px;padding:26px 28px;display:grid;grid-template-columns:1.3fr repeat(3,1fr);gap:0}
+.marcador::before{content:"";position:absolute;inset:0;background:url(assets/bandera.png) right center/cover;opacity:.14;filter:saturate(.4)}
+.marcador>*{position:relative}
+.marcador .yo{padding-right:24px}
+.marcador .hola{color:#B7C8EA;font-size:15px}
+.marcador h1{font-size:clamp(26px,3vw,38px);line-height:1.05;font-weight:800;font-stretch:112%;letter-spacing:-.01em;margin-top:6px}
+.casilla{border-left:1px solid rgba(255,255,255,.14);padding:4px 22px}
+.casilla h2{font-size:14px;font-weight:600;color:#B7C8EA}
+.casilla .cifra{font-size:44px;line-height:1.05;font-weight:800;font-stretch:125%;font-variant-numeric:tabular-nums;margin:8px 0 6px;color:#fff}
+.casilla .cifra small{font-size:17px;font-weight:600;color:#B7C8EA;font-stretch:100%}
+.casilla p{font-size:14.5px;color:#D5E0F5}
+.medidor{height:8px;border-radius:8px;background:rgba(255,255,255,.14);overflow:hidden;margin-top:10px}.medidor i{display:block;height:100%;background:var(--oro)}
+/* Retos de hoy */
+.cuerpo{display:grid;grid-template-columns:1.35fr 1fr;gap:18px;margin-top:18px}
+.retos{background:var(--hoja);border:1px solid var(--linea);border-radius:22px;padding:22px}
+.retos h2,.bloque h2{font-size:22px;font-weight:800;font-stretch:112%;letter-spacing:-.01em}
+.retos>p{color:var(--suave);font-size:15px;margin:4px 0 14px}
+.reto{display:grid;grid-template-columns:48px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--linea)}
+.reto .num{width:44px;height:44px;border-radius:12px;background:var(--fondo);display:grid;place-items:center;font-weight:800;font-stretch:125%;font-size:18px;color:var(--azul)}
+.reto.ya .num{background:var(--azul);color:#fff}
+.reto b{font-weight:600;line-height:1.35;display:block}
+.reto small{color:var(--suave);font-size:14px}
+.ficha{font-weight:800;font-stretch:115%;font-size:15px;color:var(--oro-tx);background:#FFF2CC;border-radius:10px;padding:6px 10px;white-space:nowrap}
+.btns{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.btn{border:0;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:14px;font-weight:700;font-size:16px}
+.btn.prin{background:var(--azul);color:#fff}.btn.prin:hover{background:#0050B0}
+.btn.sec{border:1px solid var(--linea);background:var(--hoja)}
+.clase{background:var(--noche);color:#fff;border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.clase .img{aspect-ratio:16/9;background:#0A1B3D url(https://kjnyvoxiqvyayxxjimru.supabase.co/storage/v1/object/public/portadas/modulos/57599953-09bf-497e-94bb-15bd1adbc5cf-1793617487447.webp) center/cover}
+.clase div{padding:16px 18px 20px}.clase small{color:#B7C8EA;font-size:14px}.clase h3{font-size:19px;margin-top:4px;line-height:1.3}
+.maestro{display:flex;gap:10px;align-items:center;background:var(--hoja);border:1px solid var(--linea);border-radius:16px;padding:8px 8px 8px 18px;margin-top:18px}
+.maestro input{min-width:0;flex:1;border:0;background:none;font:inherit;font-size:15.5px;min-height:44px;color:var(--tinta)}
+.maestro input::placeholder{color:var(--suave)}
+.sug{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.sug a{border:1px solid var(--linea);background:var(--hoja);border-radius:999px;padding:8px 14px;font-size:14px;color:var(--suave);min-height:40px;display:inline-flex;align-items:center}
+.bloque{margin-top:34px}
+.bloque .cab{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:14px}
+.bloque .cab a{color:var(--azul);font-weight:700;font-size:15px}
+.ruta{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.paso{background:var(--hoja);border:1px solid var(--linea);border-radius:16px;padding:16px;min-height:110px}
+.paso small{color:var(--suave);font-size:14px}.paso b{display:block;margin-top:6px;font-weight:600;line-height:1.35}
+.paso.ya{background:var(--azul);color:#fff;border-color:var(--azul)}.paso.ya small{color:#DCE8FF}
+/* Programa: 22 casillas como un calendario de temporada */
+.temporada{background:var(--hoja);border:1px solid var(--linea);border-radius:22px;padding:20px}
+.casillas{display:grid;grid-template-columns:repeat(11,1fr);gap:8px}
+.mod{border-radius:12px;padding:10px 8px;min-height:64px;background:var(--fondo);color:var(--suave);font-size:12.5px;line-height:1.25}
+.mod b{display:block;font-weight:800;font-stretch:125%;font-size:17px;color:var(--tinta)}
+.mod.ab{background:#DCEAFF;color:#0B2A5E}.mod.ab b{color:var(--azul)}
+.mod.sig{background:#FFF2CC;color:var(--oro-tx);outline:2px solid var(--oro)}.mod.sig b{color:var(--oro-tx)}
+.leyenda{display:flex;gap:18px;flex-wrap:wrap;color:var(--suave);font-size:14.5px;margin-top:14px}
+@media (max-width:1023px){
+  .app{grid-template-columns:1fr}.menu{display:none}.hamb{display:grid}
+  .marcador{grid-template-columns:1fr 1fr 1fr}.marcador .yo{grid-column:1/-1;padding:0 0 18px}
+  .casilla:nth-child(2){border-left:0;padding-left:0}
+  .cuerpo{grid-template-columns:1fr}.ruta{grid-template-columns:1fr 1fr}.casillas{grid-template-columns:repeat(6,1fr)}
+}
+@media (max-width:560px){
+  main{padding:12px 14px 48px}.buscar{display:none}
+  .marcador{padding:20px;grid-template-columns:1fr 1fr;border-radius:20px}
+  .casilla{padding:10px 12px}.casilla:nth-child(3){border-left:1px solid rgba(255,255,255,.14)}
+  .casilla:nth-child(4){grid-column:1/-1;border-left:0;border-top:1px solid rgba(255,255,255,.14);padding:14px 0 0;margin-top:8px}
+  .casilla .cifra{font-size:34px}
+  .reto{grid-template-columns:44px 1fr}.reto .ficha{grid-column:2;justify-self:start}
+  .btns .btn{flex:1}.ruta{grid-template-columns:1fr}.paso{min-height:0}.casillas{grid-template-columns:repeat(4,1fr)}
+}
+/* Móvil: todo lo que se toca mide 44 px o más */
+@media (max-width:1023px){.app{background:none}}
+@media (max-width:560px){.acciones .btn,.btns .btn{flex:1 1 100%;justify-content:center}.sug a,.dato a,.tres a,.prog a,.cab a,h2.sec a{min-height:44px;display:inline-flex;align-items:center}}
+</style>
+</head>
+<body>
+<div class="app">
+  <nav class="menu" aria-label="Menú">
+    <div class="marca"><img src="assets/logo.png" alt=""><span>Código Maestr<b>IA</b></span></div>
+    <a class="on" href="#" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>Inicio</a>
+    <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8l10-5 10 5-10 5z"/><path d="M6 10v5c3 2 9 2 12 0v-5"/></svg>Classroom</a>
+    <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12a8 8 0 0 1-12 7l-5 1 1-4a8 8 0 1 1 16-4z"/></svg>Comunidad</a>
+    <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/></svg>Ranking</a>
+    <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Carreras</a>
+    <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Calendario</a>
+    <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2.6 5.5 6 .8-4.4 4.2 1 6L12 16.6 6.8 19.5l1-6L3.4 9.3l6-.8z"/></svg>Canjear puntos</a>
+    <span class="grupo">Herramientas IA</span>
+    <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/></svg>Maestro</a>
+  </nav>
+
+  <main>
+    <div class="arriba">
+      <button class="icono hamb" aria-label="Abrir el menú"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <div class="buscar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Buscar clases, recursos y sistemas</div>
+      <button class="icono der" aria-label="Notificaciones"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></svg></button>
+      <div class="foto" aria-label="Tu perfil">A</div>
+    </div>
+
+    <section class="marcador" aria-label="Tu marcador">
+      <div class="yo"><p class="hola">Hola, Alumno</p><h1>Vas primero. Que no te alcancen.</h1></div>
+      <div class="casilla"><h2>Nivel Curioso</h2><div class="cifra">150<small> / 300</small></div><p>150 para Aprendiz</p><div class="medidor"><i style="width:50%"></i></div></div>
+      <div class="casilla"><h2>Ranking, 30 días</h2><div class="cifra">1.º</div><p>De todo el programa</p></div>
+      <div class="casilla"><h2>Próximo directo</h2><div class="cifra">1<small> día 19 h</small></div><p>Sáb 5 dic · Preguntas y respuestas</p></div>
+    </section>
+
+    <section class="cuerpo">
+      <div class="retos">
+        <h2>Retos de hoy</h2>
+        <p>Tres retos. Cada uno suma.</p>
+        <a class="reto ya" href="#"><span class="num">1</span><span><b>Ver la clase 1: Bienvenida, por qué Maestria y por qué ahora</b><small>Primer paso Maestria</small></span><span class="ficha">+10</span></a>
+        <a class="reto" href="#"><span class="num">2</span><span><b>Aprobar el examen de Director AI</b><small>Examen del módulo</small></span><span class="ficha">+50</span></a>
+        <a class="reto" href="#"><span class="num">3</span><span><b>Contar en la Comunidad qué estás construyendo</b><small>Comunidad</small></span><span class="ficha">+10</span></a>
+        <div class="btns"><a class="btn prin" href="#">Empezar el reto 1</a><a class="btn sec" href="#">Cómo se ganan puntos</a></div>
+      </div>
+      <a class="clase" href="#"><div class="img" role="img" aria-label="Portada de Claude Code"></div><div><small>Clase destacada · Claude Code</small><h3>¿Qué IA debo usar? Claude Code</h3></div></a>
+    </section>
+
+    <form class="maestro" role="search" onsubmit="return false"><input aria-label="Pregunta para Maestro" placeholder="Pregúntale a Maestro sobre tus clases"><button class="btn prin">Preguntar</button></form>
+    <div class="sug"><a href="#">¿Qué tengo que hacer esta semana?</a><a href="#">¿Cómo consigo mi primer cliente en USA?</a></div>
+
+    <section class="bloque">
+      <div class="cab"><h2>Siguiente en Primer paso Maestria</h2><a href="#">Ver el Classroom</a></div>
+      <div class="ruta">
+        <a class="paso ya" href="#"><small>Ahora · clase 1</small><b>Bienvenida: por qué Maestria y por qué ahora</b></a>
+        <a class="paso" href="#"><small>Clase 3</small><b>Los 5 principios de Maestria</b></a>
+        <a class="paso" href="#"><small>Clase 4</small><b>Tu compromiso con los resultados</b></a>
+        <a class="paso" href="#"><small>Clase 5</small><b>Preséntate en la comunidad</b></a>
+      </div>
+    </section>
+
+    <section class="bloque">
+      <div class="cab"><h2>Tu temporada: 22 módulos</h2><a href="#">Ver todos</a></div>
+      <div class="temporada">
+        <div class="casillas">
+          <div class="mod ab"><b>1</b>Primer paso</div><div class="mod ab"><b>2</b>Claude Code</div><div class="mod ab"><b>3</b>Director AI</div><div class="mod ab"><b>4</b>Systems</div><div class="mod ab"><b>5</b>Contenido</div><div class="mod ab"><b>6</b>Apps</div><div class="mod ab"><b>7</b>Webs</div><div class="mod ab"><b>8</b>Vender en USA</div><div class="mod ab"><b>9</b>Clientes</div><div class="mod sig"><b>10</b>6 dic</div><div class="mod"><b>11</b>13 dic</div>
+          <div class="mod"><b>12</b>20 dic</div><div class="mod"><b>13</b>27 dic</div><div class="mod"><b>14</b>3 ene</div><div class="mod"><b>15</b>10 ene</div><div class="mod"><b>16</b>17 ene</div><div class="mod"><b>17</b>24 ene</div><div class="mod"><b>18</b>31 ene</div><div class="mod"><b>19</b>7 feb</div><div class="mod"><b>20</b>14 feb</div><div class="mod"><b>21</b>21 feb</div><div class="mod"><b>22</b>28 feb</div>
+        </div>
+        <div class="leyenda"><span>9 abiertos</span><span>Siguiente: Fundamentos de IA y Prompt Engineering, el 6 de diciembre</span><span>13 por llegar</span></div>
+      </div>
+    </section>
+  </main>
+</div>
+</body>
+</html>

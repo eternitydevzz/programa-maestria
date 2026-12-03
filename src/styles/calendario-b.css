@@ -7,7 +7,7 @@
 .z-calendario .sub-cal { color: var(--muted); margin-top: 8px; max-width: 640px; }
 .z-calendario .prox h2 { font-size: 22px; letter-spacing: -.02em; }
 .z-calendario .dia-t { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--glass); font-size: 14px; }
-.z-calendario .dia-t b { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; background: rgba(0, 112, 248, .14); color: var(--glow); flex: none; }
+.z-calendario .dia-t b { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; background: rgb(var(--p-azul) / .14); color: var(--glow); flex: none; }
 .z-calendario .dia-t span { margin-left: auto; color: var(--muted); font-size: 13px; }
 .z-calendario .zona { font-size: 12.5px; color: var(--muted); }
 .z-calendario .evento.pasado { opacity: .55; }
@@ -18,7 +18,7 @@
 .z-calendario .mes-nav > div { display: flex; gap: 6px; align-items: center; }
 .z-calendario .mes .seg { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; border: 1px solid var(--line); background: var(--glass); }
 .z-calendario .mes .seg button { border: 0; background: none; padding: 7px 14px; border-radius: 999px; font: 600 13px var(--sans); color: var(--muted); cursor: pointer; }
-.z-calendario .mes .seg button[aria-pressed="true"] { background: var(--blue); color: #fff; }
+.z-calendario .mes .seg button[aria-pressed="true"] { background: var(--blue); color: rgb(var(--p-blanco)); }
 
 /* Vista Lista */
 .z-calendario .lista-dir { display: grid; gap: 8px; }
@@ -29,8 +29,8 @@
 .z-calendario .fila-dir .que { display: grid; gap: 2px; min-width: 0; }
 .z-calendario .fila-dir .que small { color: var(--muted); font-size: 12.5px; }
 .z-calendario .fila-dir .tipo { margin-left: auto; }
-.z-calendario .tipo.morado { color: #6a2bd9; background: rgba(164, 107, 255, .14); border-color: rgba(164, 107, 255, .4); }
-[data-tema="oscuro"] .z-calendario .tipo.morado { color: #c9a8ff; }
+.z-calendario .tipo.morado { color: rgb(var(--p-morado-osc)); background: rgb(var(--p-morado) / .14); border-color: rgb(var(--p-morado) / .4); }
+[data-tema="oscuro"] .z-calendario .tipo.morado { color: rgb(var(--p-morado)); }
 .z-calendario .tipo.gris { color: var(--muted); background: var(--glass); border-color: var(--line); }
 .z-calendario .vacio { color: var(--muted); font-size: 14px; padding: 8px 0; }
 
@@ -42,8 +42,8 @@
 .z-calendario .pop-unirme form { display: grid; gap: 12px; }
 .z-calendario .pop-unirme textarea { min-height: 110px; resize: vertical; width: 100%; font: 400 16px var(--sans); color: var(--ink); background: var(--glass-2); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
 .z-calendario .pop-unirme textarea:focus { outline: 2px solid var(--sky); outline-offset: 1px; }
-.z-calendario .pop-unirme .error { color: #c62828; font-size: 13.5px; }
-[data-tema="oscuro"] .z-calendario .pop-unirme .error { color: #ff8f8f; }
+.z-calendario .pop-unirme .error { color: rgb(var(--p-rojo-osc)); font-size: 13.5px; }
+[data-tema="oscuro"] .z-calendario .pop-unirme .error { color: rgb(var(--p-rojo-claro)); }
 .z-calendario .pop-unirme .fila-botones { display: flex; gap: 10px; flex-wrap: wrap; }
 
 @media (max-width: 720px) {
@@ -60,8 +60,8 @@
 :is(.z-sistemas, .z-perfil) .github .campo { display: grid; gap: 6px; max-width: 420px; font-size: 13px; font-weight: 600; }
 :is(.z-sistemas, .z-perfil) .github .campo input { font: 400 16px var(--sans); color: var(--ink); background: var(--glass-2); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; width: 100%; }
 :is(.z-sistemas, .z-perfil) .github .campo input:focus { outline: 2px solid var(--sky); outline-offset: 1px; }
-:is(.z-sistemas, .z-perfil) .gh-txt .gh-error { color: #c62828; }
-[data-tema="oscuro"] :is(.z-sistemas, .z-perfil) .gh-txt .gh-error { color: #ff8f8f; }
+:is(.z-sistemas, .z-perfil) .gh-txt .gh-error { color: rgb(var(--p-rojo-osc)); }
+[data-tema="oscuro"] :is(.z-sistemas, .z-perfil) .gh-txt .gh-error { color: rgb(var(--p-rojo-claro)); }
 @media (max-width: 720px) { :is(.z-sistemas, .z-perfil) .github { grid-template-columns: minmax(0, 1fr); } }
 .z-perfil .github { margin: 0; }
 
@@ -93,6 +93,6 @@
 /* Casillas del mes como .cuadro .d de maquetas/calendario.html: cristal con borde, no rellenas */
 .z-calendario .mes-grid .dsem { text-align: center; font-size: 10px; padding: 4px 0; }
 .z-calendario .dia { min-height: 74px; border-radius: 12px; padding: 6px; gap: 4px; background: var(--glass); border: 1px solid var(--line); }
-.z-calendario .dia.hoy { box-shadow: 0 0 0 2px rgba(77, 163, 255, .25); }
+.z-calendario .dia.hoy { box-shadow: 0 0 0 2px rgb(var(--p-cielo) / .25); }
 .z-calendario .dia > b { font: 600 12px var(--sans); color: var(--ink); }
 @media (max-width: 720px) { .z-calendario .mes-grid { gap: 3px; } .z-calendario .dia { min-height: 46px; padding: 4px; } }

@@ -7,6 +7,6 @@
 .z-legal .legal h2 { font-size: 20px; letter-spacing: -.015em; margin: 18px 0 6px; }
 .z-legal .legal p { color: var(--muted); line-height: 1.6; margin: 0 0 8px; }
 .z-legal .legal section { scroll-margin-top: 24px; }
-.z-legal .legal-aviso { border: 1px solid var(--line, rgba(0, 0, 0, .1)); border-radius: 14px; padding: 12px 14px; font-size: 14px; }
+.z-legal .legal-aviso { border: 1px solid var(--line, rgb(var(--p-negro) / .1)); border-radius: 14px; padding: 12px 14px; font-size: 14px; }
 .z-legal .legal-indice { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 14px; }
 .z-legal .publica-pie { margin-top: 40px; display: flex; flex-wrap: wrap; gap: 18px; justify-content: center; color: var(--muted); font-size: 13px; }

@@ -22,11 +22,11 @@
 
 /* Foto de perfil */
 .foto-perfil { display: flex; align-items: center; gap: 18px; margin-top: 12px; }
-.foto-perfil .foto-grande { width: 88px; height: 88px; flex: none; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: var(--blue); color: #fff; font-weight: 700; font-size: 28px; }
+.foto-perfil .foto-grande { width: 88px; height: 88px; flex: none; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: var(--blue); color: rgb(var(--p-blanco)); font-weight: 700; font-size: 28px; }
 .foto-perfil .foto-grande img { width: 100%; height: 100%; object-fit: cover; }
 .foto-perfil small { display: block; margin-top: 6px; color: var(--muted); font-size: 12px; }
-.foto-perfil .error { color: #d33; font-size: 13px; margin-top: 6px; }
-.foto-perfil .ok { color: #1aa486; font-size: 13px; margin-top: 6px; }
+.foto-perfil .error { color: rgb(var(--p-rojo-osc)); font-size: 13px; margin-top: 6px; }
+.foto-perfil .ok { color: rgb(var(--p-verde-osc)); font-size: 13px; margin-top: 6px; }
 .clase-cerrada .fila-botones { justify-content: center; margin-top: 6px; }
 
 /* Panel → Contenido (Fase 3 · entrega 1), copiado de maquetas/panel-contenido.html. Todo con .pcont delante:
@@ -34,17 +34,17 @@
 .pcont .titulo-sec .sub { color: var(--muted); margin-top: 8px; max-width: 640px; font-size: 14.5px; }
 .pcont .acciones-pc { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 .pcont .tipo.gris { color: var(--muted); background: var(--glass); border-color: var(--line); }
-.pcont .tipo.naranja { color: #a24b00; background: rgba(255, 154, 60, .15); border-color: rgba(255, 154, 60, .4); }
-[data-tema="oscuro"] .pcont .tipo.naranja { color: #ffb36b; }
-.pcont .tipo.rojo { color: #c62828; background: rgba(255, 59, 92, .12); border-color: rgba(255, 59, 92, .35); text-transform: none; letter-spacing: 0; font-family: var(--font-inter), sans-serif; font-size: 12.5px; }
-[data-tema="oscuro"] .pcont .tipo.rojo { color: #ff8f8f; }
+.pcont .tipo.naranja { color: rgb(var(--p-naranja-osc)); background: rgb(var(--p-naranja) / .15); border-color: rgb(var(--p-naranja) / .4); }
+[data-tema="oscuro"] .pcont .tipo.naranja { color: rgb(var(--p-oro-claro)); }
+.pcont .tipo.rojo { color: rgb(var(--p-rojo-osc)); background: rgb(var(--p-rojo) / .12); border-color: rgb(var(--p-rojo) / .35); text-transform: none; letter-spacing: 0; font-family: var(--font-inter), sans-serif; font-size: 12.5px; }
+[data-tema="oscuro"] .pcont .tipo.rojo { color: rgb(var(--p-rojo-claro)); }
 .pcont .btn.peque { padding: 7px 14px; font-size: 13px; }
 .pcont .dos-col { display: grid; grid-template-columns: 380px 1fr; gap: 14px; align-items: start; }
 .pcont .dos-col > *, .pcont .arbol > * { min-width: 0; }
 .pcont .arbol { border-radius: 22px; padding: 14px; display: grid; gap: 4px; }
 .pcont .pc-mod { display: flex; align-items: center; gap: 8px; padding: 8px; border-radius: 12px; font-size: 13.5px; border: 1px solid transparent; }
 .pcont .pc-mod:hover { background: var(--glass-2); }
-.pcont .pc-mod.abierto { background: rgba(0, 112, 248, .1); }
+.pcont .pc-mod.abierto { background: rgb(var(--p-azul) / .1); }
 .pcont .pc-mod.si { border-color: var(--sky); }
 .pcont .pc-mod.oculto .nombre, .pcont .pc-mod.oculto .cod { opacity: .5; }
 .pcont .asa { cursor: grab; color: var(--muted); letter-spacing: -2px; font-weight: 700; user-select: none; }
@@ -53,7 +53,7 @@
 .pcont .vacio-mod { color: var(--muted); }
 .pcont .pc-mod .sem { font-size: 11.5px; color: var(--muted); white-space: nowrap; }
 .pcont .sw { width: 30px; height: 18px; border-radius: 999px; background: var(--line); position: relative; flex: none; border: 0; padding: 0; cursor: pointer; transition: background .2s; }
-.pcont .sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff; transition: left .2s; box-shadow: 0 1px 3px rgba(0, 0, 0, .25); }
+.pcont .sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: rgb(var(--p-blanco)); transition: left .2s; box-shadow: 0 1px 3px rgb(var(--p-negro) / .25); }
 .pcont .sw[aria-checked="true"] { background: var(--blue); }
 .pcont .sw[aria-checked="true"]::after { left: 14px; }
 /* min-width: 0 en cada grupo: sin él, la fila crece con su contenido y se sale de la tarjeta */
@@ -67,7 +67,7 @@
 .pcont .pc-cl .est { flex: none; }
 .pcont .pc-completo { flex: none; display: grid; place-items: center; color: var(--glow); }
 .pcont .pc-completo svg { width: 13px; height: 13px; }
-.pcont .sobre { box-shadow: inset 0 2px 0 var(--sky); background: rgba(0, 112, 248, .08); }
+.pcont .sobre { box-shadow: inset 0 2px 0 var(--sky); background: rgb(var(--p-azul) / .08); }
 .pcont .mover { display: none; gap: 2px; flex: none; }
 .pcont .mover button { width: 24px; height: 24px; border-radius: 8px; border: 1px solid var(--line); background: var(--glass-2); font-size: 12px; cursor: pointer; color: var(--ink); padding: 0; }
 .pcont .mover button:disabled { opacity: .35; cursor: default; }
@@ -90,7 +90,7 @@
 .pcont .campo-ed input, .pcont .campo-ed select, .pcont .drip input { font: 400 16px var(--font-inter), sans-serif; color: var(--ink); background: var(--glass-2); border: 1px solid var(--line); border-radius: 12px; padding: 9px 12px; }
 .pcont .drip input[type="number"] { width: 76px; }
 .pcont .ayuda-ed { font-size: 12.5px; color: var(--muted); }
-.pcont .aviso-ed { font-size: 13px; color: #a24b00; }
+.pcont .aviso-ed { font-size: 13px; color: rgb(var(--p-naranja-osc)); }
 .pcont .vacio-ed h2 { font-size: 20px; } .pcont .vacio-ed p { color: var(--muted); font-size: 14px; }
 .pcont .drip tr.oculto td { opacity: .55; }
 .pcont .drip .mono { margin-right: 6px; }
@@ -109,7 +109,7 @@
 .pcont .pestanas button { border: 0; background: none; padding: 9px 12px; font: 600 13px var(--font-inter), sans-serif; color: var(--muted); white-space: nowrap; border-bottom: 2px solid transparent; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
 .pcont .pestanas button:hover { color: var(--ink); }
 .pcont .pestanas button.si { color: var(--glow); border-color: var(--sky); }
-.pcont .pestanas .punto { width: 7px; height: 7px; border-radius: 50%; background: #ff9a3c; flex: none; }
+.pcont .pestanas .punto { width: 7px; height: 7px; border-radius: 50%; background: rgb(var(--p-naranja)); flex: none; }
 .pcont .ed-panel, .pcont .ed-campos { display: grid; gap: 14px; min-width: 0; }
 .pcont .ed-campos > .btn-sec, .pcont .ed-campos > .btn, .pcont .ed-panel > .seg { justify-self: start; }
 .pcont .campo-ed textarea { font: 400 15px/1.55 var(--font-inter), sans-serif; color: var(--ink); background: var(--glass-2); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; resize: vertical; width: 100%; }
@@ -118,8 +118,8 @@
 .pcont .campo-ed .ayuda-ed { font-weight: 400; }
 .pcont .prod { display: flex; gap: 4px; flex-wrap: wrap; }
 .pcont .prod button { font: 600 11.5px var(--font-inter), sans-serif; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); background: none; cursor: pointer; }
-.pcont .prod button.si { background: #1aa486; color: #fff; border-color: #1aa486; }
-.pcont .prod button.ahora { background: var(--blue); color: #fff; border-color: var(--blue); }
+.pcont .prod button.si { background: rgb(var(--p-verde-osc)); color: rgb(var(--p-blanco)); border-color: rgb(var(--p-verde-osc)); }
+.pcont .prod button.ahora { background: var(--blue); color: rgb(var(--p-blanco)); border-color: var(--blue); }
 .pcont .ed-campos .dos-c { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }   /* «1fr» no deja encoger los campos y la tarjeta se salía */
 .pcont .ed-campos .campo-ed input, .pcont .ed-campos .campo-ed select { min-width: 0; width: 100%; }
 .pcont .ed-tarjeta { border: 1px solid var(--line); border-radius: 16px; padding: 14px; display: grid; gap: 10px; background: var(--glass); min-width: 0; }
@@ -132,7 +132,7 @@
 .pcont .ed-flecha select { font: 400 15px var(--font-inter), sans-serif; color: var(--ink); background: var(--glass-2); border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; min-width: 0; max-width: 100%; }
 .pcont .ed-vista-diagrama { border: 1px solid var(--line); border-radius: 16px; padding: 12px; background: var(--glass); font-weight: 400; min-width: 0; overflow-x: auto; }
 .pcont .ed-campos .campo-ed > * { min-width: 0; }   /* el diagrama ancho ensanchaba toda la columna */
-.pcont .subida { border: 2px dashed rgba(77, 163, 255, .45); border-radius: 18px; padding: 18px; display: grid; gap: 8px; text-align: center; color: var(--muted); font-size: 14px; cursor: pointer; }
+.pcont .subida { border: 2px dashed rgb(var(--p-cielo) / .45); border-radius: 18px; padding: 18px; display: grid; gap: 8px; text-align: center; color: var(--muted); font-size: 14px; cursor: pointer; }
 .pcont .subida b { color: var(--ink); }
 .pcont .subida input { position: absolute; width: 1px; height: 1px; opacity: 0; }
 .pcont .subida:focus-within { border-color: var(--sky); }
@@ -146,21 +146,21 @@
 .pcont .grupo-campos > .leyenda-ed { font-size: 14px; }
 
 /* «Generar con IA» y Transcripción (Fase 3 · entrega 3), copiado de maquetas/panel-contenido.html. Todo con .pcont delante. */
-.pcont .generar { border-radius: 18px; padding: 16px; border: 1px dashed rgba(77, 163, 255, .5); display: grid; gap: 12px; min-width: 0; }
+.pcont .generar { border-radius: 18px; padding: 16px; border: 1px dashed rgb(var(--p-cielo) / .5); display: grid; gap: 12px; min-width: 0; }
 .pcont .generar .chips .chip { padding: 6px 10px; font-size: 12px; }
 .pcont .generar .btn:disabled, .pcont .generar .btn-sec:disabled, .pcont .ed-campos .btn:disabled { opacity: .5; cursor: default; transform: none; box-shadow: none; }
 .pcont .bloque-g { border: 1px solid var(--line); border-radius: 16px; padding: 14px; display: grid; gap: 10px; background: var(--glass); min-width: 0; }
 .pcont .bloque-g header { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
 .pcont .dif { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
 .pcont .dif > div { border-radius: 14px; padding: 12px; font-size: 13.5px; border: 1px solid var(--line); display: grid; gap: 6px; align-content: start; min-width: 0; overflow-wrap: anywhere; }
-.pcont .dif .antes { background: rgba(255, 59, 92, .05); color: var(--muted); }
-.pcont .dif .nuevo-b { background: rgba(32, 201, 151, .07); }
+.pcont .dif .antes { background: rgb(var(--p-rojo) / .05); color: var(--muted); }
+.pcont .dif .nuevo-b { background: rgb(var(--p-verde) / .07); }
 .pcont .dif-texto { white-space: pre-wrap; }
 .pcont .dif-lineas { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
 .pcont .dif-vacio { color: var(--muted); font-style: italic; }
 .pcont .dif mark { color: inherit; border-radius: 4px; padding: 0 2px; }
-.pcont .dif .dif-menos { background: rgba(255, 59, 92, .18); text-decoration: line-through; }
-.pcont .dif .dif-mas { background: rgba(32, 201, 151, .22); }
+.pcont .dif .dif-menos { background: rgb(var(--p-rojo) / .18); text-decoration: line-through; }
+.pcont .dif .dif-mas { background: rgb(var(--p-verde) / .22); }
 @media (max-width: 720px) { .pcont .dif { grid-template-columns: minmax(0, 1fr); } }
 
 /* Entrega 4: margen abajo para que el botón flotante «Pregúntale a Maestro» (fijo, 24 px + unos 44 px de alto, shell.css)
@@ -179,7 +179,7 @@
 .pcont.presp .presp-buscar input:focus, .pcont.presp .presp-buscar select:focus { outline: 2px solid var(--sky); outline-offset: 1px; }
 .pcont.presp .presp-fila { display: grid; gap: 6px; width: 100%; text-align: left; padding: 10px 12px; border-radius: 14px; border: 1px solid transparent; background: none; font: inherit; color: var(--ink); cursor: pointer; min-width: 0; }
 .pcont.presp .presp-fila:hover { background: var(--glass); border-color: var(--line); }
-.pcont.presp .presp-fila.si { background: rgba(0, 112, 248, .08); border-color: rgba(77, 163, 255, .5); }
+.pcont.presp .presp-fila.si { background: rgb(var(--p-azul) / .08); border-color: rgb(var(--p-cielo) / .5); }
 .pcont.presp .presp-preg { font-size: 14px; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
 .pcont.presp .presp-fila .mono { font-size: 11px; color: var(--sky); }
 .pcont.presp .presp-fila .tipo.rojo { font-size: 11px; }

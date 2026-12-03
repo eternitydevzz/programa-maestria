@@ -1,13 +1,13 @@
 /* Simulador de ventas (Fase 6B): copiado de maquetas/simulador.html con el prefijo .z-simulador (técnico §4), más la llamada
    (chat), la evaluación y el panel (.z-panel: interruptor .sw y etiqueta-botón de panel-gestion.html). */
 .z-simulador .sub-sim { color: var(--muted); margin-top: 8px; max-width: 640px; }
-.z-simulador .aviso-sim { display: flex; gap: 10px; align-items: center; border-radius: 16px; padding: 12px 16px; margin-bottom: 18px; font-size: 14px; border-color: rgba(255, 154, 60, .45); }
-.z-simulador .aviso-sim svg { width: 18px; height: 18px; color: #ff9a3c; flex: none; }
+.z-simulador .aviso-sim { display: flex; gap: 10px; align-items: center; border-radius: 16px; padding: 12px 16px; margin-bottom: 18px; font-size: 14px; border-color: rgb(var(--p-naranja) / .45); }
+.z-simulador .aviso-sim svg { width: 18px; height: 18px; color: rgb(var(--p-naranja)); flex: none; }
 .z-simulador .paso-sim { display: grid; gap: 14px; margin-bottom: 28px; }
 .z-simulador .paso-sim > h2 { font-size: 20px; letter-spacing: -.015em; }
 .z-simulador .rejilla-sim { display: grid; gap: 14px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .z-simulador .escenario { border-radius: 20px; padding: 18px; display: grid; gap: 8px; border: 1px solid var(--line); background: var(--glass); cursor: pointer; text-align: left; color: var(--ink); font: inherit; align-content: start; }
-.z-simulador .escenario[aria-pressed="true"] { border-color: var(--sky); background: rgba(0, 112, 248, .1); box-shadow: 0 0 0 3px rgba(77, 163, 255, .2); }
+.z-simulador .escenario[aria-pressed="true"] { border-color: var(--sky); background: rgb(var(--p-azul) / .1); box-shadow: 0 0 0 3px rgb(var(--p-cielo) / .2); }
 .z-simulador .escenario:disabled { opacity: .55; cursor: not-allowed; }
 .z-simulador .escenario h3 { font-size: 16px; }
 .z-simulador .escenario .tipo { justify-self: start; }
@@ -21,12 +21,12 @@
 .z-simulador .fila-h .evaluacion { flex-basis: 100%; }
 .z-simulador .tenue { color: var(--muted); font-size: 13px; }
 .z-simulador .enlace-azul { border: 0; background: none; padding: 0; font: 600 14px var(--sans); color: var(--sky); cursor: pointer; }
-.z-simulador .tipo.naranja { color: #a24b00; background: rgba(255, 154, 60, .15); border-color: rgba(255, 154, 60, .4); }
-.z-simulador .tipo.morado { color: #6a2bd9; background: rgba(164, 107, 255, .14); border-color: rgba(164, 107, 255, .4); }
-[data-tema="oscuro"] .z-simulador .tipo.naranja { color: #ffb36b; }
-[data-tema="oscuro"] .z-simulador .tipo.morado { color: #c9a8ff; }
-.z-simulador .error-sim { color: #c62828; font-size: 13.5px; }
-[data-tema="oscuro"] .z-simulador .error-sim { color: #ff8f8f; }
+.z-simulador .tipo.naranja { color: rgb(var(--p-naranja-osc)); background: rgb(var(--p-naranja) / .15); border-color: rgb(var(--p-naranja) / .4); }
+.z-simulador .tipo.morado { color: rgb(var(--p-morado-osc)); background: rgb(var(--p-morado) / .14); border-color: rgb(var(--p-morado) / .4); }
+[data-tema="oscuro"] .z-simulador .tipo.naranja { color: rgb(var(--p-oro-claro)); }
+[data-tema="oscuro"] .z-simulador .tipo.morado { color: rgb(var(--p-morado)); }
+.z-simulador .error-sim { color: rgb(var(--p-rojo-osc)); font-size: 13.5px; }
+[data-tema="oscuro"] .z-simulador .error-sim { color: rgb(var(--p-rojo-claro)); }
 
 /* La llamada */
 .z-simulador .llamada { border-radius: 22px; padding: 18px; display: grid; gap: 14px; }
@@ -35,10 +35,10 @@
 .z-simulador .burbuja { max-width: 78%; padding: 10px 14px; border-radius: 16px; font-size: 15px; line-height: 1.5; display: grid; gap: 2px; }
 .z-simulador .burbuja .mono { font-size: 10px; opacity: .75; }
 .z-simulador .burbuja.cliente { background: var(--glass-2); border: 1px solid var(--line); justify-self: start; border-bottom-left-radius: 4px; }
-.z-simulador .burbuja.alumno { background: var(--blue); color: #fff; justify-self: end; border-bottom-right-radius: 4px; }
-.z-simulador .burbuja.alumno .mono { color: #fff; }
+.z-simulador .burbuja.alumno { background: var(--blue); color: rgb(var(--p-blanco)); justify-self: end; border-bottom-right-radius: 4px; }
+.z-simulador .burbuja.alumno .mono { color: rgb(var(--p-blanco)); }
 .z-simulador .burbuja.pensando { opacity: .6; }
-.z-simulador .consejo { display: flex; gap: 8px; align-items: flex-start; padding: 12px 14px; border-radius: 14px; background: rgba(0, 112, 248, .08); border: 1px solid rgba(0, 112, 248, .25); font-size: 14px; white-space: pre-wrap; }
+.z-simulador .consejo { display: flex; gap: 8px; align-items: flex-start; padding: 12px 14px; border-radius: 14px; background: rgb(var(--p-azul) / .08); border: 1px solid rgb(var(--p-azul) / .25); font-size: 14px; white-space: pre-wrap; }
 .z-simulador .consejo svg { width: 18px; height: 18px; color: var(--sky); flex: none; margin-top: 2px; }
 .z-simulador .escribir-sim { display: flex; gap: 8px; flex-wrap: wrap; }
 .z-simulador .escribir-sim input { flex: 1 1 220px; min-width: 0; font: 400 16px var(--sans); color: var(--ink); background: var(--glass-2); border: 1px solid var(--line); border-radius: 999px; padding: 11px 16px; }
@@ -55,7 +55,7 @@
 
 /* Panel → Simulador */
 .z-panel .sw { width: 34px; height: 20px; border-radius: 999px; background: var(--blue); position: relative; flex: none; display: inline-block; border: 0; cursor: pointer; padding: 0; }
-.z-panel .sw::after { content: ""; position: absolute; top: 2px; right: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; }
+.z-panel .sw::after { content: ""; position: absolute; top: 2px; right: 2px; width: 16px; height: 16px; border-radius: 50%; background: rgb(var(--p-blanco)); }
 .z-panel .sw.no { background: var(--line); }
 .z-panel .sw.no::after { right: auto; left: 2px; }
 .z-panel .boton-tipo { cursor: pointer; font: inherit; }

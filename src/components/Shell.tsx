@@ -9,6 +9,7 @@ import { Campanita } from "@/components/notificaciones/Campanita";
 import { ProveedorSubirPlan, useSubirPlan } from "@/components/planes/PopupSubirPlan";
 import { ProveedorReproductor } from "@/components/video/ReproductorGlobal";
 import { EngranajeSeccion, etiquetaSeccion } from "@/components/EngranajeSeccion";
+import { Mascota } from "@/components/Mascota";
 import type { Plan } from "@/lib/dal";
 import { marcarMenuPlegado } from "@/lib/menu-plegado";
 import { accesoA, porDefecto, type Acceso, type AjustesSecciones, type Seccion } from "@/lib/secciones/secciones";
@@ -67,7 +68,8 @@ function suscribirTema(aviso: () => void) {
   obs.observe(document.documentElement, { attributes: true, attributeFilter: ["data-tema"] });
   return () => obs.disconnect();
 }
-const leerTema = () => document.documentElement.dataset.tema ?? "claro";
+// Oscuro por defecto desde el rebranding (Cristian, 3 dic: «oscuro por defecto»)
+const leerTema = () => document.documentElement.dataset.tema ?? "oscuro";
 
 function cambiarTema() {
   const nuevo = leerTema() === "oscuro" ? "claro" : "oscuro";
@@ -200,17 +202,20 @@ function NavegacionActiva({ onNavegar, club, rol }: { onNavegar: () => void; clu
   return <Navegacion onNavegar={onNavegar} activa={actual?.href} club={club} rol={rol} enPanel={ruta.startsWith("/admin")} ruta={ruta} />;
 }
 
+// Mascota «Maestro» en lugar del botón flotante (Cristian, 3 dic). Sus accesos respetan las secciones de cada plan
+const ACCESOS_MASCOTA: { href: string; texto: string; seccion: Seccion }[] = [
+  { href: "/maestro", texto: "Pregúntale a Maestro", seccion: "maestro" },
+  { href: "/classroom", texto: "Seguir en el Classroom", seccion: "classroom" },
+  { href: "/comunidad", texto: "Comunidad", seccion: "comunidad" },
+  { href: "/calendario", texto: "Calendario", seccion: "calendario" },
+  { href: "/notas", texto: "Mis notas", seccion: "notas" },
+];
 function BotonMaestro() {
   const { ruta } = useActual();
   const club = useSyncExternalStore(suscribirPlan, () => clubActual, () => false);
   const vista = useSyncExternalStore(suscribirVista, () => vistaActual, () => null);
   if (ruta.startsWith("/maestro") || accesoDe({ seccion: "maestro" }, vista, club) !== "ve") return null;
-  return (
-    <Link href="/maestro" className="flota-maestro">
-      <Icon nombre="maestro" />
-      <span>Pregúntale a Maestro</span>
-    </Link>
-  );
+  return <Mascota accesos={ACCESOS_MASCOTA.filter((a) => accesoDe({ seccion: a.seccion }, vista, club) === "ve")} />;
 }
 
 // usuario: nombre y avatar, pintados en el servidor dentro de Suspense (vienen de la sesión)
@@ -312,13 +317,14 @@ function Marco({ children, avance, usuario }: { children: ReactNode; avance: Rea
   const club = useSyncExternalStore(suscribirPlan, () => clubActual, () => false);
   const rol = useSyncExternalStore(suscribirRol, () => rolActual, () => null);
   const [abierto, setAbierto] = useState(false);
-  const tema = useSyncExternalStore(suscribirTema, leerTema, () => "claro");
+  const tema = useSyncExternalStore(suscribirTema, leerTema, () => "oscuro");
   const plegado = useSyncExternalStore(suscribirPlegado, leerPlegado, () => false);
   const cerrar = () => setAbierto(false);
 
   return (
     <div className={[abierto && "menu-abierto", plegado && "plegado"].filter(Boolean).join(" ") || undefined}>
-      <div className="fondo" />
+      {/* Fondo: en oscuro, luces azules que se mueven despacio, sombra en diagonal y grano (genesis.css) */}
+      <div className="fondo"><i /><i /><i /><i className="sombra" /></div>
       <aside className="menu" aria-label="Menú principal">
         <Link href="/inicio" className="marca" onClick={cerrar}>
           <i>

@@ -12,8 +12,8 @@
 .z-sistemas .sist .pie span { display: inline-flex; align-items: center; gap: 6px; }
 .z-sistemas .sist .pie svg { width: 14px; height: 14px; }
 .z-sistemas .sist .pie b { color: var(--sky); }
-.z-sistemas .tipo.naranja { color: #a24b00; background: rgba(255, 154, 60, .15); border-color: rgba(255, 154, 60, .4); }
-[data-tema="oscuro"] .z-sistemas .tipo.naranja { color: #ffb36b; }
+.z-sistemas .tipo.naranja { color: rgb(var(--p-naranja-osc)); background: rgb(var(--p-naranja) / .15); border-color: rgb(var(--p-naranja) / .4); }
+[data-tema="oscuro"] .z-sistemas .tipo.naranja { color: rgb(var(--p-oro-claro)); }
 @media (min-width: 721px) and (max-width: 1100px) { .z-sistemas .rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 720px) { .z-sistemas .rejilla { grid-template-columns: minmax(0, 1fr); } }
 
@@ -26,14 +26,14 @@
 .z-sistemas .cabeza p { color: var(--lectura); font-size: 16.5px; line-height: 1.7; max-width: 760px; }
 
 .z-sistemas .repo { display: grid; grid-template-columns: auto 1fr auto; gap: 18px; align-items: center; border-radius: 22px; padding: 18px 20px; margin-top: 18px; }
-.z-sistemas .repo .gh { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; background: #0d1117; color: #fff; box-shadow: 0 10px 24px -10px rgba(0, 0, 0, .5); }
+.z-sistemas .repo .gh { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; background: rgb(var(--p-carbon)); color: rgb(var(--p-blanco)); box-shadow: 0 10px 24px -10px rgb(var(--p-negro) / .5); }
 .z-sistemas .repo .gh svg { width: 26px; height: 26px; }
 .z-sistemas .repo strong { display: block; font-size: 15.5px; }
-.z-sistemas .repo .clonar { display: flex; align-items: center; gap: 10px; margin-top: 8px; padding: 8px 8px 8px 14px; border-radius: 12px; background: #0d1117; color: #c9d1d9; font: 500 12.5px var(--mono); min-width: 0; }
+.z-sistemas .repo .clonar { display: flex; align-items: center; gap: 10px; margin-top: 8px; padding: 8px 8px 8px 14px; border-radius: 12px; background: rgb(var(--p-carbon)); color: rgb(var(--p-nieve)); font: 500 12.5px var(--mono); min-width: 0; }
 .z-sistemas .repo .clonar code { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.z-sistemas .repo .clonar code b { color: #7ee787; font-weight: 500; }
-.z-sistemas .repo .clonar button { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 8px; border: 1px solid #30363d; background: #21262d; color: #c9d1d9; font: 600 11px var(--mono); cursor: pointer; }
-.z-sistemas .repo .clonar button:hover { background: #30363d; }
+.z-sistemas .repo .clonar code b { color: rgb(var(--p-wa)); font-weight: 500; }
+.z-sistemas .repo .clonar button { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 8px; border: 1px solid rgb(var(--p-carbon)); background: rgb(var(--p-carbon)); color: rgb(var(--p-nieve)); font: 600 11px var(--mono); cursor: pointer; }
+.z-sistemas .repo .clonar button:hover { background: rgb(var(--p-carbon)); }
 .z-sistemas .repo .clonar button svg { width: 13px; height: 13px; }
 .z-sistemas .repo-botones { display: flex; flex-direction: column; gap: 8px; }
 /* URLs de repos privados difuminadas para enseñarlas en directo */
@@ -43,7 +43,7 @@
 .z-sistemas .guia-grid .indice { position: sticky; top: 90px; border-radius: 18px; padding: 14px; display: grid; gap: 2px; }
 .z-sistemas .guia-grid .indice .mono { display: block; color: var(--muted); padding: 4px 8px 10px; font-size: 10px; }
 .z-sistemas .guia-grid .indice a { display: block; padding: 6px 10px; border-radius: 10px; font-size: 13.5px; color: var(--muted); line-height: 1.35; transition: background .2s, color .2s; }
-.z-sistemas .guia-grid .indice a:hover { background: rgba(0, 112, 248, .12); color: var(--glow); }
+.z-sistemas .guia-grid .indice a:hover { background: rgb(var(--p-azul) / .12); color: var(--glow); }
 
 /* El HTML de las guías viene tal cual del original: se le da estilo desde aquí */
 .z-sistemas .guia-grid .lectura { border-radius: 22px; padding: clamp(22px, 3vw, 36px); font-size: 15.5px; line-height: 1.7; }
@@ -57,7 +57,7 @@
 .z-sistemas .guia-grid .lectura a:not([class]) { color: var(--sky); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .z-sistemas .guia-grid .lectura code { font: 500 .86em var(--mono); padding: 2px 6px; border-radius: 6px; background: var(--hundido); border: 1px solid var(--line); }
 /* Avisos en recuadro */
-.z-sistemas .guia-grid .lectura div:has(> p:only-child) { margin: 16px 0; padding: 14px 18px; border-radius: 14px; background: rgba(0, 112, 248, .07); border: 1px solid rgba(0, 112, 248, .25); border-left: 4px solid var(--blue); }
+.z-sistemas .guia-grid .lectura div:has(> p:only-child) { margin: 16px 0; padding: 14px 18px; border-radius: 14px; background: rgb(var(--p-azul) / .07); border: 1px solid rgb(var(--p-azul) / .25); border-left: 4px solid var(--blue); }
 .z-sistemas .guia-grid .lectura div:has(> p:only-child) p { margin: 0; }
 /* Tablas */
 .z-sistemas .guia-grid .lectura div:has(> table) { overflow-x: auto; margin: 14px 0; border-radius: 14px; border: 1px solid var(--line); }
@@ -66,13 +66,13 @@
 .z-sistemas .guia-grid .lectura td { padding: 10px 14px; border-top: 1px solid var(--line); vertical-align: top; }
 .z-sistemas .guia-grid .lectura td code { white-space: nowrap; }
 /* Bloques de código estilo terminal */
-.z-sistemas .guia-grid .lectura div:has(> pre) { margin: 14px 0; border-radius: 14px; overflow: hidden; background: #0d1117; border: 1px solid #30363d; }
-.z-sistemas .guia-grid .lectura div:has(> pre) > div { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: #161b22; border-bottom: 1px solid #30363d; }
-.z-sistemas .guia-grid .lectura div:has(> pre) > div > span { font: 600 10.5px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #8b949e; }
-.z-sistemas .guia-grid .lectura div:has(> pre) button { padding: 5px 10px; border-radius: 8px; border: 1px solid #30363d; background: #21262d; color: #c9d1d9; font: 600 10.5px var(--mono); letter-spacing: .08em; cursor: pointer; }
-.z-sistemas .guia-grid .lectura div:has(> pre) button:hover { background: #30363d; }
+.z-sistemas .guia-grid .lectura div:has(> pre) { margin: 14px 0; border-radius: 14px; overflow: hidden; background: rgb(var(--p-carbon)); border: 1px solid rgb(var(--p-carbon)); }
+.z-sistemas .guia-grid .lectura div:has(> pre) > div { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: rgb(var(--p-carbon)); border-bottom: 1px solid rgb(var(--p-carbon)); }
+.z-sistemas .guia-grid .lectura div:has(> pre) > div > span { font: 600 10.5px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: rgb(var(--p-gris-claro)); }
+.z-sistemas .guia-grid .lectura div:has(> pre) button { padding: 5px 10px; border-radius: 8px; border: 1px solid rgb(var(--p-carbon)); background: rgb(var(--p-carbon)); color: rgb(var(--p-nieve)); font: 600 10.5px var(--mono); letter-spacing: .08em; cursor: pointer; }
+.z-sistemas .guia-grid .lectura div:has(> pre) button:hover { background: rgb(var(--p-carbon)); }
 .z-sistemas .guia-grid .lectura pre { margin: 0; padding: 14px 16px; overflow-x: auto; }
-.z-sistemas .guia-grid .lectura pre code { padding: 0; border: 0; background: none; color: #e6edf3; font-size: 13px; line-height: 1.6; }
+.z-sistemas .guia-grid .lectura pre code { padding: 0; border: 0; background: none; color: rgb(var(--p-nieve)); font-size: 13px; line-height: 1.6; }
 
 @media (max-width: 1023px) {
   .z-sistemas .guia-grid { grid-template-columns: 1fr; }
