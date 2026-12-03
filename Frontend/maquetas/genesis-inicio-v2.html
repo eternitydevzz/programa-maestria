@@ -145,15 +145,40 @@ a.glass:hover{border-color:var(--acento-linea);background:var(--glass-hover);tra
 .paso small{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--suave2);margin-top:6px}
 .paso.ya small{color:var(--acento)}
 .paso b{font-weight:500;font-size:16px;line-height:1.35}
-/* 5 · Tu programa (sustituye a la constelación) */
-.prog{padding:28px}
-.prog .fila{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px;color:var(--muted)}
-.prog .fila b{color:var(--text);font-weight:500}
-.linea{display:grid;grid-template-columns:repeat(22,1fr);gap:6px}
-.linea i{height:34px;border-radius:8px;background:rgba(255,255,255,.06)}
-.linea i.ab{background:linear-gradient(180deg,var(--acento),var(--azul))}
-.linea i.sig{background:transparent;border:1px dashed var(--acento-linea)}
-.linea-num{display:grid;grid-template-columns:repeat(22,1fr);gap:6px;margin-top:8px;font:500 10.5px var(--mono);color:var(--suave2);text-align:center}
+/* 5 · Tu programa v2: un raíl con 22 marcas (abiertas en azul), «Estás aquí» en el módulo en curso, el siguiente con su
+   fecha y la meta al final; a la derecha, los 3 próximos módulos con su fecha. Todo con datos reales de d.mapa. */
+.prog{display:grid;grid-template-columns:1.6fr 1fr;gap:0;padding:0;overflow:hidden}
+.pr-izq{padding:26px 28px;display:flex;flex-direction:column;justify-content:center}
+.pr-cifras{display:flex;align-items:baseline;gap:10px;margin-bottom:26px}
+.pr-cifras b{font-weight:300;font-size:56px;letter-spacing:-.05em;line-height:1}
+.pr-cifras span{color:var(--muted);font-size:15px}
+.rail{position:relative;height:64px}
+.rail .pista{position:absolute;left:0;right:0;top:30px;height:4px;border-radius:4px;background:rgba(255,255,255,.08)}
+.rail .lleno{position:absolute;left:0;top:30px;height:4px;border-radius:4px;width:calc(var(--a)*100%);background:linear-gradient(90deg,var(--azul),var(--acento));box-shadow:0 0 14px rgba(77,163,255,.6)}
+.rail .marcas{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center}
+.rail .marcas i{width:10px;height:10px;border-radius:50%;background:#0c1426;border:2px solid rgba(255,255,255,.16);position:relative;top:0}
+.rail .marcas i.ab{background:var(--acento);border-color:var(--acento)}
+.rail .marcas i.sig{width:14px;height:14px;background:var(--bg);border:2px dashed var(--acento);animation:latido 2.4s ease-in-out infinite}
+.rail .marcas i.meta{width:16px;height:16px;border-radius:4px;transform:rotate(45deg);border-color:rgba(255,255,255,.3)}
+@keyframes latido{50%{box-shadow:0 0 0 6px rgba(77,163,255,.18)}}
+.rail .pin{position:absolute;top:-6px;transform:translateX(-50%);font:500 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.rail .pin.aqui{left:calc(.5/22*100%);transform:none;left:0;color:var(--acento)}
+.rail .pin.sig{left:calc(9/21*100%);color:var(--text)}
+.rail .pin.fin{right:0;left:auto;transform:none;color:var(--muted)}
+.pr-ley{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px;font-size:13px;color:var(--muted)}
+.pr-ley span{display:inline-flex;align-items:center;gap:8px}
+.pr-ley i{width:9px;height:9px;border-radius:50%;background:var(--acento)}.pr-ley i.n{background:#0c1426;border:2px solid rgba(255,255,255,.2)}
+.pr-der{padding:22px 24px;border-left:1px solid var(--line);background:rgba(255,255,255,.02)}
+.pr-der h3{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.pr-prox{list-style:none}
+.pr-prox li{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.pr-prox li:last-child{border-bottom:0}
+.pr-prox .dia{display:grid;place-items:center;width:44px;height:48px;border-radius:12px;border:1px solid var(--line);line-height:1}
+.pr-prox .dia b{font-weight:500;font-size:18px}.pr-prox .dia small{font:500 9.5px var(--mono);letter-spacing:.08em;color:var(--muted);margin-top:3px}
+.pr-prox li.prox .dia{border-color:var(--acento-linea);background:var(--acento-suave)}.pr-prox li.prox .dia b{color:var(--acento)}
+.pr-prox strong{display:block;font-weight:500;font-size:14.5px;line-height:1.3}
+.pr-prox em{font-style:normal;font-size:12.5px;color:var(--muted)}
+.pr-prox li.prox em{color:var(--acento)}
 /* Mascota «Maestro» más grande (120 px; en el template era 84) en lugar del botón «Pregúntale a Maestro» */
 .mascota{position:fixed;right:22px;bottom:18px;z-index:30;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
 .mascota button.mu{width:120px;height:120px;border:0;background:none;cursor:pointer;animation:flota 4s ease-in-out infinite;filter:drop-shadow(0 18px 24px rgba(0,40,120,.55))}
@@ -168,6 +193,7 @@ a.glass:hover{border-color:var(--acento-linea);background:var(--glass-hover);tra
 .panel a{min-height:44px;display:flex;align-items:center;padding:0 14px;border-radius:12px;border:1px solid var(--line);font-size:14.5px;transition:border-color .3s,color .3s}
 .panel a:hover{border-color:var(--acento-linea);color:var(--acento)}
 @media (max-width:1100px){.portada{grid-template-columns:1fr;padding:26px 24px}.cine{grid-template-columns:200px 1fr;align-items:center}.trio{grid-template-columns:1fr 1fr}.trio .nivel{grid-column:1/-1}.mando .sug{display:none}}
+@media (max-width:900px){.prog{grid-template-columns:1fr}.pr-der{border-left:0;border-top:1px solid var(--line)}}
 @media (max-width:1023px){.menu{display:none}.vista{padding-left:0}.hamb{display:grid}.ruta{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){
   .buscar{display:none}.portada{padding:22px 18px;border-radius:22px;gap:20px}.portada h1{font-size:30px}.cine{grid-template-columns:112px 1fr;gap:14px}.pantalla{border-radius:12px}.pantalla .play{width:38px;height:38px;margin:-19px 0 0 -19px}.pantalla .play svg{width:16px;height:16px}.cine h2{font-size:15px}
@@ -176,7 +202,7 @@ a.glass:hover{border-color:var(--acento-linea);background:var(--glass-hover);tra
   .trio{grid-template-columns:1fr}.nivel{grid-template-columns:1fr;justify-items:start}.anillo{width:120px;height:120px}.insignia{width:72px;height:72px;border-radius:18px}
   .cab{flex-direction:column;align-items:flex-start;gap:4px;margin-top:48px}
   .ruta{grid-template-columns:1fr}.paso{min-height:0;flex-direction:row;align-items:center;flex-wrap:wrap}
-  .linea{grid-template-columns:repeat(11,1fr)}.linea-num{display:none}
+  .pr-izq{padding:22px 18px}.pr-der{padding:18px}.pr-cifras b{font-size:44px}.rail .pin.sig{display:none}
   .mascota button.mu{width:92px;height:92px}.mascota .saludo{display:none}
 }
 </style>
@@ -245,11 +271,24 @@ a.glass:hover{border-color:var(--acento-linea);background:var(--glass-hover);tra
       <a class="paso glass" href="#"><span class="c">05</span><small>Clase 05</small><b>Preséntate en la comunidad</b></a>
     </section>
 
-    <div class="cab"><div><span class="etq">Tu programa</span><h2>9 de 22 módulos abiertos</h2></div><a class="ver" href="#">Ver los 22 módulos →</a></div>
+    <div class="cab"><div><span class="etq">Tu programa</span><h2>Tu camino hasta la certificación</h2></div><a class="ver" href="#">Ver los 22 módulos →</a></div>
     <section class="prog glass">
-      <div class="fila"><span><b>Siguiente:</b> Fundamentos de IA y Prompt Engineering · se abre el 6 de diciembre</span><span>13 por llegar</span></div>
-      <div class="linea" role="img" aria-label="9 módulos abiertos y 13 por llegar; el siguiente se abre el 6 de diciembre"><i class="ab"></i><i class="ab"></i><i class="ab"></i><i class="ab"></i><i class="ab"></i><i class="ab"></i><i class="ab"></i><i class="ab"></i><i class="ab"></i><i class="sig"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <div class="linea-num" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span></div>
+      <div class="pr-izq">
+        <div class="pr-cifras"><b>9</b><span>de 22 módulos abiertos · cada semana se abre uno</span></div>
+        <div class="rail" style="--a:0.3810" role="img" aria-label="9 de 22 módulos abiertos. Estás en el 1, el 10 se abre el 6 de diciembre y el 22, la certificación, el 28 de febrero">
+          <span class="pista"></span><span class="lleno"></span>
+          <span class="marcas"><i class="ab"></i><i class="ab"></i><i class="ab"></i><i class="ab"></i><i class="ab"></i><i class="ab"></i><i class="ab"></i><i class="ab"></i><i class="ab"></i><i class="sig"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="meta"></i></span>
+          <span class="pin aqui">↓ Estás en M01</span><span class="pin sig">M10 · 6 dic</span><span class="pin fin">Certificación · 28 feb</span>
+        </div>
+        <div class="pr-ley"><span><i></i>Abierto</span><span><i class="n"></i>Por llegar</span><span>13 módulos por llegar</span></div>
+      </div>
+      <div class="pr-der"><h3>Se abren pronto</h3>
+        <ul class="pr-prox">
+          <li class="prox"><span class="dia"><b>6</b><small>DIC</small></span><span><strong>Fundamentos de IA y Prompt Engineering</strong><em>M10 · en 3 días</em></span></li>
+          <li><span class="dia"><b>13</b><small>DIC</small></span><span><strong>Diagnóstico Maestria: dónde se pierde la venta</strong><em>M11</em></span></li>
+          <li><span class="dia"><b>20</b><small>DIC</small></span><span><strong>Asistentes GPT para ventas</strong><em>M12</em></span></li>
+        </ul>
+      </div>
     </section>
   </main>
 </div>
