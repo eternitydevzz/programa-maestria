@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inicio · Dirección C «Consultoría» · Código Maestria</title>
+<!-- Maqueta estática (rebranding, 3 dic). En la app las fuentes se sirven con next/font desde la propia app (CSP font-src 'self'). Inter ya está en la app. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Dirección C «Consultoría»: el programa como un plan de trabajo con un objetivo de negocio (tu primer cliente en USA).
+   Lo fuerte es el plan por meses en lugar de la constelación. Titulares en serif (Newsreader), todo lo demás en Inter. Menú azul noche sólido. */
+:root{
+  --fondo:#F4F6F9; --hoja:#FFFFFF; --tinta:#111C2E; --suave:#4B586B; --linea:#DFE4EB;
+  --noche:#0B1F44; --azul:#0062D6; --azul-velo:#E8F0FC; --oro:#8A6100; --oro-velo:#FBF3DF;
+  --serif:"Newsreader",Georgia,serif; --sans:"Inter",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:16px/1.55 var(--sans);color:var(--tinta);background:var(--fondo);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--azul);outline-offset:2px;border-radius:6px}
+.app{display:grid;grid-template-columns:236px 1fr;min-height:100vh;background:linear-gradient(90deg,var(--noche) 236px,transparent 236px)}
+.menu{background:var(--noche);color:#C3CEE2;padding:22px 14px;display:flex;flex-direction:column;gap:2px;position:sticky;top:0;height:100vh}
+.marca{display:flex;align-items:center;gap:10px;color:#fff;font-weight:600;padding:2px 8px 22px;font-size:15px}
+.marca img{width:32px;height:32px;border-radius:9px;background:#fff;padding:3px}.marca b{color:#7DB8FF}
+.menu a{display:flex;gap:10px;align-items:center;padding:10px;border-radius:8px;font-size:14.5px;min-height:42px}
+.menu a:hover{color:#fff;background:rgba(255,255,255,.06)}
+.menu a.on{color:#fff;background:rgba(255,255,255,.1);box-shadow:inset 3px 0 0 #7DB8FF}
+.menu svg{width:18px;height:18px}
+.menu .grupo{font-size:12.5px;color:#93A3C0;padding:16px 10px 6px}
+main{padding:22px clamp(16px,3.4vw,48px) 72px;max-width:1160px;width:100%}
+.arriba{display:flex;gap:10px;align-items:center;margin-bottom:34px}
+.buscar{flex:1;max-width:440px;height:44px;border-radius:10px;border:1px solid var(--linea);background:var(--hoja);display:flex;align-items:center;gap:10px;padding:0 14px;color:var(--suave);font-size:14.5px}
+.icono{width:44px;height:44px;border-radius:10px;border:1px solid var(--linea);background:var(--hoja);display:grid;place-items:center}
+.der{margin-left:auto}.hamb{display:none}
+.foto{width:44px;height:44px;border-radius:50%;background:var(--noche);color:#fff;display:grid;place-items:center;font-weight:600}
+.portada{display:grid;grid-template-columns:1.15fr 1fr;gap:40px;align-items:start}
+.hola{color:var(--suave)}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(32px,3.8vw,48px);line-height:1.08;letter-spacing:-.01em;margin:6px 0 14px;max-width:18ch}
+.portada>div>p{color:var(--suave);font-size:17px;max-width:46ch}
+.plan-hoy{margin-top:22px;border-top:1px solid var(--linea)}
+.plan-hoy a{display:grid;grid-template-columns:28px 1fr auto;gap:12px;padding:14px 0;border-bottom:1px solid var(--linea);align-items:baseline}
+.plan-hoy .n{font-family:var(--serif);font-size:20px;color:var(--azul)}
+.plan-hoy b{font-weight:600}.plan-hoy small{display:block;color:var(--suave);font-size:14px}
+.plan-hoy .pts{font-size:14px;color:var(--oro);font-weight:600;white-space:nowrap}
+.btns{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.btn{border:0;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:10px;font-weight:600;font-size:15.5px}
+.btn.prin{background:var(--azul);color:#fff}.btn.prin:hover{background:#004FAD}
+.btn.sec{border:1px solid var(--linea);background:var(--hoja)}
+.clase{background:var(--hoja);border:1px solid var(--linea);border-radius:16px;overflow:hidden}
+.clase .img{aspect-ratio:16/9;background:#0A1B3D url(https://kjnyvoxiqvyayxxjimru.supabase.co/storage/v1/object/public/portadas/modulos/57599953-09bf-497e-94bb-15bd1adbc5cf-1793617487447.webp) center/cover}
+.clase div{padding:16px 18px 18px}.clase small{color:var(--suave);font-size:14px}
+.clase h2{font-family:var(--serif);font-weight:500;font-size:22px;line-height:1.25;margin-top:4px}
+.maestro{margin-top:36px;background:var(--noche);color:#fff;border-radius:16px;padding:20px 22px;display:grid;grid-template-columns:1fr auto;gap:12px 16px;align-items:center}
+.maestro h2{font-family:var(--serif);font-weight:500;font-size:22px}
+.maestro p{color:#C3CEE2;font-size:14.5px}
+.maestro form{grid-column:1/-1;display:flex;gap:10px;background:#fff;border-radius:12px;padding:6px 6px 6px 16px}
+.maestro input{min-width:0;flex:1;border:0;font:inherit;min-height:44px;color:var(--tinta);background:none}.maestro input::placeholder{color:var(--suave)}
+.maestro .sug{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
+.maestro .sug a{border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:8px 14px;font-size:14px;color:#E3EAF7;min-height:40px;display:inline-flex;align-items:center}
+h2.sec{font-family:var(--serif);font-weight:500;font-size:28px;letter-spacing:-.01em;margin:52px 0 6px}
+.sub{color:var(--suave);margin-bottom:18px}
+.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:0;background:var(--hoja);border:1px solid var(--linea);border-radius:16px}
+.tres>div{padding:20px 22px}.tres>div+div{border-left:1px solid var(--linea)}
+.tres h3{font-size:14.5px;font-weight:500;color:var(--suave)}
+.tres .n{font-family:var(--serif);font-size:34px;line-height:1.1;margin:6px 0}
+.tres p{font-size:14.5px;color:var(--suave)}.tres a{display:inline-block;margin-top:8px;color:var(--azul);font-weight:600;font-size:15px}
+.linea-niv{height:4px;background:var(--linea);border-radius:4px;margin:8px 0}.linea-niv i{display:block;height:100%;width:50%;background:var(--oro)}
+/* Plan por meses: sustituye a la constelación */
+.meses{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.mes{background:var(--hoja);border:1px solid var(--linea);border-radius:16px;padding:18px}
+.mes h3{font-family:var(--serif);font-weight:500;font-size:21px;margin-bottom:10px}
+.mes li{list-style:none;display:grid;grid-template-columns:24px 1fr;gap:8px;padding:7px 0;border-top:1px solid var(--linea);font-size:14.5px;line-height:1.35}
+.mes li span{color:var(--suave);font-variant-numeric:tabular-nums}
+.mes li.ab span{color:var(--azul);font-weight:600}
+.mes li.sig{color:var(--oro)}.mes li.sig span{color:var(--oro);font-weight:700}
+.mes li.cerrado{color:var(--suave)}
+.mes .fecha{display:block;font-size:13px;color:var(--suave)}
+@media (max-width:1023px){
+  .app{grid-template-columns:1fr}.menu{display:none}.hamb{display:grid}
+  .portada{grid-template-columns:1fr;gap:28px}.tres{grid-template-columns:1fr}.tres>div+div{border-left:0;border-top:1px solid var(--linea)}
+  .meses{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  main{padding:14px 16px 56px}.buscar{display:none}.arriba{margin-bottom:22px}
+  .meses{grid-template-columns:1fr}.btns .btn{flex:1}
+  .plan-hoy a{grid-template-columns:24px 1fr}.plan-hoy .pts{grid-column:2}
+  h2.sec{font-size:25px;margin-top:40px}
+}
+/* Móvil: todo lo que se toca mide 44 px o más */
+@media (max-width:1023px){.app{background:none}}
+@media (max-width:560px){.acciones .btn,.btns .btn{flex:1 1 100%;justify-content:center}.maestro .sug a,.sug a,.dato a,.tres a,.prog a,.cab a,h2.sec a{min-height:44px;display:inline-flex;align-items:center}}
+</style>
+</head>
+<body>
+<div class="app">
+  <nav class="menu" aria-label="Menú">
+    <div class="marca"><img src="assets/logo.png" alt=""><span>Código Maestr<b>IA</b></span></div>
+    <a class="on" href="#" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>Inicio</a>
+    <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8l10-5 10 5-10 5z"/><path d="M6 10v5c3 2 9 2 12 0v-5"/></svg>Classroom</a>
+    <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12a8 8 0 0 1-12 7l-5 1 1-4a8 8 0 1 1 16-4z"/></svg>Comunidad</a>
+    <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/></svg>Ranking</a>
+    <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Calendario</a>
+    <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 3 8l9 5 9-5zM3 13l9 5 9-5"/></svg>Sistemas</a>
+    <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h18v13H3zM8 7V4h8v3"/></svg>Bolsa de trabajo</a>
+    <span class="grupo">Herramientas IA</span>
+    <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/></svg>Maestro</a>
+  </nav>
+
+  <main>
+    <div class="arriba">
+      <button class="icono hamb" aria-label="Abrir el menú"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <div class="buscar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Buscar clases, recursos y sistemas</div>
+      <button class="icono der" aria-label="Notificaciones"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></svg></button>
+      <div class="foto" aria-label="Tu perfil">A</div>
+    </div>
+
+    <section class="portada">
+      <div>
+        <p class="hola">Hola, Alumno</p>
+        <h1>Lo que te acerca hoy a tu primer cliente</h1>
+        <p>Una clase, un examen y un mensaje en la Comunidad.</p>
+        <nav class="plan-hoy" aria-label="Plan de hoy">
+          <a href="#"><span class="n">1</span><span><b>Bienvenida: por qué Maestria y por qué ahora</b><small>Primer paso Maestria · clase 1</small></span><span class="pts">+10 puntos</span></a>
+          <a href="#"><span class="n">2</span><span><b>Examen de Director AI</b><small>Apruébalo para cerrar el módulo</small></span><span class="pts">+50 puntos</span></a>
+          <a href="#"><span class="n">3</span><span><b>Cuenta qué estás construyendo</b><small>En la Comunidad</small></span><span class="pts">+10 puntos</span></a>
+        </nav>
+        <div class="btns"><a class="btn prin" href="#">Continuar con la Bienvenida</a><a class="btn sec" href="#">Ver el Classroom</a></div>
+      </div>
+      <a class="clase" href="#"><div class="img" role="img" aria-label="Portada de Claude Code"></div><div><small>Clase destacada · Claude Code</small><h2>¿Qué IA debo usar? Claude Code</h2></div></a>
+    </section>
+
+    <section class="maestro" aria-label="Maestro">
+      <div><h2>Pregúntale a Maestro</h2><p>Conoce tus 22 módulos y los Sistemas.</p></div>
+      <form role="search" onsubmit="return false"><input aria-label="Pregunta para Maestro" placeholder="Escribe tu pregunta sobre las clases"><button class="btn prin">Preguntar</button></form>
+      <div class="sug"><a href="#">¿Qué tengo que hacer esta semana?</a><a href="#">¿Cómo consigo mi primer cliente en USA?</a></div>
+    </section>
+
+    <h2 class="sec">Cómo vas</h2>
+    <p class="sub">Tu nivel, tu próximo directo y tu puesto este mes.</p>
+    <section class="tres">
+      <div><h3>Nivel Curioso</h3><div class="n">150 de 300</div><div class="linea-niv"></div><p>Con 150 puntos más pasas a Aprendiz.</p><a href="#">Cómo ganar puntos</a></div>
+      <div><h3>Próximo directo</h3><div class="n">Sábado 5</div><p>Preguntas y respuestas, a la 01:00 en tu hora (Madrid).</p><a href="#">Ver el calendario</a></div>
+      <div><h3>Ranking de 30 días</h3><div class="n">1.º</div><p>Nadie ha sumado más puntos este mes.</p><a href="#">Ver el ranking</a></div>
+    </section>
+
+    <h2 class="sec">Tu plan de trabajo</h2>
+    <p class="sub">9 de 22 módulos abiertos. Cada semana se abre uno nuevo.</p>
+    <section class="meses">
+      <div class="mes"><h3>Abiertos</h3><ul>
+        <li class="ab"><span>1</span>Primer paso Maestria</li><li class="ab"><span>2</span>Claude Code</li><li class="ab"><span>3</span>Director AI</li><li class="ab"><span>4</span>Maestria Systems</li><li class="ab"><span>5</span>Creación de contenido con IA</li><li class="ab"><span>6</span>Creación de Apps con IA</li><li class="ab"><span>7</span>Crear webs con IA</li><li class="ab"><span>8</span>¿Cómo vender en USA?</li><li class="ab"><span>9</span>Gestión de clientes</li></ul></div>
+      <div class="mes"><h3>Diciembre</h3><ul>
+        <li class="sig"><span>10</span><div>Fundamentos de IA y Prompt Engineering<span class="fecha">Se abre el 6 dic</span></div></li><li class="cerrado"><span>11</span><div>Diagnóstico Maestria<span class="fecha">13 dic</span></div></li><li class="cerrado"><span>12</span><div>Asistentes GPT para ventas<span class="fecha">20 dic</span></div></li><li class="cerrado"><span>13</span><div>Infraestructura con GoHighLevel<span class="fecha">27 dic</span></div></li></ul></div>
+      <div class="mes"><h3>Enero</h3><ul>
+        <li class="cerrado"><span>14</span><div>Embudos que Duplican (2X)<span class="fecha">3 ene</span></div></li><li class="cerrado"><span>15</span><div>Tráfico y Ads para el sistema<span class="fecha">10 ene</span></div></li><li class="cerrado"><span>16</span><div>Automatizaciones en Make<span class="fecha">17 ene</span></div></li><li class="cerrado"><span>17</span><div>Automatizaciones Avanzadas en n8n<span class="fecha">24 ene</span></div></li><li class="cerrado"><span>18</span><div>Agentes de Venta Conversacionales<span class="fecha">31 ene</span></div></li></ul></div>
+      <div class="mes"><h3>Febrero</h3><ul>
+        <li class="cerrado"><span>19</span><div>Claude Code y consultoría técnica<span class="fecha">7 feb</span></div></li><li class="cerrado"><span>20</span><div>Agencia Maestria<span class="fecha">14 feb</span></div></li><li class="cerrado"><span>21</span><div>Ventas y Cierre Maestria<span class="fecha">21 feb</span></div></li><li class="cerrado"><span>22</span><div>Certificación y Portafolio Maestria<span class="fecha">28 feb</span></div></li></ul></div>
+    </section>
+  </main>
+</div>
+</body>
+</html>
