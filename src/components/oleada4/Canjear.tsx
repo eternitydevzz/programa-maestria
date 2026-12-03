@@ -50,6 +50,10 @@ export function Canjear({ saldo, ganados, estrellas, canjes, bloqueados = [] }: 
                 ))}
               </div>
             )}
+            {/* Rebranding (3 dic): cuánto le falta, de un vistazo (el número va en el botón) */}
+            {!bloqueados.includes(p.id) && saldo < p.puntos && (
+              <span className="o4-avance" aria-hidden="true"><i style={{ width: `${Math.max(0, Math.round((saldo / p.puntos) * 100))}%` }} /></span>
+            )}
             {bloqueados.includes(p.id)
               ? <span className="o4-etq ok">Ya canjeado ✓</span>
               : <button type="button" className="btn" disabled={ocupado || saldo < p.puntos} onClick={() => canjear(p.id, p.puntos)}>

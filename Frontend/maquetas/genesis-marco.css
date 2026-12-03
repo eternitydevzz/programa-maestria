@@ -1,0 +1,84 @@
+/* Marco común de las maquetas Genesis (copiado de genesis-inicio-v2.html, rebranding 3 dic): fondo, bandera A, menú por hover, barra de arriba, piezas y mascota */
+:root{
+  --bg:#05080f; --text:#eef2f8; --muted:rgba(238,242,248,.66); --suave2:rgba(238,242,248,.52);
+  --acento:#4da3ff; --azul:#0070f8; --acento-suave:rgba(77,163,255,.14); --acento-linea:rgba(77,163,255,.45);
+  --line:rgba(255,255,255,.09); --glass:rgba(8,13,26,.56); --glass-hover:rgba(12,20,40,.72);
+  --radio:20px; --ease:cubic-bezier(.22,1,.36,1); --f:"DM Sans",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:15px/1.5 var(--f);color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased;min-height:100vh}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acento);outline-offset:3px;border-radius:8px}
+/* Fondo de Genesis en azul + bandera A (tela en gris azulado, ahora un 30 % más visible: .55 → .72) */
+.ambiente{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(ellipse at 20% 30%,#0a1630 0%,var(--bg) 70%)}
+.mancha,.sombra{position:absolute;border-radius:50%;filter:blur(110px)}
+.m-a{width:55vw;height:70vh;top:-18vh;right:-6vw;background:radial-gradient(circle,rgba(0,112,248,.62),rgba(20,60,160,.28) 60%,transparent 75%);animation:a 26s ease-in-out infinite alternate}
+.m-b{width:50vw;height:60vh;bottom:-25vh;left:-15vw;background:radial-gradient(circle,rgba(30,80,200,.4),transparent 70%);animation:b 32s ease-in-out infinite alternate}
+.m-c{width:30vw;height:35vh;top:10vh;left:15vw;background:radial-gradient(circle,rgba(77,163,255,.2),transparent 70%);animation:c 22s ease-in-out infinite alternate}
+.sombra{width:38vw;height:120vh;top:-10vh;left:42vw;background:#000;opacity:.72;filter:blur(90px);transform:rotate(-24deg);animation:s 30s ease-in-out infinite alternate}
+.grano{position:absolute;inset:-50%;opacity:.06;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.bandera{position:absolute;top:0;right:0;width:68vw;height:78vh;pointer-events:none;background:url(assets/bandera.png) right top/cover;filter:grayscale(1) brightness(1.6) contrast(1.1);mix-blend-mode:soft-light;opacity:.72;
+  -webkit-mask-image:radial-gradient(ellipse at 80% 20%,#000 0%,transparent 72%);mask-image:radial-gradient(ellipse at 80% 20%,#000 0%,transparent 72%)}
+@keyframes a{to{transform:translate(-8vw,10vh) scale(1.12)}}@keyframes b{to{transform:translate(12vw,-8vh) scale(1.15)}}
+@keyframes c{to{transform:translate(6vw,12vh) scale(.9)}}@keyframes s{to{transform:rotate(-14deg) translate(-6vw,4vh)}}
+/* Menú lateral: plegado (iconos) y se abre al pasar el ratón POR ENCIMA del contenido, sin moverlo (C-01 del alumno) */
+.menu{position:fixed;top:12px;left:12px;bottom:12px;z-index:20;width:72px;overflow:hidden;display:flex;flex-direction:column;gap:2px;padding:16px 12px;border-radius:24px;border:1px solid var(--line);background:rgba(6,10,20,.78);backdrop-filter:blur(16px);transition:width .35s var(--ease),box-shadow .35s}
+.marca{display:flex;align-items:center;gap:12px;min-height:44px;padding-left:6px;margin-bottom:14px;white-space:nowrap}
+.marca img{width:34px;height:34px;flex:none;border-radius:10px;background:#fff;padding:3px}
+.marca .logo{font-weight:600;font-size:15px}.marca .logo b{color:var(--acento)}
+.menu a.it{display:flex;align-items:center;gap:14px;min-height:44px;padding-left:13px;border-radius:14px;font-size:14px;color:var(--muted);white-space:nowrap;position:relative;transition:color .3s,background .3s}
+.menu a.it:hover{color:var(--text);background:rgba(255,255,255,.04)}
+.menu a.it.on{color:var(--acento);background:var(--acento-suave)}
+.menu svg{width:20px;height:20px;flex:none;stroke-width:1.7}
+.menu .vivo{position:absolute;left:30px;top:10px;width:7px;height:7px;border-radius:50%;background:#ff4d6d;box-shadow:0 0 8px #ff4d6d}
+.menu .grupo{font:500 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--suave2);white-space:nowrap;max-height:0;overflow:hidden;padding-left:14px}
+.menu .txt,.menu .logo,.menu .avance{opacity:0;transform:translateX(-8px);transition:opacity .35s,transform .35s}
+.avance{margin-top:auto;width:214px;flex:none;padding:14px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.avance small{font:500 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--acento)}
+.avance b{display:block;font-weight:500;font-size:14.5px;margin:6px 0 10px}
+.avance p{font-size:12.5px;color:var(--muted);margin-top:10px}
+.barra{height:4px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden}
+.barra i{display:block;height:100%;background:linear-gradient(90deg,var(--azul),var(--acento));border-radius:inherit}
+@media (hover:hover) and (min-width:1024px){
+  .menu:hover,.menu:focus-within{width:240px;box-shadow:0 30px 80px -30px #000}
+  .menu:hover .txt,.menu:hover .logo,.menu:hover .avance,.menu:focus-within .txt,.menu:focus-within .logo,.menu:focus-within .avance{opacity:1;transform:none}
+  .menu:hover .grupo,.menu:focus-within .grupo{max-height:40px;padding-block:14px 4px}
+}
+.vista{padding-left:96px}
+.arriba{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:16px clamp(16px,3vw,40px);background:linear-gradient(rgba(5,8,15,.82),rgba(5,8,15,0));backdrop-filter:blur(8px)}
+.buscar{flex:1;max-width:440px;display:flex;align-items:center;gap:10px;height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--glass);color:var(--suave2);font-size:14px}
+.buscar kbd{margin-left:auto;font:500 11px var(--mono);border:1px solid var(--line);border-radius:6px;padding:2px 7px}
+.redondo{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--glass);display:grid;place-items:center;cursor:pointer;position:relative}
+.redondo .punto{position:absolute;top:10px;right:11px;width:7px;height:7px;border-radius:50%;background:#ff4d6d}
+.der{margin-left:auto}.hamb{display:none}
+.yo{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--azul),var(--acento));color:#fff;font-weight:600}
+main{padding:12px clamp(16px,3vw,40px) 120px;max-width:1240px}
+/* Piezas comunes: lo nuestro (etiqueta mono con raya) + lo de Genesis (cristal fino) */
+.etq{display:inline-flex;align-items:center;gap:10px;font:500 11.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--acento)}
+.etq::before{content:"";width:22px;height:1px;background:currentColor;opacity:.7}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:var(--radio);backdrop-filter:blur(18px);transition:border-color .4s var(--ease),background .4s var(--ease),transform .4s var(--ease)}
+a.glass:hover{border-color:var(--acento-linea);background:var(--glass-hover);transform:translateY(-2px)}
+.btn-luz{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;background:#fff;color:#06142e;font-weight:600;font-size:15.5px;box-shadow:0 10px 30px -10px rgba(77,163,255,.6);transition:transform .3s var(--ease)}
+.btn-luz:hover{transform:translateY(-2px)}
+.btn-fino{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:999px;border:1px solid var(--line);font-size:15.5px;transition:border-color .3s,color .3s}
+.btn-fino:hover{border-color:var(--acento-linea);color:var(--acento)}
+.ver{color:var(--acento);font-weight:500;font-size:14.5px;display:inline-flex;align-items:center;gap:8px;min-height:44px;transition:gap .3s}
+.ver:hover{gap:12px}
+.entra{animation:entra .7s var(--ease) both}.d1{animation-delay:.08s}.d2{animation-delay:.16s}.d3{animation-delay:.24s}
+@keyframes entra{from{opacity:.001;transform:translateY(10px)}}
+@media (prefers-reduced-motion:reduce){.mancha,.sombra,.entra,.mascota button{animation:none!important}.menu,.menu *{transition:none!important}}
+/* Mascota «Maestro» más grande (120 px; en el template era 84) en lugar del botón «Pregúntale a Maestro» */
+.mascota{position:fixed;right:22px;bottom:18px;z-index:30;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.mascota button.mu{width:120px;height:120px;border:0;background:none;cursor:pointer;animation:flota 4s ease-in-out infinite;filter:drop-shadow(0 18px 24px rgba(0,40,120,.55))}
+.mascota img{width:100%;height:100%}
+@keyframes flota{50%{transform:translateY(-6px)}}
+.mascota .saludo{opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s;pointer-events:none;}
+.mascota[data-saludo="1"] .saludo{opacity:1;transform:none}
+.mascota .saludo{font-size:13.5px;padding:10px 14px;border-radius:16px 16px 4px 16px;border:1px solid var(--line);background:rgba(6,10,20,.88);backdrop-filter:blur(10px)}
+.mascota .panel{display:none;width:270px;padding:12px;border-radius:20px;border:1px solid var(--line);background:rgba(6,10,20,.94);backdrop-filter:blur(14px)}
+.mascota[data-abierta="1"] .panel{display:grid;gap:8px}.mascota[data-abierta="1"] .saludo{display:none}
+.panel b{font-weight:600;padding:4px 6px 6px}
+.panel a{min-height:44px;display:flex;align-items:center;padding:0 14px;border-radius:12px;border:1px solid var(--line);font-size:14.5px;transition:border-color .3s,color .3s}
+.panel a:hover{border-color:var(--acento-linea);color:var(--acento)}
+@media (max-width:1023px){.menu{display:none}.vista{padding-left:0}.hamb{display:grid}}
+@media (max-width:560px){.buscar{display:none}.mascota button.mu{width:92px;height:92px}.mascota .saludo{display:none}}

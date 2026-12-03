@@ -9,15 +9,16 @@ const falla = (que: string, e: { message: string } | null) => { if (e) throw new
 // ---------- Bolsa ----------
 export type Fase = { id: string; orden: number; nombre: string; puntos: number };
 export type EstadoFase = "pendiente" | "hecha" | "aprobada" | "devuelta";
-export type Oferta = { id: string; titulo: string; subtitulo: string; info: string; activa: boolean; fases: Fase[];
-  postulacion: { id: string; fases: Record<string, EstadoFase> } | null };
+export type Oferta = { id: string; titulo: string; subtitulo: string; info: string; activa: boolean; proximamente: boolean; fases: Fase[];
+  postulacion: { id: string; fecha: string; fases: Record<string, EstadoFase> } | null };
+export type Terminado = { oferta: string; alumno: string; empezado: string; terminado: string; puntos: number };
 
 export async function leerBolsa(alumnoId: string): Promise<Oferta[]> {
   const supabase = await clienteServidor();
   const [ofertas, fases, posts, marcas] = await Promise.all([
-    supabase.from("bolsa_ofertas").select("id, titulo, subtitulo, info, activa").order("fecha", { ascending: false }),
+    supabase.from("bolsa_ofertas").select("id, titulo, subtitulo, info, activa, proximamente").order("fecha", { ascending: false }),
     supabase.from("bolsa_fases").select("id, oferta_id, orden, nombre, puntos").order("orden"),
-    supabase.from("bolsa_postulaciones").select("id, oferta_id").eq("alumno_id", alumnoId),
+    supabase.from("bolsa_postulaciones").select("id, oferta_id, fecha").eq("alumno_id", alumnoId),
     supabase.from("bolsa_fases_alumno").select("postulacion_id, fase_id, estado"),
   ]);
   falla("la bolsa", ofertas.error ?? fases.error ?? posts.error ?? marcas.error);
@@ -26,9 +27,16 @@ export async function leerBolsa(alumnoId: string): Promise<Oferta[]> {
     return {
       ...(o as Omit<Oferta, "fases" | "postulacion">),
       fases: (fases.data ?? []).filter((f) => f.oferta_id === o.id) as Fase[],
-      postulacion: p ? { id: p.id as string, fases: Object.fromEntries((marcas.data ?? []).filter((m) => m.postulacion_id === p.id).map((m) => [m.fase_id, m.estado])) } : null,
+      postulacion: p ? { id: p.id as string, fecha: p.fecha as string, fases: Object.fromEntries((marcas.data ?? []).filter((m) => m.postulacion_id === p.id).map((m) => [m.fase_id, m.estado])) } : null,
     };
   });
+}
+
+// Proyectos terminados de la comunidad (bolsa_terminados: quién, cuánto tardó y sus puntos)
+export async function leerTerminados(): Promise<Terminado[]> {
+  const { data, error } = await (await clienteServidor()).rpc("bolsa_terminados");
+  falla("los proyectos terminados", error);
+  return (data ?? []) as Terminado[];
 }
 
 export type PostulacionEquipo = { id: string; ofertaId: string; oferta: string; alumno: string; foto: string | null; mensaje: string; portafolio: string; fecha: string;
@@ -37,7 +45,7 @@ export type PostulacionEquipo = { id: string; ofertaId: string; oferta: string; 
 export async function leerBolsaEquipo(): Promise<{ ofertas: (Omit<Oferta, "postulacion"> & { postulaciones: number })[]; postulaciones: PostulacionEquipo[] }> {
   const supabase = await clienteServidor();
   const [ofertas, fases, posts, marcas] = await Promise.all([
-    supabase.from("bolsa_ofertas").select("id, titulo, subtitulo, info, activa").order("fecha", { ascending: false }),
+    supabase.from("bolsa_ofertas").select("id, titulo, subtitulo, info, activa, proximamente").order("fecha", { ascending: false }),
     supabase.from("bolsa_fases").select("id, oferta_id, orden, nombre, puntos").order("orden"),
     supabase.from("bolsa_postulaciones").select("id, oferta_id, alumno_id, mensaje, portafolio, fecha, perfiles(id, nombre, foto_url)").order("fecha", { ascending: false }).limit(500),
     supabase.from("bolsa_fases_alumno").select("postulacion_id, fase_id, estado"),

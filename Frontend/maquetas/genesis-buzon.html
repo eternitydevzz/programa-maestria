@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="es" data-tema="oscuro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buzón de mejoras · maqueta Genesis · Código Maestria</title>
+<!-- Maqueta (rebranding, 3 dic). Cristian: «una card gigantesca para escribir que se ve fea». Dos columnas: a la izquierda
+     una caja compacta para proponer (se abre al escribir) y «Cómo funciona»; a la derecha las propuestas con el voto a la
+     izquierda, ordenadas por votos. Solo los campos que existen: título, explicación, estado (nueva, en marcha, hecha) y
+     votos. Las propuestas de ejemplo son inventadas. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="genesis-marco.css">
+<style>
+main{max-width:1160px}
+.portada{display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:center;padding:24px 30px;border-radius:24px;border:1px solid var(--line);
+  background:linear-gradient(135deg,rgba(0,90,220,.34),rgba(8,20,48,.5) 50%,rgba(5,8,15,.35))}
+.portada h1{font-weight:600;font-size:clamp(26px,2.5vw,32px);line-height:1.1;letter-spacing:-.03em;margin:10px 0 8px}
+.portada h1 em{font-style:normal;color:var(--acento)}
+.portada p{color:var(--muted);max-width:520px}
+.cifras{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.03)}
+.cifras div{padding:16px 18px}.cifras div+div{border-left:1px solid var(--line)}
+.cifras b{display:block;font-weight:300;font-size:36px;letter-spacing:-.04em;line-height:1}
+.cifras small{display:block;margin-top:8px;font-size:12.5px;color:var(--muted)}
+.cifras .marcha b{color:var(--acento)}.cifras .hecha b{color:#3ddc97}
+/* Dos columnas: proponer (fija al bajar) y la lista */
+.dos{display:grid;grid-template-columns:360px minmax(0,1fr);gap:20px;align-items:start;margin-top:20px}
+.lado{position:sticky;top:88px;display:grid;gap:14px}
+.proponer{padding:20px;display:grid;gap:12px}
+.proponer h2{font-weight:600;font-size:18px;letter-spacing:-.015em}
+.proponer input,.proponer textarea{font:400 15px var(--f);color:var(--text);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:12px 14px;width:100%}
+.proponer input:focus,.proponer textarea:focus{outline:2px solid var(--acento);outline-offset:1px;border-color:transparent}
+.proponer label{display:grid;gap:6px;font-size:13px;font-weight:500;color:var(--muted)}
+.proponer .mas{display:grid;gap:12px;max-height:0;overflow:hidden;opacity:0;transition:max-height .45s var(--ease),opacity .3s}
+.proponer.abierta .mas{max-height:260px;opacity:1}
+.proponer textarea{min-height:96px;resize:vertical}
+.proponer .cuenta{justify-self:end;font:500 11px var(--mono);color:var(--suave2)}
+.btn-azul{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:0;background:#006ae9;color:#fff;font-weight:600;font-size:14.5px;cursor:pointer}
+.como{padding:18px 20px}
+.como ol{list-style:none;display:grid;gap:12px;margin-top:12px;counter-reset:c}
+.como li{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;font-size:13.5px;color:var(--muted);counter-increment:c}
+.como li::before{content:counter(c);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:600 12px var(--f);color:var(--acento);border:1px solid var(--acento-linea)}
+.como b{color:var(--text);font-weight:500;display:block}
+/* Lista */
+.barra-f{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.pest{display:inline-flex;gap:4px;padding:4px;border-radius:999px;border:1px solid var(--line);background:var(--glass)}
+.pest button{min-height:44px;padding:0 14px;border-radius:999px;border:0;background:none;color:var(--muted);font-size:13.5px;cursor:pointer;white-space:nowrap}
+.pest button span{font:500 11px var(--mono);margin-left:4px;opacity:.7}
+.pest button[aria-selected="true"]{background:rgba(255,255,255,.08);color:var(--text)}
+.orden{font-size:13px;color:var(--muted)}
+.lista{display:grid;gap:10px}
+.prop{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;padding:16px 18px 16px 14px;align-items:start}
+.voto{display:grid;justify-items:center;gap:2px;width:64px;min-height:64px;padding:8px 0;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.03);cursor:pointer;color:var(--text);transition:border-color .3s,background .3s}
+.voto:hover{border-color:var(--acento-linea)}
+.voto[aria-pressed="true"]{background:var(--acento-suave);border-color:var(--acento-linea);color:var(--acento)}
+.voto svg{width:18px;height:18px}
+.voto b{font-weight:600;font-size:17px;line-height:1}
+.prop h3{font-weight:500;font-size:16px;line-height:1.35}
+.prop p{font-size:14px;color:var(--muted);margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;font-size:12.5px;color:var(--suave2)}
+.est{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;font:500 10.5px var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.est.nueva{color:var(--text);border:1px solid var(--line)}
+.est.marcha{color:var(--acento);background:var(--acento-suave);border:1px solid var(--acento-linea)}
+.est.hecha{color:#3ddc97;background:rgba(61,220,151,.12);border:1px solid rgba(61,220,151,.35)}
+.mia{color:var(--acento)}
+@media (max-width:1100px){.portada{grid-template-columns:1fr}}
+@media (max-width:900px){.dos{grid-template-columns:1fr}.lado{position:static}.como{display:none}}
+@media (max-width:560px){.portada{padding:22px 18px}.cifras b{font-size:28px}.cifras div{padding:12px}.prop{grid-template-columns:52px 1fr;gap:12px;padding:14px 14px 14px 10px}.voto{width:52px}.pest{overflow-x:auto;max-width:100%}}
+</style>
+</head>
+<body>
+<div class="ambiente" aria-hidden="true"><div class="bandera"></div><i class="mancha m-a"></i><i class="mancha m-b"></i><i class="mancha m-c"></i><i class="sombra"></i><i class="grano"></i></div>
+
+<nav class="menu" aria-label="Menú principal">
+  <a class="marca" href="#"><img src="assets/logo.png" alt=""><span class="logo">Código Maestr<b>IA</b></span></a>
+  <a class="it" href="genesis-inicio-v2.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg><span class="txt">Inicio</span></a>
+  <a class="it" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M2 8l10-5 10 5-10 5z"/><path d="M6 10v5c3 2 9 2 12 0v-5"/></svg><span class="txt">Classroom</span></a>
+  <a class="it" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 12a8 8 0 0 1-12 7l-5 1 1-4a8 8 0 1 1 16-4z"/></svg><span class="txt">Comunidad</span></a>
+  <a class="it" href="genesis-bolsa.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 7h18v13H3zM8 7V4h8v3"/></svg><span class="txt">Bolsa de trabajo</span></a>
+  <a class="it on" href="#" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 11l18-7-7 18-2-8z"/></svg><span class="txt">Buzón de mejoras</span></a>
+  <span class="grupo">Herramientas IA</span>
+  <a class="it" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/></svg><span class="txt">Maestro</span></a>
+</nav>
+
+<div class="vista">
+  <header class="arriba">
+    <button class="redondo hamb" aria-label="Abrir el menú"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <div class="buscar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Buscar clases, recursos y sistemas<kbd>/</kbd></div>
+    <button class="redondo der" aria-label="Notificaciones"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></svg><i class="punto"></i></button>
+    <span class="yo" aria-label="Tu perfil">A</span>
+  </header>
+
+  <main>
+    <section class="portada entra">
+      <div>
+        <span class="etq">Buzón de mejoras</span>
+        <h1>¿Qué <em>mejorarías</em> de la academia?</h1>
+        <p>Propón una mejora o vota las que ya hay. El equipo las revisa y marca las que pone en marcha.</p>
+      </div>
+      <div class="cifras">
+        <div><b>6</b><small>propuestas</small></div>
+        <div class="marcha"><b>2</b><small>en marcha</small></div>
+        <div class="hecha"><b>1</b><small>hecha</small></div>
+      </div>
+    </section>
+
+    <div class="dos">
+      <aside class="lado">
+        <form class="proponer glass" onsubmit="return false">
+          <h2>Nueva propuesta</h2>
+          <label>Título<input id="titulo" maxlength="120" placeholder="Ej.: Poder descargar las transcripciones"></label>
+          <div class="mas">
+            <label>Explícala (opcional)<textarea maxlength="2000" placeholder="Qué problema resuelve y cómo lo imaginas"></textarea></label>
+            <span class="cuenta">0 / 2000</span>
+            <button class="btn-azul">Enviar propuesta</button>
+          </div>
+        </form>
+        <div class="como glass"><span class="etq">Cómo funciona</span>
+          <ol><li><span><b>Propones</b>Una idea por propuesta, con un título claro.</span></li><li><span><b>La comunidad vota</b>Las más votadas suben arriba.</span></li><li><span><b>El equipo la revisa</b>Y la marca en marcha o hecha.</span></li></ol></div>
+      </aside>
+
+      <section>
+        <div class="barra-f">
+          <div class="pest" role="tablist"><button aria-selected="true">Todas<span>6</span></button><button aria-selected="false">Nuevas<span>3</span></button><button aria-selected="false">En marcha<span>2</span></button><button aria-selected="false">Hechas<span>1</span></button></div>
+          <span class="orden">Más votadas primero</span>
+        </div>
+        <div class="lista">
+          <article class="prop glass"><button class="voto" aria-pressed="true" aria-label="Quitar mi voto, 24 votos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 15 6-6 6 6"/></svg><b>24</b></button>
+            <div><h3>Poder descargar las transcripciones en PDF</h3><p>Para estudiar sin conexión y subrayar. Ahora solo se pueden copiar desde la clase.</p><div class="meta"><span class="est marcha">En marcha</span><span>Laura · 30 nov</span></div></div></article>
+          <article class="prop glass"><button class="voto" aria-pressed="false" aria-label="Votar, 18 votos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 15 6-6 6 6"/></svg><b>18</b></button>
+            <div><h3>Directos también en horario de América</h3><p>Desde México los directos caen muy tarde. Uno al mes en otro horario ayudaría mucho.</p><div class="meta"><span class="est nueva">Nueva</span><span>Diego · 28 nov</span></div></div></article>
+          <article class="prop glass"><button class="voto" aria-pressed="false" aria-label="Votar, 12 votos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 15 6-6 6 6"/></svg><b>12</b></button>
+            <div><h3>Modo de velocidad 1,5× recordado entre clases</h3><p>Cada clase vuelve a 1×; que se quede la última velocidad elegida.</p><div class="meta"><span class="est hecha">Hecha</span><span>Marta · 19 nov</span></div></div></article>
+          <article class="prop glass"><button class="voto" aria-pressed="true" aria-label="Quitar mi voto, 9 votos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 15 6-6 6 6"/></svg><b>9</b></button>
+            <div><h3>Plantillas de prompts por sector</h3><p>Inmobiliaria, clínicas, coaches… listas para copiar a Claude.</p><div class="meta"><span class="est marcha">En marcha</span><span class="mia">Tu propuesta</span><span>· 26 nov</span></div></div></article>
+          <article class="prop glass"><button class="voto" aria-pressed="false" aria-label="Votar, 5 votos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 15 6-6 6 6"/></svg><b>5</b></button>
+            <div><h3>Ver quién más está en mi módulo</h3><div class="meta"><span class="est nueva">Nueva</span><span>Andrés · 2 dic</span></div></div></article>
+          <article class="prop glass"><button class="voto" aria-pressed="false" aria-label="Votar, 2 votos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 15 6-6 6 6"/></svg><b>2</b></button>
+            <div><h3>Tema claro más cálido</h3><p>El blanco cansa de noche; un beige suave.</p><div class="meta"><span class="est nueva">Nueva</span><span>Sofía · 3 dic</span></div></div></article>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+<div class="mascota" data-abierta="0"><button class="mu" aria-label="Abrir Maestro"><img src="assets/mascota/mascota-idle.webp" alt=""></button></div>
+<script>
+const f=document.querySelector(".proponer"),t=document.getElementById("titulo"),ta=f.querySelector("textarea"),c=f.querySelector(".cuenta");
+t.addEventListener("focus",()=>f.classList.add("abierta"));
+ta.addEventListener("input",()=>c.textContent=ta.value.length+" / 2000");
+document.querySelectorAll(".voto").forEach(b=>b.onclick=()=>{const on=b.getAttribute("aria-pressed")==="true",n=b.querySelector("b");n.textContent=+n.textContent+(on?-1:1);b.setAttribute("aria-pressed",!on)});
+document.querySelectorAll(".pest button").forEach(b=>b.onclick=()=>b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-selected",x===b)));
+if(location.hash==="#abierta")f.classList.add("abierta");
+</script>
+</body>
+</html>

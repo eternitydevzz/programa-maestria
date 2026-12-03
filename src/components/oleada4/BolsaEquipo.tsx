@@ -5,8 +5,8 @@ import { useRouter } from "next/navigation";
 import { guardarOferta, revisarFase } from "@/lib/acciones/oleada4";
 import type { Fase, PostulacionEquipo } from "@/lib/datos/oleada4";
 
-type OfertaEq = { id: string; titulo: string; subtitulo: string; info: string; activa: boolean; fases: Fase[]; postulaciones: number };
-const vacia = { id: "", titulo: "", subtitulo: "", info: "", activa: true, fases: [{ nombre: "Propuesta", puntos: 200 }, { nombre: "Entrega", puntos: 600 }] };
+type OfertaEq = { id: string; titulo: string; subtitulo: string; info: string; activa: boolean; proximamente: boolean; fases: Fase[]; postulaciones: number };
+const vacia = { id: "", titulo: "", subtitulo: "", info: "", activa: true, proximamente: false, fases: [{ nombre: "Propuesta", puntos: 200 }, { nombre: "Entrega", puntos: 600 }] };
 
 function Editor({ inicial, conPostulaciones, onFin }: { inicial: typeof vacia; conPostulaciones: boolean; onFin: () => void }) {
   const [o, setO] = useState(inicial);
@@ -25,6 +25,7 @@ function Editor({ inicial, conPostulaciones, onFin }: { inicial: typeof vacia; c
       <label>Subtítulo<input value={o.subtitulo} maxLength={200} onChange={(e) => setO({ ...o, subtitulo: e.target.value })} /></label>
       <label>Información<textarea rows={5} value={o.info} maxLength={4000} onChange={(e) => setO({ ...o, info: e.target.value })} /></label>
       <label className="o4-fila"><input type="checkbox" checked={o.activa} onChange={(e) => setO({ ...o, activa: e.target.checked })} /> Abierta (la ven los alumnos)</label>
+      <label className="o4-fila"><input type="checkbox" checked={o.proximamente} onChange={(e) => setO({ ...o, proximamente: e.target.checked })} /> Próximamente (se ve, pero aún no admite postulaciones)</label>
       <h3>Fases {conPostulaciones && <small className="o4-sub">(ya hay postulados: no se pueden cambiar)</small>}</h3>
       {o.fases.map((f, i) => (
         <div key={i} className="dos">
@@ -64,12 +65,12 @@ export function BolsaEquipo({ ofertas, postulaciones }: { ofertas: OfertaEq[]; p
       <section className="o4-tarjeta solido">
         <div className="o4-fila entre"><h2>Ofertas</h2>{!editando && <button type="button" className="btn" onClick={() => setEditando("nueva")}>+ Nueva oferta</button>}</div>
         {editando && <Editor key={editando === "nueva" ? "n" : editando.id} conPostulaciones={editando !== "nueva" && editando.postulaciones > 0} onFin={fin}
-          inicial={editando === "nueva" ? vacia : { id: editando.id, titulo: editando.titulo, subtitulo: editando.subtitulo, info: editando.info, activa: editando.activa, fases: editando.fases.map((f) => ({ nombre: f.nombre, puntos: f.puntos })) }} />}
+          inicial={editando === "nueva" ? vacia : { id: editando.id, titulo: editando.titulo, subtitulo: editando.subtitulo, info: editando.info, activa: editando.activa, proximamente: editando.proximamente, fases: editando.fases.map((f) => ({ nombre: f.nombre, puntos: f.puntos })) }} />}
         {!editando && (
           <ul className="o4-lista">
             {!ofertas.length && <li><span className="o4-vacio">Todavía no hay ofertas.</span></li>}
             {ofertas.map((o) => (
-              <li key={o.id}><span><b>{o.titulo}</b><small>{o.activa ? "Abierta" : "Cerrada"} · {o.fases.length} fases · {o.postulaciones} postulados</small></span>
+              <li key={o.id}><span><b>{o.titulo}</b><small>{!o.activa ? "Cerrada" : o.proximamente ? "Próximamente" : "Abierta"} · {o.fases.length} fases · {o.postulaciones} postulados</small></span>
                 <div className="o4-botones"><button type="button" onClick={() => setEditando(o)}>Editar</button></div></li>
             ))}
           </ul>
