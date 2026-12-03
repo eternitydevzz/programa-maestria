@@ -22,13 +22,8 @@ import { clienteServidor } from "@/lib/supabase/servidor";
 
 export const metadata: Metadata = { title: "Inicio" };
 
-// Preguntas de ejemplo para la barra de Maestro: abren /maestro con la pregunta escrita (sin enviarla)
-const SUGERENCIAS = ["¿Qué tengo que hacer esta semana?", "¿Cómo consigo mi primer cliente en USA?"];
 const DIA = 86_400_000;
 
-// Inicio premium (maqueta inicio-d.html, elegida por Cristian el 2 nov): portada azul noche con la misión de hoy y la
-// clase destacada en una pantalla de cine; barra de Maestro; tu nivel, el próximo directo y tu puesto; tu ruta y el
-// programa como una constelación. Solo con datos que ya existen (sin «objetivo de la semana»; Cristian, 2 nov).
 async function Contenido({ searchParams }: { searchParams: Promise<{ "probar-error"?: string }> }) {
   const yo = await exigirSesion("/inicio");
   // Provocar la página de error en academy (solo cuentas de prueba; Cristian, 1 nov)
@@ -49,137 +44,142 @@ async function Contenido({ searchParams }: { searchParams: Promise<{ "probar-err
   const cine = d.destacada ?? d.continuar;
   const ruta = [d.continuar, ...d.ruta].filter((c): c is NonNullable<typeof c> => !!c);
   const proximo = d.mapa.find((m) => !m.abierto && m.abre);
-  const dias = proximo?.abre ? Math.max(0, Math.round((Date.parse(proximo.abre) - Date.parse(d.hoy)) / DIA)) : null;
   const abiertos = d.mapa.filter((m) => m.abierto).length;
-  const xy = (i: number) => ({ x: ((i + 0.5) / d.mapa.length) * 100, y: i % 2 ? 30 : 70 });   // en %; la misma cuenta para estrellas y línea
-  const encendidas = d.mapa.findIndex((m) => !m.abierto);
+  const n = d.mapa.length;
+  const pos = (i: number) => (n > 1 ? (i / (n - 1)) * 100 : 0);   // % de cada módulo en el raíl
+  const ultimoAbierto = d.mapa.reduce((u, m, i) => (m.abierto ? i : u), -1);
+  const enCurso = d.mapa.findIndex((m) => m.enCurso);
+  const idxProximo = proximo ? d.mapa.indexOf(proximo) : -1;
+  const meta = d.mapa[n - 1];
+  const prox3 = d.mapa.filter((m) => !m.abierto && m.abre).slice(0, 3);
+  const fecha = (iso: string, mes: "short" | "long" = "short") => new Date(iso).toLocaleDateString("es-ES", { day: "numeric", month: mes }).replace(".", "");
+  const enDias = (iso: string) => { const x = Math.max(0, Math.round((Date.parse(iso) - Date.parse(d.hoy)) / DIA)); return x === 0 ? "hoy" : x === 1 ? "mañana" : `en ${x} días`; };
 
+  // Inicio (rebranding, 3 dic; maqueta genesis-inicio-v2.html): la estructura de antes (misión, clase destacada, nivel,
+  // directo, ranking y ruta) con el aire de Genesis; la constelación pasa a «Tu camino hasta la certificación».
   return (
-    <div className="inicio inicio-d">
-      <section className="pd-lienzo heroe pd-entra">
-        <div className="pd-aurora" aria-hidden="true"><i /><i /><i /></div><div className="pd-rejilla" aria-hidden="true" />
+    <div className="ig">
+      <section className="ig-portada ig-entra">
         <div>
-          <Suspense fallback={<span className="pd-etiqueta">Hola, {nombre}</span>}><span className="pd-etiqueta"><SaludoNivel /></span></Suspense>
-          <h1 className="pd-titular">{d.vistas ? <>Sigue construyendo tu <em>negocio con IA</em></> : <>Hoy empiezas a <em>vender sistemas IA</em></>}</h1>
-          <p className="pd-sub">No veas 1.000 horas de vídeo: dale 1.000 horas de trabajo a la IA. Tu misión de hoy:</p>
-          <nav className="mision" aria-label="Tu misión de hoy">
+          <Suspense fallback={<span className="ig-etq">Hola, {nombre}</span>}><span className="ig-etq"><SaludoNivel /></span></Suspense>
+          <h1>{d.vistas ? <>Sigue construyendo tu <em>negocio con IA</em></> : <>Hoy empiezas a <em>vender sistemas IA</em></>}</h1>
+          <span className="ig-mision-etq">Tu misión de hoy</span>
+          <nav className="ig-mision" aria-label="Tu misión de hoy">
             {d.continuar ? (
-              <Link className="ahora" href={enlace(d.continuar)}><span className="n">01</span>Ver {d.continuar.modulo} · Clase {d.continuar.num} · {d.continuar.titulo}<small>{rk.reglas.clase ? `+${rk.reglas.clase} pts` : "Ahora"}</small></Link>
+              <Link className="ahora" href={enlace(d.continuar)}><span className="n">01</span><b>Ver {d.continuar.modulo} · Clase {d.continuar.num} · {d.continuar.titulo}</b><small>{rk.reglas.clase ? `+${rk.reglas.clase} pts` : "Ahora"}</small></Link>
             ) : (
-              <Link className="ahora" href="/classroom"><span className="n">01</span>Repasar el Classroom: ya lo has visto todo<small>Classroom</small></Link>
+              <Link className="ahora" href="/classroom"><span className="n">01</span><b>Repasar el Classroom: ya lo has visto todo</b><small>Classroom</small></Link>
             )}
             {test ? (
-              <SubirNivel nivel={nivel} formas={formas} className="paso-mision"><span className="n">02</span>Aprobar el {test.titulo.replace(/^Test\b/, "test")}<small>+{test.puntos} pts</small></SubirNivel>
+              <SubirNivel nivel={nivel} formas={formas} className="ig-mision-boton"><span className="n">02</span><b>Aprobar el {test.titulo.replace(/^Test\b/, "test")}</b><small>+{test.puntos} pts</small></SubirNivel>
             ) : ve("ranking") && (
-              <Link href="/ranking"><span className="n">02</span>Mirar cómo vas en el ranking<small>Ranking</small></Link>
+              <Link href="/ranking"><span className="n">02</span><b>Mirar cómo vas en el ranking</b><small>Ranking</small></Link>
             )}
-            {ve("comunidad") && <Link href="/comunidad"><span className="n">03</span>Contar en la Comunidad qué estás construyendo<small>{rk.reglas.comentario ? `+${rk.reglas.comentario} pts` : "Comunidad"}</small></Link>}
+            {ve("comunidad") && <Link href="/comunidad"><span className="n">03</span><b>Contar en la Comunidad qué estás construyendo</b><small>{rk.reglas.comentario ? `+${rk.reglas.comentario} pts` : "Comunidad"}</small></Link>}
           </nav>
-          <div className="pd-botones">
-            <Link className="pd-boton-luz" href={d.continuar ? enlace(d.continuar) : "/classroom"}>{d.continuar ? "Continuar la clase" : "Ir al Classroom"} <Icon nombre="derecha" /></Link>
-            <Link className="pd-boton-fino" href="/classroom">Ver el Classroom</Link>
+          <div className="ig-botones">
+            <Link className="ig-boton-luz" href={d.continuar ? enlace(d.continuar) : "/classroom"}>{d.continuar ? "Continuar la clase" : "Ir al Classroom"} <Icon nombre="derecha" /></Link>
+            <Link className="ig-boton-fino" href="/classroom">Ver el Classroom</Link>
           </div>
         </div>
         {cine && (
-          <div className="cine">
-            <Link className="pantalla-cine" href={enlace(cine)}>
+          <div className="ig-cine">
+            <Link className="ig-pantalla" href={enlace(cine)} aria-label={`Ver la clase: ${cine.titulo}`}>
               {cine.portada ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={cine.portada} alt="" />
               ) : (
-                <div className="portada-texto">{cine.modulo}</div>
+                <span className="portada-texto">{cine.modulo}</span>
               )}
               <span className="play"><Icon nombre="play" /></span>
             </Link>
-            <div className="datos"><h2>{cine.titulo}</h2><small>{d.destacada ? "Clase destacada" : "Te toca"} · {cine.modulo} · Clase {cine.num}</small></div>
+            <div className="datos"><small>{d.destacada ? "Clase destacada" : "Te toca"} · {cine.modulo} · clase {cine.num}</small><h2>{cine.titulo}</h2></div>
           </div>
         )}
       </section>
-
-      {/* Maestro como barra de mando: escribe y abre /maestro con la pregunta (no la envía: enviar gasta un uso) */}
-      {ve("maestro") && <form className="mando pd-vidrio pd-entra d1" action="/maestro" method="get" role="search">
-        <span className="chispa" aria-hidden="true"><Icon nombre="maestro" /></span>
-        <input name="p" maxLength={500} placeholder="Pregúntale a Maestro lo que sea sobre tu negocio…" aria-label="Pregunta para Maestro" />
-        <span className="sug">{SUGERENCIAS.map((s) => <Link key={s} href={`/maestro?p=${encodeURIComponent(s)}`}>{s}</Link>)}</span>
-        <button type="submit" className="ir" aria-label="Preguntar a Maestro"><Icon nombre="derecha" /></button>
-      </form>}
 
       <Suspense fallback={null}>
         <AnuncioActivo />
       </Suspense>
 
-      <section className="trio">
+      <section className="ig-trio">
         {nivel && (
-          <div className="pd-lienzo nivel-d pd-entra d2">
-            <div className="pd-aurora" aria-hidden="true"><i /><i /><i /></div>
-            <div className="pd-anillo" style={{ "--p": progresoNivel(nivel) } as CSSProperties}>
-              <span className="pista" /><span className="lleno" /><span className="orbita" />
-              <Insignia clave={nivel.clave} tam={92} titulo={`Nivel ${nivel.nombre}`} />
+          <div className="ig-nivel ig-caja">
+            <div className="ig-anillo" style={{ "--p": progresoNivel(nivel) } as CSSProperties}>
+              <Insignia clave={nivel.clave} tam={84} titulo={`Nivel ${nivel.nombre}`} />
             </div>
             <div>
-              <span className="pd-etiqueta">Tu nivel · {nivel.nombre}</span>
-              <div className="pts">{nivel.puntos}{nivel.siguientePuntos && <small> / {nivel.siguientePuntos} pts</small>}</div>
+              <span className="ig-etq">Tu nivel · {nivel.nombre}</span>
+              <div className="ig-pts">{nivel.puntos}{nivel.siguientePuntos && <small> / {nivel.siguientePuntos} pts</small>}</div>
               <p>{nivel.siguiente ? `${nivel.faltan} puntos para ${nivel.siguiente}.` : "Has llegado al nivel máximo."}</p>
-              <SubirNivel nivel={nivel} formas={formas} className="pd-boton-luz"><Icon nombre="trofeo" /> Subir de nivel</SubirNivel>
+              <SubirNivel nivel={nivel} formas={formas} className="ig-boton-peq"><Icon nombre="trofeo" /> Subir de nivel</SubirNivel>
             </div>
           </div>
         )}
         {d.club ? (
-          <CandadoPlan que="Los directos" className="pd-vidrio directo-d tarjeta">
-            <span className="pd-etiqueta">Programa completo</span>
+          <CandadoPlan que="Los directos" className="ig-caja ig-directo">
+            <span className="ig-etq">Programa completo</span>
             <h3>Directos, entregables revisados y Sistemas</h3>
             <p>Lunes, miércoles y viernes en vivo con el equipo, Simulador de ventas y 10 usos de Maestro al día.</p>
           </CandadoPlan>
         ) : ve("calendario") && (
-          <ProximoDirecto directo={directo} className="pd-vidrio directo-d tarjeta" />
+          <ProximoDirecto directo={directo} className="ig-caja ig-directo" />
         )}
-        {ve("ranking") && <Link className="pd-vidrio rk-d tarjeta" href="/ranking">
-          <span className="pd-etiqueta">Ranking · 30 días</span>
+        {ve("ranking") && <Link className="ig-caja ig-rk" href="/ranking">
+          <span className="ig-etq">Ranking · 30 días</span>
           {puesto ? <><span className="grande">{puesto}.º</span><p>{puesto === 1 ? "Vas primero. Que no te alcancen." : "Cada clase te acerca a los primeros."}</p></>
             : <><span className="grande">—</span><p>Aún no tienes puntos este mes. Completa una clase y entra en la tabla.</p></>}
-          <span className="ver">Ver el ranking →</span>
+          <span className="ig-ver">Ver el ranking →</span>
         </Link>}
       </section>
 
       {ruta.length > 0 ? (
         <>
-          <div className="pd-seccion"><div><span className="pd-etiqueta">Tu ruta</span><h2>Lo siguiente en {ruta[0].modulo}</h2></div><Link className="ver" href="/classroom">Ver el Classroom →</Link></div>
-          <section className="ruta-d">
+          <div className="ig-cab"><div><span className="ig-etq">Tu ruta</span><h2>Lo siguiente en {ruta[0].modulo}</h2></div><Link className="ig-ver" href="/classroom">Ver el Classroom →</Link></div>
+          <section className="ig-ruta">
             {ruta.map((c, i) => (
-              <Link key={c.id} className={`pd-vidrio paso-d tarjeta${i === 0 ? " ahora" : ""}`} href={enlace(c)}>
-                <span className="n">{c.num}</span><small>{i === 0 ? "Ahora" : `Clase ${c.num}`}</small><b>{c.titulo}</b>
+              <Link key={c.id} className={`ig-caja ig-paso${i === 0 ? " ya" : ""}`} href={enlace(c)}>
+                <span className="c">{c.num}</span><small>{i === 0 ? "Ahora" : `Clase ${c.num}`}</small><b>{c.titulo}</b>
               </Link>
             ))}
           </section>
         </>
       ) : (
-        <p className="ruta-vacia">Has terminado todo lo que tienes abierto. El próximo módulo se abre pronto.</p>
+        <p className="ig-vacio">Has terminado todo lo que tienes abierto. El próximo módulo se abre pronto.</p>
       )}
 
-      {d.mapa.length > 0 && (
-        <section className="pd-lienzo cielo">
-          <div className="pd-aurora" aria-hidden="true"><i /><i /><i /></div>
-          <div className="cab-c">
-            <div><span className="pd-etiqueta">Tu programa</span><h2>{d.mapa.length} módulos, un cielo que se enciende</h2></div>
-            <div className="leyenda">
-              <span><i />Abiertos · {abiertos}</span>
-              {proximo && <span><i className="p" />{proximo.titulo} · {dias === 0 ? "hoy" : dias === 1 ? "mañana" : `en ${dias} días`}</span>}
-              <span><i className="c" />Por llegar · {d.mapa.length - abiertos}</span>
+      {n > 0 && (
+        <>
+          <div className="ig-cab"><div><span className="ig-etq">Tu programa</span><h2>Tu camino hasta la certificación</h2></div><Link className="ig-ver" href="/classroom">Ver los {n} módulos →</Link></div>
+          <section className="ig-caja ig-prog">
+            <div className="ig-pr-izq">
+              <div className="ig-pr-cifras"><b>{abiertos}</b><span>de {n} módulos abiertos{prox3.length ? " · cada semana se abre uno" : ""}</span></div>
+              <div className="ig-rail" style={{ "--a": ultimoAbierto < 0 ? 0 : pos(ultimoAbierto) / 100 } as CSSProperties}
+                role="img" aria-label={`${abiertos} de ${n} módulos abiertos${proximo?.abre ? `; el siguiente se abre el ${fecha(proximo.abre, "long")}` : ""}`}>
+                <span className="pista" /><span className="lleno" />
+                {d.mapa.map((m, i) => (
+                  <i key={m.codigo} style={{ left: `${pos(i)}%` }} className={i === n - 1 ? "meta" : m.abierto ? "ab" : i === idxProximo ? "sig" : undefined} title={`${m.codigo} · ${m.titulo}`} />
+                ))}
+                {enCurso >= 0 && <span className="pin aqui" style={{ left: `${pos(enCurso)}%` }}>↓ Estás en {d.mapa[enCurso].codigo}</span>}
+                {proximo?.abre && <span className="pin sig" style={{ left: `${pos(idxProximo)}%` }}>{proximo.codigo} · {fecha(proximo.abre)}</span>}
+                {meta && meta.abre && !meta.abierto && <span className="pin fin">Certificación · {fecha(meta.abre)}</span>}
+              </div>
+              <div className="ig-pr-ley"><span><i />Abierto</span><span><i className="n" />Por llegar</span>{n - abiertos > 0 && <span>{n - abiertos} por llegar</span>}</div>
             </div>
-          </div>
-          <div className="estrellas" role="list">
-            <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-              <polyline points={d.mapa.map((_, i) => `${xy(i).x},${xy(i).y}`).join(" ")} className="toda" />
-              <polyline points={d.mapa.slice(0, encendidas < 0 ? d.mapa.length : encendidas + 1).map((_, i) => `${xy(i).x},${xy(i).y}`).join(" ")} className="hecha" />
-            </svg>
-            {d.mapa.map((m, i) => (
-              <span key={m.codigo} role="listitem" className={`estrella${m.abierto ? " on" : ""}${m.enCurso ? " curso" : ""}${m === proximo ? " prox" : ""}`}
-                style={{ left: `${xy(i).x}%`, top: `${xy(i).y}%` }} title={`${m.titulo}${m.abierto ? "" : m.abre ? ` · abre el ${new Date(m.abre).toLocaleDateString("es-ES", { day: "numeric", month: "long" })}` : ""}`}>
-                <b /><span className={i % 2 ? "arriba" : undefined}>{i + 1}</span>
-              </span>
-            ))}
-          </div>
-        </section>
+            {prox3.length > 0 && (
+              <div className="ig-pr-der"><h3>Se abren pronto</h3>
+                <ul>
+                  {prox3.map((m, i) => (
+                    <li key={m.codigo} className={i === 0 ? "prox" : undefined}>
+                      <span className="dia"><b>{new Date(m.abre!).getDate()}</b><small>{new Date(m.abre!).toLocaleDateString("es-ES", { month: "short" }).replace(".", "").toUpperCase()}</small></span>
+                      <span><strong>{m.titulo}</strong><em>{m.codigo}{i === 0 ? ` · ${enDias(m.abre!)}` : ""}</em></span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </section>
+        </>
       )}
 
       {/* Aviso «Nueva clase» (C2): clases publicadas en los últimos 7 días que el alumno tiene abiertas */}
