@@ -97,7 +97,8 @@ a.glass:hover{border-color:var(--acento-linea);background:var(--glass-hover);tra
 .botones{display:flex;gap:10px;flex-wrap:wrap}
 .btn-luz,.btn-fino{min-height:46px;padding:0 22px;font-size:14.5px}
 .cine{display:grid;gap:12px}
-.pantalla{position:relative;display:block;aspect-ratio:16/9;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#08142c url(https://kjnyvoxiqvyayxxjimru.supabase.co/storage/v1/object/public/portadas/modulos/57599953-09bf-497e-94bb-15bd1adbc5cf-1793617487447.webp) center/cover;box-shadow:0 24px 50px -28px rgba(0,60,180,.7)}
+/* no-repeat: con alturas decimales la imagen se repetía y asomaba 1 px de su parte de arriba (la bandera) por abajo */
+.pantalla{position:relative;display:block;aspect-ratio:16/9;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#08142c url(https://kjnyvoxiqvyayxxjimru.supabase.co/storage/v1/object/public/portadas/modulos/57599953-09bf-497e-94bb-15bd1adbc5cf-1793617487447.webp) center/cover no-repeat;box-shadow:0 24px 50px -28px rgba(0,60,180,.7)}
 .pantalla .play{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(10px);transition:transform .3s var(--ease)}
 .pantalla:hover .play{transform:scale(1.08)}
 .cine .datos{display:grid;gap:4px}
@@ -113,7 +114,7 @@ a.glass:hover{border-color:var(--acento-linea);background:var(--glass-hover);tra
 .mando .sug a:hover{color:var(--acento);border-color:var(--acento-linea)}
 .mando .ir{width:44px;height:44px;flex:none;border-radius:50%;border:0;background:var(--azul);color:#fff;display:grid;place-items:center;cursor:pointer}
 /* 3 · Nivel, directo y ranking: el anillo con la insignia, la cuenta atrás y el puesto, con cifras finas */
-.trio{display:grid;grid-template-columns:1.45fr 1.2fr .9fr;gap:16px;margin-top:18px}
+.trio{display:grid;grid-template-columns:1.45fr 1.2fr .9fr;gap:16px;margin-top:16px}
 .nivel .etq{white-space:nowrap}
 .nivel{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;padding:26px}
 .anillo{--p:50;position:relative;width:136px;height:136px;flex:none;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--acento) calc(var(--p)*1%),rgba(255,255,255,.07) 0)}
@@ -225,13 +226,6 @@ a.glass:hover{border-color:var(--acento-linea);background:var(--glass-hover);tra
         <div class="datos"><small>Clase destacada · Claude Code · clase 01</small><h2>¿Qué IA debo usar? Claude Code</h2></div>
       </div>
     </section>
-
-    <form class="mando glass entra d1" role="search" onsubmit="return false">
-      <span class="chispa" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/></svg></span>
-      <input aria-label="Pregunta para Maestro" placeholder="Pregúntale a Maestro lo que sea sobre tu negocio…">
-      <span class="sug"><a href="#">¿Qué tengo que hacer esta semana?</a><a href="#">¿Cómo consigo mi primer cliente en USA?</a></span>
-      <button class="ir" aria-label="Preguntar a Maestro"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-    </form>
 
     <section class="trio">
       <div class="nivel glass entra d1">
