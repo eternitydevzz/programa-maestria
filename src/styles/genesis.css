@@ -435,3 +435,9 @@ a.ig-caja:hover { border-color: rgb(77 163 255 / .45); transform: translateY(-2p
 @media (prefers-reduced-motion: reduce) { .bz-mas, .bz-voto { transition: none; } }
 @media (max-width: 900px) { .bz-dos { grid-template-columns: 1fr; } .bz-lado { position: static; } .bz-como { display: none; } }
 @media (max-width: 560px) { .bz-prop { grid-template-columns: 52px minmax(0, 1fr); gap: 12px; padding: 14px 14px 14px 10px; } .bz-voto { width: 52px; } }
+
+/* Mis tareas: «Ver mi tarea» junto a «Ir a la clase» (Cristian, 3 dic) */
+.z-tareas .tr-enlaces { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; }
+.z-tareas .tr-enlaces .tr-ir { min-height: 44px; }
+.z-tareas .tr-ver { color: var(--ink); }
+.z-tareas .tr-ver:hover { color: var(--sky); }

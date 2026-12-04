@@ -192,6 +192,13 @@ export function VistaClase(p: Props) {
   ) : null;
   const [pestana, setPestana] = useState<Pestana>(pestanas[0].id);
   const ver = (id: Pestana) => pestana !== id;   // para hidden={ver("…")}
+  // «Ver mi tarea» (Mis tareas, Cristian 3 dic): con #tarea en el enlace, la clase abre en «Tu tarea» y baja hasta ella
+  useEffect(() => {
+    if (location.hash !== "#tarea" || !pestanas.some((t) => t.id === "tarea")) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- el #tarea del enlace solo existe en el navegador
+    setPestana("tarea");
+    requestAnimationFrame(() => document.getElementById("panel-tarea")?.scrollIntoView({ block: "start" }));
+  }, [pestanas]);
 
   const alternarHecha = () =>
     empezar(async () => {

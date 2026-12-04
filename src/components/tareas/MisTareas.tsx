@@ -75,9 +75,15 @@ export function MisTareas({ tareas: deEntrada, conEntregables }: { tareas: Tarea
                     </div>
                     {t.detalle && <p>{t.detalle}</p>}
                     {t.enlace && (
-                      t.enlace.startsWith("/")
-                        ? <Link className="tr-ir" href={t.enlace}>{t.origen === "clase" ? "Ir a la clase" : t.origen === "manual" ? "Abrir" : "Hacerlo"} <Icon nombre="derecha" /></Link>
-                        : <a className="tr-ir" href={t.enlace} target="_blank" rel="noopener noreferrer">Abrir <Icon nombre="externo" /></a>
+                      <div className="tr-enlaces">
+                        {t.enlace.startsWith("/")
+                          ? <Link className="tr-ir" href={t.enlace}>{t.origen === "clase" ? "Ir a la clase" : t.origen === "manual" ? "Abrir" : "Hacerlo"} <Icon nombre="derecha" /></Link>
+                          : <a className="tr-ir" href={t.enlace} target="_blank" rel="noopener noreferrer">Abrir <Icon nombre="externo" /></a>}
+                        {/* Ya envió su entregable: lo ve (y el feedback del equipo) en la pestaña «Tu tarea» de la clase */}
+                        {conEntregables && t.entregable && t.origen === "clase" && t.enlace.startsWith("/") && (
+                          <Link className="tr-ir tr-ver" href={`${t.enlace}#tarea`}>Ver mi tarea <Icon nombre="derecha" /></Link>
+                        )}
+                      </div>
                     )}
                   </div>
                 </li>
