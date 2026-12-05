@@ -87,6 +87,7 @@ export function Arbol({ panel, abierto, seleccion, onModulo, onClase, filtro, on
         const abiertoAqui = filtrado || abierto === m.id;
         const marcado = seleccion?.tipo === "modulo" && seleccion.id === m.id;
         const nClases = m.grupos.reduce((n, g) => n + g.clases.length, 0);
+        const publicadas = m.grupos.reduce((n, g) => n + g.clases.filter((c) => c.estado !== "borrador").length, 0);
         return (
           <div key={m.id}>
             <div
@@ -103,6 +104,9 @@ export function Arbol({ panel, abierto, seleccion, onModulo, onClase, filtro, on
                 {m.titulo}
                 {!nClases && !m.esBonus && <span className="vacio-mod"> · sin clases</span>}
                 {m.esBonus && <span className="vacio-mod"> · bonus</span>}
+                {nClases > 0 && (
+                  <span className="pc-avance"><i><b style={{ width: `${Math.round((100 * publicadas) / nClases)}%` }} /></i>{publicadas} de {nClases} publicadas</span>
+                )}
               </button>
               <span className="sem" title="Club / Completo">{textoDesbloqueo(m)}</span>
               <span className="mover">

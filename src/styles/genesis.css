@@ -729,3 +729,12 @@ a.ig-caja:hover { border-color: rgb(77 163 255 / .45); transform: translateY(-2p
 .z-panel .rp-meta { transform: translateX(-80%); }
 .z-panel .rp-barra-busca select { min-width: 0; width: 100%; }   /* el nombre largo de un módulo lo ensanchaba en el móvil */
 @media (min-width: 721px) { .z-panel .rp-barra-busca select { width: 260px; } }
+
+/* ── Panel 4c (5 dic): Contenido con la portada del Panel y «N de M publicadas» en cada módulo ── */
+.z-panel .pcont > .portada-d { margin-bottom: 14px; }
+.z-panel .pcont .portada-d .acciones-pc { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+.pcont .pc-mod { padding: 10px; border-radius: 14px; }
+.pcont .pc-mod .nombre { display: grid; gap: 4px; text-align: left; }
+.pcont .pc-avance { display: flex; align-items: center; gap: 8px; font-size: 11.5px; font-weight: 400; color: var(--muted); }
+.pcont .pc-avance i { display: block; width: 80px; height: 4px; border-radius: 99px; background: var(--line); overflow: hidden; flex: none; }
+.pcont .pc-avance b { display: block; height: 100%; border-radius: inherit; background: #3ddc97; }
