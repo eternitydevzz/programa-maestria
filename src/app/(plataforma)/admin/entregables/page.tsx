@@ -31,7 +31,7 @@ async function Contenido({ searchParams }: Props) {
 export default function PaginaEntregables({ searchParams }: Props) {
   return (
     <>
-      <PortadaD etiqueta="Panel" titulo="Entregables" texto="Las tareas que envían los alumnos, para revisar." />
+      <PortadaD etiqueta="Panel" titulo="Entregables" texto="El que más lleva esperando, arriba. Los puntos son la pre-revisión de la IA: verde cumple, ámbar a medias, rojo no cumple." />
       <Suspense fallback={<p className="cargando">Cargando entregables…</p>}>
         <Contenido searchParams={searchParams} />
       </Suspense>
