@@ -807,3 +807,12 @@ a.ig-caja:hover { border-color: rgb(77 163 255 / .45); transform: translateY(-2p
 .z-panel .ss-pie { margin-top: auto; display: flex; align-items: center; gap: 10px; padding-top: 12px; border-top: 1px solid var(--line); }
 .z-panel .ss-pie .orden { margin-left: auto; display: flex; gap: 6px; }
 .z-panel .ss-pie .enlace-azul { min-height: 44px; }
+
+/* ── Panel 4d: las 9 páginas sin maqueta (Ajustes, Anuncios, Directos, Equipo, IA, Mentor, Simulador, Tareas, Bolsa) ── */
+/* Mismo ancho que la portada (antes 980 px centrado: no alineaba con la portada a lo ancho) */
+.z-panel .o4 { max-width: none; }
+/* Botón de enviar a su tamaño, no una barra a lo ancho */
+.z-panel .o4-form > .btn, .z-panel .o4-form > button[type="submit"] { justify-self: start; width: auto; min-width: 180px; padding-inline: 24px; }
+/* Títulos de sección del Panel más pequeños (38 px se comía la página) */
+.z-panel .titulo-sec h2 { font-weight: 600; font-size: 22px; }
+.z-panel .titulo-sec { margin: 32px 0 14px; }
