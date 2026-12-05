@@ -816,3 +816,5 @@ a.ig-caja:hover { border-color: rgb(77 163 255 / .45); transform: translateY(-2p
 /* Títulos de sección del Panel más pequeños (38 px se comía la página) */
 .z-panel .titulo-sec h2 { font-weight: 600; font-size: 22px; }
 .z-panel .titulo-sec { margin: 32px 0 14px; }
+.z-panel .tq { max-width: none; }
+.z-panel .tq-form > .btn { justify-self: start; width: auto; min-width: 180px; padding-inline: 24px; }
