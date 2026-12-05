@@ -16,7 +16,7 @@ async function Contenido() {
 export default function PaginaCanjesEquipo() {
   return (
     <>
-      <PortadaD etiqueta="Panel" titulo="Canjes" texto="Aprueba los canjes de puntos (el alumno gana una estrella) o recházalos (vuelve su saldo)." />
+      <PortadaD etiqueta="Panel" titulo="Canjes" texto="Al aprobar, el alumno gana una estrella. Al rechazar, recupera sus puntos." />
       <Zona nombre="o4"><Suspense fallback={<p className="cargando">Cargando…</p>}><Contenido /></Suspense></Zona>
     </>
   );
