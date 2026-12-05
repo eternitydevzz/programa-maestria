@@ -24,7 +24,7 @@ async function Contenido() {
 export default function PaginaTests() {
   return (
     <>
-      <PortadaD etiqueta="Panel" titulo="Tests" texto="Las preguntas de los tests de cada módulo y de cada nivel." />
+      <PortadaD etiqueta="Panel" titulo="Tests" texto="Se aprueban con el 80 %. Los de módulo suman puntos una vez; los de nivel suben de nivel al instante." />
       <Suspense fallback={<p className="cargando">Cargando tests…</p>}>
         <Contenido />
       </Suspense>

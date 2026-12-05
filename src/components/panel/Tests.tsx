@@ -11,6 +11,10 @@ export type TestPanel = { id: string; titulo: string; modulo_id: string | null; 
 type Props = { lista: TestPanel[]; modulos: { id: string; titulo: string }[] };
 
 const NOMBRE_NIVEL: Record<string, string> = { aprendiz: "Aprendiz", explorador: "Explorador", mago: "Mago", maestro: "Maestro", gran_maestro: "Gran Maestro" };
+const hace = (iso: string) => {
+  const d = Math.floor((Date.now() - new Date(iso).getTime()) / 86_400_000);
+  return d <= 0 ? "hoy" : d === 1 ? "ayer" : d < 14 ? `hace ${d} días` : `hace ${Math.round(d / 7)} semanas`;
+};
 const nuevo = (): TestEditor => ({ id: null, titulo: "", destino: { nivel: "aprendiz" }, preguntas: Array.from({ length: 10 }, preguntaVacia), publicado: false });
 const deFila = (t: TestPanel): TestEditor => ({
   id: t.id, titulo: t.titulo, destino: t.modulo_id ? { modulo: t.modulo_id } : { nivel: t.nivel as (typeof NIVELES_TEST)[number] },
@@ -31,30 +35,41 @@ export function Tests({ lista, modulos }: Props) {
   });
 
   if (editando) return <Editor inicial={editando} modulos={modulos} alCerrar={(msg) => { setEditando(null); setAviso(msg ?? ""); router.refresh(); }} />;
+  // Rebranding (Cristian, 5 dic; maqueta panel-tests-v2.html): tarjetas por tipo (de módulo y de nivel) con sus
+  // preguntas, estado y última edición; la tarjeta «+» abre un test nuevo de ese tipo
+  const deModulo = lista.filter((t) => t.modulo_id);
+  const deNivel = lista.filter((t) => !t.modulo_id);
+  const tarjeta = (t: TestPanel) => (
+    <article key={t.id} className="ts-tarjeta">
+      <button type="button" className="ts-abrir" onClick={() => { setAviso(""); setEditando(deFila(t)); }} aria-label={`Editar «${t.titulo}»`}>
+        <span className="mono">{nombreDe(t)}</span>
+        <b>{t.titulo}</b>
+        <span className="ts-n"><strong>{t.preguntas.length}</strong> preguntas</span>
+      </button>
+      <div className="ts-pie">
+        <span className={`tipo ${t.estado === "publicada" ? "verde" : "gris"}`}>{t.estado === "publicada" ? "Publicado" : "Borrador"}</span>
+        <span suppressHydrationWarning className="ts-cuando">{hace(t.actualizado_en)}</span>
+        <button type="button" className="btn-sec peque" disabled={ocupado} onClick={() => borrar(t)}>Borrar</button>
+      </div>
+    </article>
+  );
+  const mas = (texto: string, destino: TestEditor["destino"]) => (
+    <button type="button" className="ts-mas" onClick={() => { setAviso(""); setEditando({ ...nuevo(), destino }); }}>
+      <span aria-hidden="true">+</span>{texto}
+    </button>
+  );
   return (
     <>
-      <div className="fila-botones"><button type="button" className="btn" onClick={() => { setAviso(""); setEditando(nuevo()); }}>Nuevo test</button></div>
-      {lista.length ? (
-        <div className="envoltura-tabla glass">
-          <table className="tabla">
-            <thead><tr><th>Test</th><th className="oc">Para</th><th>Preguntas</th><th>Estado</th><th /></tr></thead>
-            <tbody>
-              {lista.map((t) => (
-                <tr key={t.id}>
-                  <td><b>{t.titulo}</b></td>
-                  <td className="oc">{nombreDe(t)}</td>
-                  <td>{t.preguntas.length}</td>
-                  <td><span className={`tipo ${t.estado === "publicada" ? "verde" : "gris"}`}>{t.estado === "publicada" ? "Publicado" : "Borrador"}</span></td>
-                  <td className="acciones-tabla">
-                    <button type="button" className="btn-sec peque" onClick={() => { setAviso(""); setEditando(deFila(t)); }}>Editar</button>
-                    <button type="button" className="btn-sec peque" disabled={ocupado} onClick={() => borrar(t)}>Borrar</button>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      ) : <p className="panel-vacio">Todavía no hay tests.</p>}
+      <div className="ts-cab"><div><h2>De módulo</h2><p>Uno por módulo. El alumno lo encuentra al final del módulo; suma puntos una vez.</p></div></div>
+      <div className="ts-rejilla">
+        {deModulo.map(tarjeta)}
+        {modulos.length > 0 && mas("Test de módulo", { modulo: modulos[0].id })}
+      </div>
+      <div className="ts-cab"><div><h2>De nivel</h2><p>Al aprobarlo, el alumno sube a ese nivel al instante.</p></div></div>
+      <div className="ts-rejilla">
+        {deNivel.map(tarjeta)}
+        {mas("Test de nivel", { nivel: "aprendiz" })}
+      </div>
       {aviso && <p className="panel-aviso" role="status">{aviso}</p>}
     </>
   );

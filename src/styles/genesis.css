@@ -729,3 +729,31 @@ a.ig-caja:hover { border-color: rgb(77 163 255 / .45); transform: translateY(-2p
 .z-panel .rp-meta { transform: translateX(-80%); }
 .z-panel .rp-barra-busca select { min-width: 0; width: 100%; }   /* el nombre largo de un módulo lo ensanchaba en el móvil */
 @media (min-width: 721px) { .z-panel .rp-barra-busca select { width: 260px; } }
+
+/* ── Panel 4c (5 dic): Contenido con la portada del Panel y «N de M publicadas» en cada módulo ── */
+.z-panel .pcont > .portada-d { margin-bottom: 14px; }
+.z-panel .pcont .portada-d .acciones-pc { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+.pcont .pc-mod { padding: 10px; border-radius: 14px; }
+.pcont .pc-mod .nombre { display: grid; gap: 4px; text-align: left; }
+.pcont .pc-avance { display: flex; align-items: center; gap: 8px; font-size: 11.5px; font-weight: 400; color: var(--muted); }
+.pcont .pc-avance i { display: block; width: 80px; height: 4px; border-radius: 99px; background: var(--line); overflow: hidden; flex: none; }
+.pcont .pc-avance b { display: block; height: 100%; border-radius: inherit; background: #3ddc97; }
+
+/* ── Panel 4c: Tests en tarjetas por tipo (maqueta panel-tests-v2.html) ── */
+.z-panel .ts-cab { margin: 22px 0 12px; }
+.z-panel .ts-cab h2 { font-weight: 600; font-size: 20px; letter-spacing: -.015em; }
+.z-panel .ts-cab p { font-size: 14px; color: var(--muted); margin-top: 2px; }
+.z-panel .ts-rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+.z-panel .ts-tarjeta { display: grid; border-radius: 20px; border: 1px solid var(--line); background: var(--navy-2); overflow: hidden; transition: border-color .25s; }
+.z-panel .ts-tarjeta:hover { border-color: #4da3ff; }
+.z-panel .ts-abrir { display: grid; gap: 6px; padding: 16px 18px 12px; border: 0; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.z-panel .ts-abrir .mono { font-size: 10.5px; color: var(--sky); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:root:not([data-tema="oscuro"]) .z-panel .ts-abrir .mono { color: #004ba8; }
+.z-panel .ts-abrir b { font-weight: 600; font-size: 15.5px; line-height: 1.3; }
+.z-panel .ts-n { font-size: 13px; color: var(--muted); }
+.z-panel .ts-n strong { font-weight: 600; font-size: 28px; letter-spacing: -.03em; color: var(--ink); margin-right: 4px; }
+.z-panel .ts-pie { display: flex; align-items: center; gap: 8px; padding: 10px 14px 12px 18px; border-top: 1px solid var(--line); }
+.z-panel .ts-cuando { margin-right: auto; font-size: 12.5px; color: var(--muted); }
+.z-panel .ts-mas { display: grid; place-items: center; align-content: center; gap: 6px; min-height: 160px; border-radius: 20px; border: 1.5px dashed var(--line); background: none; color: var(--muted); font: inherit; font-size: 14.5px; cursor: pointer; transition: border-color .25s, color .25s; }
+.z-panel .ts-mas span { font-size: 30px; line-height: 1; color: var(--sky); }
+.z-panel .ts-mas:hover { border-color: #4da3ff; color: var(--ink); }

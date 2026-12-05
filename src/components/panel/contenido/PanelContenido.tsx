@@ -35,13 +35,15 @@ export function PanelContenido({ inicial, moduloInicial }: { inicial: ModuloArbo
 
   return (
     <div className="pcont">
-      <div className="titulo-sec primero">
-        <div>
-          <span className="mono">Panel</span>
-          <h2>Contenido</h2>
-          <p className="sub">Arrastra para cambiar el orden o mover clases de módulo. Todo se guarda solo y se puede deshacer.</p>
+      {/* Rebranding (Cristian, 5 dic; maqueta panel-contenido-v2.html): la portada compacta del Panel con las acciones */}
+      <section className="pd-lienzo portada-d pd-entra con-derecha">
+        <div className="pd-aurora" aria-hidden="true"><i /><i /><i /></div><div className="pd-rejilla" aria-hidden="true" />
+        <div className="pdd-texto">
+          <span className="pd-etiqueta">Panel</span>
+          <h1 className="pd-titular">Contenido</h1>
+          <p className="pd-sub">Arrastra para cambiar el orden o mover clases de módulo. Todo se guarda solo y se puede deshacer.</p>
         </div>
-        <div className="acciones-pc">
+        <div className="pdd-derecha acciones-pc">
           <Estado e={panel.estado} />
           <button type="button" className="btn-sec peque" disabled={!ultimo} onClick={panel.deshacer} title={ultimo ? `Deshacer: ${ultimo.etiqueta}` : "Nada que deshacer"}>
             <Icon nombre="deshacer" /> Deshacer
@@ -51,7 +53,7 @@ export function PanelContenido({ inicial, moduloInicial }: { inicial: ModuloArbo
             <button type="button" aria-pressed={vista === "drip"} onClick={() => setVista("drip")}>Drip</button>
           </div>
         </div>
-      </div>
+      </section>
 
       {vista === "drip" ? (
         <TablaDrip panel={panel} />
