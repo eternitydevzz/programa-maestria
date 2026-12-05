@@ -694,3 +694,33 @@ a.ig-caja:hover { border-color: rgb(77 163 255 / .45); transform: translateY(-2p
 .z-panel .en-cuando { display: grid; justify-items: end; gap: 4px; flex: none; text-align: right; }
 .z-panel .en-cuando b { font-weight: 600; font-size: 13.5px; }
 @media (max-width: 560px) { .z-panel .en-fila { flex-wrap: wrap; } .z-panel .en-cuando { justify-items: start; } }
+
+/* ── Panel 4b: Respuestas de Maestro (maqueta panel-respuestas-v2.html) ── */
+.z-panel .presp { display: grid; gap: 14px; }
+.z-panel .rp-medidor { display: flex; align-items: center; gap: 22px; padding: 18px 22px; border-radius: 20px; border: 1px solid var(--line); background: var(--navy-2); }
+.z-panel .rp-medidor > b { font-weight: 600; font-size: 44px; letter-spacing: -.04em; line-height: 1; flex: none; font-variant-numeric: tabular-nums; }
+.z-panel .rp-medidor > div { flex: 1; min-width: 0; }
+.z-panel .rp-medidor p { margin-top: 10px; font-size: 13.5px; color: var(--muted); }
+.z-panel .rp-barra { position: relative; height: 12px; border-radius: 99px; background: var(--line); margin-top: 18px; }
+.z-panel .rp-barra > i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #006ae9, #4da3ff); }
+.z-panel .rp-meta { position: absolute; top: -20px; transform: translateX(-50%); font: 500 10.5px var(--mono); color: #3ddc97; white-space: nowrap; }
+.z-panel .rp-meta::after { content: ""; position: absolute; left: 50%; top: 16px; width: 2px; height: 20px; background: #3ddc97; }
+:root:not([data-tema="oscuro"]) .z-panel .rp-meta { color: #0a7a4d; } :root:not([data-tema="oscuro"]) .z-panel .rp-meta::after { background: #0a7a4d; }
+.z-panel .rp-barra-busca { display: flex; gap: 10px; }
+.z-panel .rp-barra-busca .buscar { max-width: none; min-height: 48px; }
+.z-panel .rp-barra-busca select { min-height: 48px; max-width: 260px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--glass-2); color: var(--ink); font: inherit; font-size: 14px; }
+.z-panel .rp-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; align-content: start; }
+.z-panel .rp-fila { width: 100%; display: flex; align-items: center; gap: 16px; padding: 14px 18px; min-height: 64px; border-radius: 18px; border: 1px solid var(--line); background: var(--navy-2); color: var(--ink); font: inherit; text-align: left; cursor: pointer; transition: border-color .25s; position: relative; overflow: hidden; }
+.z-panel .rp-fila:hover, .z-panel .rp-fila.si { border-color: #4da3ff; }
+.z-panel .rp-fila.si { box-shadow: 0 0 0 1px #4da3ff; }
+.z-panel .rp-fila.mal::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: #ff6b81; }
+.z-panel .rp-txt { flex: 1; min-width: 0; display: grid; gap: 6px; }
+.z-panel .rp-txt b { font-weight: 600; font-size: 15px; line-height: 1.3; }
+.z-panel .rp-meta-fila { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12.5px; color: var(--muted); }
+.z-panel .rp-votos { flex: none; width: 120px; display: grid; justify-items: end; gap: 6px; }
+.z-panel .rp-votos small { font-size: 12.5px; color: var(--muted); }
+.z-panel .rp-ratio { display: flex; width: 100%; height: 5px; border-radius: 99px; overflow: hidden; background: var(--line); }
+.z-panel .rp-ratio i.si { background: #3ddc97; } .z-panel .rp-ratio i.no { background: #ff6b81; }
+.z-panel .rp-dos { align-items: start; }
+.z-panel .rp-cerrar { margin-top: 10px; }
+@media (max-width: 720px) { .z-panel .rp-barra-busca { flex-wrap: wrap; } .z-panel .rp-barra-busca select { max-width: none; flex: 1 1 100%; } .z-panel .rp-votos { width: 84px; } .z-panel .rp-medidor > b { font-size: 34px; } }
