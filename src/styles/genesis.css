@@ -63,6 +63,10 @@ body { font-family: var(--sans); }
   html .menu:is(:hover, :focus-within) .m-etq { max-height: 40px; padding-block: 12px 4px; }
   html .menu:is(:hover, :focus-within) .m-sub { max-height: 520px; margin-block: 2px 4px; }
   html .menu:is(:hover, :focus-within) :is(.m-estado, .m-engranaje) { display: grid; }
+  /* Panel: con ~22 iconos el menú no cabe y el último salía cortado. Se baja dentro del menú; el difuminado avisa de que
+     hay más (5 dic). Sin barra de scroll a la vista */
+  html .menu nav { scrollbar-width: none; -webkit-mask-image: linear-gradient(#000 calc(100% - 28px), transparent); mask-image: linear-gradient(#000 calc(100% - 28px), transparent); padding-bottom: 24px; }
+  html .menu nav::-webkit-scrollbar { display: none; }
   /* El punto rojo del Calendario se ve también plegado, sobre el icono */
   html .menu:not(:hover):not(:focus-within) .m-item .vivo { opacity: 1; transform: none; position: absolute; left: 30px; top: 8px; width: 7px; height: 7px; }
 }
