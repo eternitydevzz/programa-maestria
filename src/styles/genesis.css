@@ -456,7 +456,7 @@ a.ig-caja:hover { border-color: rgb(77 163 255 / .45); transform: translateY(-2p
 .z-ranking .portada-rk h1 em { color: #4da3ff; }
 .z-ranking .portada-rk p { font-size: 14.5px; margin-top: 6px; color: rgb(238 242 248 / .72); }
 /* Biblioteca: el saludo ya no ocupa dos filas del bento (dejaba un hueco vacío de ~150 px) */
-.bib-o .bento.sin-video .b-hero { grid-row: auto; align-self: start; flex-direction: row; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px 24px; padding: 24px 30px; color: rgb(238 242 248); border-color: var(--line);
+.bib-o .bento.sin-video .b-hero { min-height: 0; grid-row: auto; align-self: start; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; padding: 24px 30px; color: rgb(238 242 248); border-color: var(--line);
   background: linear-gradient(135deg, rgb(0 90 220 / .34), rgb(8 20 48 / .5) 50%, rgb(5 8 15 / .35)); }
 :root:not([data-tema="oscuro"]) .bib-o .bento.sin-video .b-hero { background: linear-gradient(135deg, #062868, #071a44 60%, #050c22); }
 .bib-o .bento.sin-video .b-hero .mono { color: #4da3ff !important; }
