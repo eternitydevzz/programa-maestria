@@ -641,3 +641,12 @@ a.ig-caja:hover { border-color: rgb(77 163 255 / .45); transform: translateY(-2p
   .z-panel .al-datos { grid-template-columns: 1fr; }
   .z-panel .al-barra { flex-wrap: wrap; } .z-panel .al-barra .buscar { flex: 1 1 100%; }
 }
+/* Ficha: «Enviarle emails» con la casilla a la izquierda del texto (la regla general de .campo la estiraba a lo ancho) */
+.z-panel .al-cuerpo label.campo:has(> span > input[type="checkbox"]) > span { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 500; }
+.z-panel .al-cuerpo label.campo input[type="checkbox"] { width: 20px; height: 20px; flex: none; margin: 0; }
+/* Panel: la misma portada compacta que el resto de la app (4a, 5 dic) */
+.z-panel .portada-d { padding: 24px 30px; border-radius: 24px; }
+.z-panel .portada-d .pdd-texto { gap: 8px; }
+.z-panel .portada-d .pd-titular { font-weight: 600; font-size: clamp(26px, 2.5vw, 32px); line-height: 1.1; letter-spacing: -.03em; }
+.z-panel .portada-d .pd-sub { font-size: 14.5px; max-width: 620px; }
+@media (max-width: 560px) { .z-panel .portada-d { padding: 20px 18px; border-radius: 22px; } }
