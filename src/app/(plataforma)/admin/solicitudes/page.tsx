@@ -25,7 +25,7 @@ async function Contenido() {
 export default function PaginaSolicitudes() {
   return (
     <>
-      <PortadaD etiqueta="Panel" titulo="Solicitudes" texto="Las más viejas primero. El rol no se elige aquí: solo en Equipo." />
+      <PortadaD etiqueta="Panel" titulo="Solicitudes" texto="Marca las que quieras aprobar y dales acceso juntas. Las que llevan 2 días o más esperando salen en ámbar. El rol se elige en Equipo." />
       <Suspense fallback={<p className="cargando">Cargando solicitudes…</p>}>
         <Contenido />
       </Suspense>

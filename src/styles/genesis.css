@@ -650,3 +650,82 @@ a.ig-caja:hover { border-color: rgb(77 163 255 / .45); transform: translateY(-2p
 .z-panel .portada-d .pd-titular { font-weight: 600; font-size: clamp(26px, 2.5vw, 32px); line-height: 1.1; letter-spacing: -.03em; }
 .z-panel .portada-d .pd-sub { font-size: 14.5px; max-width: 620px; }
 @media (max-width: 560px) { .z-panel .portada-d { padding: 20px 18px; border-radius: 22px; } }
+
+/* ── Panel 4b (5 dic): Solicitudes con tarjetas que se marcan (maqueta panel-solicitudes-v2.html) ── */
+.z-panel .sl { display: grid; gap: 14px; }
+.z-panel .sl-buscar { max-width: none; min-height: 48px; }
+.z-panel .sl-rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+.z-panel .sl-tarjeta { display: grid; gap: 12px; padding: 16px 18px; border-radius: 20px; border: 1px solid var(--line); background: var(--navy-2); transition: border-color .25s, box-shadow .25s; }
+.z-panel .sl-tarjeta.on { border-color: #4da3ff; box-shadow: 0 0 0 1px #4da3ff; }
+.z-panel .sl-cab { display: flex; align-items: center; gap: 12px; cursor: pointer; min-height: 44px; }
+.z-panel .sl-cab .mini { width: 40px; height: 40px; font-size: 15px; }
+.z-panel .sl-quien { flex: 1; min-width: 0; display: grid; }
+.z-panel .sl-quien b { font-weight: 600; font-size: 15.5px; }
+.z-panel .sl-quien small { font-size: 12.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.z-panel .sl-cab input { width: 22px; height: 22px; flex: none; accent-color: #006ae9; }
+.z-panel .sl-etiquetas { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.z-panel .sl-espera { display: inline-flex; align-items: center; min-height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--line); font-size: 12.5px; font-weight: 500; }
+.z-panel .sl-espera.vieja { color: #f5b942; border-color: rgb(245 185 66 / .5); background: rgb(245 185 66 / .1); }
+:root:not([data-tema="oscuro"]) .z-panel .sl-espera.vieja { color: #7a4f00; }
+.z-panel .sl-pie { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--muted); }
+.z-panel .sl-pie .enlace-rojo { min-height: 44px; }
+.z-panel .sl-barra { position: sticky; bottom: 12px; z-index: 5; display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap; padding: 14px 18px; border-radius: 20px; border: 1px solid var(--line);
+  background: var(--navy-2); box-shadow: 0 20px 50px -25px #000; }
+.z-panel .sl-cuenta { margin-right: auto; align-self: center; font-size: 15px; font-weight: 600; }
+.z-panel .sl-cuenta b { display: inline-grid; place-items: center; min-width: 32px; height: 32px; margin-right: 6px; border-radius: 50%; background: #006ae9; color: #fff; }
+.z-panel .sl-barra .campo { min-width: 180px; }
+.z-panel .sl-barra .btn { min-height: 48px; }
+@media (max-width: 560px) { .z-panel .sl-barra .campo { flex: 1 1 100%; } .z-panel .sl-barra .btn { flex: 1 1 100%; } }
+
+/* ── Panel 4b: Entregables en filas con la pre-revisión de la IA (maqueta panel-entregables-v2.html) ── */
+.z-panel .en-buscar { max-width: none; min-height: 48px; margin-bottom: 12px; }
+.z-panel .pent > .chips, .z-panel .pent > [role="group"] { margin-bottom: 12px; }
+.z-panel .en-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; align-content: start; }
+.z-panel .en-fila { display: flex; align-items: center; gap: 14px; padding: 14px 18px; min-height: 64px; border-radius: 18px; border: 1px solid var(--line); background: var(--navy-2); color: var(--ink); text-decoration: none; transition: border-color .25s; }
+.z-panel .en-fila:hover { border-color: #4da3ff; }
+.z-panel .en-fila.abierta { border-color: #4da3ff; box-shadow: 0 0 0 1px #4da3ff; }
+.z-panel .en-fila .mini { width: 36px; height: 36px; font-size: 14px; }
+.z-panel .en-quien { flex: 1; min-width: 0; display: grid; }
+.z-panel .en-quien b { font-weight: 600; font-size: 15px; }
+.z-panel .en-quien small { font-size: 13px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.z-panel .en-puntos { display: inline-flex; gap: 5px; flex: none; }
+.z-panel .en-puntos i { width: 10px; height: 10px; border-radius: 50%; background: #8892a6; }
+.z-panel .en-puntos i.verde { background: #3ddc97; } .z-panel .en-puntos i.naranja { background: #f5b942; } .z-panel .en-puntos i.rojo { background: #ff6b81; }
+.z-panel .en-cuando { display: grid; justify-items: end; gap: 4px; flex: none; text-align: right; }
+.z-panel .en-cuando b { font-weight: 600; font-size: 13.5px; }
+@media (max-width: 560px) { .z-panel .en-fila { flex-wrap: wrap; } .z-panel .en-cuando { justify-items: start; } }
+
+/* ── Panel 4b: Respuestas de Maestro (maqueta panel-respuestas-v2.html) ── */
+.z-panel .presp { display: grid; gap: 14px; }
+.z-panel .rp-medidor { display: flex; align-items: center; gap: 22px; padding: 18px 22px; border-radius: 20px; border: 1px solid var(--line); background: var(--navy-2); }
+.z-panel .rp-medidor > b { font-weight: 600; font-size: 44px; letter-spacing: -.04em; line-height: 1; flex: none; font-variant-numeric: tabular-nums; }
+.z-panel .rp-medidor > div { flex: 1; min-width: 0; }
+.z-panel .rp-medidor p { margin-top: 10px; font-size: 13.5px; color: var(--muted); }
+.z-panel .rp-barra { position: relative; height: 12px; border-radius: 99px; background: var(--line); margin-top: 18px; }
+.z-panel .rp-barra > i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #006ae9, #4da3ff); }
+.z-panel .rp-meta { position: absolute; top: -20px; transform: translateX(-50%); font: 500 10.5px var(--mono); color: #3ddc97; white-space: nowrap; }
+.z-panel .rp-meta::after { content: ""; position: absolute; left: 50%; top: 16px; width: 2px; height: 20px; background: #3ddc97; }
+:root:not([data-tema="oscuro"]) .z-panel .rp-meta { color: #0a7a4d; } :root:not([data-tema="oscuro"]) .z-panel .rp-meta::after { background: #0a7a4d; }
+.z-panel .rp-barra-busca { display: flex; gap: 10px; }
+.z-panel .rp-barra-busca .buscar { max-width: none; min-height: 48px; }
+.z-panel .rp-barra-busca select { min-height: 48px; max-width: 260px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--glass-2); color: var(--ink); font: inherit; font-size: 14px; }
+.z-panel .rp-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; align-content: start; }
+.z-panel .rp-fila { width: 100%; display: flex; align-items: center; gap: 16px; padding: 14px 18px; min-height: 64px; border-radius: 18px; border: 1px solid var(--line); background: var(--navy-2); color: var(--ink); font: inherit; text-align: left; cursor: pointer; transition: border-color .25s; position: relative; overflow: hidden; }
+.z-panel .rp-fila:hover, .z-panel .rp-fila.si { border-color: #4da3ff; }
+.z-panel .rp-fila.si { box-shadow: 0 0 0 1px #4da3ff; }
+.z-panel .rp-fila.mal::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: #ff6b81; }
+.z-panel .rp-txt { flex: 1; min-width: 0; display: grid; gap: 6px; }
+.z-panel .rp-txt b { font-weight: 600; font-size: 15px; line-height: 1.3; }
+.z-panel .rp-meta-fila { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12.5px; color: var(--muted); }
+.z-panel .rp-votos { flex: none; width: 120px; display: grid; justify-items: end; gap: 6px; }
+.z-panel .rp-votos small { font-size: 12.5px; color: var(--muted); }
+.z-panel .rp-ratio { display: flex; width: 100%; height: 5px; border-radius: 99px; overflow: hidden; background: var(--line); }
+.z-panel .rp-ratio i.si { background: #3ddc97; } .z-panel .rp-ratio i.no { background: #ff6b81; }
+.z-panel .rp-dos { align-items: start; }
+.z-panel .rp-cerrar { margin-top: 10px; }
+@media (max-width: 720px) { .z-panel .rp-barra-busca { flex-wrap: wrap; } .z-panel .rp-barra-busca select { max-width: none; flex: 1 1 100%; } .z-panel .rp-votos { width: 84px; } .z-panel .rp-medidor > b { font-size: 34px; } }
+.z-panel .presp > * { min-width: 0; }   /* en el móvil algún hijo ensanchaba la rejilla (scroll lateral) */
+.z-panel .rp-medidor { flex-wrap: wrap; }
+.z-panel .rp-meta { transform: translateX(-80%); }
+.z-panel .rp-barra-busca select { min-width: 0; width: 100%; }   /* el nombre largo de un módulo lo ensanchaba en el móvil */
+@media (min-width: 721px) { .z-panel .rp-barra-busca select { width: 260px; } }

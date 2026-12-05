@@ -3,6 +3,7 @@
 // panel de contenido): lista con buscador y filtros a la izquierda, editor a la derecha. Arriba, el % resuelto sin IA de
 // los últimos 30 días. Pestaña «Borradores IA» con las faq[] de «Generar con IA».
 import { useMemo, useState } from "react";
+import { Icon } from "@/components/Icon";
 import { Chip, Chips } from "@/components/ui/Chips";
 import { borrarRespuesta, guardarRespuesta } from "@/lib/acciones/maestro";
 import { esquemaRespuesta } from "@/lib/maestro/maestro";
@@ -119,61 +120,76 @@ export function PanelRespuestas({ inicial, modulos, sinIA, preguntas30 }: { inic
     && (!q || sinTildes(`${r.pregunta} ${r.variantes.join(" ")} ${r.respuesta}`).includes(q)));
   const actual = elegida && elegida !== "nueva" ? lista.find((r) => r.id === elegida) ?? null : null;
 
+  const falta = sinIA === null ? null : Math.max(0, 90 - sinIA);
+
   return (
     <div className="pcont presp">
-      <div className="titulo-sec primero">
-        <div>
-          <span className="mono">Panel</span>
-          <h2>Respuestas de Maestro</h2>
-          <p className="sub">Maestro responde primero con estas (no gastan usos de IA). Si ninguna se parece, busca en las clases y en la Biblioteca; si tampoco encuentra nada, usa la IA.</p>
+      {/* Rebranding (Cristian, 5 dic; maqueta panel-respuestas-v2.html): portada, medidor del % sin IA con el objetivo del
+          90 %, buscador y módulo en una fila, y la lista en tarjetas con usos y la barra 👍/👎. Al elegir una, el editor al lado */}
+      <section className="pd-lienzo portada-d pd-entra con-derecha">
+        <div className="pd-aurora" aria-hidden="true"><i /><i /><i /></div><div className="pd-rejilla" aria-hidden="true" />
+        <div className="pdd-texto">
+          <span className="pd-etiqueta">Panel</span>
+          <h1 className="pd-titular">Respuestas de Maestro</h1>
+          <p className="pd-sub">Maestro responde primero con estas (no gastan usos de IA). Si ninguna se parece, busca en las clases y en la Biblioteca; si tampoco encuentra nada, usa la IA.</p>
         </div>
-        <div className="acciones-pc">
-          <span className="tipo verde" title={`${preguntas30} preguntas en los últimos 30 días`}>
-            {sinIA === null ? "Sin preguntas en 30 días" : `${sinIA} % resuelto sin IA · 30 días`}
-          </span>
-          <button type="button" className="btn peque" onClick={() => setElegida("nueva")}>+ Nueva respuesta</button>
-        </div>
-      </div>
+        <div className="pdd-derecha"><button type="button" className="btn" onClick={() => setElegida("nueva")}>+ Nueva respuesta</button></div>
+      </section>
 
-      <div className="dos-col">
-        <div className="arbol glass presp-lista">
-          <Chips etiqueta="Filtrar respuestas">
-            <Chip activo={filtro === "todas"} contador={cuenta.todas} onClick={() => setFiltro("todas")}>Todas</Chip>
-            <Chip activo={filtro === "borradores_ia"} contador={cuenta.borradores_ia} onClick={() => setFiltro("borradores_ia")}>Borradores IA</Chip>
-            <Chip activo={filtro === "muchos_no"} contador={cuenta.muchos_no} onClick={() => setFiltro("muchos_no")}>Con muchos 👎</Chip>
-          </Chips>
-          <div className="presp-buscar">
-            <input type="search" value={busca} placeholder="Buscar en preguntas y respuestas" aria-label="Buscar respuestas" onChange={(e) => setBusca(e.target.value)} />
-            <select value={modulo} aria-label="Módulo" onChange={(e) => setModulo(e.target.value)}>
-              <option value="">Todos los módulos</option>
-              {modulos.map((m) => <option key={m.id} value={m.id}>{m.codigo} · {m.titulo}</option>)}
-            </select>
-          </div>
-          {!vista.length && <p className="ayuda-ed">{lista.length ? "Ninguna respuesta con estos filtros." : "Todavía no hay respuestas. Crea la primera o genera las de una clase con «Generar con IA»."}</p>}
-          {vista.map((r) => (
-            <button key={r.id} type="button" className={`presp-fila${elegida === r.id ? " si" : ""}`} onClick={() => setElegida(r.id)}>
-              <span className="presp-preg">{r.pregunta}</span>
-              <span className="fila-botones">
-                {r.moduloId && <span className="mono">{codigo.get(r.moduloId)}</span>}
-                <span className={`tipo ${r.estado === "publicada" ? "verde" : "naranja"}`}>{r.estado === "publicada" ? "Publicada" : "Borrador"}</span>
-                {r.origen === "ia_clase" && <span className="tipo gris">IA</span>}
-                {muchosNo(r) && <span className="tipo rojo">👎 {r.utilNo}</span>}
-              </span>
-            </button>
-          ))}
+      <section className="rp-medidor" aria-label="Preguntas resueltas sin IA en los últimos 30 días">
+        <b>{sinIA === null ? "—" : `${sinIA} %`}</b>
+        <div>
+          <div className="rp-barra"><i style={{ width: `${sinIA ?? 0}%` }} /><span className="rp-meta" style={{ left: "90%" }}>objetivo 90 %</span></div>
+          <p>{sinIA === null ? "Todavía no hay preguntas en los últimos 30 días."
+            : `De las ${preguntas30} preguntas de los últimos 30 días, se respondieron sin IA el ${sinIA} %.${falta ? ` Faltan ${falta} puntos para el objetivo.` : " Objetivo cumplido."}`}</p>
         </div>
-        <div className="pc-ajustes">
-          {elegida ? (
+      </section>
+
+      <div className="rp-barra-busca">
+        <label className="buscar"><Icon nombre="buscar" /><input type="search" value={busca} placeholder="Buscar una pregunta" aria-label="Buscar respuestas" onChange={(e) => setBusca(e.target.value)} /></label>
+        <select value={modulo} aria-label="Módulo" onChange={(e) => setModulo(e.target.value)}>
+          <option value="">Todos los módulos</option>
+          {modulos.map((m) => <option key={m.id} value={m.id}>{m.codigo} · {m.titulo}</option>)}
+        </select>
+      </div>
+      <Chips etiqueta="Filtrar respuestas">
+        <Chip activo={filtro === "todas"} contador={cuenta.todas} onClick={() => setFiltro("todas")}>Todas</Chip>
+        <Chip activo={filtro === "borradores_ia"} contador={cuenta.borradores_ia} onClick={() => setFiltro("borradores_ia")}>Borradores IA</Chip>
+        <Chip activo={filtro === "muchos_no"} contador={cuenta.muchos_no} onClick={() => setFiltro("muchos_no")}>Con muchos 👎</Chip>
+      </Chips>
+
+      <div className={elegida ? "dos-col rp-dos" : undefined}>
+        <ul className="rp-lista">
+          {!vista.length && <li className="ayuda-ed">{lista.length ? "Ninguna respuesta con estos filtros." : "Todavía no hay respuestas. Crea la primera o genera las de una clase con «Generar con IA»."}</li>}
+          {vista.map((r) => {
+            const votos = r.utilSi + r.utilNo;
+            return (
+              <li key={r.id}>
+                <button type="button" className={`rp-fila${elegida === r.id ? " si" : ""}${muchosNo(r) ? " mal" : ""}`} onClick={() => setElegida(r.id)} aria-pressed={elegida === r.id}>
+                  <span className="rp-txt">
+                    <b>{r.pregunta}</b>
+                    <span className="rp-meta-fila">
+                      <span className={`tipo ${r.estado === "publicada" ? "verde" : "naranja"}`}>{r.estado === "publicada" ? "Publicada" : "Borrador IA"}</span>
+                      {[r.moduloId && codigo.get(r.moduloId), ORIGEN[r.origen] ?? r.origen, `usada ${r.usos} ${r.usos === 1 ? "vez" : "veces"}`].filter(Boolean).join(" · ")}
+                    </span>
+                  </span>
+                  <span className="rp-votos">
+                    <small>{votos ? `👍 ${r.utilSi} · 👎 ${r.utilNo}` : "sin votos"}</small>
+                    <span className="rp-ratio" aria-hidden="true">{votos > 0 && <><i className="si" style={{ flex: r.utilSi }} /><i className="no" style={{ flex: r.utilNo }} /></>}</span>
+                  </span>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+        {elegida && (
+          <div className="pc-ajustes">
             <Editor key={elegida} r={actual} modulos={modulos}
               alGuardar={(n) => { setLista((l) => (l.some((x) => x.id === n.id) ? l.map((x) => (x.id === n.id ? n : x)) : [n, ...l])); setElegida(n.id); }}
               alBorrar={(id) => { setLista((l) => l.filter((x) => x.id !== id)); setElegida(null); }} />
-          ) : (
-            <section className="editor glass vacio-ed">
-              <h2>Elige una respuesta o crea una nueva</h2>
-              <p>Las de «Borradores IA» salen de «Generar con IA» en cada clase: revísalas y publícalas para que Maestro las use.</p>
-            </section>
-          )}
-        </div>
+            <button type="button" className="btn-sec peque rp-cerrar" onClick={() => setElegida(null)}>Cerrar el editor</button>
+          </div>
+        )}
       </div>
     </div>
   );

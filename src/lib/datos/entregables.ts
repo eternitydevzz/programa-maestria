@@ -44,13 +44,16 @@ export type FilaBandeja = {
   estado: EstadoEntregable;
   creado_en: string;
   alumno: string;
+  alumnoId: string;
   clase: string;       // «M04 · 05 · Título»
+  valoraciones: string[];   // pre-revisión de la IA, un punto por criterio (cumple, a_medias, no_cumple, sin_evaluar)
 };
 
 type FilaBD = {
   id: string; estado: EstadoEntregable; creado_en: string;
-  perfiles: { nombre: string } | null;
+  perfiles: { id: string; nombre: string } | null;
   clases: { num: string; titulo: string; modulos: { codigo: string } | null } | null;
+  entregables_prerevision: { resultado: { criterios?: { valoracion: string }[] } | null } | { resultado: { criterios?: { valoracion: string }[] } | null }[] | null;
 };
 const nombreClase = (c: FilaBD["clases"]) => (c ? `${c.modulos?.codigo ?? "—"} · ${c.num} · ${c.titulo}` : "—");
 
@@ -64,7 +67,7 @@ export async function leerBandeja(estado: EstadoEntregable): Promise<{ filas: Fi
   const [lista, enviado, aprobado, aCorregir] = await Promise.all([
     supabase
       .from("entregables")
-      .select("id, estado, creado_en, perfiles!entregables_alumno_id_fkey!inner(nombre, es_prueba), clases(num, titulo, modulos(codigo))")
+      .select("id, estado, creado_en, perfiles!entregables_alumno_id_fkey!inner(id, nombre, es_prueba), clases(num, titulo, modulos(codigo)), entregables_prerevision(resultado)")
       .eq("estado", estado)
       .eq("perfiles.es_prueba", mundo)
       .order("creado_en", { ascending: estado === "enviado" })
@@ -75,12 +78,13 @@ export async function leerBandeja(estado: EstadoEntregable): Promise<{ filas: Fi
   ]);
   if (lista.error) throw new Error(`No se pudo leer la bandeja: ${lista.error.message}`);
   const filas = ((lista.data ?? []) as unknown as FilaBD[]).map((f) => ({
-    id: f.id, estado: f.estado, creado_en: f.creado_en, alumno: f.perfiles?.nombre ?? "—", clase: nombreClase(f.clases),
+    id: f.id, estado: f.estado, creado_en: f.creado_en, alumno: f.perfiles?.nombre ?? "—", alumnoId: f.perfiles?.id ?? f.id, clase: nombreClase(f.clases),
+    valoraciones: ([f.entregables_prerevision].flat()[0]?.resultado?.criterios ?? []).map((c) => c.valoracion),
   }));
   return { filas, cuenta: { enviado: enviado.count ?? 0, aprobado: aprobado.count ?? 0, a_corregir: aCorregir.count ?? 0 } };
 }
 
-export type EntregableRevisor = FilaBandeja & {
+export type EntregableRevisor = Omit<FilaBandeja, "alumnoId" | "valoraciones"> & {
   texto: string | null;
   enlace: string | null;
   feedback: string | null;
