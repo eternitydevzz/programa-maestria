@@ -113,29 +113,35 @@ export function Sistemas({ lista }: { lista: FilaSistemaPanel[] }) {
   return (
     <>
       <div className="barra-alta izquierda"><button type="button" className="btn" onClick={() => setAbierto(VACIO)}>Nuevo sistema</button></div>
-      <div className="dos-col sistemas-col">
-        <div className="envoltura-tabla glass">
-          <table className="tabla">
-            <thead><tr><th>Orden</th><th>Sistema</th><th className="oc">Nivel</th><th>Estado</th><th className="oc">Repo abierto</th><th /></tr></thead>
-            <tbody>
-              {lista.map((s, i) => (
-                <tr key={s.id} className={abierto?.id === s.id ? "abierta" : undefined}>
-                  <td className="orden">
+      {/* Rebranding (Cristian, 5 dic; maqueta panel-sistemas-v2.html): tarjetas en orden con número, nivel en barras,
+          resumen, stack, estado, aperturas del repo y ↑↓. Al abrir uno, el editor sale al lado */}
+      <div className={abierto ? "dos-col sistemas-col" : undefined}>
+        <ol className="ss-rejilla">
+          {lista.map((s, i) => {
+            const barras = s.nivel === "Avanzado" ? 3 : s.nivel === "Intermedio" ? 2 : 1;
+            return (
+              <li key={s.id} className={`ss-tarjeta${abierto?.id === s.id ? " si" : ""}`}>
+                <div className="ss-arriba">
+                  <span className="mono">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="ss-nivel" aria-label={`Nivel ${s.nivel}`}><span className="ss-barras" aria-hidden="true">{[1, 2, 3].map((n) => <i key={n} className={n <= barras ? "on" : undefined} />)}</span>{s.nivel}</span>
+                </div>
+                <button type="button" className="ss-titulo" onClick={() => setAbierto(s)}>{s.titulo}</button>
+                <p className="ss-resumen">{s.resumen}</p>
+                {s.stack.length > 0 && <div className="ss-stack">{s.stack.map((t) => <span key={t}>{t}</span>)}</div>}
+                <small className="tenue">{(s.guia.pasos ?? []).length} pasos · {s.repo_nombre}{s.estado === "publicada" ? ` · repo abierto ${s.aperturas ?? 0} ${s.aperturas === 1 ? "vez" : "veces"}` : ""}</small>
+                <div className="ss-pie">
+                  <span className={`tipo ${s.estado === "publicada" ? "verde" : "gris"}`}>{s.estado === "publicada" ? "Publicado" : "Borrador"}</span>
+                  <button type="button" className="enlace-azul" disabled={haciendo} onClick={() => publicar(s)}>{s.estado === "publicada" ? "Pasar a borrador" : "Publicar"}</button>
+                  <span className="orden">
                     <button type="button" className="redondo" aria-label={`Subir ${s.titulo}`} disabled={haciendo || i === 0} onClick={() => mover(i, -1)}>↑</button>
                     <button type="button" className="redondo" aria-label={`Bajar ${s.titulo}`} disabled={haciendo || i === lista.length - 1} onClick={() => mover(i, 1)}>↓</button>
-                  </td>
-                  <td><button type="button" className="enlace-titulo" onClick={() => setAbierto(s)}>{s.titulo}</button><br /><small className="tenue">{(s.guia.pasos ?? []).length} pasos · {s.repo_nombre}</small></td>
-                  <td className="oc">{s.nivel}</td>
-                  <td><span className={`tipo ${s.estado === "publicada" ? "verde" : "gris"}`}>{s.estado === "publicada" ? "Publicado" : "Borrador"}</span></td>
-                  <td className="oc" title="Clics en «Ir al repo» de los alumnos del completo">{s.estado === "publicada" ? `${s.aperturas ?? 0} ${s.aperturas === 1 ? "vez" : "veces"}` : "—"}</td>
-                  <td><button type="button" className="enlace-azul" disabled={haciendo} onClick={() => publicar(s)}>{s.estado === "publicada" ? "Pasar a borrador" : "Publicar"}</button></td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        {abierto ? <Editor key={abierto.id || "nuevo"} s={abierto} alCerrar={() => setAbierto(null)} />
-          : <section className="t glass"><span className="mono">Editar</span><p>Abre un sistema para cambiar sus datos y su guía por pasos. Ads Dashboard y Lead Tracking esperan su guía de system (Fase C).</p></section>}
+                  </span>
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+        {abierto && <Editor key={abierto.id || "nuevo"} s={abierto} alCerrar={() => setAbierto(null)} />}
       </div>
       {aviso && <p className="panel-aviso" role="status">{aviso}</p>}
     </>

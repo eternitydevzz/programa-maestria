@@ -787,3 +787,23 @@ a.ig-caja:hover { border-color: rgb(77 163 255 / .45); transform: translateY(-2p
 .z-o4 .cj-linea b { font-weight: 600; font-size: 14.5px; }
 .z-o4 .cj-linea small { font-size: 12.5px; color: var(--muted); }
 @media (max-width: 720px) { .z-o4 .cj-vale { grid-template-columns: 1fr; } .z-o4 .cj-der { border-left: 0; border-top: 2px dashed var(--line); } }
+
+/* ── Panel 4d: Sistemas en tarjetas en orden (maqueta panel-sistemas-v2.html) ── */
+.z-panel .ss-rejilla { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; align-content: start; }
+.z-panel .ss-tarjeta { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-radius: 20px; border: 1px solid var(--line); background: var(--navy-2); }
+.z-panel .ss-tarjeta.si { border-color: #4da3ff; box-shadow: 0 0 0 1px #4da3ff; }
+.z-panel .ss-arriba { display: flex; justify-content: space-between; align-items: center; }
+.z-panel .ss-arriba .mono { color: var(--muted); }
+.z-panel .ss-nivel { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+.z-panel .ss-barras { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; }
+.z-panel .ss-barras i { width: 4px; border-radius: 2px; background: var(--line); }
+.z-panel .ss-barras i:nth-child(1) { height: 6px; } .z-panel .ss-barras i:nth-child(2) { height: 10px; } .z-panel .ss-barras i:nth-child(3) { height: 14px; }
+.z-panel .ss-barras i.on { background: #4da3ff; }
+.z-panel .ss-titulo { border: 0; background: none; padding: 0; color: var(--ink); font: inherit; font-weight: 600; font-size: 17px; text-align: left; cursor: pointer; min-height: 32px; }
+.z-panel .ss-titulo:hover { color: var(--sky); }
+.z-panel .ss-resumen { font-size: 13.5px; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.z-panel .ss-stack { display: flex; flex-wrap: wrap; gap: 6px; }
+.z-panel .ss-stack span { padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); font: 500 11.5px var(--mono); }
+.z-panel .ss-pie { margin-top: auto; display: flex; align-items: center; gap: 10px; padding-top: 12px; border-top: 1px solid var(--line); }
+.z-panel .ss-pie .orden { margin-left: auto; display: flex; gap: 6px; }
+.z-panel .ss-pie .enlace-azul { min-height: 44px; }
