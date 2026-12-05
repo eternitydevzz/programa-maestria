@@ -441,3 +441,41 @@ a.ig-caja:hover { border-color: rgb(77 163 255 / .45); transform: translateY(-2p
 .z-tareas .tr-enlaces .tr-ir { min-height: 44px; }
 .z-tareas .tr-ver { color: var(--ink); }
 .z-tareas .tr-ver:hover { color: var(--sky); }
+
+/* ── Oleada 3 (4 dic): la misma portada compacta en Calendario, Notificaciones, Sistemas, Ranking, Biblioteca,
+   Simulador y Perfil (antes: 4 estilos y alturas de 170 a 470 px). El Panel también usa PortadaD: no se toca aquí. ── */
+:is(.z-calendario, .z-notificaciones, .z-sistemas) .portada-d { padding: 24px 30px; border-radius: 24px; }
+:is(.z-calendario, .z-notificaciones, .z-sistemas) .portada-d .pdd-texto { gap: 8px; }
+:is(.z-calendario, .z-notificaciones, .z-sistemas) .portada-d .pd-titular { font-weight: 600; font-size: clamp(26px, 2.5vw, 32px); line-height: 1.1; letter-spacing: -.03em; }
+:is(.z-calendario, .z-notificaciones, .z-sistemas) .portada-d .pd-sub { font-size: 14.5px; max-width: 620px; }
+/* Ranking: portada más baja y podio más pequeño */
+.z-ranking .portada-rk { margin-top: 8px; padding: 22px 28px 0; border-radius: 24px; border: 1px solid var(--line); box-shadow: none; }
+.z-ranking .portada-rk .texto { padding-bottom: 22px; }
+.z-ranking .portada-rk .mono { padding: 0; border: 0; background: none; color: #4da3ff; }
+.z-ranking .portada-rk h1 { font-weight: 600; font-size: clamp(26px, 2.5vw, 32px); line-height: 1.1; letter-spacing: -.03em; margin-top: 8px; }
+.z-ranking .portada-rk h1 em { color: #4da3ff; }
+.z-ranking .portada-rk p { font-size: 14.5px; margin-top: 6px; color: rgb(238 242 248 / .72); }
+/* Biblioteca: el saludo ya no ocupa dos filas del bento (dejaba un hueco vacío de ~150 px) */
+.bib-o .bento.sin-video .b-hero { min-height: 0; grid-row: auto; align-self: start; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; padding: 24px 30px; color: rgb(238 242 248); border-color: var(--line);
+  background: linear-gradient(135deg, rgb(0 90 220 / .34), rgb(8 20 48 / .5) 50%, rgb(5 8 15 / .35)); }
+:root:not([data-tema="oscuro"]) .bib-o .bento.sin-video .b-hero { background: linear-gradient(135deg, #062868, #071a44 60%, #050c22); }
+.bib-o .bento.sin-video .b-hero .mono { color: #4da3ff !important; }
+.bib-o .bento.sin-video .b-hero h1.saludo { color: rgb(238 242 248); font-weight: 600; font-size: clamp(22px, 2.2vw, 28px); line-height: 1.2; margin-top: 8px; }
+.bib-o .bento.sin-video .b-hero h1 em { color: #4da3ff; }
+.bib-o .bento.sin-video .b-hero > div { flex: 1 1 520px; }
+.bib-o .bento.sin-video .b-hero p { margin-top: 6px; color: rgb(238 242 248 / .72); }
+/* Simulador y Perfil: tenían solo un título; ahora la misma portada */
+:is(.z-simulador, .z-perfil) .titulo-sec.primero { margin-top: 8px; padding: 24px 30px; border-radius: 24px; border: 1px solid var(--line); color: rgb(238 242 248);
+  background: linear-gradient(135deg, rgb(0 90 220 / .34), rgb(8 20 48 / .5) 50%, rgb(5 8 15 / .35)); }
+:root:not([data-tema="oscuro"]) :is(.z-simulador, .z-perfil) .titulo-sec.primero { background: linear-gradient(135deg, #062868, #071a44 60%, #050c22); }
+:is(.z-simulador, .z-perfil) .titulo-sec.primero .mono { color: #4da3ff; }
+:is(.z-simulador, .z-perfil) .titulo-sec.primero h2 { color: rgb(238 242 248); font-weight: 600; font-size: clamp(26px, 2.5vw, 32px); }
+.z-simulador .titulo-sec.primero .sub-sim { color: rgb(238 242 248 / .72); }
+/* Sistemas: las tarjetas «Próximamente» no se estiran a la altura de las guías */
+/* (son <div class="sist"> sin enlace; las guías son <a class="sist">) */
+.z-sistemas .rejilla > div.sist { align-self: start; border-style: dashed; background: var(--glass); }
+.z-sistemas .rejilla > div.sist .pie { display: none; }
+@media (max-width: 560px) {
+  :is(.z-calendario, .z-notificaciones, .z-sistemas) .portada-d, :is(.z-simulador, .z-perfil) .titulo-sec.primero, .bib-o .bento.sin-video .b-hero { padding: 20px 18px; border-radius: 22px; }
+  .z-ranking .portada-rk { padding: 20px 18px 0; }
+}
