@@ -3,6 +3,7 @@
 // panel de contenido): lista con buscador y filtros a la izquierda, editor a la derecha. Arriba, el % resuelto sin IA de
 // los últimos 30 días. Pestaña «Borradores IA» con las faq[] de «Generar con IA».
 import { useMemo, useState } from "react";
+import { Icon } from "@/components/Icon";
 import { Chip, Chips } from "@/components/ui/Chips";
 import { borrarRespuesta, guardarRespuesta } from "@/lib/acciones/maestro";
 import { esquemaRespuesta } from "@/lib/maestro/maestro";
@@ -145,7 +146,7 @@ export function PanelRespuestas({ inicial, modulos, sinIA, preguntas30 }: { inic
       </section>
 
       <div className="rp-barra-busca">
-        <label className="buscar"><input type="search" value={busca} placeholder="Buscar una pregunta" aria-label="Buscar respuestas" onChange={(e) => setBusca(e.target.value)} /></label>
+        <label className="buscar"><Icon nombre="buscar" /><input type="search" value={busca} placeholder="Buscar una pregunta" aria-label="Buscar respuestas" onChange={(e) => setBusca(e.target.value)} /></label>
         <select value={modulo} aria-label="Módulo" onChange={(e) => setModulo(e.target.value)}>
           <option value="">Todos los módulos</option>
           {modulos.map((m) => <option key={m.id} value={m.id}>{m.codigo} · {m.titulo}</option>)}

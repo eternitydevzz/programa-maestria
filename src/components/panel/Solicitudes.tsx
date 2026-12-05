@@ -6,6 +6,7 @@
 // Los formularios de alta a mano y acceso gratis se abren desde Alumnos (como la maqueta).
 import { useActionState, useState, useTransition } from "react";
 import { altaManual, aprobarSolicitudes, darAccesoGratis, rechazarSolicitud } from "@/lib/acciones/panel";
+import { Icon } from "@/components/Icon";
 import { Mini } from "./Alumnos";
 
 export type FilaSolicitud = { id: string; nombre: string; email: string; whatsapp: string | null; creado_en: string; email_verificado_en: string | null };
@@ -37,7 +38,7 @@ export function TablaSolicitudes({ filas }: { filas: FilaSolicitud[] }) {
 
   return (
     <form action={accion} className="panel-form sl">
-      <label className="buscar sl-buscar">
+      <label className="buscar sl-buscar"><Icon nombre="buscar" />
         <input type="search" value={busca} onChange={(e) => setBusca(e.target.value)} placeholder="Buscar por nombre o email" aria-label="Buscar solicitud por nombre o email" />
       </label>
       {/* Las marcadas que la búsqueda esconde siguen enviándose */}

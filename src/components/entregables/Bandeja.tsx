@@ -6,6 +6,7 @@
 // de la IA (solo propone) → feedback → Aprobar o Pedir cambios. Los puntos, la notificación y el email los pone la base de datos.
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { Icon } from "@/components/Icon";
 import { useState, useTransition } from "react";
 import { Mini } from "@/components/panel/Alumnos";
 import { Chip, Chips } from "@/components/ui/Chips";
@@ -162,7 +163,7 @@ export function Bandeja({ estado, filas, cuenta, abierto, puntosAprobar }: Props
   const vista = q ? filas.filter((f) => `${f.alumno} ${f.clase}`.toLowerCase().includes(q)) : filas;
   return (
     <div className="pent">
-      <label className="buscar en-buscar">
+      <label className="buscar en-buscar"><Icon nombre="buscar" />
         <input type="search" value={busca} onChange={(e) => setBusca(e.target.value)} placeholder="Buscar por alumno o clase" aria-label="Buscar entregable por alumno o clase" />
       </label>
       <Chips etiqueta="Estado de los entregables">
