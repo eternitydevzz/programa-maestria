@@ -6,7 +6,6 @@ import type { FilaAlumno } from "@/lib/panel/filtros";
 import { negocio, tasaBajas, type FilaSuscripcion } from "@/lib/panel/negocio";
 import { miMundo } from "@/lib/datos/mundo";
 import { firmarPropias } from "@/lib/foto-perfil";
-import { clienteAdmin } from "@/lib/supabase/admin";
 import { clienteServidor } from "@/lib/supabase/servidor";
 
 export type Resumen = Record<string, number | string | null> & { mrr: number; clubPagando: number; cancelanAlMes: number; cancelan: number; tasaBajas: number };
@@ -14,19 +13,17 @@ export type Resumen = Record<string, number | string | null> & { mrr: number; cl
 export async function leerResumen(): Promise<{
   r: Resumen;
   modulos: { codigo: string; titulo: string; avance: number; alumnos: number }[];
-  entregables: { alumno: string; foto: string | null; clase: string; estado: string }[];
-  solicitudes: { nombre: string; creado_en: string }[];
+  canjesPendientes: number;
 }> {
   const supabase = await clienteServidor();
   const mundo = await miMundo(supabase);
-  const [cifras, modulos, subs, entregables, solicitudes] = await Promise.all([
+  const [cifras, modulos, subs, canjes] = await Promise.all([
     supabase.rpc("panel_resumen"),
     supabase.rpc("panel_avance_modulos"),
     supabase.from("suscripciones").select("plan, opcion, periodo, estado, importe_centimos, perfiles!inner(estado, es_prueba)"),
-    supabase.from("entregables").select("estado, perfiles!entregables_alumno_id_fkey!inner(id, nombre, foto_url, es_prueba), clases(num, modulos(codigo))")
-      .eq("perfiles.es_prueba", mundo).order("creado_en", { ascending: false }).limit(5),
-    // solicitudes no tiene RLS de lectura (solo el servidor): con la clave secreta, y el Resumen es solo del admin
-    clienteAdmin().from("solicitudes").select("nombre, creado_en").eq("estado", "pendiente").eq("es_prueba", mundo).order("creado_en", { ascending: true }).limit(5),
+    // Canjes que esperan aprobación (rebranding 5 dic, «Hoy» del Resumen), del mismo «mundo». Las listas de últimos
+    // entregables y solicitudes ya no salen en el Resumen: sus cifras están en «Hoy» y enlazan a cada bandeja
+    supabase.from("canjes").select("id, perfiles!canjes_alumno_id_fkey!inner(es_prueba)", { count: "exact", head: true }).eq("estado", "pendiente").eq("perfiles.es_prueba", mundo),
   ]);
   if (cifras.error) throw new Error(`No se pudo leer el resumen: ${cifras.error.message}`);
   const c = cifras.data as Record<string, number | string | null>;
@@ -35,15 +32,10 @@ export async function leerResumen(): Promise<{
     .filter((s) => s.perfiles.es_prueba === mundo)
     .map((s) => ({ ...s, cancela_al_final: s.perfiles.estado === "cancela_al_final" }));
   const dinero = negocio(filas);
-  type E = { estado: string; perfiles: { id: string; nombre: string; foto_url: string | null } | null; clases: { num: string; modulos: { codigo: string } | null } | null };
-  const filasE = (entregables.data ?? []) as unknown as E[];
-  // Con la foto de quien lo envió (Cristian, 4 nov: «que todo pida la foto»)
-  const fotos = await firmarPropias(filasE.flatMap((e) => (e.perfiles ? [e.perfiles] : [])));
   return {
     r: { ...c, ...dinero, tasaBajas: tasaBajas(Number(c.bajas_mes ?? 0), Number(c.con_acceso ?? 0)) },
     modulos: (modulos.data ?? []) as { codigo: string; titulo: string; avance: number; alumnos: number }[],
-    entregables: filasE.map((e) => ({ alumno: e.perfiles?.nombre ?? "—", foto: (e.perfiles && fotos[e.perfiles.id]) || null, clase: `${e.clases?.modulos?.codigo ?? "—"} · ${e.clases?.num ?? ""}`, estado: e.estado })),
-    solicitudes: (solicitudes.data ?? []) as { nombre: string; creado_en: string }[],
+    canjesPendientes: canjes.count ?? 0,
   };
 }
 

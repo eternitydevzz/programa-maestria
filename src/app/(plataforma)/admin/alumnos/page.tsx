@@ -21,14 +21,15 @@ async function Contenido({ searchParams }: Props) {
   const elegido = filas.find((f) => f.id === q.id) ?? null;
   const ficha = elegido ? await leerFicha(elegido) : null;
   const esAdmin = yo.rol === "admin";
+  const filtro = esquemaFiltro.parse(q.filtro);
   return (
     <Alumnos
       filas={filas}
-      filtro={esquemaFiltro.parse(q.filtro)}
+      filtro={filtro}
       abierto={elegido?.id ?? null}
       esAdmin={esAdmin}
       acciones={esAdmin ? <BotonesAlta /> : null}
-      ficha={ficha ? <FichaAlumno key={ficha.alumno.id} f={ficha} esAdmin={esAdmin} certificados={esAdmin ? <Suspense fallback={null}><EmitirCertificadoPanel alumno={ficha.alumno.id} /></Suspense> : null} /> : null}
+      ficha={ficha ? <FichaAlumno key={ficha.alumno.id} f={ficha} esAdmin={esAdmin} cerrar={`/admin/alumnos?filtro=${filtro}`} certificados={esAdmin ? <Suspense fallback={null}><EmitirCertificadoPanel alumno={ficha.alumno.id} /></Suspense> : null} /> : null}
     />
   );
 }
@@ -36,7 +37,7 @@ async function Contenido({ searchParams }: Props) {
 export default function PaginaAlumnos({ searchParams }: Props) {
   return (
     <>
-      <PortadaD etiqueta="Panel" titulo="Alumnos" texto="Altas, planes, accesos y progreso de cada alumno." />
+      <PortadaD etiqueta="Panel" titulo="Alumnos" texto="Busca a un alumno y ábrelo para ver su avance, sus pagos y cambiar su acceso." />
       <Suspense fallback={<p className="cargando">Cargando alumnos…</p>}>
         <Contenido searchParams={searchParams} />
       </Suspense>
