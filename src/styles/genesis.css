@@ -727,3 +727,5 @@ a.ig-caja:hover { border-color: rgb(77 163 255 / .45); transform: translateY(-2p
 .z-panel .presp > * { min-width: 0; }   /* en el móvil algún hijo ensanchaba la rejilla (scroll lateral) */
 .z-panel .rp-medidor { flex-wrap: wrap; }
 .z-panel .rp-meta { transform: translateX(-80%); }
+.z-panel .rp-barra-busca select { min-width: 0; width: 100%; }   /* el nombre largo de un módulo lo ensanchaba en el móvil */
+@media (min-width: 721px) { .z-panel .rp-barra-busca select { width: 260px; } }
